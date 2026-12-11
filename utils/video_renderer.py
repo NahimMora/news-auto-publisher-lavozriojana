@@ -781,6 +781,28 @@ def get_media_size(path: str) -> tuple[int, int] | None:
     return None
 
 
+def _reel_render_tuning() -> tuple[list[str], int]:
+    """Recursos del render de reels con Remotion (pedido del responsable, 2026-12-11: en esta PC corre también otro
+    sistema con prioridad sobre LVR). No cambian la imagen ni la calidad: cuántos cuadros se renderizan a la vez,
+    cuánta memoria guarda el extractor de cuadros de video y la prioridad de los procesos del render.
+
+    - ``REMOTION_REEL_CONCURRENCY`` (2; 0 = la de Remotion, la mitad de los hilos: 6 en esta PC).
+    - ``REMOTION_REEL_OFFTHREAD_CACHE_MB`` (1024; 0 = sin tope, como antes).
+    - ``REMOTION_REEL_PRIORITY`` (``below_normal``; ``normal`` = como antes). Los procesos hijos (Chromium, el
+      compositor, ffmpeg) heredan la prioridad en Windows.
+    """
+    args: list[str] = []
+    concurrency = _env_int("REMOTION_REEL_CONCURRENCY", 2, minimum=0)
+    if concurrency > 0:
+        args.append(f"--concurrency={concurrency}")
+    cache_mb = _env_int("REMOTION_REEL_OFFTHREAD_CACHE_MB", 1024, minimum=0)
+    if cache_mb > 0:
+        args.append(f"--offthreadvideo-cache-size-in-bytes={cache_mb * 1024 * 1024}")
+    priority = str(os.getenv("REMOTION_REEL_PRIORITY") or "below_normal").strip().lower()
+    flags = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0) if priority == "below_normal" else 0
+    return args, flags
+
+
 def _npx_args(args: list[str]) -> list[str]:
     """En Windows, npx es un .cmd — subprocess sin shell no lo ejecuta directamente."""
     if os.name == "nt":
@@ -920,6 +942,7 @@ def _render_remotion_main(
 
     props_path = os.path.join(RENDERS_DIR, f"_mainprops_{video_id}.json")
     output_path = os.path.join(RENDERS_DIR, f"_main_{video_id}.mp4")
+    tuning_args, priority_flags = _reel_render_tuning()
     try:
         with open(props_path, "w", encoding="utf-8") as f:
             json.dump(props, f)
@@ -930,8 +953,10 @@ def _render_remotion_main(
                 # delayRender por cuadro: el default de Remotion (30 s) cortaba la
                 # extracción de cuadros de videos fuente pesados.
                 f"--timeout={_env_int('REMOTION_REEL_TIMEOUT_MS', 30000)}",
+                *tuning_args,
             ]),
             cwd=REMOTION_DIR, capture_output=True, text=True, timeout=600,
+            creationflags=priority_flags,
         )
         if result.returncode == 0 and os.path.isfile(output_path):
             return output_path
