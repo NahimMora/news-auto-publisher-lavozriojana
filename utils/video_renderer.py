@@ -788,8 +788,9 @@ def _reel_render_tuning() -> tuple[list[str], int]:
 
     - ``REMOTION_REEL_CONCURRENCY`` (2; 0 = la de Remotion, la mitad de los hilos: 6 en esta PC).
     - ``REMOTION_REEL_OFFTHREAD_CACHE_MB`` (1024; 0 = sin tope, como antes).
-    - ``REMOTION_REEL_PRIORITY`` (``below_normal``; ``normal`` = como antes). Los procesos hijos (Chromium, el
-      compositor, ffmpeg) heredan la prioridad en Windows.
+    - ``REMOTION_REEL_PRIORITY`` (``idle`` desde el 11/12, pedido del responsable: el render solo usa la CPU que el
+      otro sistema deja libre; ``below_normal`` = la anterior; ``normal`` = como antes). Los procesos hijos
+      (Chromium, el compositor, ffmpeg) heredan la prioridad en Windows.
     """
     args: list[str] = []
     concurrency = _env_int("REMOTION_REEL_CONCURRENCY", 2, minimum=0)
@@ -798,8 +799,9 @@ def _reel_render_tuning() -> tuple[list[str], int]:
     cache_mb = _env_int("REMOTION_REEL_OFFTHREAD_CACHE_MB", 1024, minimum=0)
     if cache_mb > 0:
         args.append(f"--offthreadvideo-cache-size-in-bytes={cache_mb * 1024 * 1024}")
-    priority = str(os.getenv("REMOTION_REEL_PRIORITY") or "below_normal").strip().lower()
-    flags = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0) if priority == "below_normal" else 0
+    priority = str(os.getenv("REMOTION_REEL_PRIORITY") or "idle").strip().lower()
+    classes = {"idle": "IDLE_PRIORITY_CLASS", "below_normal": "BELOW_NORMAL_PRIORITY_CLASS"}
+    flags = getattr(subprocess, classes[priority], 0) if priority in classes else 0
     return args, flags
 
 

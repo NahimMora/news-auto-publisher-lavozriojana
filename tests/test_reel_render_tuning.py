@@ -15,7 +15,11 @@ class ReelRenderTuningTests(unittest.TestCase):
                 os.environ.pop(name, None)
             args, flags = vr._reel_render_tuning()
         self.assertEqual(args, ["--concurrency=2", f"--offthreadvideo-cache-size-in-bytes={1024 ** 3}"])
-        self.assertEqual(flags, getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))
+        self.assertEqual(flags, getattr(subprocess, "IDLE_PRIORITY_CLASS", 0))
+
+    def test_below_normal_is_the_rollback(self):
+        with mock.patch.dict(os.environ, {"REMOTION_REEL_PRIORITY": "below_normal"}):
+            self.assertEqual(vr._reel_render_tuning()[1], getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))
 
     def test_zero_and_normal_restore_the_previous_command(self):
         env = {"REMOTION_REEL_CONCURRENCY": "0", "REMOTION_REEL_OFFTHREAD_CACHE_MB": "0", "REMOTION_REEL_PRIORITY": "normal"}
