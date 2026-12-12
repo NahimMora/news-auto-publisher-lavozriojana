@@ -14,7 +14,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import makeWASocket, { DisconnectReason, useMultiFileAuthState } from "@whiskeysockets/baileys";
+import makeWASocket, {
+  DisconnectReason,
+  fetchLatestBaileysVersion,
+  fetchLatestWaWebVersion,
+  useMultiFileAuthState,
+} from "@whiskeysockets/baileys";
 import pino from "pino";
 import QRCode from "qrcode";
 
@@ -53,10 +58,28 @@ function withTimeout(promise, ms, label) {
   return Promise.race([promise, sleep(ms).then(() => { throw new Error(`timeout:${label}`); })]);
 }
 
+// La versión de WhatsApp Web que trae Baileys adentro envejece y WhatsApp
+// rechaza la conexión con 405 ("Connection Failure") antes de mirar la sesión.
+// Se pide la versión vigente en cada corrida; si no se puede, sigue con la de
+// Baileys (nunca bloquea el envío por esto).
+async function currentWaVersion() {
+  for (const fetcher of [fetchLatestWaWebVersion, fetchLatestBaileysVersion]) {
+    try {
+      const r = await fetcher({ timeout: 10000 });
+      if (Array.isArray(r?.version) && r.version.length === 3) return r.version;
+    } catch {
+      // probar la siguiente fuente
+    }
+  }
+  return undefined;
+}
+
 async function openSocket({ onQr, phone } = {}) {
   fs.mkdirSync(AUTH_DIR, { recursive: true });
   const { state, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
+  const version = await currentWaVersion();
   const sock = makeWASocket({
+    ...(version ? { version } : {}),
     auth: state,
     logger: pino({ level: "silent" }),
     printQRInTerminal: false,
@@ -141,6 +164,9 @@ async function connected() {
     await withTimeout(bundle.opened, CONNECT_TIMEOUT_MS, "connect");
   } catch (error) {
     await close(bundle.sock);
+    // A stderr para que meta/run_whatsapp.py lo deje en whatsapp.log (antes
+    // un 405 salía en silencio y el worker terminaba con "0 mensajes").
+    console.error(`no conecta a WhatsApp: ${error.message}`);
     return { exit: error.code === DisconnectReason.loggedOut ? EXIT.loggedOut : EXIT.timeout };
   }
   return { sock: bundle.sock };
