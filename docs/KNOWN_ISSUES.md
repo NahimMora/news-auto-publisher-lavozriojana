@@ -1486,3 +1486,32 @@
   automáticas del CMS (`PATCH storyKey=null`) y del archivo local, con respaldo
   en `output/story_keys_backup_*.json` (`--restore` las vuelve a poner).
 - Sin historia, la nota vuelve a mostrar "En contexto" cuando hay antecedentes.
+
+## 103. OG con fotos compuestas recortadas por la costura — CORREGIDO detrás de flag 2026-10-30
+
+- Síntoma: el OG V2 recorta al centro un hueco de 600×630; en montajes de dos
+  paneles (Lali/Tini, carnet de conducir) la costura queda en el medio y corta
+  caras o deja media persona; en grillas 2×2 muestra cuatro cuartos de foto.
+  En una muestra de 400 fotos, el 22 % de las horizontales son montajes.
+- Corrección (`GROWTH_IMAGE_RULES_ENABLED`): díptico con paneles enteros,
+  primera columna de la grilla o foto sin barras laterales
+  (`utils/growth_image_rules.py`).
+- Límite: sin visión no se elige "el panel pertinente"; en montajes de tres
+  paneles quedan los dos primeros.
+
+## 104. Sin mediciones a 72 h ni 7 días — CORREGIDO detrás de flag 2026-10-30
+
+- Síntoma: `ig_insights` lee sólo las 30 publicaciones más recientes y
+  `ig_media_insights.json` guarda el último valor; en 14 días había 524
+  lecturas < 24 h, 48 a 24 h y ninguna a 72 h ni 7 d. Los Reels de Paparazzi,
+  premium y formatos sociales no se medían fuera de esa ventana.
+- Corrección (`GROWTH_METRICS_ENABLED`): cohortes por edad real y hasta 6
+  lecturas extra por ciclo para las piezas que cruzan 24 h / 72 h / 7 d.
+
+## 105. Titulares largos del OG exceden el límite de 5 líneas — ABIERTO 2026-10-30
+
+- Con un título de ~160 caracteres `fit` no encuentra tamaño ≥ 40 px en 5
+  líneas y renderiza 7 líneas a 40 px (no se corta: hay alto). Con las reglas
+  T02 el último recurso ajusta explícitamente por alto (46→40 px). Las reglas
+  no acortan títulos: eso exige una versión editorial corta (P01, fuera de
+  alcance).

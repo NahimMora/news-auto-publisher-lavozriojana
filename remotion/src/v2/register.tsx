@@ -131,6 +131,8 @@ export const V2Compositions: React.FC = () => (
         update: false,
         layout: "auto" as const,
         dateLabel: "",
+        growth: false,
+        assetFocusY: 50,
       }}
     />
     <Still
@@ -147,6 +149,7 @@ export const V2Compositions: React.FC = () => (
         publicationStyle: "automatic",
         locality: "",
         breaking: false,
+        growth: false,
       }}
     />
   </>

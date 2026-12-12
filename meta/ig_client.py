@@ -138,6 +138,8 @@ def _mark_posted(dedup_key: str, noticia: dict, external_id: str) -> None:
             "source",
             "media_type",
             "gov_tags",
+            # T01: motor/plantilla del render, sólo con GROWTH_METRICS_ENABLED.
+            "growth_render",
         ):
             if noticia.get(field):
                 record[field] = noticia[field]

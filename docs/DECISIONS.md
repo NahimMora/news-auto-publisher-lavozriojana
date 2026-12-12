@@ -2654,3 +2654,27 @@ en el script de arranque; volver al commit `948065d` restaura las placas v1.
   V2, aprobado por el operador). Policiales de cualquier provincia. La ubicación
   se lee del post publicado (un pedido a la app; sin IA), no de un registro
   propio. La imagen se sube sin recodificar (instagrapi la bajaba a calidad 75).
+
+## 2026-10-30 — Plan maestro T01/T02: medición por cohortes y reglas visuales (apagado)
+
+- Contexto: el plan maestro de crecimiento pide comparar piezas a edades
+  comparables y corregir encuadre, destacados y legibilidad del V2 sin otro
+  motor. `ig_media_insights.json` sólo guardaba el último valor de las 30
+  publicaciones más recientes (ninguna medición a 72 h ni 7 d) y el 22 % de las
+  fotos horizontales son montajes que el OG recortaba por la costura.
+- Decisión: sin base ni cola nuevas. T01 agrega `cohorts` y `growth_render`
+  como campos opcionales a los JSON existentes, un inventario de lectura que
+  deduplica por `media_id` y `cli.py kpis --growth`. T02 son reglas
+  determinísticas (Pillow `ImageChops`, sin dependencias nuevas ni IA) y una
+  prop `growth` en las composiciones V2. Detalle: `docs/GROWTH_T01_T02.md`.
+- Flags apagados: `GROWTH_METRICS_ENABLED`, `GROWTH_IMAGE_RULES_ENABLED`
+  (+ `GROWTH_IMAGE_RULES_WORKFLOWS`, `GROWTH_COHORT_MAX_PER_RUN`).
+- Alternativas descartadas: visión con IA para elegir panel (costo por pieza y
+  el adaptador no es multimodal); detección de caras (dependencia pesada);
+  dashboard nuevo.
+- Compatibilidad: `record_media_insights` ahora fusiona el registro (antes lo
+  reemplazaba) para no perder campos; los cinco campos de siempre conservan su
+  forma. Con el flag apagado el OG es idéntico píxel a píxel y el IG difiere
+  ≤ 5/255 por ruido del propio render (lo mismo entre dos corridas del código
+  anterior).
+- Rollback: los flags en `false`.

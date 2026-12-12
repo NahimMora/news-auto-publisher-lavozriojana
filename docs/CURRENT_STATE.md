@@ -853,3 +853,7 @@ reboot/rollback antes de mergear o crear el tag oficial.
   (`IG_POSTED_DEDUP_WINDOW_HOURS`, KNOWN_ISSUES #99, `LVR-BUG-0006`).
 - Re-scrape de Facebook sigue rechazado por la configuración de la app de Meta
   (KNOWN_ISSUES #88, `LVR-BUG-0007`).
+- Plan maestro T01/T02 (2026-10-30, rama `feature/growth-t01-t02`, sin
+  desplegar): medición por cohortes (`GROWTH_METRICS_ENABLED`) y reglas
+  visuales del V2 (`GROWTH_IMAGE_RULES_ENABLED`), ambos apagados. Ver
+  `docs/GROWTH_T01_T02.md`.

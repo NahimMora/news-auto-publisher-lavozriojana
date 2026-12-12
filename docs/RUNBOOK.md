@@ -983,3 +983,16 @@ un mecanismo de acceso confirmado), editar su entrada en el JSON
 (`enabled: true`, `discovery_strategy`/`fetch_strategy` correctos) y validar
 primero con `source-probe --force` (vía `probe_source`, que ya ignora
 `enabled` para diagnosticar) antes de habilitarla en el ciclo real.
+
+## Plan maestro T01/T02 (medición por cohortes y reglas visuales)
+
+Apagado por defecto. Activación, QA y rollback en `docs/GROWTH_T01_T02.md`.
+
+```powershell
+python cli.py kpis --growth --days 14          # sólo lectura
+python cli.py kpis --growth --days 14 --json
+```
+
+Tras activar `GROWTH_IMAGE_RULES_ENABLED` no hace falta tocar Remotion, pero
+el merge que trae los `.tsx` sí exige matar el render server y borrar
+`remotion/.render-cache` (sección "Servidor de render persistente").
