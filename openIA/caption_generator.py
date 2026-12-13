@@ -262,8 +262,8 @@ def _riojan_terms(text: str) -> set[str]:
 def invented_riojan_reference(source: str, output: str) -> set[str]:
     """Términos riojanos de ``output`` sin respaldo en ``source``.
 
-    Si la fuente ya tiene un vínculo riojano no se marca nada: el control
-    sólo evita ubicar en La Rioja hechos cuya fuente no la menciona."""
+    Comprobar cada localidad. La aclaración provincial es válida si
+    el texto de salida también conserva una localidad de la fuente."""
     known = _riojan_terms(source)
     missing = _riojan_terms(output) - known
     if known & _riojan_terms(output):

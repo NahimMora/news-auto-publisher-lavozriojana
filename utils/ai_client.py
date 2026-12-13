@@ -142,6 +142,9 @@ def _record_instrumentation(
             tokens_estimated=tokens_estimated,
             success=success,
             article_id=article_id or article_context.get(),
+            usage_details={"total":getattr(usage_metadata, "total_token_count", None),
+                           "cached":getattr(usage_metadata, "cached_content_token_count", None),
+                           "thoughts":getattr(usage_metadata, "thoughts_token_count", None)},
             attempt=attempt,
         )
     except Exception:
@@ -168,14 +171,18 @@ def chat_completion(
     cual para que el reintento del call site la capture.
 
     ``stage``/``article_id`` son opcionales y sólo activan instrumentación
-    (Parte 47, ``editorial_context.instrumentation``): ningún call site
-    existente los pasa hoy, así que el comportamiento por defecto no cambia.
+    y no alteran el prompt. Si falta la identidad se distingue la huella de entrada.
     """
     key = api_key or os.getenv("GEMINI_API_KEY", "")
     if not key or key == "PENDIENTE":
         raise AIClientError("GEMINI_API_KEY no configurada")
 
     model_used = model or os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
+    if not article_id and not article_context.get():
+        import json
+        material = json.dumps([model_used,temperature,max_tokens,json_mode,list(messages)],
+                              sort_keys=True, default=str)
+        article_id = "input:" + hashlib.sha256(material.encode()).hexdigest()
     input_chars = sum(len(str(message.get("content") or "")) for message in messages)
     started_at = time.perf_counter()
 

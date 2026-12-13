@@ -112,3 +112,25 @@ assert item["texto_instagram"] == "válido"
                 p.post_payload_detailed(payload)
             self.assertFalse(p.post_payload_detailed(payload).ok)
             self.assertEqual(post.call_count,3)
+
+    def test_rectificacion_y_atribucion(self):
+        from utils.editorial_card import excerpt, review, supported_tag
+        text = "Anuncio. " + "x " * 1000 + "Rectificación final, queda suspendido."
+        self.assertIn("suspendido", excerpt([text]))
+        self.assertLessEqual(len(excerpt([text])),1500)
+        self.assertIn("missing_correction", review(text,"Sigue vigente"))
+        self.assertIn("unsupported_number",review("Dos barrios","Hay 50 barrios"))
+        self.assertIn("judicial_escalation", review("Demora sin imputación","Fue condenado"))
+        self.assertIn("uncertainty_lost", review("Sin sede confirmada","Será en la plaza"))
+        self.assertFalse(supported_tag("#Chepes","Fue en Chilecito",["#Chepes"]))
+        self.assertEqual(supported_tag("#VillaUnion","En Villa Unión",["#VillaUnion"]),"#VillaUnion")
+
+    def test_titulo_guarda_optativa(self):
+        import os
+        from unittest.mock import patch
+        from openIA.rewrite_news import _title_context
+        paragraphs = ["Uno", "Dos", "Tres", "Queda suspendido"]
+        with patch.dict(os.environ, {"EDITORIAL_TITLE_GUARD":"false"}):
+            self.assertNotIn("suspendido", _title_context(paragraphs))
+        with patch.dict(os.environ, {"EDITORIAL_TITLE_GUARD":"true"}):
+            self.assertIn("suspendido", _title_context(paragraphs))

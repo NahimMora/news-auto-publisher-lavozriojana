@@ -161,6 +161,16 @@ _SCHEMA_STATEMENTS = [
         created_at TEXT NOT NULL
     )
     """,
+    """
+    CREATE TABLE IF NOT EXISTS ai_usage_details (
+        call_id INTEGER PRIMARY KEY REFERENCES ai_call_metrics(id) ON DELETE CASCADE,
+        method TEXT NOT NULL,
+        total_tokens INTEGER,
+        cached_tokens INTEGER,
+        thoughts_tokens INTEGER,
+        input_kind TEXT NOT NULL
+    )
+    """,
     "CREATE INDEX IF NOT EXISTS idx_ai_call_metrics_stage ON ai_call_metrics(stage)",
     "CREATE INDEX IF NOT EXISTS idx_ai_call_metrics_created_at ON ai_call_metrics(created_at)",
     """

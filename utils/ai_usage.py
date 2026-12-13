@@ -44,6 +44,18 @@ def summary(*, days: float = 7, path=None, now: float | None = None) -> dict:
     now = now or time.time()
     cutoff = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - days * 86400))
     with ec_db.connection(path) as conn:
+        coverage = dict(conn.execute(
+            "SELECT COUNT(*) AS calls, COUNT(d.call_id) AS with_details, "
+            "COUNT(CASE WHEN a.tokens_estimated=1 THEN 1 END) AS estimated_calls, "
+            "SUM(CASE WHEN a.tokens_estimated=0 THEN a.tokens_in END) AS reported_input, "
+            "SUM(CASE WHEN a.tokens_estimated=0 THEN a.tokens_out END) AS reported_output, "
+            "SUM(CASE WHEN a.tokens_estimated=1 THEN a.tokens_in END) AS estimated_input, "
+            "SUM(CASE WHEN a.tokens_estimated=1 THEN a.tokens_out END) AS estimated_output, "
+            "SUM(d.total_tokens) AS reported_total, COUNT(d.total_tokens) AS calls_with_total, "
+            "SUM(d.cached_tokens) AS reported_cached, SUM(d.thoughts_tokens) AS reported_thoughts, "
+            "COUNT(CASE WHEN d.input_kind='article' THEN 1 END) AS attributed "
+            "FROM ai_call_metrics a LEFT JOIN ai_usage_details d ON d.call_id=a.id WHERE a.created_at>=?",
+            (cutoff,)).fetchone())
         rows = conn.execute(
             "SELECT stage, model, substr(created_at, 1, 10) AS day, COUNT(*) AS calls, SUM(COALESCE(tokens_in, 0)) AS tin, "
             "SUM(COALESCE(tokens_out, 0)) AS tout, SUM(CASE WHEN success THEN 0 ELSE 1 END) AS failed "
@@ -73,6 +85,7 @@ def summary(*, days: float = 7, path=None, now: float | None = None) -> dict:
         e["usd"] = round(e["usd"], 4)
     return {
         "days": days,
+        "coverage": coverage,
         "total_usd": round(total, 4),
         "usd_per_day": round(total / days, 4) if days else 0.0,
         "usd_per_month_estimate": round(total / days * 30, 2) if days else 0.0,
@@ -90,6 +103,11 @@ def render_text(report: dict) -> str:
         lines.append(f"{e['stage'][:32]:32} {e['model'][:28]:28} {e['calls']:8d} {e['tokens_in']:12d} {e['tokens_out']:11d} {e['usd']:8.3f}")
     if report["by_day"]:
         lines += ["", "Por día: " + ", ".join(f"{d[5:]} USD {v:.2f}" for d, v in report["by_day"].items())]
+    coverage = report.get("coverage")
+    if coverage:
+        lines.append(f"Uso total informado por SDK en {coverage['calls_with_total']}/{coverage['calls']} llamadas. "
+                     f"Estimadas por caracteres: {coverage['estimated_calls']}. "
+                     f"Con referencia editorial verificada por el llamador: {coverage['attributed']}.")
     if report["unpriced_models"]:
         lines += ["", "Sin precio cargado (no suman): " + ", ".join(report["unpriced_models"])]
     lines += ["", "Estimación con precios de lista; la factura real está en AI Studio."]

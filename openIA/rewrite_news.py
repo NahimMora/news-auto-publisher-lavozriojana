@@ -177,9 +177,16 @@ Texto: {texto}
 """
 
 
+def _title_context(paragraphs):
+    from utils.editorial_card import excerpt
+    if os.getenv("EDITORIAL_TITLE_GUARD", "false").lower() == "true":
+        return excerpt(paragraphs)
+    return " ".join(paragraphs[:3])[:1500]
+
+
 def _call_gemini(titulo: str, parrafos: list[str], reglas_fuente: str = "") -> tuple[str, str]:
     """Retorna (nuevo_titulo, hashtag). Lanza excepción si falla."""
-    texto_resumen = " ".join(parrafos[:3])  # Primeros 3 párrafos como contexto
+    texto_resumen = _title_context(parrafos)
     prompt = PROMPT_TEMPLATE.format(
         reglas_fuente=f"- {reglas_fuente}\n" if reglas_fuente else "",
         hashtags=", ".join(LOCALITY_HASHTAGS),
@@ -257,7 +264,7 @@ def _call_combined(noticia: dict, reglas_fuente: str) -> dict | None:
 
     source = str(noticia.get("source") or "").strip().lower()
     kind = "relevancia" if source.startswith("paparazzi") else "impacto" if "internacional" in source else ""
-    texto = " ".join((noticia.get("parrafos") or [])[:3])[:1500]
+    texto = _title_context(noticia.get("parrafos") or [])
     prompt = COMBINED_PROMPT.format(
         reglas_fuente=f"- {reglas_fuente}\n" if reglas_fuente else "",
         hashtags=", ".join(LOCALITY_HASHTAGS),
@@ -332,6 +339,14 @@ def rewrite_noticia(noticia: dict) -> dict:
         fallbacks_used["original_title"] = True
     if "rewrite_fallback_used" not in noticia:
         noticia["rewrite_fallback_used"] = False
+
+    if os.getenv("EDITORIAL_TITLE_GUARD", "false").lower() == "true":
+        from utils.editorial_card import supported_tag, review
+        source_text = titulo_original + " " + " ".join(parrafos)
+        noticia["hashtag_localidad"] = supported_tag(noticia.get("hashtag_localidad"), source_text, LOCALITY_HASHTAGS)
+        warnings = review(source_text, noticia["titulo"])
+        if warnings:
+            raise ValueError("Revisión de título requerida: " + ",".join(warnings))
 
     # Clasificar con IA y sobreescribir sección
     noticia["seccion_scraper"] = noticia.get("seccion", "")
@@ -907,7 +922,7 @@ def run_rewrite_pipeline(*, processor=None) -> StageResult:
                 article_context.reset(token)
             if os.getenv("EDITORIAL_CARD_SHADOW", "false").lower() == "true":
                 card = editorial_card.derive(original, rewritten)
-                logger.info("Ficha sombra %s evidencias=%d", card["schema"], len(card["evidence"]))
+                logger.info("Ficha sombra %s evidencias=%d alertas=%s", card["schema"], len(card["evidence"]), card["uncertainty"])
         except Exception as exc:
             destination = queue.fail(
                 item_id,

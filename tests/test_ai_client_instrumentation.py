@@ -37,6 +37,19 @@ class AiClientInstrumentationTests(unittest.TestCase):
         with ec_db.connection(self.db_path) as conn:
             return conn.execute("SELECT * FROM ai_call_metrics").fetchall()
 
+    def test_desglose_sin_sumar_cache_y_pensamiento_dos_veces(self):
+        from utils.ai_usage import summary
+        usage = _FakeUsage(40, 10)
+        usage.total_token_count, usage.thoughts_token_count, usage.cached_content_token_count = 55, 5, 30
+        with patch("utils.ai_client.genai.Client", return_value=_fake_client(usage=usage)):
+            ai_client.chat_completion(messages=[{"role":"user", "content":"muestra"}], api_key="mock")
+        result = summary(path=self.db_path)["coverage"]
+        self.assertEqual(result["reported_total"], 55)
+        self.assertEqual(result["reported_cached"], 30)
+        self.assertEqual(result["reported_thoughts"], 5)
+        self.assertEqual(result["attributed"], 0)
+        self.assertIsNone(result["estimated_input"])
+
     def test_chat_completion_without_stage_records_caller_module(self):
         # Desde 2026-11-14 toda llamada se mide (controles de costo): sin
         # ``stage`` queda registrada con el módulo que llamó.

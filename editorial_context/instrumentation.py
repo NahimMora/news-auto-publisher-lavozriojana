@@ -27,6 +27,7 @@ def record_ai_call(
     tokens_estimated: bool = False,
     success: bool = True,
     article_id: str = "",
+    usage_details: dict | None = None,
     path=None,
 ) -> None:
     """Nunca lanza: una falla al registrar métricas no puede tumbar una
@@ -34,7 +35,7 @@ def record_ai_call(
     el pipeline)."""
     try:
         with ec_db.connection(path) as conn:
-            conn.execute(
+            inserted = conn.execute(
                 """
                 INSERT INTO ai_call_metrics (
                     stage, model, attempt, latency_ms, input_chars, output_chars,
@@ -56,6 +57,15 @@ def record_ai_call(
                     ec_db.now_iso(),
                 ),
             )
+            if usage_details is not None:
+                def tokens(field):
+                    value = usage_details.get(field)
+                    return value if type(value) is int and 0 <= value < 2**63 else None
+                conn.execute(
+                    "INSERT INTO ai_usage_details VALUES (?,?,?,?,?,?)",
+                    (inserted.lastrowid, "usage.1", tokens("total"), tokens("cached"),
+                     tokens("thoughts"), "input" if article_id.startswith("input:") else "article" if article_id else "missing"),
+                )
     except Exception:
         logger.exception("No se pudo registrar métrica de IA (stage=%s)", stage)
 
