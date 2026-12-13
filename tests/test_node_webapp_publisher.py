@@ -247,8 +247,7 @@ class EditorialTests(unittest.TestCase):
 
         self.assertNotIn("invented_number:1", warnings)
 
-    def test_prepare_editorial_retries_when_quality_score_is_low(self):
-        noticia = sample_news()
+    def _editorial_attempts(self):
         low_quality = {
             "title": "Vialidad Provincial intensifica mejoras viales en Aimogasta",
             "excerpt": "Vialidad Provincial informo nuevas tareas de mantenimiento vial en rutas riojanas.",
@@ -281,6 +280,71 @@ class EditorialTests(unittest.TestCase):
             ),
         )
 
+        return low_quality, high_quality
+
+    @patch.dict(os.environ, WEB_EDITORIAL_CACHE_V3="true", ENABLE_EDITORIAL_NEWS_ENRICHER="true")
+    def test_web_cache_concurrency_correction_and_integrity(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from utils.file_manager import update_json
+        news = sample_news()
+        _, accepted = self._editorial_attempts()
+        def generate(*args, **kwargs):
+            time.sleep(0.04)
+            return accepted
+        with tempfile.TemporaryDirectory() as d, patch("utils.cost_controls.data_dir", return_value=Path(d)), \
+                patch.object(editorial, "_call_ai_enricher", side_effect=generate) as generate_ai:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                first, second = pool.map(editorial.prepare_editorial, [news, news])
+            self.assertEqual(first, second)
+            self.assertFalse(first.fallback_used)
+            self.assertEqual(generate_ai.call_count, 1)
+            for field in ("revision", "rights", "judicial", "editorial_context"):
+                editorial.prepare_editorial(dict(news, **{field: "cambio"}))
+            self.assertEqual(generate_ai.call_count, 5)
+            def tamper(state):
+                for entry in state.values():
+                    entry["result"]["title"] = "Alterado"
+                return state
+            update_json(str(Path(d)/"web_editorial_cache_v3.json"), tamper, {}, expected_type=dict)
+            with self.assertRaises(ValueError):
+                editorial.prepare_editorial(news)
+            self.assertEqual(generate_ai.call_count, 5)
+
+    @patch.dict(os.environ, WEB_EDITORIAL_CACHE_V3="true", ENABLE_EDITORIAL_NEWS_ENRICHER="true",
+                GEMINI_API_KEY="fixture", GEMINI_RETRY_COUNT="3")
+    def test_invalid_key_stops_and_fallback_never_enters_cache(self):
+        problem = RuntimeError("dato privado")
+        problem.code = 403
+        with tempfile.TemporaryDirectory() as d, patch("utils.cost_controls.data_dir", return_value=Path(d)), \
+                patch("utils.ai_client.chat_completion", side_effect=problem) as client:
+            result = editorial.prepare_editorial(sample_news())
+            self.assertEqual(client.call_count, 1)
+            self.assertTrue(result.fallback_used)
+            self.assertNotIn("dato privado", str(result.warnings))
+            self.assertFalse((Path(d)/"web_editorial_cache_v3.json").exists())
+
+    @patch.dict(os.environ, WEB_EDITORIAL_RETRIES_V2="true", GEMINI_API_KEY="fixture",
+                GEMINI_RETRY_COUNT="10", EDITORIAL_ENRICHER_MODEL="qa")
+    def test_web_stage_pauses_only_affected_model(self):
+        problem = RuntimeError()
+        problem.code = 429
+        problem.response = SimpleNamespace(headers={"Retry-After": "90"})
+        with patch.dict(editorial._EDITORIAL_PAUSE, {}, clear=True), patch(
+                "utils.ai_client.chat_completion", side_effect=problem) as client:
+            for _ in range(2):
+                with self.assertRaises(RuntimeError):
+                    editorial._call_ai_enricher(sample_news())
+            self.assertEqual(client.call_count, 1)
+            self.assertGreater(editorial._EDITORIAL_PAUSE["qa"], time.monotonic()+85)
+            os.environ["EDITORIAL_ENRICHER_MODEL"] = "qa2"
+            problem.code = 503
+            with patch.object(editorial.time, "sleep"), self.assertRaises(RuntimeError):
+                editorial._call_ai_enricher(sample_news())
+            self.assertEqual(client.call_count, 4)
+
+    def test_prepare_editorial_retries_when_quality_score_is_low(self):
+        noticia = sample_news()
+        low_quality, high_quality = self._editorial_attempts()
         with patch.dict(
             os.environ,
             {

@@ -22,8 +22,9 @@ def envelope(payload):
     if not re.fullmatch("[a-zA-Z0-9:_-]{1,128}", uid) or type(rev) is not int or rev < 1:
         raise ValueError("Identidad inválida")
     data.pop("publishedAt", None)
-    if "editorialV1" in meta:
-        data["metadata"] = {"editorialV1": meta["editorialV1"]}
+    public_blocks = {key: meta[key] for key in ("editorialV1", "guide") if key in meta}
+    if public_blocks:
+        data["metadata"] = public_blocks
     return dict(version=2, externalId=uid, revision=rev, expectedRevision=rev-1,
                 digest=fingerprint(data), article=data, reason=meta.get("reason", "initial"))
 
@@ -61,12 +62,15 @@ def submit(payload, base, post):
             except OSError:
                 pass  # La transacción puede haberse confirmado.
         response = call(read, query)
+        if response.status_code == 429:
+            hold.details["retry_after"] = response.headers.get("Retry-After")
+            return hold
         if response.status_code != 200:
             return hold
         result = response.json()
         proof = result["data"]
         if (result["ok"] is not True or proof["version"] != 2 or
-                any(proof[k] != v for k, v in query.items()) or
+                any(type(proof[k]) is not type(v) or proof[k] != v for k, v in query.items()) or
                 proof["status"] != "PUBLISHED" or proof["decision"] != "approved" or
                 type(proof["id"]) is not int or proof["id"] <= 0 or
                 not re.fullmatch("[a-z0-9]+(?:-[a-z0-9]+)*", proof["slug"]) or

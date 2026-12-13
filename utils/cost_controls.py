@@ -21,6 +21,7 @@ Todos apagados por defecto: el comportamiento no cambia hasta activarlos.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 import math
 import os
 import re
@@ -239,16 +240,12 @@ def _caption_key(noticia: dict) -> str:
     return "caption-v3:" + hashlib.sha256(raw.encode()).hexdigest()
 
 
-def ensure_caption(noticia: dict, *, generator=None) -> dict:
-    """Completa el caption de una nota diferida: primero el caché, si no la IA
-    (una sola vez por nota). Devuelve la nota (modificada en el lugar)."""
-    if not noticia.get("caption_deferred") or str(noticia.get("texto_instagram") or "").strip():
-        return noticia
-    key = _caption_key(noticia)
+@contextmanager
+def generation_slot(path, key, required, ttl):
+    """Reserva v3 compartida. La generación y la validación ocurren sin lock."""
     from uuid import uuid4
     from utils.file_manager import FileLock, JsonLockTimeout
 
-    path = caption_cache_path()
     leases = path + ".leases.json"
     guard = path + ".reservation"
     owner = uuid4().hex
@@ -272,17 +269,50 @@ def ensure_caption(noticia: dict, *, generator=None) -> dict:
     while True:
         with FileLock(guard):
             cached = load_json(path, {}, expected_type=dict).get(key) or {}
-            if cached.get("texto_instagram") and 0 <= time.time() - float(cached.get("at") or 0) < 86400:
-                noticia.update({k: cached[k] for k in CAPTION_FIELDS if k in cached})
-                return noticia
+            if cached.get(required) and 0 <= time.time() - float(cached.get("at") or 0) < ttl:
+                break
             if not active(load_json(leases, {}, expected_type=dict)):
+                cached = None
                 update_json(leases, reserve, {}, expected_type=dict)
                 break
         if time.monotonic() >= deadline:
-            raise JsonLockTimeout("Caption en generación por otro proceso")
+            raise JsonLockTimeout("Pieza en generación por otro proceso")
         time.sleep(0.2)
 
+    if cached is not None:
+        yield cached, None, None
+        return
+
+    def commit(data):
+        def mutate(state):
+            now = time.time()
+            for k in [k for k, v in state.items() if now - float(v.get("at") or 0) >= ttl]:
+                state.pop(k, None)
+            state[key] = {**data, "at": int(now)}
+            return state
+
+        with FileLock(guard):
+            if active(load_json(leases, {}, expected_type=dict)) != owner:
+                raise JsonLockTimeout("Venció la reserva de la pieza")
+            update_json(path, mutate, {}, expected_type=dict)
+
     try:
+        yield None, owner, commit
+    finally:
+        with FileLock(guard):
+            update_json(leases, release, {}, expected_type=dict)
+
+
+def ensure_caption(noticia: dict, *, generator=None) -> dict:
+    """Completa el caption de una nota diferida: primero el caché, si no la IA
+    (una sola vez por nota). Devuelve la nota (modificada en el lugar)."""
+    if not noticia.get("caption_deferred") or str(noticia.get("texto_instagram") or "").strip():
+        return noticia
+    key = _caption_key(noticia)
+    with generation_slot(caption_cache_path(), key, "texto_instagram", 86400) as (cached, owner, commit):
+        if cached is not None:
+            noticia.update({k: cached[k] for k in CAPTION_FIELDS if k in cached})
+            return noticia
         if generator is None:
             from openIA.caption_generator import generate_caption as generator
         from utils.ai_client import article_context
@@ -300,19 +330,6 @@ def ensure_caption(noticia: dict, *, generator=None) -> dict:
             job_context.reset(job)
             piece_context.reset(piece)
         if data.get("texto_instagram") and not data.get("caption_fallback_used"):
-            def mutate(state):
-                now = time.time()
-                for k in [k for k, v in state.items() if now - float(v.get("at") or 0) >= 86400]:
-                    state.pop(k, None)
-                state[key] = {**{k: data[k] for k in CAPTION_FIELDS if k in data}, "at": int(now)}
-                return state
-
-            with FileLock(guard):
-                if active(load_json(leases, {}, expected_type=dict)) != owner:
-                    raise JsonLockTimeout("Venció la reserva del caption")
-                update_json(path, mutate, {}, expected_type=dict)
+            commit({k: data[k] for k in CAPTION_FIELDS if k in data})
         noticia.update(data)
         return noticia
-    finally:
-        with FileLock(guard):
-            update_json(leases, release, {}, expected_type=dict)

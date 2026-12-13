@@ -30,7 +30,7 @@ class ImportTests(unittest.TestCase):
             post.side_effect = [TimeoutError()] + [response]*8
             payload = dict(FIXTURE["article"], metadata={"externalId":"example:01"})
             for bad in [dict(status="DRAFT"),dict(url="https://bad.example"),dict(digest="a"*64),
-                        dict(publishedAt="2200-01-01T00:00:00Z"),dict(id=None),{}]:
+                        dict(publishedAt="2200-01-01T00:00:00Z"),dict(id=None),{},dict(id=2),dict(revision=True)]:
                 response.json.return_value = {"ok":True,"data":dict(proof,**bad)}
                 got = publisher.post_payload_detailed(payload)
                 self.assertEqual(bool(got.external_id), not bad)

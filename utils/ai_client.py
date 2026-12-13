@@ -186,7 +186,11 @@ def chat_completion(
     input_chars = sum(len(str(message.get("content") or "")) for message in messages)
     started_at = time.perf_counter()
 
-    client = genai.Client(api_key=key)
+    if stage == "editorial_enricher" and os.getenv("WEB_EDITORIAL_RETRIES_V2") == "true":
+        options = types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1))
+        client = genai.Client(api_key=key, http_options=options)
+    else:
+        client = genai.Client(api_key=key)
     system_instruction, contents = _to_gemini_contents(messages)
     config = types.GenerateContentConfig(
         system_instruction=system_instruction,

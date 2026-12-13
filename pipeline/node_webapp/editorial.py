@@ -1210,6 +1210,9 @@ def _hard_editorial_warnings(warnings: list[str]) -> list[str]:
     return [warning for warning in warnings if warning.startswith(prefixes)]
 
 
+_EDITORIAL_PAUSE = {}
+
+
 def _call_ai_enricher(
     noticia: dict,
     *,
@@ -1253,6 +1256,11 @@ def _call_ai_enricher(
 
     article_id = str(noticia.get("web_queue_key") or noticia.get("meta_queue_key") or noticia.get("dedup_key") or "")
 
+    bounded = os.getenv("WEB_EDITORIAL_RETRIES_V2") == "true"
+    if bounded:
+        if time.monotonic() < _EDITORIAL_PAUSE.get(model, 0):
+            raise RuntimeError("Modelo editorial en pausa")
+        retry_count = min(3, max(1, retry_count))
     last_error: Exception | None = None
     for attempt in range(1, retry_count + 1):
         try:
@@ -1276,13 +1284,80 @@ def _call_ai_enricher(
             return json.loads(content or "{}")
         except Exception as exc:
             last_error = exc
-            logger.warning("Editorial AI attempt %s/%s failed: %s", attempt, retry_count, exc)
-            if attempt < retry_count:
+            logger.warning("Falló el intento editorial %s/%s (%s)", attempt, retry_count, type(exc).__name__)
+            code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+            if str(code) in {"400", "401", "403", "404", "422"}:
+                if bounded and str(code) in {"401", "403"}:
+                    _EDITORIAL_PAUSE[model] = time.monotonic() + 300
+                break
+            if bounded:
+                import random
+                if str(code) not in {"429", "500", "502", "503", "504"} and not isinstance(exc, (TimeoutError, ConnectionError)):
+                    break
+                if attempt >= retry_count or str(code) == "429":
+                    headers = getattr(getattr(exc, "response", None), "headers", {}) or {}
+                    delay = str(headers.get("Retry-After", ""))
+                    wait = int(delay) if delay.isdecimal() and len(delay) < 10 else 60
+                    _EDITORIAL_PAUSE[model] = time.monotonic() + max(60, wait)
+                    break
+                time.sleep(random.uniform(0, min(30, max(0, retry_sleep) * 2 ** (attempt - 1))))
+            elif attempt < retry_count:
                 time.sleep(retry_sleep)
-    raise RuntimeError(f"Editorial AI failed: {last_error}")
+    raise RuntimeError("Falló la generación editorial") from last_error
+
+
+def _web_generation_key(noticia):
+    import hashlib
+    from utils.social_time import now_ar
+
+    model = os.getenv("EDITORIAL_ENRICHER_MODEL", os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"))
+    settings = [os.getenv(k) for k in ("EDITORIAL_ENRICHER_MIN_SCORE", "EDITORIAL_ENRICHER_MAX_REVISIONS",
+                                       "EDITORIAL_FINAL_ATTEMPT_ACTION", "EDITORIAL_TITLE_GUARD")]
+    material = ["editorial_enricher:web:es-AR:v1", model, settings, 0.35, 0.55, 1800,
+                _SYSTEM_PROMPT, JUDICIAL_RULES, now_ar().date().isoformat(), noticia]
+    return hashlib.sha256(json.dumps(material, sort_keys=True, default=str, allow_nan=False).encode()).hexdigest()
 
 
 def prepare_editorial(noticia: dict) -> EditorialResult:
+    from dataclasses import asdict
+    from utils.cost_controls import generation_slot, data_dir
+    from editorial_context.instrumentation import job_context, piece_context
+    from utils.editorial_card import identity
+    from .import_v2 import piece_id, fingerprint
+
+    if (os.getenv("WEB_EDITORIAL_CACHE_V3") != "true" or
+            os.getenv("ENABLE_EDITORIAL_NEWS_ENRICHER", "true").lower() not in {"true", "1", "on", "yes"}):
+        return _prepare_uncached(noticia)
+    key = _web_generation_key(noticia)
+    path = str(data_dir() / "web_editorial_cache_v3.json")
+    with generation_slot(path, key, "result", 600) as (cached, owner, commit):
+        if cached is not None:
+            data = dict(cached["result"])
+            if fingerprint([key, data]) != cached.get("digest"):
+                raise ValueError("Resultado editorial alterado")
+            data["sections"] = [EditorialSection(**item) for item in data["sections"]]
+            result = EditorialResult(**data)
+            render_editorial_html(result)
+            warnings = validate_editorial_result(result, noticia, check_similarity=True)
+            warnings.extend(_quality_warnings(result, min_score=_env_float("EDITORIAL_ENRICHER_MIN_SCORE", 0.86)))
+            if warnings or result.warnings or result.fallback_used or result.final_attempt_used:
+                raise ValueError("Resultado editorial vencido o inválido")
+            logger.info("Reutilización editorial web validada")
+            return result
+        job = job_context.set(owner)
+        piece = piece_context.set(piece_id(identity(noticia), noticia.get("revision", 1), "web", "import", "article"))
+        try:
+            result = _prepare_uncached(noticia)
+            if not (result.warnings or result.fallback_used or result.final_attempt_used):
+                data = asdict(result)
+                commit({"result": data, "digest": fingerprint([key, data])})
+            return result
+        finally:
+            job_context.reset(job)
+            piece_context.reset(piece)
+
+
+def _prepare_uncached(noticia: dict) -> EditorialResult:
     enabled = os.getenv("ENABLE_EDITORIAL_NEWS_ENRICHER", "true").lower() in {"1", "true", "yes", "on"}
     if not enabled:
         result = build_fallback_editorial(noticia, ["editorial_enricher_disabled"])
@@ -1306,7 +1381,7 @@ def prepare_editorial(noticia: dict) -> EditorialResult:
             )
             result = _result_from_ai_payload(data, noticia)
         except Exception as exc:
-            last_warnings = [f"editorial_ai_error:{exc}"]
+            last_warnings = [f"editorial_ai_error:{type(exc).__name__}"]
             break
 
         current_attempt = _editorial_feedback_snapshot(result)

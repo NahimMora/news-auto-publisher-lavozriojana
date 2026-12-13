@@ -163,13 +163,23 @@ def confirm_web_identity(identity, fingerprint, post_id):
     """Confirmar incluso si el propietario original cayó después del commit."""
     if not post_id:
         raise ValueError("Falta la identidad web")
+
     def confirm(events):
         for event in reversed(events):
+            if not isinstance(event, dict) or event.get("reason") != "cms_reserved":
+                continue
             meta = event.get("metadata") or {}
-            if (_pending_web(event) and meta.get("identity")==identity
-                    and meta.get("fingerprint")==fingerprint):
-                event["status"]="completed"
-                meta.update(post_id=str(post_id),closed_at=int(time.time()))
-                break
-        return events
-    update_json(events_path(),confirm,[],expected_type=list)
+            if meta.get("identity") != identity:
+                continue
+            if meta.get("fingerprint") != fingerprint:
+                raise ValueError("La reserva web corresponde a otro contenido")
+            if _pending_web(event):
+                event["status"] = "completed"
+                meta.update(post_id=str(post_id), closed_at=int(time.time()))
+                return events
+            if event.get("status") == "completed" and meta.get("post_id") == str(post_id):
+                return events
+            raise ValueError("Confirmación web incompatible con la reserva")
+        raise ValueError("Reserva CMS ausente")
+
+    update_json(events_path(), confirm, [], expected_type=list)
