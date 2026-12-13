@@ -83,6 +83,9 @@ def _set_backoff() -> int:
 
 
 def _build_message(noticia: dict, link: str = "") -> str:
+    from utils.social_caption import body_for, intent
+    if intent.active(noticia):
+        return "\n\n".join(filter(None,(body_for(noticia,"fb"), link.strip())))
     parts = [
         part
         for part in (build_instagram_caption(noticia), link.strip())

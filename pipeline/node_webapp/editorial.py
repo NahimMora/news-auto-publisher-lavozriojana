@@ -735,6 +735,12 @@ def validate_editorial_result(
     original = _original_text(noticia)
     output = _result_factual_text(result)
     warnings: list[str] = []
+    if intent.active(noticia):
+        original = intent.source_text(noticia)
+        output = _result_text(result) + "\n" + "\n".join(result.key_points)
+        for field in (result.title, result.social_title, result.seo_title):
+            warnings.extend("evidence:" + issue for issue in intent.warnings(noticia, field))
+        warnings.extend("evidence:" + issue for issue in intent.warnings(noticia, output, headline=False))
 
     original_numbers = _extract_numbers(original)
     for number in sorted(_extract_numbers(output, include_uno=False)):
@@ -961,6 +967,12 @@ def build_fallback_editorial(noticia: dict, warnings: list[str] | None = None) -
         warnings=list(warnings or []),
     )
     result.key_points = _derive_key_points(noticia, result.tags)
+    if intent.active(noticia):
+        result.sections = []
+        result.key_points = []
+        result.title = noticia["editorial_card"]["headline"]
+        result.lead = result.title
+        result.source_paragraph = ""
     render_editorial_html(result)
     return result
 
@@ -1000,6 +1012,32 @@ def _quality_score(value: object) -> float:
 
 
 def _result_from_ai_payload(data: dict, noticia: dict) -> EditorialResult:
+    if intent.active(noticia):
+        limits = dict(title=100, excerpt=240, lead=420, source_paragraph=260, closing_paragraph=420,
+                      seo_title=90, meta_description=180, social_title=80, social_description=180, focus_keyword=50)
+        for k, n in limits.items():
+            value = data.get(k, "")
+            if not isinstance(value, str) or len(value) > n or "<" in value:
+                raise ValueError("Campo web inválido")
+        if len(data.get("excerpt","").strip()) < 20 or not data.get("lead","").strip() or not data.get("title","").strip():
+            raise ValueError("Falta información para la nota")
+        if not data.get("social_title") and len(data["title"]) > 80:
+            raise ValueError("Falta título gráfico")
+        if not data.get("seo_title") and len(data["title"]) > 90:
+            raise ValueError("Falta título SEO")
+        for key in ("tags","key_points","sections"):
+            if not isinstance(data.get(key, []), list):
+                raise ValueError("Lista inválida")
+        if any(not isinstance(x,str) or len(x)>32 for x in data.get("key_points",[])) or any(
+                not isinstance(x,str) for x in data.get("tags",[])):
+            raise ValueError("Etiqueta inválida")
+        for section in data.get("sections",[]):
+            if (not isinstance(section,dict) or not (section.get("paragraphs") or section.get("items"))
+                    or not isinstance(section.get("heading",""),str)
+                    or len(section.get("heading",""))>90
+                    or any(not isinstance(section.get(k,[]),list) or
+                           any(not isinstance(x,str) for x in section.get(k,[])) for k in ("paragraphs","items"))):
+                raise ValueError("Sección inválida")
     paragraphs = get_original_paragraphs(noticia)
     title = clean_text(data.get("title") or noticia.get("titulo") or "", max_chars=150)
     tags = _clean_tags([str(t) for t in data.get("tags") or []], noticia)
@@ -1021,10 +1059,12 @@ def _result_from_ai_payload(data: dict, noticia: dict) -> EditorialResult:
         tags=tags,
         quality_score=_quality_score(data.get("quality_score")),
     )
-    if not result.source_paragraph:
+    if not result.source_paragraph and not intent.active(noticia):
         result.source_paragraph = _source_paragraph(noticia, paragraphs)
-    if not result.sections:
+    if not result.sections and not intent.active(noticia):
         result.sections = _group_sections(paragraphs, noticia.get("seccion", ""))
+    if not result.meta_description and intent.active(noticia):
+        result.meta_description = result.excerpt if len(result.excerpt) <= 180 else result.title
     if not result.meta_description:
         result.meta_description = _paragraph_excerpt(paragraphs, title, max_chars=160)
     if not result.social_description:
@@ -1033,13 +1073,31 @@ def _result_from_ai_payload(data: dict, noticia: dict) -> EditorialResult:
         result.focus_keyword = tags[0] if tags else clean_text(title.split(":")[0], max_chars=40)
     repaired_points = _derive_key_points(noticia, result.tags)
     result.key_points = [kp for kp in result.key_points if normalize(kp) in normalize(_original_text(noticia))]
-    if len(result.key_points) < 2:
+    if len(result.key_points) < 2 and not intent.active(noticia):
         result.key_points = repaired_points
     render_editorial_html(result)
     return result
 
 
-_SYSTEM_PROMPT = """
+from utils import editorial_intent as intent
+
+_SYSTEM_PROMPT = intent.CORE + """
+Elegí la forma según el material. En una breve alcanzan una bajada y un lead distintos.
+El título comunica lo nuevo, la bajada amplía y el lead precisa. Omití cierres repetidos.
+Solo agregá secciones con función concreta y subtítulos específicos. No uses títulos de
+relleno como Qué se sabe o El contexto. Puntos clave solo si permiten actuar o comparar.
+Antecedentes imprescindibles pueden ocupar una sección completa con fecha, atribución,
+vínculo explícito y límites. El archivo no confirma hechos actuales ni vigencia. No uses
+contexto sin verificar o sin relación. No atribuyas trabajo propio a una reescritura.
+Datos requieren fuente primaria, período, método, unidad, denominador y límites. La revisión
+de investigaciones es humana. SEO y redes conservan hechos, reservas y rectificaciones.
+Devolvé solo JSON. Cadenas title (8-100), excerpt (20-240), lead (hasta 420),
+source_paragraph (hasta 260), closing_paragraph (420), seo_title (90), meta_description (180),
+social_title (80), social_description (180), focus_keyword (50). Listas de cadenas tags,
+key_points (cada punto hasta 32), sections (objetos con heading hasta 90 y listas de cadenas
+paragraphs e items). Usá listas o cadenas vacías en los campos opcionales sin evidencia.
+Texto plano. No te asignes una nota de calidad."""
+_LEGACY_SYSTEM_PROMPT = """
 Sos editor web de La Voz Riojana. Devolve solo JSON valido, sin markdown.
 No escribas HTML. No inventes cifras, fechas, nombres, instituciones, lugares ni contexto.
 Si el texto habla de denuncias, investigacion, imputacion o causa judicial, no afirmes culpabilidad.
@@ -1139,7 +1197,15 @@ def _feedback_for_warnings(warnings: list[str], *, min_score: float) -> str:
     return " ".join(directives) + f" Warnings exactos: {'; '.join(warnings)}"
 
 
-def _quality_warnings(result: EditorialResult, *, min_score: float) -> list[str]:
+def _quality_warnings(result: EditorialResult, *, min_score: float, item=None) -> list[str]:
+    if item and intent.active(item):
+        blocks = [result.lead, result.excerpt, result.closing_paragraph, result.source_paragraph]
+        for section in result.sections:
+            if normalize(section.heading) in {"que se sabe", "el contexto", "mas detalles"}:
+                return ["evidence:generic_heading"]
+            blocks += section.paragraphs + section.items
+        blocks = [normalize(s).rstrip(".") for s in blocks if s]
+        return ["evidence:duplicate_block"] if len(set(blocks)) != len(blocks) else []
     if result.quality_score < min_score:
         return [f"quality_score_below_threshold:{result.quality_score:.2f}"]
     return []
@@ -1198,6 +1264,7 @@ _MATERIAL_REVISION_FIELDS = {
 
 def _hard_editorial_warnings(warnings: list[str]) -> list[str]:
     prefixes = (
+        "evidence:",
         "invented_number:",
         "invented_date:",
         "invented_proper_noun:",
@@ -1254,6 +1321,21 @@ def _call_ai_enricher(
             if prompt_fragment.get(key):
                 user_payload[key] = prompt_fragment[key]
 
+    system = _LEGACY_SYSTEM_PROMPT
+    if intent.active(noticia):
+        card = noticia["editorial_card"]
+        system = _SYSTEM_PROMPT + "\n" + intent.profile(card)
+        user_payload["parrafos"] = [x["text"] for x in card["material"]["excerpts"]]
+        user_payload["titulo"] = card["material"]["original"]
+        user_payload["hechos"] = {k:card[k] for k in ("topic","eventPlaces","geographicScope","factRefs","revision")}
+        user_payload["fechaFuente"] = card["material"].get("published")
+        user_payload["fechaHecho"] = card["material"].get("eventDate")
+        for key in ("archive_context","official_context","enrichment_hints","context_depth"):
+            user_payload.pop(key,None)
+        if intent.background(noticia):
+            user_payload["antecedente_verificado"] = intent.background(noticia)
+        if feedback:
+            user_payload["revision_feedback"] = "Corregí el hecho indicado, sin relleno ni cambios cosméticos. " + feedback
     article_id = str(noticia.get("web_queue_key") or noticia.get("meta_queue_key") or noticia.get("dedup_key") or "")
 
     bounded = os.getenv("WEB_EDITORIAL_RETRIES_V2") == "true"
@@ -1267,7 +1349,7 @@ def _call_ai_enricher(
             content = chat_completion(
                 attempt=attempt,
                 messages=[
-                    {"role": "system", "content": _SYSTEM_PROMPT},
+                    {"role": "system", "content": system},
                     {"role": "user", "content": json.dumps(user_payload, ensure_ascii=False)},
                 ],
                 model=model,
@@ -1314,7 +1396,12 @@ def _web_generation_key(noticia):
     settings = [os.getenv(k) for k in ("EDITORIAL_ENRICHER_MIN_SCORE", "EDITORIAL_ENRICHER_MAX_REVISIONS",
                                        "EDITORIAL_FINAL_ATTEMPT_ACTION", "EDITORIAL_TITLE_GUARD")]
     material = ["editorial_enricher:web:es-AR:v1", model, settings, 0.35, 0.55, 1800,
-                _SYSTEM_PROMPT, JUDICIAL_RULES, now_ar().date().isoformat(), noticia]
+                _LEGACY_SYSTEM_PROMPT, JUDICIAL_RULES, now_ar().date().isoformat(), noticia]
+    if intent.active(noticia):
+        card = noticia["editorial_card"]
+        material[-1] = {k:noticia.get(k) for k in ("editorial_card","rights","license","context_verified",
+            "editorialV1","guide","fecha","event_update","_editorial_context_bundle","parrafos","source","categoria")}
+        material[-4] = [_SYSTEM_PROMPT, intent.profile(card), intent.VERSION]
     return hashlib.sha256(json.dumps(material, sort_keys=True, default=str, allow_nan=False).encode()).hexdigest()
 
 
@@ -1339,7 +1426,7 @@ def prepare_editorial(noticia: dict) -> EditorialResult:
             result = EditorialResult(**data)
             render_editorial_html(result)
             warnings = validate_editorial_result(result, noticia, check_similarity=True)
-            warnings.extend(_quality_warnings(result, min_score=_env_float("EDITORIAL_ENRICHER_MIN_SCORE", 0.86)))
+            warnings.extend(_quality_warnings(result, item=noticia, min_score=_env_float("EDITORIAL_ENRICHER_MIN_SCORE", 0.86)))
             if warnings or result.warnings or result.fallback_used or result.final_attempt_used:
                 raise ValueError("Resultado editorial vencido o inválido")
             logger.info("Reutilización editorial web validada")
@@ -1390,7 +1477,7 @@ def _prepare_uncached(noticia: dict) -> EditorialResult:
             field for field in changed_fields if field in _MATERIAL_REVISION_FIELDS
         ]
         warnings = validate_editorial_result(result, noticia, check_similarity=True)
-        warnings.extend(_quality_warnings(result, min_score=min_score))
+        warnings.extend(_quality_warnings(result, item=noticia, min_score=min_score))
         if previous_attempt is not None and not material_changed_fields:
             warnings.append("revision_no_material_change")
         revision_history.append(
@@ -1409,7 +1496,8 @@ def _prepare_uncached(noticia: dict) -> EditorialResult:
 
         last_warnings = warnings
         if attempt < attempts:
-            feedback = _feedback_for_warnings(warnings, min_score=min_score)
+            feedback = (", ".join(warnings) if intent.active(noticia)
+                        else _feedback_for_warnings(warnings, min_score=min_score))
             previous_attempt = current_attempt
             logger.warning(
                 "Editorial attempt %s/%s rejected for %s: %s; retrying with feedback",

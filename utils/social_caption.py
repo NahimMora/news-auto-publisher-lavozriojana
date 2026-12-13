@@ -113,6 +113,51 @@ def _sentence_points(web: dict, lead: str) -> list[str]:
     return points[:3] if len(points) >= 2 else []
 
 
+from utils import editorial_intent as intent
+
+
+def _verified_web(item):
+    web = item.get("web_editorial") or {}
+    card = item["editorial_card"]
+    if (not isinstance(web, dict) or web.get("source_fallback") or not web.get("validated")
+            or web.get("proof") != intent.version(card) or item.get("revision") != card["revision"]
+            or item.get("import_id") != card["articleId"]):
+        return None
+    title = web.get("social_title") or web.get("title")
+    lead = web.get("lead")
+    if not title or not lead or len(lead) > 420 or intent.warnings(item, title) or intent.warnings(item, lead, headline=False):
+        return None
+    return title, lead
+
+
+def body_for(item, channel):
+    from utils.cost_controls import ensure_caption
+    from openIA.caption_generator import caption_errors
+    card = item["editorial_card"]
+    if card["editorialIntent"] == "investigacion":
+        raise ValueError("Requiere revisión humana antes de distribuir")
+    if item.get("revision") != card["revision"] or item.get("import_id") != card["articleId"]:
+        raise ValueError("Revisión social incompatible")
+    web = _verified_web(item) if _caption_from_web_enabled() else None
+    if web:
+        title, lead = web
+        if channel == "ig" and title.casefold() == card["headline"].casefold():
+            return lead
+        return "\n\n".join(dict.fromkeys((title, lead)))
+    if not item.get("texto_instagram"):
+        ensure_caption(item)
+    if caption_errors(item, item):
+        raise ValueError("Texto social sin validar")
+    body = item["texto_instagram"]
+    cta = item.get("cta")
+    parts = [body]
+    if channel == "fb" and card["headline"].casefold() not in body.casefold():
+        parts.insert(0,card["headline"])
+    if cta and cta not in body:
+        parts.append(cta)
+    return "\n\n".join(parts)
+
+
 def _normalize_question(cta: str) -> str:
     cta = " ".join(str(cta or "").split()).lstrip("❓💬 ")
     if cta.endswith("?") and not cta.startswith("¿"):
@@ -131,6 +176,8 @@ def _caption_from_web(noticia: dict) -> str:
     rechazadas), devuelve vacío: ese lead es el primer párrafo crudo de la
     fuente y puede no tener relación con el título.
     """
+    if intent.active(noticia):
+        return body_for(noticia, "ig") if _verified_web(noticia) else ""
     web = noticia.get("web_editorial")
     if not isinstance(web, dict) or web.get("source_fallback"):
         return ""
@@ -158,6 +205,8 @@ _RIOJAN_SOURCE_PREFIXES = ("nuevarioja", "tiempopopular", "fenix", "mediosrioja"
 
 
 def _has_riojan_link(noticia: dict) -> bool:
+    if intent.active(noticia):
+        return bool(noticia["editorial_card"]["eventPlaces"])
     from utils.editorial_router import detect_riojan_link
 
     if str(noticia.get("locality") or "").strip():
@@ -175,6 +224,10 @@ def _hashtags(noticia: dict) -> str:
     Las etiquetas riojanas sólo van si la nota tiene un vínculo riojano
     verificable; si no, se usan las neutras de la sección."""
     seccion = str(noticia.get("seccion") or "").lower()
+    if intent.active(noticia):
+        card = noticia["editorial_card"]
+        tag = noticia.get("hashtag_localidad") if len(card["eventPlaces"]) == 1 else ""
+        return (tag or "") if card["editorialIntent"] != "judicial" else ""
     if _has_riojan_link(noticia):
         parts = (
             str(noticia.get("hashtag_localidad") or "").strip(),
@@ -195,6 +248,8 @@ def _hashtags(noticia: dict) -> str:
 
 
 def build_instagram_caption(noticia: dict) -> str:
+    if intent.active(noticia):
+        return "\n\n".join(filter(None,(body_for(noticia,"ig"), _hashtags(noticia))))
     cuerpo = _caption_from_web(noticia) if _caption_from_web_enabled() else ""
     if not cuerpo and noticia.get("caption_deferred") and not str(noticia.get("texto_instagram") or "").strip():
         # Caption diferido (utils/cost_controls.py): se genera recién acá,

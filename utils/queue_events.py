@@ -26,6 +26,8 @@ HEAVY_ITEM_FIELDS = frozenset(
         "imagen",
         "imagen_optimizada",
         "web_editorial",
+        "editorial_card",
+        "context_verified",
         "contenido",
         "html",
     }

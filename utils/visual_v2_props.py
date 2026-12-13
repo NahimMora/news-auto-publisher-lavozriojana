@@ -203,10 +203,21 @@ def instagram_props_v2(
         "layout": "auto",
         "dateLabel": date_label(),
     }
+    from utils import editorial_intent as intent
+    if intent.active(article):
+        from openIA.caption_generator import graphic_title
+        card = article["editorial_card"]
+        headline = article.get("titulo_instagram") or graphic_title(article)
+        if len(headline)>80 or intent.warnings(article, headline):
+            raise ValueError("Título gráfico sin respaldo")
+        places = card["eventPlaces"]
+        props.update(titulo=headline, locality=places[0] if len(places)==1 else "", deck="")
+        if os.getenv("EDITORIAL_DESIGN_V3") == "true":
+            article = intent.design(article, headline)
     if article.get("edition") and os.getenv("EDITORIAL_DESIGN_V3") == "true":
         from utils.edition import plan_card
         from utils.paths import data_dir
-        props.update(plan_card(article, asset_file, data_dir()/"card_variants.json"))
+        props.update(plan_card(article, asset_file or bool(asset_size), data_dir()/"card_variants.json"))
     if width and height:
         props["assetOrientation"] = "landscape" if width > height else "portrait" if height > width else "square"
     return props

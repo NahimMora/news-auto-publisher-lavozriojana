@@ -1,0 +1,30 @@
+Sociedad|La biblioteca abre los sábados|La biblioteca suma los sábados a su horario|La sala abre los sábados por la mañana.|El préstamo de libros sigue siendo gratuito.|La biblioteca suma atención los sábados
+Policiales|Denuncia en Chilecito|La fiscalía investiga una denuncia en Chilecito|La fiscalía investiga una denuncia en Chilecito.|La causa sigue sin imputación.|En Chilecito se investiga una denuncia
+Sociedad|Turnos para el registro|En Chepes abre el registro de turnos a las 09:00|En Chepes abre el registro a las 09:00.|Para pedir un turno hay que llevar el documento.|Chepes abre el registro de turnos a las 09:00
+Cultura|La sala vuelve a abrir|El teatro vuelve a abrir tras las obras|El teatro vuelve a abrir después de las obras.|Según el acta de 2024, las obras incluyeron el techo.|El teatro reabre después de las obras
+Sociedad|El festival sigue en pie|Se suspendió el festival|El festival estaba anunciado para el sábado.|La comuna rectificó el aviso y suspendió el festival.|El festival se suspendió tras la rectificación
+Economia|Horarios en los centros|Dos de cuatro centros abren los sábados|El padrón de 2026 registra cuatro centros.|Dos de los cuatro centros abren los sábados.|Dos de cuatro centros atienden los sábados
+Economia|Tarifas del transporte|El pasaje subió un 5% en marzo|El pasaje subió un 5% en marzo respecto de febrero.|El informe abarca el transporte urbano.|Marzo cerró con una suba del 5% en el pasaje
+Espectaculos|Novedades de la gira|La banda anunció otra función|La banda anunció otra función en la gira.|Las entradas todavía no tienen fecha de venta.|La banda sumó una función a la gira
+Deportes|Final del torneo|El equipo ganó la final por 2 a 1|El equipo ganó la final por 2 a 1.|El gol decisivo llegó en el segundo tiempo.|Con un 2 a 1, el equipo ganó la final
+Politica|Sesión del concejo|El concejo debatirá el presupuesto|El concejo debatirá el presupuesto el jueves.|La propuesta aún no fue votada.|El presupuesto llega al debate del concejo
+Cultura|Feria regional|En Famatina se realizará una feria de libros|La feria de libros se realizará en Famatina.|Las escuelas podrán participar sin costo.|Famatina tendrá una feria de libros
+Salud|Vacunas disponibles|La campaña de vacunación tiene alcance nacional|La campaña de vacunación tiene alcance nacional.|La primera etapa abarca al personal de salud.|La vacunación comienza con el personal de salud
+Sociedad|Obras en dos ciudades|Hay cortes en Chepes y Chamical|Hay cortes en Chepes y Chamical por obras.|Las cuadrillas trabajan en la red de agua.|Chepes y Chamical tienen cortes por obras
+Sociedad|Informe de la entidad|La entidad abrió una oficina en Mendoza|La entidad tiene sede en Chilecito.|La oficina nueva abrió en Mendoza.|La nueva oficina está en Mendoza
+Cultura|La muestra de verano|La muestra se realizará en Logroño|La muestra se realizará en Logroño, España.|La organización tiene sede en La Rioja, España.|Logroño recibirá la muestra de verano
+Educacion|Nueva convocatoria|La escuela abrió la inscripción|La escuela abrió la inscripción.|Hay cupos para el turno tarde.|La escuela recibe inscripciones
+Sociedad|Parte de tránsito|La ruta podría reabrir el martes|La ruta podría reabrir el martes.|El paso depende de una inspección.|El martes podría reabrir la ruta
+Salud|Cambio de atención|No se abrirá la guardia nueva|No se abrirá la guardia nueva.|El hospital mantiene la guardia anterior.|La guardia nueva no se abrirá
+Sociedad|Entrega de equipos|Según la comuna, llegaron 12 equipos|Según la comuna, llegaron 12 equipos.|La entrega fue en el centro vecinal.|Llegaron 12 equipos, según la comuna
+Cultura|Una promesa en el escenario|La artista dijo «Voy a cantar»|La artista dijo «Voy a cantar».|La actuación será en el teatro.|«Voy a cantar», dijo la artista
+Sociedad|El museo recibe visitas|El museo recibe visitas|El museo recibe visitas.|Entrada libre.|El museo abre al público
+Economia|Boletín de precios|El kilo de pan cuesta 900 pesos|El kilo de pan cuesta 900 pesos.|La medición corresponde a abril.|En abril el kilo de pan cuesta 900 pesos
+Politica|Cambio de fecha|El debate pasó al viernes|La comisión pasó el debate al viernes.|El temario se mantiene.|El viernes será el debate de la comisión
+Sociedad|Anuncio del club|El club habilitó la pileta|El club habilitó la pileta.|Los socios pueden usarla por la tarde.|La pileta del club ya está habilitada
+Policiales|Comunicado judicial|Se investigan presuntas irregularidades|Se investigan presuntas irregularidades.|La fiscalía recibió la documentación.|La fiscalía investiga presuntas irregularidades
+Sociedad|Parte del parque|El parque abre los domingos|El parque abre los domingos.|No se permite el ingreso de mascotas.|Los domingos abre el parque
+Cultura|Taller abierto|El taller será en Villa Unión|El taller será en Villa Unión, provincia de La Rioja.|La actividad incluye lectura.|Villa Unión será sede del taller
+Deportes|Nueva fecha|El partido se juega en Chilecito|El partido se juega en Chilecito.|El encuentro define el torneo.|Chilecito recibe el partido decisivo
+Sociedad|Aviso de horario|El registro abre a las 11:00|El registro iba a abrir a las 08:00.|Fe de erratas. El registro abre a las 11:00.|A las 11:00 abre el registro
+Sociedad|Aviso sin confirmar|La fecha no está confirmada|La fecha no está confirmada.|El aviso no identifica una localidad.|La fecha aún no está confirmada

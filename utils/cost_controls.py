@@ -232,6 +232,13 @@ def _caption_key(noticia: dict) -> str:
     import hashlib
     import json
 
+    from utils import editorial_intent as intent
+    if intent.active(noticia):
+        from openIA.caption_generator import social_prompt
+        card = noticia["editorial_card"]
+        return "caption-v3:"+intent.digest([intent.VERSION, social_prompt(card), card, "ig-fb", 0.6, 700,
+            os.getenv("GEMINI_MODEL","gemini-3.1-flash-lite"), now_ar().date().isoformat(),
+            noticia.get("rights"), noticia.get("license"), noticia.get("editorial_context")])
     fields = ("canonical_url", "url", "titulo", "parrafos", "seccion", "fecha", "event_update",
               "source", "sources", "judicial", "revision", "license", "locality", "editorial_context",
               "rights", "caption_policy", "language", "channel", "prompt_version", "validator_version")
@@ -311,6 +318,11 @@ def ensure_caption(noticia: dict, *, generator=None) -> dict:
     key = _caption_key(noticia)
     with generation_slot(caption_cache_path(), key, "texto_instagram", 86400) as (cached, owner, commit):
         if cached is not None:
+            from utils import editorial_intent as intent
+            if intent.active(noticia):
+                from openIA.caption_generator import caption_errors
+                if caption_errors(noticia, cached):
+                    raise ValueError("Caption guardado sin respaldo")
             noticia.update({k: cached[k] for k in CAPTION_FIELDS if k in cached})
             return noticia
         if generator is None:

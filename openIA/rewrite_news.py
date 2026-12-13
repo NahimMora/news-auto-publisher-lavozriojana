@@ -72,7 +72,10 @@ GEMINI_RETRY_COUNT = int(os.getenv("GEMINI_RETRY_COUNT", "4"))
 GEMINI_RETRY_SLEEP = float(os.getenv("GEMINI_RETRY_SLEEP", "3"))
 GEMINI_TIMEOUT = float(os.getenv("GEMINI_TIMEOUT", "60"))
 
+from utils import editorial_intent as intent
+
 META_FIELDS = (
+    "editorial_card", "import_id", "revision", "revision_reason", "rights", "edition",
     "titulo",
     "titulo_original",
     "titulo_instagram",
@@ -151,7 +154,7 @@ LOCALITY_HASHTAGS = [
     "#SantaFlorentina", "#VillaFamatina", "#AmingoCiudad",
 ]
 
-PROMPT_TEMPLATE = """Sos el editor de "La Voz Riojana", un medio digital de noticias de La Rioja, Argentina.
+_LEGACY_PROMPT_TEMPLATE = """Sos el editor de "La Voz Riojana", un medio digital de noticias de La Rioja, Argentina.
 
 Tu tarea es reescribir el TÍTULO de la siguiente noticia para que sea más atractivo, claro e impactante, respetando ESTRICTAMENTE estos criterios:
 
@@ -177,6 +180,51 @@ Texto: {texto}
 """
 
 
+PROMPT_TEMPLATE = intent.CORE + """
+Titular concreto de 8 a 100 caracteres. Hecho, acción y sujeto antes que trámite institucional.
+Conservá atribución y modalidad. Ubicá si evita confusiones, solo con evidencia del hecho.
+No cortes nombres ni cifras. Devolvé solo JSON con titulo y hashtag, ambos cadenas.
+Sin # en titulo. Hashtag separado del catálogo solo para un lugar inequívoco, si no cadena vacía."""
+COMBINED_PROMPT = PROMPT_TEMPLATE + """
+Sumá categoria (clasificación operativa) y topic (tema independiente de geografía).
+Interior es geografía y nunca topic. Una investigación en Chilecito es Policiales.
+Los dos campos son cadenas del catálogo. Solo sumá el puntaje indicado cuando se solicita."""
+
+
+def _candidate_title(item, combined, score=""):
+    import json
+    from utils.classifier import CATEGORIAS
+    rules = COMBINED_PROMPT if combined else PROMPT_TEMPLATE
+    if is_judicial(item):
+        rules += "\n" + JUDICIAL_RULES
+    if score:
+        rules += "\n" + (_RELEVANCE_RUBRIC if score == "relevancia" else _IMPACT_RUBRIC)
+        rules += " Campo entero " + score
+    data = dict(intent.material(item), hashtags=LOCALITY_HASHTAGS, categories=CATEGORIAS)
+    result = chat_completion(messages=[{"role":"system","content":rules},
+        {"role":"user","content":json.dumps(data, ensure_ascii=False)}],
+        model=GEMINI_MODEL, api_key=os.getenv("GEMINI_API_KEY"), temperature=0.5 if combined else 0.7,
+        timeout=GEMINI_TIMEOUT, max_tokens=260 if combined else 200, json_mode=True,
+        stage="rewrite_combined" if combined else "rewrite_title")
+    raw = json.loads(result)
+    title, tag = intent.checked_title(item, raw, LOCALITY_HASHTAGS)
+    if not combined:
+        return title, tag
+    out = {"titulo":title, "hashtag":tag}
+    for field in ("categoria", "topic"):
+        if not isinstance(raw.get(field), str):
+            raise ValueError("Categoría ausente")
+        value = next((c for c in CATEGORIAS if c.lower() == raw[field].lower()), None)
+        if not value or field == "topic" and value == "Interior":
+            raise ValueError("Tema inválido")
+        out[field] = value
+    if score:
+        if type(raw.get(score)) is not int or not 0 <= raw[score] <= 10:
+            raise ValueError("Puntaje inválido")
+        out[score] = raw[score]
+    return out
+
+
 def _title_context(paragraphs):
     from utils.editorial_card import excerpt
     if os.getenv("EDITORIAL_TITLE_GUARD", "false").lower() == "true":
@@ -187,11 +235,11 @@ def _title_context(paragraphs):
 def _call_gemini(titulo: str, parrafos: list[str], reglas_fuente: str = "") -> tuple[str, str]:
     """Retorna (nuevo_titulo, hashtag). Lanza excepción si falla."""
     texto_resumen = _title_context(parrafos)
-    prompt = PROMPT_TEMPLATE.format(
+    prompt = _LEGACY_PROMPT_TEMPLATE.format(
         reglas_fuente=f"- {reglas_fuente}\n" if reglas_fuente else "",
         hashtags=", ".join(LOCALITY_HASHTAGS),
         titulo=titulo,
-        texto=texto_resumen[:1500],
+        texto=texto_resumen,
     )
 
     content = chat_completion(
@@ -215,7 +263,7 @@ def _call_gemini(titulo: str, parrafos: list[str], reglas_fuente: str = "") -> t
     return nuevo_titulo, hashtag
 
 
-COMBINED_PROMPT = """Sos el editor de "La Voz Riojana", un medio digital de noticias de La Rioja, Argentina.
+_LEGACY_COMBINED_PROMPT = """Sos el editor de "La Voz Riojana", un medio digital de noticias de La Rioja, Argentina.
 Con la noticia de abajo hacé TODO esto en una sola respuesta.
 
 1) TÍTULO reescrito, más atractivo, claro e impactante:
@@ -264,8 +312,13 @@ def _call_combined(noticia: dict, reglas_fuente: str) -> dict | None:
 
     source = str(noticia.get("source") or "").strip().lower()
     kind = "relevancia" if source.startswith("paparazzi") else "impacto" if "internacional" in source else ""
+    if intent.enabled():
+        try:
+            return _candidate_title(noticia, True, kind)
+        except ValueError:
+            return None  # Solo una respuesta mal formada admite la ruta separada.
     texto = _title_context(noticia.get("parrafos") or [])
-    prompt = COMBINED_PROMPT.format(
+    prompt = _LEGACY_COMBINED_PROMPT.format(
         reglas_fuente=f"- {reglas_fuente}\n" if reglas_fuente else "",
         hashtags=", ".join(LOCALITY_HASHTAGS),
         categorias=", ".join(CATEGORIAS),
@@ -308,6 +361,8 @@ def rewrite_noticia(noticia: dict) -> dict:
             f'Esta nota ACTUALIZA una ya publicada ("{update.get("of_title", "")}"). '
             f'Empezá el título por la novedad ({update["novedad"]}) y no repitas el título anterior'
         )
+    if intent.enabled():
+        intent.material(noticia)
     fallbacks_used: dict[str, bool] = {}
     combined = _call_combined(noticia, "\n- ".join(reglas)) if single_call_enabled() else None
     if combined:
@@ -316,17 +371,19 @@ def rewrite_noticia(noticia: dict) -> dict:
         noticia["hashtag_localidad"] = combined["hashtag"]
         noticia["rewrite_fallback_used"] = False
         logger.info(f"Reescrito (llamada única): {combined['titulo'][:70]}")
-    for attempt in range(1, GEMINI_RETRY_COUNT + 1):
+    for attempt in range(1, (1 if intent.enabled() else GEMINI_RETRY_COUNT) + 1):
         if combined:
             break
         try:
-            nuevo_titulo, hashtag = _call_gemini(titulo_original, parrafos, "\n- ".join(reglas))
+            nuevo_titulo, hashtag = _candidate_title(noticia, False) if intent.enabled() else _call_gemini(titulo_original, parrafos, "\n- ".join(reglas))
             noticia["titulo_original"] = titulo_original
             noticia["titulo"] = nuevo_titulo
             noticia["hashtag_localidad"] = hashtag
             logger.info(f"Reescrito: {nuevo_titulo[:70]}")
             break
         except Exception as e:
+            if intent.enabled():
+                raise ValueError("Revisión de titular requerida") from None
             logger.warning(f"Error Gemini intento {attempt}/{GEMINI_RETRY_COUNT}: {e}")
             if attempt < GEMINI_RETRY_COUNT:
                 time.sleep(GEMINI_RETRY_SLEEP)
@@ -340,7 +397,7 @@ def rewrite_noticia(noticia: dict) -> dict:
     if "rewrite_fallback_used" not in noticia:
         noticia["rewrite_fallback_used"] = False
 
-    if os.getenv("EDITORIAL_TITLE_GUARD", "false").lower() == "true":
+    if not intent.enabled() and os.getenv("EDITORIAL_TITLE_GUARD", "false").lower() == "true":
         from utils.editorial_card import supported_tag, review
         source_text = titulo_original + " " + " ".join(parrafos)
         noticia["hashtag_localidad"] = supported_tag(noticia.get("hashtag_localidad"), source_text, LOCALITY_HASHTAGS)
@@ -359,6 +416,15 @@ def rewrite_noticia(noticia: dict) -> dict:
         noticia["classification_fallback_used"] = classification.fallback_used
         if classification.fallback_used:
             fallbacks_used["category"] = True
+
+    if intent.enabled():
+        category = noticia["seccion"]
+        topic = combined["topic"] if combined else category
+        card = intent.build(noticia, category, topic, noticia["titulo"])
+        noticia.update(editorial_card=card, revision=card["revision"], import_id=card["articleId"])
+        if card["topic"] == "policiales":
+            noticia["seccion"] = "Policiales"
+        card["legacyCategory"] = noticia["seccion"]
 
     # Score de relevancia (sólo paparazzi): farándula nacional sin curación
     # local, así que este es el único filtro editorial antes del cupo de IG.
@@ -384,7 +450,7 @@ def rewrite_noticia(noticia: dict) -> dict:
     # Con CAPTION_LAZY_ENABLED se genera recién si una red lo necesita
     # (utils/cost_controls.py); las notas con video lo siguen generando acá.
     has_video = bool(noticia.get("video_url") or noticia.get("video_embed_url"))
-    if cost_controls.lazy_caption_enabled() and not has_video:
+    if noticia.get("editorialV1") or ((intent.active(noticia) or cost_controls.lazy_caption_enabled()) and not has_video):
         noticia["caption_deferred"] = True
     else:
         caption_data = generate_caption(noticia)
@@ -395,7 +461,10 @@ def rewrite_noticia(noticia: dict) -> dict:
     # Completar localidad/bajada para la card automática de una sola imagen
     # (AutomaticInstagramCard.tsx) — nunca bloquea la cola si falla: vacío
     # es un resultado válido, no un error de publicación.
-    if locality_deck_lazy_enabled():
+    if intent.active(noticia):
+        places = card["eventPlaces"]
+        noticia.update(locality=places[0] if len(places) == 1 else "", locality_deck_deferred=False)
+    elif locality_deck_lazy_enabled():
         # Sólo la card estática de IG usa estos campos: se generan al
         # renderizarla (meta/ig_client.py::_prepare_image), no por cada nota.
         noticia["locality_deck_deferred"] = True
@@ -434,7 +503,7 @@ def _queue_key(noticia: dict) -> str:
 def _drop_empty(value):
     if isinstance(value, dict):
         return {
-            key: _drop_empty(item)
+            key: copy.deepcopy(item) if key == "editorial_card" else _drop_empty(item)
             for key, item in value.items()
             if item is not None and item != "" and item != [] and item != {}
         }
@@ -453,6 +522,8 @@ def build_meta_item(noticia: dict) -> dict:
     parrafos = noticia.get("parrafos") or []
     if parrafos:
         item["excerpt"] = str(parrafos[0]).strip()
+    if intent.active(noticia):
+        item["excerpt"] = noticia["editorial_card"]["headline"]
     item["meta_queue_key"] = _queue_key(noticia)
     item.setdefault("queued_at", int(time.time()))
     return _drop_empty(item)
@@ -466,6 +537,11 @@ def build_web_item(noticia: dict, editorial_seed: dict | None = None) -> dict:
     category_for_web = str(seed.get("seccion") or item.get("seccion") or "").strip()
     for key in WEB_EXCLUDE_FIELDS:
         item.pop(key, None)
+    if intent.active(seed):
+        for key in ("editorial_card", "revision", "revision_reason", "import_id"):
+            if key in seed:
+                item[key] = copy.deepcopy(seed[key])
+        title_for_web = ""
     if title_for_web:
         original_title = item.get("titulo")
         if original_title and original_title != title_for_web:
@@ -490,7 +566,8 @@ def append_queue_items(
     pending_web: list[dict],
 ) -> tuple[bool, bool]:
     """Agrega Meta desde la noticia reescrita y Web desde la scrapeada original."""
-    meta_added = _append_unique(pending_meta, build_meta_item(rewritten_noticia), "meta_queue_key")
+    meta_added = False if rewritten_noticia.get("editorialV1") else _append_unique(
+        pending_meta, build_meta_item(rewritten_noticia), "meta_queue_key")
     web_added = _append_unique(
         pending_web,
         build_web_item(original_noticia, editorial_seed=rewritten_noticia),
@@ -971,9 +1048,10 @@ def run_rewrite_pipeline(*, processor=None) -> StageResult:
         try:
             meta_item = build_meta_item(rewritten)
             web_item = build_web_item(original, editorial_seed=rewritten)
-            if _append_output(META_OUTPUT, meta_item, "meta_queue_key"):
+            draft = bool(rewritten.get("editorialV1"))
+            if not draft and _append_output(META_OUTPUT, meta_item, "meta_queue_key"):
                 meta_added += 1
-            if cost_controls.national_web_skip_enabled() and cost_controls.is_national(rewritten):
+            if not draft and cost_controls.national_web_skip_enabled() and cost_controls.is_national(rewritten):
                 national_web_skipped += 1
                 logger.info("Nacional sin vínculo riojano: no va a la web (%s)", str(rewritten.get("titulo") or "")[:70])
             elif _append_output(WEB_OUTPUT, web_item, "web_queue_key"):

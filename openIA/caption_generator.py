@@ -12,6 +12,8 @@ from utils.logging_setup import setup_logger
 
 logger = setup_logger("caption_generator", "caption_generator.log")
 
+from utils import editorial_intent as intent
+
 _JSON_SCHEMA = """
 {
   "titulo_instagram": "...",
@@ -35,7 +37,7 @@ _JSON_SCHEMA = """
 # Los emojis de cuerpo (📌 🔑 💬 ❓) son SIEMPRE los mismos en todas las secciones.
 # Solo cambia el emoji de apertura según la sección.
 
-_REGLAS_COMUNES = """
+_LEGACY_REGLAS_COMUNES = """
 REGLAS CRÍTICAS:
 - NUNCA escribas etiquetas como "TITULO:", "Lo relevante:", "El detalle:", "CTA:", "📌 ¿Qué pasó?" — los emojis ya actúan como indicadores visuales.
 - titulo_instagram: el título limpio, SIN emojis, máximo 80 caracteres. Es solo para la imagen.
@@ -49,7 +51,7 @@ REGLAS CRÍTICAS:
 
 # ── Prompts por sección ───────────────────────────────────────
 
-_NEWS_PROMPT = f"""
+_LEGACY_NEWS_PROMPT = f"""
 Sos redactor de "La Voz Riojana", medio digital de La Rioja, Argentina. Tono directo, informativo, vecinal.
 
 Salida obligatoria: JSON válido con exactamente estas claves:
@@ -67,10 +69,10 @@ ESTRUCTURA EXACTA del campo texto_instagram:
 
 ❓ [Pregunta directa y corta para que comenten.]
 
-{_REGLAS_COMUNES}
+{_LEGACY_REGLAS_COMUNES}
 """.strip()
 
-_POLICIAL_PROMPT = f"""
+_LEGACY_POLICIAL_PROMPT = f"""
 Sos redactor policial/judicial de "La Voz Riojana", La Rioja, Argentina. Tono sobrio, informativo, sin morbo.
 
 Salida obligatoria: JSON válido con exactamente estas claves:
@@ -88,12 +90,12 @@ ESTRUCTURA EXACTA del campo texto_instagram:
 
 ❓ [Pregunta al lector.]
 
-{_REGLAS_COMUNES}
+{_LEGACY_REGLAS_COMUNES}
 REGLA EXTRA: NUNCA afirmar culpabilidad sin sentencia. Usar "se lo imputa", "según la fiscalía", "habría".
 No publicar datos privados de víctimas menores.
 """.strip()
 
-_DEPORTES_PROMPT = f"""
+_LEGACY_DEPORTES_PROMPT = f"""
 Sos redactor deportivo de "La Voz Riojana", La Rioja, Argentina. Tono dinámico, apasionado.
 
 Salida obligatoria: JSON válido con exactamente estas claves:
@@ -111,10 +113,10 @@ ESTRUCTURA EXACTA del campo texto_instagram:
 
 ❓ [Pregunta al hincha o seguidor.]
 
-{_REGLAS_COMUNES}
+{_LEGACY_REGLAS_COMUNES}
 """.strip()
 
-_ESPECTACULOS_PROMPT = f"""
+_LEGACY_ESPECTACULOS_PROMPT = f"""
 Sos redactor de espectáculos/cultura de "La Voz Riojana", La Rioja, Argentina. Tono amigable y curioso.
 
 Salida obligatoria: JSON válido con exactamente estas claves:
@@ -132,23 +134,97 @@ ESTRUCTURA EXACTA del campo texto_instagram:
 
 ❓ [Pregunta al lector.]
 
-{_REGLAS_COMUNES}
+{_LEGACY_REGLAS_COMUNES}
 No inventes conflictos, romances ni separaciones sin fuente.
 """.strip()
 
 _PROMPT_BY_SECTION = {
-    "policiales":   _POLICIAL_PROMPT,
-    "deportes":     _DEPORTES_PROMPT,
-    "cultura":      _ESPECTACULOS_PROMPT,
-    "espectaculos": _ESPECTACULOS_PROMPT,
+    "policiales":   _LEGACY_POLICIAL_PROMPT,
+    "deportes":     _LEGACY_DEPORTES_PROMPT,
+    "cultura":      _LEGACY_ESPECTACULOS_PROMPT,
+    "espectaculos": _LEGACY_ESPECTACULOS_PROMPT,
 }
 
 
+_REGLAS_COMUNES = intent.CORE + """
+Devolvé solo JSON con titulo_instagram (8–80 caracteres, sin cortar una palabra),
+texto_instagram (hasta 1800 caracteres) y cta (cadena opcional, por defecto vacía).
+Complementá la placa. Elegí una frase, relato o lista según los hechos. Caja natural.
+Sin cuotas de párrafos, preguntas de relleno, hashtags, flechas ni emojis obligatorios.
+Incluí una acción concreta aparte solo cuando conste y ayude a resolver un trámite."""
+_NEWS_PROMPT = _REGLAS_COMUNES + intent.PROFILES["breve"]
+_POLICIAL_PROMPT = _REGLAS_COMUNES + intent.PROFILES["judicial"]
+_DEPORTES_PROMPT = _REGLAS_COMUNES + intent.PROFILES["deportes"]
+_ESPECTACULOS_PROMPT = _REGLAS_COMUNES + intent.PROFILES["espectaculos"]
+
+
+def social_prompt(card):
+    return {"breve": _NEWS_PROMPT, "judicial": _POLICIAL_PROMPT, "deportes": _DEPORTES_PROMPT,
+            "espectaculos": _ESPECTACULOS_PROMPT}.get(card["editorialIntent"],
+                                                     _REGLAS_COMUNES + intent.profile(card))
+
+
+def graphic_title(item):
+    card = item["editorial_card"]
+    for candidate in (card["headline"], card["material"]["original"],
+                      *(x["text"] for x in card["material"]["excerpts"])):
+        if len(candidate) <= 80 and not intent.warnings(item, candidate):
+            return candidate
+    raise ValueError("Se requiere un título gráfico breve y fiel")
+
+
+def caption_errors(item, data):
+    if not isinstance(data, dict) or any(not isinstance(data.get(k), str)
+                                         for k in ("titulo_instagram", "texto_instagram")):
+        return ["formato"]
+    title, body, cta = (
+        data["titulo_instagram"].strip(), data["texto_instagram"].strip(), data.get("cta", ""))
+    if not isinstance(cta, str) or len(cta) > 160 or not body or len(body) > 1800 or len(title) > 80:
+        return ["limites"]
+    profile = item["editorial_card"]["editorialIntent"]
+    errors = intent.warnings(item, title) + intent.warnings(item, body, headline=False)
+    if cta and (profile != "servicio" or cta not in intent.source_text(item)):
+        errors.append("acción_sin_respaldo")
+    if re.search(r"qué opinás|qué te parece|contanos|[❓👇]", body+cta, re.I):
+        errors.append("interacción_genérica")
+    if profile == "judicial" and re.search(r"[¿?\U0001F000-\U0001FAFF]", body+title):
+        errors.append("tono_judicial")
+    return errors
+
+
+def _write_social(item):
+    from utils.ai_client import chat_completion
+    card = item["editorial_card"]
+    key = os.getenv("GEMINI_API_KEY")
+    if not key or key == "PENDIENTE":
+        return _fallback(item, "credential_missing")
+    data = dict(intent.material(item), topic=card["topic"], places=card["eventPlaces"])
+    for attempt in (1, 2):
+        try:
+            raw = json.loads(chat_completion(messages=[{"role":"system","content":social_prompt(card)},
+                {"role":"user","content":json.dumps(data,ensure_ascii=False)}],
+                api_key=key, model=os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
+                temperature=0.6, max_tokens=700, timeout=float(os.getenv("GEMINI_TIMEOUT","60")),
+                json_mode=True, stage="caption", attempt=attempt))
+            errors = caption_errors(item, raw)
+            if not errors:
+                return {k: raw.get(k,"").strip() for k in ("titulo_instagram","texto_instagram","cta")}
+            data["correccion"] = sorted(set(errors))
+        except (TypeError, ValueError):
+            data["correccion"] = ["JSON inválido"]
+        except Exception as exc:
+            return _fallback(item, type(exc).__name__)
+    return _fallback(item, "validation")
+
+
 def _get_prompt(seccion: str) -> str:
-    return _PROMPT_BY_SECTION.get(seccion.lower().strip(), _NEWS_PROMPT)
+    return _PROMPT_BY_SECTION.get(seccion.lower().strip(), _LEGACY_NEWS_PROMPT)
 
 
 def _fallback(noticia: dict, reason: str = "fallback") -> dict:
+    if intent.active(noticia):
+        return {"titulo_instagram":graphic_title(noticia), "texto_instagram":noticia["editorial_card"]["headline"],
+                "cta":"", "caption_fallback_used":True, "caption_fallback_reason":reason}
     titulo = noticia.get("titulo", "")
     parrafos = noticia.get("parrafos", [])
     primer_parrafo = parrafos[0] if parrafos else ""
@@ -167,6 +243,8 @@ def generate_caption(noticia: dict) -> dict:
     Genera titulo_instagram, texto_instagram y cta con Gemini.
     Retorna fallback si Gemini no está disponible o falla.
     """
+    if intent.active(noticia):
+        return _write_social(noticia)
     api_key = os.getenv("GEMINI_API_KEY", "")
     if not api_key or api_key == "PENDIENTE":
         return _fallback(noticia, "credential_missing")

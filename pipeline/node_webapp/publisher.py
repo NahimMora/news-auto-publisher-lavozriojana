@@ -213,6 +213,11 @@ def build_post_payload(
     archive_context: list[dict] | None = None,
     official_sources: list[dict] | None = None,
 ) -> dict:
+    from utils import editorial_intent as intent
+    if noticia.get("editorialV1") and not intent.active(noticia):
+        raise ValueError("Investigación privada sin ficha validada")
+    if intent.active(noticia) and editorial.fallback_used:
+        raise ValueError("Revisión requerida antes de enviar la nota")
     if not media.main_image:
         raise ValueError("mainImage is required")
     if not editorial.content_html:
@@ -244,7 +249,7 @@ def build_post_payload(
         metadata["archiveContext"] = archive_context
 
     payload = {
-        "title": editorial.title.upper(),
+        "title": editorial.title if intent.active(noticia) else editorial.title.upper(),
         "excerpt": editorial.excerpt,
         "contentHtml": editorial.content_html,
         "categorySlug": category_slug,
@@ -269,6 +274,19 @@ def build_post_payload(
             "feed:" + hashlib.sha256(source_url.encode()).hexdigest() if source_url else "")
         metadata["revision"] = noticia.get("revision", 1)
         metadata["reason"] = noticia.get("revision_reason", "initial")
+    if intent.active(noticia):
+        card = noticia["editorial_card"]
+        if card["revision"] != noticia.get("revision") or card["articleId"] != noticia.get("import_id"):
+            raise ValueError("Revisión web obsoleta")
+        if noticia.get("editorialV1") or noticia.get("guide"):
+            if os.getenv("IMPORT_V2_ENABLED") != "true" or not official_sources:
+                raise ValueError("Los bloques requieren fuentes y contrato v2")
+            for field in ("guide", "editorialV1"):
+                if noticia.get(field):
+                    metadata[field] = noticia[field]
+        if noticia.get("editorialV1"):
+            payload["status"] = "draft"
+            payload.pop("publishedAt",None)
     if is_breaking:
         payload["isBreaking"] = True
     if is_featured:
@@ -667,8 +685,15 @@ def sync_meta_web_link(
         updates["web_slug"] = slug
     if post_id:
         updates["web_post_id"] = post_id
+    from utils import editorial_intent as intent
     if editorial is not None:
         snapshot = _web_editorial_snapshot(editorial)
+        if intent.active(noticia):
+            proof = intent.version(noticia["editorial_card"])
+            if (data.get("externalId") != proof["articleId"] or data.get("revision") != proof["revision"]
+                    or data.get("status") != "PUBLISHED" or data.get("decision") != "approved"):
+                return ""
+            snapshot.update(proof=proof, validated=not editorial.fallback_used and not editorial.warnings)
         if snapshot:
             updates["web_editorial"] = snapshot
 
@@ -683,6 +708,10 @@ def sync_meta_web_link(
                 raise ValueError(f"{path} debe contener una lista")
             for item in queue:
                 if isinstance(item, dict) and _item_queue_key(item) == key:
+                    if intent.active(item) or intent.active(noticia):
+                        if not (intent.active(item) and intent.active(noticia) and
+                                intent.version(item["editorial_card"]) == intent.version(noticia["editorial_card"])):
+                            continue
                     item.update(updates)
                     changed = True
             return queue
@@ -840,7 +869,7 @@ def publish_one_detailed(noticia: dict, *, featured_claimed: bool = False) -> di
         editorial.fallback_used,
         final_attempt_used=getattr(editorial, "final_attempt_used", False),
     )
-    if not fallback_decision.allowed:
+    if not fallback_decision.allowed or (noticia.get("editorial_card") and editorial.fallback_used):
         logger.error(
             "No se publica por política de fallback editorial: %s",
             fallback_decision.reason,

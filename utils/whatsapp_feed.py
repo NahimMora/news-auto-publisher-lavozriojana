@@ -170,6 +170,19 @@ def compose(entry: dict, *, medium: str) -> dict | None:
         return None
     link = with_utm(web_url, medium)
     breaking = item_is_breaking(item) if item else False
+    from utils.social_caption import _verified_web, intent
+    if intent.active(item):
+        card = item["editorial_card"]
+        if card["revision"] != item.get("revision") or card["articleId"] != item.get("import_id"):
+            return None
+        title = card["headline"]
+        web = _verified_web(item)
+        detail = web[1] if web and web[1] != title else ""
+        prefix = "Alerta · " if medium == "canal" and breaking else ""
+        source = card["material"]["source"]
+        text = "\n".join(filter(None, [prefix+title, detail, "Fuente · "+source if source else "", link]))
+        return {"text":text, "breaking":breaking, "preview":{"url":link,"title":title,
+                "description":detail, "image_url":str(item.get("imagen_url") or "")}}
     if breaking:
         head = f"🔴 *ÚLTIMO MOMENTO*\n*{title}*"
     elif entry.get("video"):
