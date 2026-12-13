@@ -112,3 +112,19 @@ def render_text(report: dict) -> str:
         lines += ["", "Sin precio cargado (no suman): " + ", ".join(report["unpriced_models"])]
     lines += ["", "Estimación con precios de lista; la factura real está en AI Studio."]
     return "\n".join(lines)
+
+
+def budget(days=30, *, path=None, hosting=None, ceiling=15):
+    """Escenario de 30 días. Sin factura el costo real permanece desconocido."""
+    import math
+    if not math.isfinite(days) or days <= 0 or (hosting is not None and (
+            not math.isfinite(hosting) or hosting < 0)):
+        raise ValueError("Período o costo inválido")
+    report = summary(days=days, path=path)
+    rows = report["by_stage"]
+    modeled = (sum(r["usd"] for r in rows)*30/days
+               if rows and all(price(r["model"]) is not None for r in rows) else None)
+    combined = modeled+hosting if modeled is not None and hosting is not None else None
+    return {"modeled_ai":modeled, "hosting":hosting, "invoice":None, "combined":combined,
+            "margin":ceiling-combined if combined is not None else None,
+            "alert":combined >= ceiling if combined is not None else None}

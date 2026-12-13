@@ -102,6 +102,10 @@ def safe_request(
             response.close()
         except (AttributeError, TypeError):
             pass
+        protected = {"authorization", "cookie", "proxy-authorization", "x-api-key"}
+        if (kwargs.get("auth") or kwargs.get("cookies") or
+                protected.intersection(str(k).lower() for k in (kwargs.get("headers") or {}))):
+            raise UnsafeURLError("No se sigue una redirección autenticada")
         if not location:
             raise UnsafeURLError("Redirect sin encabezado Location")
         if redirect_count >= max_redirects:

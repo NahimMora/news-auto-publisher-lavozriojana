@@ -7,6 +7,11 @@ loguea prompts completos ni secretos: sólo tamaños, latencias y conteos.
 from __future__ import annotations
 
 import time
+from contextvars import ContextVar
+from uuid import uuid4
+
+job_context = ContextVar("ai_job", default="")
+piece_context = ContextVar("ai_piece", default="")
 
 from editorial_context import db as ec_db
 from utils.logging_setup import setup_logger
@@ -56,6 +61,11 @@ def record_ai_call(
                     article_id,
                     ec_db.now_iso(),
                 ),
+            )
+            conn.execute(
+                "INSERT INTO ai_execution VALUES (?,?,?,?,?)",
+                (inserted.lastrowid, job_context.get() or uuid4().hex, piece_context.get() or None,
+                 "ok" if success else "failed", "job.1"),
             )
             if usage_details is not None:
                 def tokens(field):

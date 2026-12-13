@@ -232,7 +232,8 @@ def _caption_key(noticia: dict) -> str:
     import json
 
     fields = ("canonical_url", "url", "titulo", "parrafos", "seccion", "fecha", "event_update",
-              "source", "sources", "judicial", "revision", "license", "locality", "editorial_context")
+              "source", "sources", "judicial", "revision", "license", "locality", "editorial_context",
+              "rights", "caption_policy", "language", "channel", "prompt_version", "validator_version")
     raw = json.dumps([os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"), now_ar().date().isoformat(), {k: noticia.get(k) for k in fields}],
                      sort_keys=True, default=str)
     return "caption-v3:" + hashlib.sha256(raw.encode()).hexdigest()
@@ -286,11 +287,18 @@ def ensure_caption(noticia: dict, *, generator=None) -> dict:
             from openIA.caption_generator import generate_caption as generator
         from utils.ai_client import article_context
         from utils.editorial_card import identity
-        token = article_context.set(identity(noticia))
+        from editorial_context.instrumentation import job_context, piece_context
+        from pipeline.node_webapp.import_v2 import piece_id
+        uid = identity(noticia)
+        token = article_context.set(uid)
+        job = job_context.set(owner)
+        piece = piece_context.set(piece_id(uid, noticia.get("revision", 1), "ig", "automatic", "caption"))
         try:
             data = generator(noticia) or {}
         finally:
             article_context.reset(token)
+            job_context.reset(job)
+            piece_context.reset(piece)
         if data.get("texto_instagram") and not data.get("caption_fallback_used"):
             def mutate(state):
                 now = time.time()

@@ -162,6 +162,12 @@ _SCHEMA_STATEMENTS = [
     )
     """,
     """
+    CREATE TABLE IF NOT EXISTS ai_execution (
+        call_id INTEGER PRIMARY KEY REFERENCES ai_call_metrics(id) ON DELETE CASCADE,
+        job_id TEXT NOT NULL, piece_id TEXT, outcome TEXT NOT NULL, method TEXT NOT NULL
+    )
+    """,
+    """
     CREATE TABLE IF NOT EXISTS ai_usage_details (
         call_id INTEGER PRIMARY KEY REFERENCES ai_call_metrics(id) ON DELETE CASCADE,
         method TEXT NOT NULL,

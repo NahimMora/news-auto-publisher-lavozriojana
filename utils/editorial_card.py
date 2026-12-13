@@ -48,14 +48,25 @@ def review(source, output):
         warnings.append("unsupported_place")
     if _extract_numbers(output, include_uno=False) - _extract_numbers(source):
         warnings.append("unsupported_number")
-    if re.search(r"\b(?:suspend\w*|cancelad\w*)\b",source,re.I) and not re.search(
-            r"\b(?:suspend\w*|cancelad\w*)\b",output,re.I):
+    if re.search(r"\b(?:suspend\w*|cancel(?:ad\w*|aron|ó|a|an))\b",source,re.I) and not re.search(
+            r"\b(?:suspend\w*|cancel(?:ad\w*|aron|ó|a|an))\b",output,re.I):
         warnings.append("missing_correction")
     if re.search(r"\bsin imputación\b",source,re.I) and re.search(r"\b(?:conden\w*|culpable|imputad\w*)\b",output,re.I):
         warnings.append("judicial_escalation")
     if re.search(r"\b(?:sin sede confirmada|no está confirmada)\b",source,re.I) and not re.search(
             r"\b(?:sin|no|inciert\w*|pendiente)\b",output,re.I):
         warnings.append("uncertainty_lost")
+    for marker, code in [(r"\bno se\b", "negation"), (r"\bsegún\b", "attribution"),
+                         (r"\bpresunt\w*\b", "presumption"), (r"\bpodría\b", "possibility")]:
+        if re.search(marker,source,re.I) and not re.search(marker,output,re.I):
+            warnings.append(code + "_lost")
+    for quote in re.findall(r'«([^»]+)»',output):
+        if quote not in source:
+            warnings.append("quote_not_literal")
+    before = set(re.findall(r"\b\d+(?:[,.]\d+)?\s*(?:km|kg|mm|%|pesos|horas)\b",source,re.I))
+    after = set(re.findall(r"\b\d+(?:[,.]\d+)?\s*(?:km|kg|mm|%|pesos|horas)\b",output,re.I))
+    if after - before:
+        warnings.append("unsupported_unit")
     return warnings
 
 
