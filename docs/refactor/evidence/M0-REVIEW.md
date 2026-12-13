@@ -1,0 +1,35 @@
+﻿# M0 · revalidación de los 22 hallazgos del autopublicador
+
+Corte 12/12/2026. Sustituye prioridades y alcance de [FINDINGS](FINDINGS.md) donde difieran. [W01–12](https://github.com/NahimMora/lavozriojana-news-app/blob/base/refactor-editorial-2026-12-m0/docs/refactor/evidence/M0-WEB.md). Sin fixes ni activación. P0 bloquea la salida afectada, no todo el trabajo local. M = MEDIUM después de aprobación, H = operador/HIGH, L = LOW futura. Evidencia por código en 1df831e y por pruebas indicadas. Una guarda parcial no queda cerrada por una suite verde.
+
+|ID|Puerta|Resultado contra base conciliada y aceptación pendiente|
+|---|---|---|
+|A01|P0 H|Conciliado para desarrollar. 19729b1 en heartbeat, 2822cec en disco, perfil nuevo en 1df831e. No hay identidad por hijo ni SHA de hosting. Exigir ambos antes de despliegue|
+|A02|P0 M|Persiste. publisher.py:320,400–431 intacto, check.py vuelve a contar tres POST simulados. Un commit remoto debe sobrevivir pérdida de respuesta sin repetir|
+|A03|P0 M|Persiste aceptación de 409 por ID/URL sin cotejo de revisión en publisher.py:329–373. Exigir identidad, estado, hash y no sincronizar draft|
+|A04|P0 M|Persiste metadata de revisión en publisher.py:230–245 y respuesta en eventos :934. W02 no cambió. Probar proyección pública y errores con marcadores sintéticos. No exportar contactos de aportes|
+|A05|P0 M|Parcial. Las fechas y la fuente oficial mejoraron. check.py aún deja pasar Chepes ante Chilecito. Combinada :251ss usa tres párrafos/1500. format_reels.py:1080ss agrega etiqueta provincial aun a EF nacional. Validar también hashtag y permiso por activo|
+|A06|P0 M|Persiste. rewrite_news.py:849,870–883, same_event.py sin cambios. Test nuevo preserva la regla de actualización en ambos caminos, pero un error de comparación general no retiene el caso. Probar error, judicial y doble fuente por separado|
+|A07|P0 M|Persiste GET directo en bases. Nueva Rioja suma bajada, no corrige redirects. efemerides_auto.py:84 usa safe_get, conservarlo y probar límites de medios|
+|A08|P0 M|Parcial. ai_client.py:48–119 infiere etapa, record_usage pasa article_id=None. TTS y visión registran éxito en nightly_newscast:595,783, newscast_v3:755 y format_reels:860. ai_usage.py:40–75 agrega sin separar estimados, usa COALESCE y omite coste sin tarifa. Medir error, intento, identidad, caché y total antes de recortar|
+|A09|**P1→P0 M**|Combinada y caption lazy ya existen. cost_controls.py:215–245 busca por URL o título sin revisar versión ni vigencia al leer. Poda de 14 días solo en escritura. m0_check.py devuelve texto anterior tras corrección de la misma URL. Fallo reproducido en QA, sin incidencia real atribuida. Bloquear reutilización obsoleta, verificar revisión y single-flight. Taxonomía y bajada diferida siguen P1|
+|A10|P1 M|Persiste ruta RSS y configuración de CRILAR idénticas. Se conserva evidencia del corte HIGH, sin afirmar caída actual. Revalidar con fixture antes de nuevas consultas|
+|A11|P1 M|runner.py intacto. Historial por URL y dos append separados persisten. Probar caída con consumidor concurrente. En cost_controls:111–137 se consume cupo antes del procesamiento y sin ID de reserva. Simular retry y medir doble consumo antes de modificar|
+|A12|P1 M|Persiste orden por edad y límite adicional en growth_measurement:291ss e ig_insights. 93,4% y 4,4% cubren solo inventario HIGH elegible. Recalcular por workflow y vencimiento antes de fijar objetivo|
+|A13|P1 M|Confirmado y ampliado. 122 IDs de formato ausentes. image_generator.py:537–547 genera t02_layout, :668–684 lo excluye al armar growth_render. 0/1246 registros con layout. Exigir persistencia de variante y un registro por ID, sin inventar dato histórico|
+|A14|**P1→P0 M**|run_social_formats:55,77 sin cambios. En run_format_reels:328–338 solo cuenta resultado IG. m0_check.py devuelve success con FB fallido. Exigir degraded por canal parcial y conservar estado de FB incierto, sin repetir IG|
+|A15|P1 M|wa.mjs ya consulta versión y registra fallo de conexión. No cambia cola, TTL o destino. wa_aportes_story:64–106 aporta un enlace distinto a wa_join_story:43–46. Separar recepción voluntaria, canal y grupo. Probar quiet hours, enlaces y consentimiento|
+|A16|**P1→P0 M/H**|Riesgo confirmado de canal. run_24x7:46 y run_format_reels:304 verifican IG. format_reels:1134 usa su flag por defecto verdadero, fb_client:701 no comprueba plan. En web_instagram con FB apagado, un intento al mock FB. Validar intersección plan + canal + workflow antes de invocar proveedor. No se afirma envío real. Riesgo de clientes no oficiales sigue P1 H|
+|A17|P1 M|Parcial. bundle.py:220–278 distingue antigüedad, umbral por defecto 3 días para policiales. editorial.py agrega contexto y warnings temporales. El archivo de excerpt y los 17 pares siguen sin acreditar investigación original. Probar fecha, fuente primaria y C2|
+|A18|P1 M|Se conserva V5. Cambiaron alineación, negaciones, preámbulo y TTS. No resuelven diversidad de medios. El valor previo ya existe para UM/DU y local, no extrapolarlo a V5. Mantener revisión visual y de derechos|
+|A19|P2 M|Reformular. AutomaticInstagramCardV2 incluye LocalityCover y ColorBlock. growth_image_rules:83–98 ya rota con semilla si hay identidad. Foto, localidad o ausencia de semilla cambian resultado. Comprobar estabilidad y registrar variante antes de experimentar con nuevas familias|
+|A20|P2 L|Resuelto solo en base M0. Literal false copiado de HIGH, weekly y updates intactos. El proceso de producción aún declara true. No activar ni reiniciar aquí|
+|A21|P2 H|Hipótesis abierta. No hay geografía de audiencia ni atribución causal y falta inventario. No redefinir mezcla de contenidos por las medianas actuales|
+|A22|P3 H|Sin nueva evidencia económica. Diferir avatar, infra y proveedor extra. Preservar licencias y activos ya existentes|
+
+## Observaciones operativas que cambian la lectura
+
+- El ciclo 2040 registró native_stories failed, tipo missing_configuration y código TypeError. meta/run_native_stories.py:270–281 clasifica varios errores en esa rama. No diagnosticar credenciales ni suponer caída permanente. Adjuntar investigación aislada a A16 antes de reintentar. No se accionó la sesión.
+- run_24x7 incluye mantenimiento local sin canal. utils/disk_cleanup.py:69–81,110ss alcanza también bundles temporales del sistema. Respeta prefijo, antigüedad y symlinks. No considerar modo observe una garantía de ausencia de escritura. Usar solo fixtures y raíces descartables, nunca ejecutar limpieza como prueba de M0.
+- El recorte de Fénix en publish_selection excluye video local por fuente, no toda la noticia. Mantener imagen alternativa y medir descartes de material útil. El control de valor no reemplaza atribución, derechos o control judicial.
+- No cambiar el informe histórico. Para MEDIUM, tomar el código ya combinado como control A, conservar el camino separado como comparación y medir los dos incluyendo caídas de proveedor. Las llamadas EF de selección y guion (efemerides_auto:287,415), guion UM/DU (:749 de format_reels), visión (:853), score de valor (reel_editorial_score:213) y combinada (rewrite_news:273) amplían CALLS de HIGH.

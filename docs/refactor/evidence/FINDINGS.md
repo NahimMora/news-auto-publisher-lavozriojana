@@ -1,5 +1,7 @@
 ﻿# Registro HIGH · 12/12
 
+> Corte original HIGH. Para la base conciliada, consultar [Conciliación M0](M0.md) · [Revisión de prioridades](M0-REVIEW.md) · [Handoff vigente](01-HANDOFF.md).
+
 C = evidencia de código/medición (el daño potencial no implica incidente). H = hipótesis a validar. S acotado, M varios módulos, L coordinación o migración. Costos relativos de trabajo, sin importes inventados. Responsable de próxima puerta HIGH (H), MEDIUM (M) o LOW (L). Salvo indicación, abiertos y sin despliegue. [Matriz web W01–12](https://github.com/NahimMora/lavozriojana-news-app/tree/docs/refactor-editorial-2026-12/docs/refactor/evidence/01-WEB-AUDIT.md).
 
 |ID · P · tipo · responsable · costo|Causa, efecto y evidencia|Tratamiento, alternativa y aceptación|

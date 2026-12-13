@@ -1,5 +1,12 @@
 ﻿# HIGH → MEDIUM · ejecutar solo tras aprobación
 
+## Actualización M0 · 12/12/2026
+
+- [x] Conciliación para implementación aislada cerrada. [Dictamen](M0.md), [65 archivos](M0-FILES.md) y [prioridades vigentes](M0-REVIEW.md). La lista original que sigue es histórica para M0. **MEDIUM aún no está iniciado ni autorizado por esta entrega.** Usar base/refactor-editorial-2026-12-m0 en ambos repositorios. Código Python 1df831e, web c89d0f3, más evidencia de cierre. No iniciar desde docs/refactor-editorial-2026-12 ni desde el checkout productivo.
+- [ ] Antes de M1 verificar SHA y ejecutar m0_verify.py con el clon web completo. No trasladar variables del supervisor a QA. No usar perfil de producción para simular. SHA de hosting pendiente antes de integración operativa. Preservar MORNING_BRIEF_ENABLED=false en la base.
+- [ ] Adelantar a M1 las partes P0 de A09 (caption obsoleto), A14 (falso éxito parcial) y A16 (canal FB apagado). Ver reproducciones en m0_check.py. Probar matriz de modos y workflow con ningún envío externo, caída tras confirmar solo IG, misma URL corregida y dos procesos. Mantener A02–08 y W01–03 prioritarios. El resto de M2/M3 conserva sus dependencias.
+- [ ] Actualizar M2 y M5. La combinada, heurística, caché de captions, score de valor, rotación T02 y EF ya existen. Medirlas y corregir huecos, no reconstruirlas. Antes de comparar layouts, persistir variante y conciliar denominador de formato con 122 IDs adicionales del corte. Los perfiles de carga, instrumentación y riesgos están en M0. No retocar la serie histórica.
+
 Leer [índice](00-INDEX.md), [matriz A01–22](FINDINGS.md) y [web W01–12](https://github.com/NahimMora/lavozriojana-news-app/tree/docs/refactor-editorial-2026-12/docs/refactor/evidence/01-WEB-AUDIT.md). No ejecutar operaciones reales, main, cambios de estado, despliegue, integración, activación o migración como parte de la investigación. La rama HIGH no representa el checkout del host. Las siguientes tareas son diseño aprobado técnicamente para probar en aislamiento, sujeto a aprobación del operador para MEDIUM.
 
 ## Camino crítico
