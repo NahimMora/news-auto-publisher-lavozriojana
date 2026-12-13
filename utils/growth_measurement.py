@@ -128,6 +128,10 @@ def load_inventory() -> list[dict]:
                 current["workflow"] = workflow
             else:
                 current["also_in"].append(workflow)
+            if current["content_type"] == "unknown":
+                current["content_type"], current["content_type_source"] = _format(record, graph.get(media_id))
+            if not current["posted_at"] and record.get("posted_at"):
+                current["posted_at"] = int(record["posted_at"])
             for key, value in extra.items():
                 current.setdefault(key, value)
             return
@@ -295,7 +299,7 @@ def _count(items: list[dict], field: str) -> dict:
 def due_for_cohort(inventory: list[dict], media: Mapping, *, now: float, exclude: set[str], limit: int) -> list[dict]:
     """Piezas que cruzaron 24 h / 72 h / 7 d y todavía no tienen esa cohorte.
 
-    Prioriza la cohorte más cercana a vencer su ventana (la de menor edad).
+    Por defecto conserva el orden histórico. El piloto reserva un lugar para 7d.
     """
     due = []
     for item in inventory:
@@ -309,4 +313,8 @@ def due_for_cohort(inventory: list[dict], media: Mapping, *, now: float, exclude
         if label not in cohorts:
             due.append((age_h, item))
     due.sort(key=lambda pair: pair[0])
+    if os.getenv("GROWTH_RESERVE_7D", "").lower() == "true":
+        # La pieza más cercana al límite de diez días primero, sin ampliar cuota.
+        if due and cohort_for(due[-1][0]) == "7d":
+            due.insert(0, due.pop())
     return [item for _age, item in due[: max(0, limit)]]

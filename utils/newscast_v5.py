@@ -492,12 +492,20 @@ def plan_story_v5(story: v3.StoryInput, story_ms: int, voice_at: int, ledger: di
     shots: list[dict] = []
     shown: set[str] = set()
     photo_k = 0
+    diversify = nn.flag("NIGHTLY_NEWSCAST_DIVERSITY_V5", "false")
     for a, b, kind in spans:
         if not pool:
             shots.append({"startMs": a, "endMs": b, "kind": "type", "mode": "type", "framing": "wide", "media": None,
                           "move": {"s0": 1, "s1": 1, "x0": 0, "x1": 0, "y0": 0, "y1": 0, "r0": 0, "r1": 0}})
             continue
         asset = pool[photo_k % len(pool)] if len(pool) > 1 and photo_k % 2 == 1 else pool[0]
+        if diversify and kind != "map":
+            fresh = next((item for item in pool if item.id not in shown), None)
+            if fresh is None:
+                notes.append("Reuso por agotamiento del material elegible del hecho")
+                asset = pool[photo_k % len(pool)]
+            else:
+                asset = fresh
         mode = base_mode(asset)
         if kind == "map":
             shots.append({"startMs": a, "endMs": b, "kind": "map", "mode": "map", "framing": "wide", "media": _media(asset),

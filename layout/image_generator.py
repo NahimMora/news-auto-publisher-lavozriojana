@@ -520,6 +520,8 @@ def _generate_instagram_remotion(
     local_path, orientation, cleanup = _materialize_image_for_remotion(article, preloaded_img=preloaded_img)
     try:
         decision = resolve_visual_version("instagram", article)
+        if article.get("deck_required") is True and decision.version != "v2":
+            raise ValueError("La bajada obligatoria exige portada V2")
         if decision.version == "v2":
             from utils.visual_v2_props import instagram_props_v2
 
@@ -535,6 +537,11 @@ def _generate_instagram_remotion(
             from utils.growth_image_rules import rotation_layout
 
             t02_layout = rotation_layout(article, has_photo=bool(local_path), locality=str(props.get("locality") or ""))
+            if article.get("deck_required") is True:
+                if not local_path or not props.get("deck"):
+                    raise ValueError("Falta foto o bajada obligatoria para la portada")
+                props["deckRequired"] = True
+                t02_layout = "papel"
             if t02_layout:
                 props["layout"] = t02_layout
                 logger.info("Rotación T02: diseño %s", t02_layout)
@@ -648,6 +655,8 @@ def generate_instagram_with_engine(
             logger.warning("Remotion falló para la card automática, cae a Pillow: %s", exc)
             render_meta = {"fallback_reason": "remotion_render_error"}
 
+    if article.get("deck_required") is True:
+        raise RemotionRenderError("Bajada obligatoria sin garantía de render V2")
     publication_visual_style = uses_manual_publication_visual_style(article)
     render_scale = 2 if publication_visual_style else 1
     img = generate_post(

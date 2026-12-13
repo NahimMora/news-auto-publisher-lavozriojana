@@ -1,0 +1,56 @@
+[
+  {
+    "layout": "papel",
+    "ms": 915,
+    "rssMiB": 450,
+    "cpuMs": 969
+  },
+  {
+    "layout": "localidad",
+    "ms": 890,
+    "rssMiB": 483,
+    "cpuMs": 938
+  },
+  {
+    "layout": "bloque",
+    "ms": 899,
+    "rssMiB": 503,
+    "cpuMs": 688
+  },
+  {
+    "layout": "papel",
+    "ms": 997,
+    "rssMiB": 485,
+    "cpuMs": 1141
+  },
+  {
+    "layout": "localidad",
+    "ms": 938,
+    "rssMiB": 516,
+    "cpuMs": 1031
+  },
+  {
+    "layout": "bloque",
+    "ms": 860,
+    "rssMiB": 492,
+    "cpuMs": 1000
+  },
+  {
+    "layout": "papel",
+    "ms": 910,
+    "rssMiB": 547,
+    "cpuMs": 1141
+  },
+  {
+    "layout": "localidad",
+    "ms": 878,
+    "rssMiB": 477,
+    "cpuMs": 750
+  },
+  {
+    "layout": "bloque",
+    "ms": 883,
+    "rssMiB": 529,
+    "cpuMs": 875
+  }
+]

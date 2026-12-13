@@ -140,6 +140,15 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(plan["sfx"][0]["from"], 0)
         self.assertEqual(plan["opening"]["style"], "headline")
 
+    def test_agota_fotos_elegibles_antes_de_repetir(self):
+        photos = [_asset("n2", sha=str(i)*64) for i in range(1, 4)]
+        spans = [(i*2500, (i+1)*2500) for i in range(4)]
+        with mock.patch.dict(os.environ, {"NIGHTLY_NEWSCAST_DIVERSITY_V5": "true"}), mock.patch.object(
+                v5, "_segments", return_value=spans), mock.patch.object(v5, "_map_slot", return_value=None):
+            shots, _, notes = v5.plan_story_v5(_story(self.robo, photos), 10000, 0, {}, index=1)
+        self.assertEqual(len({x["media"]["id"] for x in shots[:3]}), 3)
+        self.assertTrue(any("agotamiento" in x for x in notes))
+
     def test_stories_are_cut_into_several_shots_on_real_pauses(self):
         plan, _ = self.build()
         for s in plan["stories"]:

@@ -66,6 +66,12 @@ class RotationWiringTests(unittest.TestCase):
             ig._generate_instagram_remotion(article, render_meta=meta)
         return captured["props"], meta
 
+    def test_bajada_obligatoria_no_degrada_a_pillow(self):
+        from layout import image_generator as ig
+        from utils.remotion_renderer import RemotionRenderError
+        with mock.patch("utils.remotion_renderer.resolve_engine", return_value="pillow"), self.assertRaises(RemotionRenderError):
+            ig.generate_instagram_with_engine({"deck_required": True})
+
     def test_apagada_deja_layout_auto(self):
         props, meta = self._render({"T02_LAYOUT_ROTATION_ENABLED": "false"})
         self.assertEqual(props["layout"], "auto")

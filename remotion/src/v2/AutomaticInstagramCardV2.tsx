@@ -39,6 +39,7 @@ export const AutomaticInstagramCardV2Schema = z.object({
   highlightTerms: z.array(z.string()).default([]),
   locality: z.string().default(""),
   deck: z.string().default(""),
+  deckRequired: z.boolean().optional(),
   // Aceptados por compatibilidad con el contrato V1; V2 no los usa.
   imageTreatment: z.string().default("auto"),
   publicationStyle: z.string().default("automatic"),
@@ -314,12 +315,14 @@ const PhotoTop: React.FC<{ props: AutomaticInstagramCardV2Props; style: SectionS
   let plan: TextPlan | null = null;
   for (let h = Math.min(maxPhoto, 820); h >= 520; h -= 20) {
     const candidate = planText(props.titulo, props.deck, textBottom - (h - overlap), textW, 96, props.growth);
+    if (props.deckRequired && !candidate.deck) continue;
     if (candidate.headline.fontSize >= 70 || h === 520) {
       plan = candidate;
       break;
     }
   }
   if (!plan) plan = planText(props.titulo, props.deck, textBottom - (520 - overlap), textW, 96, props.growth);
+  if (props.deckRequired && (!plan.deck || plan.deck.overflow || plan.headline.overflow)) throw new Error("No entra la bajada obligatoria");
   // El texto queda anclado abajo y la foto crece hasta alcanzarlo: sin
   // huecos con titulares cortos.
   const textTop = textBottom - plan.height;

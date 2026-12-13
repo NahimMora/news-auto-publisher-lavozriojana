@@ -144,6 +144,18 @@ class GrowthMeasurementTests(unittest.TestCase):
         self.assertEqual(100, report["evolution"][0]["reach_from"])
         self.assertEqual(900, report["evolution"][0]["reach_to"])
 
+    def test_reserva_sin_aumentar_cupo(self):
+        items = [{"media_id": str(h), "posted_at": NOW - h * HOUR} for h in (25, 170, 237, 241)]
+        with mock.patch.dict(os.environ, {"GROWTH_RESERVE_7D": "true"}):
+            result = gm.due_for_cohort(items, {}, now=NOW, exclude=set(), limit=2)
+            self.assertEqual([x["media_id"] for x in result], ["237", "25"])
+
+    def test_segundo_registro_aporta_formato(self):
+        self._write("format_reels.json", {"items": {"ef:1": {"ig_id": "x", "at": NOW}}})
+        with mock.patch.object(gm, "_posted", side_effect=[{"k": {"external_id":"x"}}, {}, {}]):
+            row, = gm.load_inventory()
+        self.assertEqual((row["content_type"], row["posted_at"]), ("reel", NOW))
+
     def test_due_for_cohort_skips_fresh_known_and_already_fetched(self):
         inventory = [
             {"media_id": "fresh", "posted_at": NOW - 5 * HOUR},
