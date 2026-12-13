@@ -70,3 +70,45 @@ assert item["texto_instagram"] == "válido"
                                       cwd=Path(__file__).resolve().parents[1]) for _ in range(2)]
             self.assertEqual([proc.wait(timeout=40) for proc in procs], [0, 0])
             self.assertEqual((Path(folder) / "count").read_text(), "1")
+
+    def test_retry_paparazzi(self):
+        import os
+        import tempfile
+        from unittest.mock import patch
+        from utils import cost_controls as cc
+        with tempfile.TemporaryDirectory() as folder, patch.object(cc, "state_path", return_value=str(Path(folder)/"state.json")), \
+                patch.dict(os.environ, {"PAPARAZZI_RESERVE_ENABLED":"true","PAPARAZZI_DAILY_MAX":"1",
+                                        "PAPARAZZI_PACING_HOURS":""}), patch.object(cc,"paparazzi_score",return_value=10):
+            self.assertTrue(cc.paparazzi_gate({"url":"https://example.org/a"})[0])
+            self.assertTrue(cc.paparazzi_gate({"url":"https://example.org/a"})[0])
+            self.assertFalse(cc.paparazzi_gate({"url":"https://example.org/b"})[0])
+
+    def test_cms_reserva_y_caida(self):
+        import tempfile
+        import os
+        from unittest.mock import patch
+        from concurrent.futures import ThreadPoolExecutor
+        from pipeline.node_webapp import publisher as p
+        from utils import queue_events as qe
+        from utils.stage_result import StageStatus
+        payload = {"status":"published", "sourceUrl":"https://example.org/1"}
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {
+                "LVR_QUEUE_EVENTS_PATH": str(Path(folder)/"events.json"), "QUEUE_EVENT_RETENTION_COUNT":"100",
+                "WEB_PUBLICATION_GUARD_ENABLED":"true"}), patch.object(p, "_send_post") as post:
+            post.return_value = p.OperationResult(StageStatus.SUCCESS, external_id="123")
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                outcomes = list(pool.map(p.post_payload_detailed,[payload, payload]))
+            self.assertEqual(sum(x.ok for x in outcomes), 1)
+            self.assertEqual(post.call_count,1)
+            qe.record_queue_events([dict(stage="qa",status="failed",reason="fixture") for _ in range(110)])
+            self.assertEqual(p.post_payload_detailed(payload).error_type,"cms_reconciliation_required")
+            qe.finish_web(next(x for x in outcomes if x.ok).details["reservation"],post_id="123")
+            self.assertFalse(p.post_payload_detailed(payload).ok)
+            payload["sourceUrl"] = "https://example.org/2"
+            post.return_value = p.OperationResult(StageStatus.DEGRADED, error_type="rate_limit")
+            p.post_payload_detailed(payload)
+            post.side_effect = TimeoutError
+            with self.assertRaises(TimeoutError):
+                p.post_payload_detailed(payload)
+            self.assertFalse(p.post_payload_detailed(payload).ok)
+            self.assertEqual(post.call_count,3)

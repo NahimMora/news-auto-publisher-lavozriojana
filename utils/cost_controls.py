@@ -120,12 +120,25 @@ def paparazzi_gate(noticia: dict, *, now=None) -> tuple[bool, str, int]:
     cap = _int("PAPARAZZI_DAILY_MAX", 10)
     allowance = paparazzi_paced_allowance(cap, current)
     result = {"ok": False}
+    source = (noticia.get("canonical_url") or noticia.get("url")) if _flag("PAPARAZZI_RESERVE_ENABLED") else None
+    import hashlib
+    key = hashlib.sha256(source.encode()).hexdigest() if isinstance(source, str) and source else ""
 
     def mutate(state):
         days = state.setdefault("paparazzi_daily", {})
         for old in [d for d in days if d < day][:-7]:
             days.pop(old, None)
+        # El cupo mide entradas únicas. El mismo trabajo recuperado no gasta otra plaza.
+        reservations = state.setdefault("paparazzi_reserved", {}) if key else {}
+        if key and key in reservations.get(day, []):
+            result["ok"] = True
+            return state
+        for previous in list(reservations):
+            if previous not in days:
+                reservations.pop(previous)
         if days.get(day, 0) < min(cap, allowance):
+            if key:
+                reservations.setdefault(day, []).append(key)
             days[day] = days.get(day, 0) + 1
             result["ok"] = True
         return state

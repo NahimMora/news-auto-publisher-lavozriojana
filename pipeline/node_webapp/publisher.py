@@ -295,6 +295,32 @@ def _webapp_config() -> tuple[str, str, int, int, float]:
 
 
 def post_payload_detailed(payload: dict) -> OperationResult:
+    """Reservar el canal web antes del POST operativo cuando se activa la guarda."""
+    import json
+    from utils.queue_events import reserve_web, finish_web
+
+    if (os.getenv("WEB_PUBLICATION_GUARD_ENABLED", "false").lower() != "true"
+            or str(payload.get("status", "")).lower() != "published"):
+        return _send_post(payload)
+    metadata = payload.get("metadata") or {}
+    basis = metadata.get("sourceUrl") or payload.get("sourceUrl") or metadata.get("externalId")
+    if not basis:
+        return OperationResult(StageStatus.FAILED, error_type="missing_import_identity")
+    identity = hashlib.sha256(str(basis).encode()).hexdigest()
+    projection = {k: payload.get(k) for k in ("title","excerpt","contentHtml","sources","categorySlug")}
+    fingerprint = hashlib.sha256(json.dumps(projection, sort_keys=True).encode()).hexdigest()
+    reservation = reserve_web(identity, fingerprint)
+    if not reservation:
+        return OperationResult(StageStatus.FAILED, error_type="cms_reconciliation_required")
+    result = _send_post(payload)
+    if result.error_type in ("configuration_error", "invalid_credential", "rate_limit"):
+        finish_web(reservation, refused=True)
+    else:
+        result.details["reservation"] = reservation
+    return result
+
+
+def _send_post(payload: dict) -> OperationResult:
     base_url, private_api_key, timeout, retries, retry_sleep = _webapp_config()
     if not base_url or base_url == "PENDIENTE":
         logger.error("WEBAPP_BASE_URL no configurada")
@@ -313,7 +339,7 @@ def post_payload_detailed(payload: dict) -> OperationResult:
     last_result: OperationResult | None = None
     for attempt in range(1, retries + 1):
         try:
-            response = requests.post(endpoint, json=payload, headers=headers, timeout=timeout)
+            response = requests.post(endpoint, json=payload, headers=headers, timeout=timeout, allow_redirects=False)
             if response.status_code == 401:
                 logger.error("WebApp devolvio 401: PRIVATE_API_KEY invalida")
                 return OperationResult(
@@ -955,6 +981,9 @@ def publish_one_detailed(noticia: dict, *, featured_claimed: bool = False) -> di
     synced_url = sync_meta_web_link(noticia, response_data, base_url, editorial)
     public_url = synced_url or public_url
     _record_published_history(noticia, payload, public_url)
+    if (operation.details or {}).get("reservation"):
+        from utils.queue_events import finish_web
+        finish_web(operation.details["reservation"], post_id=post_id)
     _record_archive_article(
         noticia, payload, public_url, story_key=str((context_bundle or {}).get("story_key") or "")
     )

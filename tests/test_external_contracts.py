@@ -112,7 +112,8 @@ class CmsContractTests(unittest.TestCase):
         created: dict[str, str] = {}
         guard = Lock()
 
-        def fake_cms(_endpoint, *, json, headers, timeout):
+        def fake_cms(_endpoint, *, json, headers, timeout, allow_redirects):
+            self.assertFalse(allow_redirects)
             del headers, timeout
             external_id = json["metadata"]["externalId"]
             with guard:

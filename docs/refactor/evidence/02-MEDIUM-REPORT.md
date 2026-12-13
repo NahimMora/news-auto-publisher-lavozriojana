@@ -45,3 +45,9 @@ utils/weather_pilot.draft reutiliza el cálculo de HIGH. Entrada por estación, 
 ## M4.4 · cerrar semanas y probar medición concurrente
 
 [Índice estable](../../analytics/INDEX.md). weekly_export toma el lunes local de cierre y compara 7/30/90 sin texto libre. Ensayo de veinte piezas ficticias y saldo −12. Once reels se suprimen para evitar revelar las nueve restantes. python -m unittest tests.test_weekly_export, tres OK. Mediana de tiempos en ms y de alcance solo con muestra suficiente. Seguidores por extremos exactos. Los datos ajenos al catálogo, nulos obligatorios adulterados, no finitos y archivos mayores de 256 KiB se rechazan. Sin cron ni volcado privado.
+
+## M1.3 · proteger reservas ante caída y rotación del journal
+
+WEB_PUBLICATION_GUARD_ENABLED apagado. Para published reserva la huella de URL de fuente o identidad externa en queue_events antes del POST. Un fallo incierto conserva processing aun tras rotación. Rechazo inequívoco por configuración, credencial o 429 libera. Éxito cierra tras historial y requiere ID. No seguir redirecciones con credenciales. El mock CMS inicialmente no aceptaba allow_redirects. Ahora exige False. python -m unittest tests.test_medium tests.test_external_contracts tests.test_cost_controls 33/33 tras el ajuste. Carrera con dos hilos, 110 eventos posteriores y caída simulada. La guarda es local al journal compartido. No garantiza dedup entre hosts ni corrige por sí sola. Antes de desactivar, revisar los processing sin reenviar. No limpiar el journal con pendientes.
+
+PAPARAZZI_RESERVE_ENABLED apagado. Reserva opcional por URL y día evita consumir dos cupos al recuperar el mismo trabajo. Se inicializa el diccionario adicional de forma idempotente bajo update_json, con backup de la capa de archivos. Los conteos anteriores no se atribuyen retroactivamente. Desactivar conserva el contador.

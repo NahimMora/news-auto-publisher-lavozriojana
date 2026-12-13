@@ -72,7 +72,9 @@ def _append_events(new_events: list[dict]) -> None:
             raise ValueError("queue_events.json debe contener una lista")
         events.extend(new_events)
         if len(events) > retention:
-            del events[: len(events) - retention]
+            # No perder reservas pendientes por rotación del journal.
+            pending = [event for event in events[:-retention] if _pending_web(event)]
+            events[:] = pending + events[-retention:]
         # Eventos previos a la compactación: se achican al pasar (idempotente).
         for event in events:
             item = event.get("item") if isinstance(event, dict) else None
@@ -111,3 +113,47 @@ def record_queue_events(entries: list[dict]) -> list[dict]:
     if events:
         _append_events(events)
     return events
+
+
+def _pending_web(event):
+    return (isinstance(event, dict) and event.get("stage") == "web"
+            and event.get("reason") == "cms_reserved" and event.get("status") == "processing")
+
+
+def reserve_web(identity: str, fingerprint: str) -> str | None:
+    """Compare y reserve bajo el mismo lock que el journal. Sin vencimiento ciego."""
+    created = _build_event(stage="web", status="processing", reason="cms_reserved",
+                           metadata={"identity": identity, "fingerprint": fingerprint})
+    acquired = False
+
+    def reserve(events):
+        nonlocal acquired
+        for event in reversed(events):
+            if not isinstance(event, dict) or event.get("reason") != "cms_reserved":
+                continue
+            if event.get("metadata", {}).get("identity") == identity and event.get("status") != "released":
+                return events
+        events.append(created)
+        acquired = True
+        return events
+
+    update_json(events_path(), reserve, [], expected_type=list)
+    return created["event_id"] if acquired else None
+
+
+def finish_web(event_id: str, *, post_id=None, refused=False):
+    """Sólo liberar rechazo inequívoco o confirmar tras historial persistido."""
+    if not event_id or bool(post_id) == bool(refused):
+        raise ValueError("Se requiere confirmación o rechazo inequívoco")
+
+    def finish(events):
+        for event in reversed(events):
+            if _pending_web(event) and event["event_id"] == event_id:
+                event["status"] = "released" if refused else "completed"
+                if post_id:
+                    event["metadata"]["post_id"] = str(post_id)
+                event["metadata"]["closed_at"] = int(time.time())
+                return events
+        raise ValueError("Reserva CMS ausente")
+
+    update_json(events_path(), finish, [], expected_type=list)
