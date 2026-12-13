@@ -494,7 +494,8 @@ def plan_story_v5(story: v3.StoryInput, story_ms: int, voice_at: int, ledger: di
     photo_k = 0
     diversify = nn.flag("NIGHTLY_NEWSCAST_DIVERSITY_V5", "false")
     for a, b, kind in spans:
-        if not pool:
+        if not pool or (diversify and nn.flag("EDITORIAL_DESIGN_V3", "false")
+                        and kind == "photo" and photo_k >= len(pool)):
             shots.append({"startMs": a, "endMs": b, "kind": "type", "mode": "type", "framing": "wide", "media": None,
                           "move": {"s0": 1, "s1": 1, "x0": 0, "x1": 0, "y0": 0, "y1": 0, "r0": 0, "r1": 0}})
             continue

@@ -9,6 +9,7 @@ composición V2 usa una variante compatible.
 """
 from __future__ import annotations
 
+import os
 import re
 import unicodedata
 from collections.abc import Mapping
@@ -140,7 +141,12 @@ def reel_props_v2(
     # ``titulo_reel`` histórico llega en MAYÚSCULAS.
     title = str(item.get("titulo_display") or item.get("titulo_reel") or item.get("titulo") or "").strip()
     width, height = asset_size or (0, 0)
+    extra = {}
+    if item.get("narrative") and os.getenv("EDITORIAL_DESIGN_V3") == "true":
+        from utils.edition import narrative
+        extra["narrative"] = narrative(item, duration_frames, asset_file)
     return {
+        **extra,
         "titulo": title,
         "seccion": str(item.get("seccion") or "sociedad"),
         "assetType": asset_type if asset_file else "none",
@@ -197,6 +203,10 @@ def instagram_props_v2(
         "layout": "auto",
         "dateLabel": date_label(),
     }
+    if article.get("edition") and os.getenv("EDITORIAL_DESIGN_V3") == "true":
+        from utils.edition import plan_card
+        from utils.paths import data_dir
+        props.update(plan_card(article, asset_file, data_dir()/"card_variants.json"))
     if width and height:
         props["assetOrientation"] = "landscape" if width > height else "portrait" if height > width else "square"
     return props

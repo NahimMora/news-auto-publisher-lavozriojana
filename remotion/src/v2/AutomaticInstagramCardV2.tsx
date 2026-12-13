@@ -19,6 +19,7 @@
 // (policiales, deportes, espectáculos, urgentes) y papel (el resto).
 // Props compatibles con AutomaticInstagramCardSchema (V1) + opcionales V2.
 import React from "react";
+import { Edition, editionSchema } from "./Edition";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { z } from "zod";
 import { Grain } from "../shared/Grain";
@@ -32,6 +33,7 @@ export const AUTOMATIC_IG_V2_W = IG.w;
 export const AUTOMATIC_IG_V2_H = IG.h;
 
 export const AutomaticInstagramCardV2Schema = z.object({
+  edition: editionSchema.optional(),
   titulo: z.string(),
   seccion: z.string(),
   assetFile: z.string().default(""),
@@ -493,6 +495,7 @@ export const AutomaticInstagramCardV2: React.FC<AutomaticInstagramCardV2Props> =
   const style = sectionStyle(props.seccion);
   if (!ready) return <AbsoluteFill style={{ backgroundColor: C.paper }} />;
   const tokens = tokenize(props.titulo, props.highlightTerms, 1);
+  if (props.edition) return <Edition {...props.edition} file={props.assetFile} title={props.titulo} deck={props.deck} />;
   const layout = resolveCardLayout(props, style);
   if (layout === "poster") return <Poster props={props} style={style} tokens={tokens} />;
   if (layout === "cintas") return <FullPhoto props={props} style={style} tokens={tokens} />;

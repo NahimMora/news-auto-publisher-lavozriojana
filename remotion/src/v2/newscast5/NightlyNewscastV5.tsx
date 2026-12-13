@@ -34,9 +34,12 @@ function activeShot(story: StoryV5, frame: number) {
 }
 
 // ── Historia ─────────────────────────────────────────────────────────────
+import {FactPanel} from "../Narrative";
 const StoryScene5: React.FC<{ story: StoryV5 }> = ({ story }) => {
   const frame = useCurrentFrame();
   const shot = activeShot(story, frame);
+  const detail = shot?.kind==="type" && frame>=story.compactAt ?
+    story.inserts.find(item=>item.at<=frame && item.until>frame && item.kind==="data" && item.text.length<=34) : null;
   const focus = shot?.media?.focusX ?? 0.5;
   return (
     <AbsoluteFill style={{ backgroundColor: C5.ink }}>
@@ -47,8 +50,11 @@ const StoryScene5: React.FC<{ story: StoryV5 }> = ({ story }) => {
       ))}
       <Texture />
       {shot?.kind === "map" ? null : <Scrims5 />}
+      {shot?.kind==="type" && frame>=story.compactAt && !story.inserts.length && story.lugar ?
+        <FactPanel frame={frame-story.compactAt} kind="estado" value={story.lugar}/> : null}
       <HeadlineSystem5 story={story} lead={story.lead} />
-      <Inserts5 items={story.inserts} side={focus < 0.5 ? "right" : "left"} />
+      {detail ? <FactPanel value={detail.text} frame={frame-detail.at} kind="estado"/> :
+        <Inserts5 items={story.inserts} side={focus < 0.5 ? "right" : "left"} />}
     </AbsoluteFill>
   );
 };
@@ -187,7 +193,7 @@ const Outro5: React.FC<{ outro: NightlyNewscastV5Props["outro"] }> = ({ outro })
           );
         })}
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1345, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, opacity: p(frame, 16, 10), transform: `translateY(${mix(p(frame, 16, 12, EASE.out), 20, 0)}px)` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1310, display: "flex", flexDirection: "column", alignItems: "center", gap: 14, opacity: p(frame, 16, 10), transform: `translateY(${mix(p(frame, 16, 12, EASE.out), 20, 0)}px)` }}>
         <span style={{ ...sans(56, 900), color: C5.white, letterSpacing: "0.01em" }}>{outro.cta}</span>
         <span style={{ ...serif(36, alpha(C5.white, 0.85)) }}>{`Las notas completas, en ${outro.site}`}</span>
       </div>

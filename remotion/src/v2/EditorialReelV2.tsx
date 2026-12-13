@@ -32,7 +32,9 @@ import { displayTitle, tokenize } from "./text";
 import { C, REEL, SectionStyle, V2_FONT_SANS, V2_FONT_SERIF, rgba, sectionStyle } from "./tokens";
 import { Grain } from "../shared/Grain";
 
+import {Narrative, narrativeSchema} from "./Narrative";
 export const EditorialReelV2Schema = z.object({
+  narrative:narrativeSchema.optional(),
   titulo: z.string(),
   seccion: z.string(),
   assetType: z.enum(["video", "image", "none"]),
@@ -536,7 +538,7 @@ export const EditorialReelV2: React.FC<EditorialReelV2Props> = (props) => {
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
       <Sequence durationInFrames={props.durationInFrames} premountFor={30}>
-        <StoryV2 {...props} still={false} />
+        {props.narrative ? <Narrative {...props.narrative} title={props.titulo} file={props.assetFile} /> : <StoryV2 {...props} still={false} />}
       </Sequence>
       <Sequence from={props.durationInFrames} durationInFrames={REEL_V2_OUTRO_FRAMES} premountFor={30}>
         <OutroV2 seccion={props.seccion} />

@@ -1,0 +1,170 @@
+[
+  {
+    "case": 0,
+    "variant": "v2",
+    "ms": 23278,
+    "file": "v2-0.png",
+    "template": "v2"
+  },
+  {
+    "case": 0,
+    "variant": "v3",
+    "ms": 931,
+    "file": "v3-0.png",
+    "template": "v3/agenda"
+  },
+  {
+    "case": 1,
+    "variant": "v2",
+    "ms": 994,
+    "file": "v2-1.png",
+    "template": "v2"
+  },
+  {
+    "case": 1,
+    "variant": "v3",
+    "ms": 982,
+    "file": "v3-1.png",
+    "template": "v3/cifra"
+  },
+  {
+    "case": 2,
+    "variant": "v2",
+    "ms": 3545,
+    "file": "v2-2.png",
+    "template": "v2"
+  },
+  {
+    "case": 2,
+    "variant": "v3",
+    "ms": 944,
+    "file": "v3-2.png",
+    "template": "v3/documento"
+  },
+  {
+    "case": 3,
+    "variant": "v2",
+    "ms": 1139,
+    "file": "v2-3.png",
+    "template": "v2"
+  },
+  {
+    "case": 3,
+    "variant": "v3",
+    "ms": 1095,
+    "file": "v3-3.png",
+    "template": "v3/cultura"
+  },
+  {
+    "case": 4,
+    "variant": "v2",
+    "ms": 1280,
+    "file": "v2-4.png",
+    "template": "v2"
+  },
+  {
+    "case": 4,
+    "variant": "v3",
+    "ms": 1119,
+    "file": "v3-4.png",
+    "template": "v3/registro"
+  },
+  {
+    "case": 5,
+    "variant": "v2",
+    "ms": 1404,
+    "file": "v2-5.png",
+    "template": "v2"
+  },
+  {
+    "case": 5,
+    "variant": "v3",
+    "ms": 1142,
+    "file": "v3-5.png",
+    "template": "v3/territorio"
+  },
+  {
+    "case": 6,
+    "variant": "v2",
+    "ms": 1324,
+    "file": "v2-6.png",
+    "template": "v2"
+  },
+  {
+    "case": 6,
+    "variant": "v3",
+    "ms": 1072,
+    "file": "v3-6.png",
+    "template": "v3/agenda"
+  },
+  {
+    "case": 7,
+    "variant": "v2",
+    "ms": 1037,
+    "file": "v2-7.png",
+    "template": "v2"
+  },
+  {
+    "case": 7,
+    "variant": "v3",
+    "ms": 1117,
+    "file": "v3-7.png",
+    "template": "v3/cifra"
+  },
+  {
+    "case": 8,
+    "variant": "v2",
+    "ms": 988,
+    "file": "v2-8.png",
+    "template": "v2"
+  },
+  {
+    "case": 8,
+    "variant": "v3",
+    "ms": 957,
+    "file": "v3-8.png",
+    "template": "v3/documento"
+  },
+  {
+    "case": 9,
+    "variant": "v2",
+    "ms": 1086,
+    "file": "v2-9.png",
+    "template": "v2"
+  },
+  {
+    "case": 9,
+    "variant": "v3",
+    "ms": 919,
+    "file": "v3-9.png",
+    "template": "v3/cultura"
+  },
+  {
+    "case": 10,
+    "variant": "v2",
+    "ms": 1018,
+    "file": "v2-10.png",
+    "template": "v2"
+  },
+  {
+    "case": 10,
+    "variant": "v3",
+    "ms": 884,
+    "file": "v3-10.png",
+    "template": "v3/registro"
+  },
+  {
+    "case": 11,
+    "variant": "v2",
+    "ms": 994,
+    "file": "v2-11.png",
+    "template": "v2"
+  },
+  {
+    "case": 11,
+    "variant": "v3",
+    "ms": 889,
+    "file": "v3-11.png",
+    "template": "v3/territorio"
+  }
+]

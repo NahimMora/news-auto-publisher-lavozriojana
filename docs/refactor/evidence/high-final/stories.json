@@ -1,0 +1,23 @@
+[
+  {
+    "id": 0,
+    "title": "Turnos para el taller",
+    "text": "El jueves abre la inscripción al taller de lectura. Podés acercarte al centro barrial de nueve a trece. Llevá tu documento y pedí la ficha en recepción.",
+    "label": "JUEVES",
+    "kind": "agenda"
+  },
+  {
+    "id": 1,
+    "title": "Una senda en Chilecito",
+    "text": "En Chilecito preparan una nueva senda al pie del cerro. El recorrido guiado necesita reserva previa. Todavía no hay una fecha confirmada para la apertura.",
+    "label": "CHILECITO",
+    "kind": "territorio"
+  },
+  {
+    "id": 2,
+    "title": "Tango en la plaza",
+    "text": "La plaza se convierte en pista de tango. Este sábado habrá una clase abierta y después una ronda de baile. Para participar no hace falta ir en pareja.",
+    "label": "SÁBADO",
+    "kind": "cultura"
+  }
+]
