@@ -32,7 +32,7 @@ Voz: ``FORMAT_REELS_TTS_MODEL`` (default ``gemini-3.8-flash-tts``: los modelos d
 se dan de baja el 2026-11-17).
 
 Interruptores (apagados por defecto): ``FORMAT_REELS_UM_ENABLED``,
-``FORMAT_REELS_DU_ENABLED``, ``FORMAT_REELS_EF_ENABLED``; ``FORMAT_REELS_FACEBOOK`` (default ``true``).
+``FORMAT_REELS_DU_ENABLED``, ``FORMAT_REELS_EF_ENABLED``; ``FORMAT_REELS_FACEBOOK`` (requiere activación explícita).
 """
 from __future__ import annotations
 
@@ -1104,12 +1104,73 @@ def caption_for(plan: Plan, cand: nn.Candidate) -> str:
             f"📲 La nota completa, en lavozriojana.com\n\n{tags}")[:2200]
 
 
+def _claim_destination(kind, url, channel):
+    """Adquirir una intención antes de red. Una caída no habilita otro intento."""
+    from uuid import uuid4
+    token = uuid4().hex
+    claimed = False
+
+    def mutate(state):
+        nonlocal claimed
+        entry = state.setdefault("items", {}).setdefault(f"{kind}:{url}", {})
+        if entry.get(channel+"_id") or entry.get(channel+"_delivery") in ("processing", "uncertain", "confirmed"):
+            return state
+        if channel == "fb" and not entry.get("ig_id"):
+            return state
+        entry.update({channel+"_owner":token,channel+"_delivery":"processing",channel+"_at":int(time.time())})
+        if channel == "ig":
+            entry.update(status="publishing",day=now_ar().date().isoformat(),at=int(time.time()))
+        claimed = True
+        return state
+
+    update_json(state_path(), mutate, {}, expected_type=dict)
+    return token if claimed else None
+
+
+def _complete_destination(kind, url, channel, token, result):
+    confirmed = result.ok and bool(result.external_id)
+    refused = not result.ok and (result.details or {}).get("publication_outcome") == "not_published"
+    status = "confirmed" if confirmed else "rejected" if refused else "uncertain"
+
+    def mutate(state):
+        entry = state["items"][f"{kind}:{url}"]
+        if entry.get(channel+"_owner") != token or entry.get(channel+"_delivery") != "processing":
+            raise JsonStateError("Cambió la reserva del destino")
+        entry[channel+"_delivery"] = status
+        entry[channel+"_at"] = int(time.time())
+        if confirmed:
+            entry[channel+"_id"] = result.external_id
+        if channel == "ig":
+            entry["status"] = "completed" if confirmed else "failed" if refused else "ambiguous"
+        return state
+
+    update_json(state_path(), mutate, {}, expected_type=dict)
+    return "success" if confirmed else "failed" if refused else "ambiguous"
+
+
 def publish(kind: str, url: str, rendered: Rendered, caption: str, *, title: str, section: str, locality: str) -> dict:
     """Reel en Instagram y, si corresponde, video en Facebook. Ambiguo = no se reintenta."""
     from meta import fb_client, ig_client
     from utils import r2_storage
 
+    from utils.deployment import deployment_plan
+    plan = deployment_plan()
     outcome = {"ig": "skipped", "fb": "skipped"}
+    if plan.errors or not enabled(kind) or not plan.channel_enabled("instagram"):
+        return outcome
+    guarded = _flag("FORMAT_REELS_LEDGER")
+    allow_fb = plan.channel_enabled("facebook") and _flag("FORMAT_REELS_FACEBOOK")
+    previous = load_state().get("items", {}).get(f"{kind}:{url}", {}) if guarded else {}
+    if guarded and not previous.get("ig_id") and previous.get("status") in ("publishing","completed","ambiguous"):
+        return {"ig":"ambiguous","fb":"skipped"}
+    if guarded and previous.get("ig_id"):
+        outcome["ig"] = "success"
+        if previous.get("fb_id"):
+            return {"ig":"success", "fb":"success"}
+        if not allow_fb:
+            return outcome
+        if previous.get("ig_delivery") != "confirmed" or previous.get("fb_delivery") in ("processing","uncertain"):
+            return {"ig":"success", "fb":"ambiguous"}
     try:
         video_url, _ = r2_storage.upload_temp(rendered.video, ttl_hint="reel")
         cover_url = r2_storage.upload_temp(rendered.cover, ttl_hint="reel")[0] if rendered.cover else ""
@@ -1122,6 +1183,17 @@ def publish(kind: str, url: str, rendered: Rendered, caption: str, *, title: str
         item["cover_url"] = cover_url
     else:
         item["thumb_offset_ms"] = 1500
+    if guarded:
+        if outcome["ig"] != "success":
+            owner = _claim_destination(kind,url,"ig")
+            if not owner:
+                return {"ig":"ambiguous","fb":"skipped"}
+            outcome["ig"] = _complete_destination(kind,url,"ig",owner,ig_client.post_reel_video_to_instagram(item))
+        if allow_fb and outcome["ig"]=="success":
+            owner = _claim_destination(kind,url,"fb")
+            outcome["fb"] = (_complete_destination(kind,url,"fb",owner,fb_client.post_reel_video_to_facebook(item))
+                             if owner else "ambiguous")
+        return outcome
     mark(kind, url, status="publishing", day=now_ar().date().isoformat(), at=int(time.time()))
     result = ig_client.post_reel_video_to_instagram(item)
     if result.ok and result.external_id:
@@ -1131,8 +1203,7 @@ def publish(kind: str, url: str, rendered: Rendered, caption: str, *, title: str
         ambiguous = (result.details or {}).get("publication_outcome") == "unknown"
         outcome["ig"] = "ambiguous" if ambiguous else (result.error_type or "failed")
         mark(kind, url, status="ambiguous" if ambiguous else "failed", error=outcome["ig"])
-    from utils.deployment import deployment_plan
-    if deployment_plan().channel_enabled("facebook") and _flag("FORMAT_REELS_FACEBOOK", "true") and outcome["ig"] == "success":
+    if allow_fb and outcome["ig"] == "success":
         fb = fb_client.post_reel_video_to_facebook(item)
         outcome["fb"] = "success" if fb.ok and fb.external_id else (fb.error_type or "failed")
         if fb.ok and fb.external_id:

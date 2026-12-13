@@ -15,6 +15,7 @@ from utils import r2_storage
 from utils.file_manager import JsonStateError, load_json, update_json
 from utils.logging_setup import setup_logger
 from utils.operation_result import OperationResult
+from utils.delivery_policy import channel_guard
 from utils.paths import data_dir
 from utils.safe_http import UnsafeURLError, safe_get
 from utils.same_event import original_published
@@ -422,6 +423,7 @@ def _api_result(response) -> OperationResult:
     )
 
 
+@channel_guard("facebook")
 def post_to_facebook_detailed(noticia: dict) -> OperationResult:
     """Publica una noticia y conserva evidencia externa antes de confirmar éxito."""
     if not PAGE_ID or PAGE_ID == "PENDIENTE":
@@ -559,6 +561,7 @@ def post_to_facebook(noticia: dict) -> bool:
 # Instagram. Reutiliza el mismo fb_posted.json/dedup que el flujo estándar.
 
 
+@channel_guard("facebook")
 def post_paparazzi_video_to_facebook(noticia: dict) -> OperationResult:
     """Publica una nota de paparazzi.com.ar en Facebook.
 
@@ -645,7 +648,7 @@ def post_paparazzi_video_to_facebook(noticia: dict) -> OperationResult:
         }
         timeout = int(os.getenv("FB_VIDEO_REQUEST_TIMEOUT_SECONDS", "120"))
         try:
-            response = requests.post(f"{GRAPH_API}/{PAGE_ID}/videos", data=payload, timeout=timeout)
+            response = requests.post(f"{GRAPH_API}/{PAGE_ID}/videos", data=payload, timeout=timeout, allow_redirects=False)
         except requests.RequestException as exc:
             logger.error("Error de red publicando video paparazzi en Facebook: %s", exc)
             return OperationResult(
@@ -698,6 +701,7 @@ def post_paparazzi_video_to_facebook(noticia: dict) -> OperationResult:
 # estándar/video nativo.
 
 
+@channel_guard("facebook")
 def post_reel_video_to_facebook(item: dict) -> OperationResult:
     if not PAGE_ID or PAGE_ID == "PENDIENTE":
         return OperationResult(StageStatus.FAILED, error_type="missing_configuration")
@@ -739,7 +743,10 @@ def post_reel_video_to_facebook(item: dict) -> OperationResult:
     }
     timeout = int(os.getenv("FB_VIDEO_REQUEST_TIMEOUT_SECONDS", "120"))
     try:
-        response = requests.post(f"{GRAPH_API}/{PAGE_ID}/videos", data=payload, timeout=timeout)
+        if os.getenv("FB_REELS_PROTOCOL_ENABLED") == "true":
+            from utils.fb_reels_protocol import upload
+            return upload(GRAPH_API, PAGE_ID, token, video_url, payload["description"], timeout, _set_backoff)
+        response = requests.post(f"{GRAPH_API}/{PAGE_ID}/videos", data=payload, timeout=timeout, allow_redirects=False)
     except requests.RequestException as exc:
         logger.error("Error de red publicando reel de paparazzi en Facebook: %s", exc)
         return OperationResult(
@@ -842,6 +849,7 @@ def premium_dedup_key(package: dict) -> str:
     return f"premium:{url_hash(basis) if basis else uuid.uuid4().hex}"
 
 
+@channel_guard("facebook")
 def post_premium_direct_media_to_facebook(package: dict, slide_images: list[bytes]) -> OperationResult:
     """Publica foto(s) directas sin URL web, social-only.
 
@@ -988,6 +996,7 @@ def _upload_unpublished_photo(image_bytes: bytes, token: str, timeout: int) -> O
     return _api_result(response)
 
 
+@channel_guard("facebook")
 def post_photo_story(image_bytes: bytes) -> OperationResult:
     """Historia de foto de la página: foto sin publicar + ``/photo_stories``."""
     blocked = _social_guard()
@@ -1018,6 +1027,7 @@ def post_photo_story(image_bytes: bytes) -> OperationResult:
     return result
 
 
+@channel_guard("facebook")
 def post_photo(image_bytes: bytes, message: str) -> OperationResult:
     """Post de una foto con texto en la página (placas de servicio)."""
     blocked = _social_guard()
@@ -1044,6 +1054,7 @@ def post_photo(image_bytes: bytes, message: str) -> OperationResult:
     return result
 
 
+@channel_guard("facebook")
 def post_photo_album(images: list[bytes], message: str) -> OperationResult:
     """Post de varias fotos (carrusel de la mañana en Facebook)."""
     blocked = _social_guard()

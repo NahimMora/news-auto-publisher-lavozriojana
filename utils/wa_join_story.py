@@ -43,7 +43,10 @@ def join_url() -> str:
     """Enlace de invitación validado (https y de WhatsApp). ``ValueError`` si no."""
     url = os.getenv("WHATSAPP_JOIN_URL", "").strip()
     parts = urlsplit(url)
-    group = os.getenv("WA_JOIN_DESTINATION", "channel") == "group"
+    destination = os.getenv("WA_JOIN_DESTINATION", "channel")
+    if destination not in ("group","channel"):
+        raise ValueError("Destino de WhatsApp inválido")
+    group = destination == "group"
     hosts = {"chat.whatsapp.com"} if group else _ALLOWED_HOSTS - {"chat.whatsapp.com"}
     prefix = "/" if group else "/channel/"
     if (parts.scheme != "https" or parts.netloc.lower() not in hosts or parts.query or parts.fragment
@@ -127,7 +130,10 @@ def compose() -> Image.Image:
         y += 116
     sub = ns._font(46, weight=500, path=ns.SERIF_ITALIC_PATH)
     y += 26
-    for line in _wrap(draw, "Último momento apenas pasa. Seguí el canal y recibí lo importante.", sub, W - 2 * margin):
+    group = os.getenv("WA_JOIN_DESTINATION", "channel") == "group"
+    invitation = ("Compartí avisos de tu barrio y consultá a la comunidad." if group else
+                  "Recibí avisos de cortes, servicios y agenda de La Rioja.")
+    for line in _wrap(draw, invitation, sub, W - 2 * margin):
         draw.text((margin, y), line, font=sub, fill=(205, 222, 212))
         y += 60
 
@@ -138,7 +144,7 @@ def compose() -> Image.Image:
     draw.rounded_rectangle((left, upper + 8, right, lower + 8), radius=34, fill=GREEN_DARK)
     draw.rounded_rectangle((left, upper, right, lower), radius=34, fill=GREEN)
     label = ns._condensed(64, 900)
-    draw.text(((left + right) // 2 - 24, (upper + lower) // 2), "UNIRME AL CANAL", font=label, fill=ns.INK, anchor="mm")
+    draw.text(((left + right) // 2 - 24, (upper + lower) // 2), "UNIRME AL GRUPO" if group else "SEGUIR EL CANAL", font=label, fill=ns.INK, anchor="mm")
     ax, ay = right - 70, (upper + lower) // 2
     draw.line((ax - 26, ay, ax + 22, ay), fill=ns.INK, width=9)
     draw.line((ax + 2, ay - 22, ax + 24, ay), fill=ns.INK, width=9)

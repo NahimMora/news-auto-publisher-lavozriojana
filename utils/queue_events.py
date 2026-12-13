@@ -157,3 +157,19 @@ def finish_web(event_id: str, *, post_id=None, refused=False):
         raise ValueError("Reserva CMS ausente")
 
     update_json(events_path(), finish, [], expected_type=list)
+
+
+def confirm_web_identity(identity, fingerprint, post_id):
+    """Confirmar incluso si el propietario original cayó después del commit."""
+    if not post_id:
+        raise ValueError("Falta la identidad web")
+    def confirm(events):
+        for event in reversed(events):
+            meta = event.get("metadata") or {}
+            if (_pending_web(event) and meta.get("identity")==identity
+                    and meta.get("fingerprint")==fingerprint):
+                event["status"]="completed"
+                meta.update(post_id=str(post_id),closed_at=int(time.time()))
+                break
+        return events
+    update_json(events_path(),confirm,[],expected_type=list)

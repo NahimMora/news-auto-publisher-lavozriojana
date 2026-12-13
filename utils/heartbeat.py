@@ -7,10 +7,23 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
 
-from utils.deployment import deployment_metadata
+from utils.deployment import deployment_metadata, current_commit_sha
 from utils.file_manager import JsonCorruptionError, JsonStateError, load_json, save_json
 from utils.paths import data_dir
 from utils.stage_result import StageResult
+
+
+_BOOT_SHA = current_commit_sha()
+_BOOT_TIME = time.time()
+
+
+def process_release():
+    import re
+    def sha(value):
+        return value if re.fullmatch("[a-f0-9]{40}", value or "") else None
+    return {"pid":os.getpid(), "parent":os.getppid(), "importedAt":_BOOT_TIME,
+            "importSha":sha(_BOOT_SHA), "contract":2 if os.getenv("IMPORT_V2_ENABLED")=="true" else 0,
+            "renderer":3 if os.getenv("EDITORIAL_DESIGN_V3")=="true" else 2}
 
 
 def _iso_from_timestamp(value: float | int | None) -> str | None:
@@ -52,6 +65,7 @@ def write_heartbeat(
         "stages": stages,
         "queues": collect_queue_metrics(),
         "deployment": deployment_metadata(),
+        "process_release": process_release(),
     }
     save_json(heartbeat_path(), payload)
     return payload

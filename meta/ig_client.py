@@ -14,6 +14,7 @@ from utils.file_manager import JsonStateError, load_json, update_json
 from utils.logging_setup import setup_logger
 from utils.news_dedup import find_duplicate
 from utils.operation_result import OperationResult
+from utils.delivery_policy import channel_guard
 from utils.paths import data_dir
 from utils.same_event import original_published
 from utils.social_caption import build_instagram_caption
@@ -524,6 +525,7 @@ def _prepare_image(noticia: dict) -> tuple[OperationResult, str, str | None]:
                 pass
 
 
+@channel_guard("instagram")
 def post_to_instagram_detailed(noticia: dict) -> OperationResult:
     if not IG_ACCOUNT_ID or IG_ACCOUNT_ID == "PENDIENTE":
         return OperationResult(StageStatus.FAILED, error_type="missing_configuration")
@@ -664,6 +666,7 @@ def post_to_instagram(noticia: dict) -> bool:
 # formato) y no debe chocar con el dedup del carrusel/post estándar.
 
 
+@channel_guard("instagram")
 def post_reel_video_to_instagram(item: dict) -> OperationResult:
     if not IG_ACCOUNT_ID or IG_ACCOUNT_ID == "PENDIENTE":
         return OperationResult(StageStatus.FAILED, error_type="missing_configuration")
@@ -880,6 +883,7 @@ def premium_carousel_already_posted(package: dict) -> str | None:
     return None
 
 
+@channel_guard("instagram")
 def post_premium_carousel_to_instagram(package: dict, slide_images: list[bytes]) -> OperationResult:
     """Publica un carrusel premium social-only (sin artículo web, sin CMS).
 
@@ -1023,6 +1027,7 @@ def post_premium_carousel_to_instagram(package: dict, slide_images: list[bytes])
 # post_to_instagram_detailed en vez de PREMIUM_IG_STATE_PATH.
 
 
+@channel_guard("instagram")
 def post_paparazzi_carousel_to_instagram(noticia: dict) -> OperationResult:
     """Publica una nota de paparazzi.com.ar.
 
@@ -1207,6 +1212,7 @@ def _guard() -> OperationResult | None:
     return None
 
 
+@channel_guard("instagram")
 def post_story_image(image_url: str) -> OperationResult:
     """Historia de imagen (``media_type=STORIES``). La API no admite stickers
     de link ni compartir un post propio: la pieza lleva su propio llamado."""
@@ -1227,6 +1233,7 @@ def post_story_image(image_url: str) -> OperationResult:
     return published
 
 
+@channel_guard("instagram")
 def post_single_image(image_url: str, caption: str) -> OperationResult:
     """Post de una imagen ya hosteada con su caption (placas de servicio)."""
     blocked = _guard()
@@ -1246,6 +1253,7 @@ def post_single_image(image_url: str, caption: str) -> OperationResult:
     return published
 
 
+@channel_guard("instagram")
 def post_image_carousel(image_urls: list[str], caption: str) -> OperationResult:
     """Carrusel de 2 a 10 imágenes ya hosteadas (carrusel de la mañana)."""
     blocked = _guard()

@@ -34,6 +34,8 @@ def _store_candidate(output_path, history_path, article):
             state[output_path].append(article)
         state[history_path].append(article)
 
+    if os.getenv("SCRAPE_TRANSFER_GUARD") == "true":
+        return _guarded_transfer(output_path,history_path,article)
     update_json_files({output_path: ([], list), history_path: ([], list)}, persist,
                       save_order=[output_path, history_path])
 
@@ -203,3 +205,31 @@ def run_section(
         result.status = StageStatus.DEGRADED
         result.error_type = "media_degraded"
     return result
+
+
+def _guarded_transfer(output, history, article):
+    """Comprobante previo por URL. Sin rastro en ambos archivos, detener para conciliar."""
+    from hashlib import sha256
+    from utils.file_manager import FileLock, update_json
+    key = _url_key(article)
+    if not key:
+        raise JsonStateError("Identidad vacía")
+    path = str(output)+".transfer.json"
+    uid = sha256(key.encode()).hexdigest()
+    with FileLock(path+".owner"):
+        known = load_json(path,{},expected_type=dict)
+        def has(rows):
+            return any(_url_key(row)==key for row in rows if isinstance(row,dict))
+        if uid in known and not has(load_json(history,[],expected_type=list)) and not has(load_json(output,[],expected_type=list)):
+            raise JsonStateError("Transferencia incierta, conciliar el historial antes de reencolar")
+        update_json(path,lambda rows:{**rows,uid:known.get(uid,article)}, {},expected_type=dict)
+        def persist(state):
+            if not has(state[history]):
+                pending = next((x for x in state[output] if isinstance(x,dict) and _url_key(x)==key),None)
+                if pending is None:
+                    if uid in known:
+                        raise JsonStateError("Consumo durante la recuperación")
+                    state[output].append(article)
+                state[history].append(pending or article)
+        update_json_files({output:([],list),history:([],list)},persist,save_order=[output,history])
+        update_json(path,lambda rows:{k:v for k,v in rows.items() if k!=uid}, {},expected_type=dict)

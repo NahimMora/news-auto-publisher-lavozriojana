@@ -6,7 +6,7 @@ import re
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
-from utils.queue_events import reserve_web, finish_web
+from utils.queue_events import reserve_web, confirm_web_identity
 
 
 def fingerprint(value):
@@ -73,8 +73,7 @@ def submit(payload, base, post):
                 proof["url"] != base.rstrip("/") + "/noticias/" + proof["slug"] or
                 datetime.fromisoformat(proof["publishedAt"].replace("Z", "+00:00")) > datetime.now(timezone.utc)):
             return hold
-        if reservation:
-            finish_web(reservation, post_id=proof["id"])
+        confirm_web_identity(pid, query["digest"], proof["id"])
         return OperationResult(StageStatus.SUCCESS, external_id=str(proof["id"]),
                                public_url=proof["url"], response=result)
     except (TypeError, KeyError, ValueError, AttributeError, OSError):

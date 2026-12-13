@@ -38,7 +38,8 @@ class PaparazziFacebookVideoTests(unittest.TestCase):
             state = Path(tmp) / "fb_posted.json"
             calls = []
 
-            def fake_post(url, data=None, timeout=None):
+            def fake_post(url, data=None, timeout=None, allow_redirects=True):
+                self.assertIs(allow_redirects, False)
                 calls.append((url, dict(data or {})))
                 if url.endswith("/videos"):
                     return FakeResponse(200, {"id": "fb-video-1"})
