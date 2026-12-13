@@ -104,8 +104,8 @@ def generate_reel_meta(article: dict) -> dict:
 
     prompt = (
         "Sos el editor de La Voz Riojana, un medio digital de La Rioja, Argentina.\n"
-        "La Voz Riojana NO es la fuente original de esta noticia: tiene permiso para distribuirla "
-        "pero NO la redactó ni la investigó. Por lo tanto:\n"
+        "La Voz Riojana NO es la fuente original de esta noticia: no presupongas permisos de distribución. "
+        "No inventes datos, armas, personas ni hechos ajenos al original. Por lo tanto:\n"
         "- El título y caption deben informar el hecho sin atribuirse la primicia.\n"
         "- Usá lenguaje que cite o atribuya: 'se informó que', 'trascendió que', 'según fuentes', "
         "'se conoció que', 'fuentes indicaron que', etc.\n"

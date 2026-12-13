@@ -263,9 +263,7 @@ def invented_riojan_reference(source: str, output: str) -> set[str]:
 
     Si la fuente ya tiene un vínculo riojano no se marca nada: el control
     sólo evita ubicar en La Rioja hechos cuya fuente no la menciona."""
-    if _riojan_terms(source):
-        return set()
-    return _riojan_terms(output)
+    return _riojan_terms(output) - _riojan_terms(source)
 
 
 # ── Localidad + bajada para piezas de una sola imagen ──────────

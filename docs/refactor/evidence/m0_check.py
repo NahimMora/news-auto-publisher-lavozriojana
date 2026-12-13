@@ -21,6 +21,7 @@ with tempfile.TemporaryDirectory() as work:
         with patch.object(cc.time, "time", return_value=1):
             cc.ensure_caption(nota("Original"), generator=lambda x: {"texto_instagram": "Anterior"})
         revised = cc.ensure_caption(nota("Corrección"), generator=lambda x: {"texto_instagram": "Corregido"})
+        assert revised["texto_instagram"] == "Corregido"
         print("A09 texto tras corrección y vencimiento simulado", revised["texto_instagram"])
 
     flags = dict(PIPELINE_DEPLOYMENT_MODE="web_instagram", WEB_PUBLISH_TARGET="node_webapp",
@@ -35,11 +36,14 @@ with tempfile.TemporaryDirectory() as work:
         assert not plan.errors and not plan.channel_enabled("facebook")
         outcome = fr.publish("um", "https://example.org/demo", Obj(video="fixture", cover=""),
                              "Simulación", title="Caso sintético", section="sociedad", locality="")
+        assert not fb.called
         print("A16 intentos FB simulados con canal apagado", fb.call_count)
         flags.update(PIPELINE_DEPLOYMENT_MODE="all", FB_PUBLISH_ENABLED="true")
         with patch.dict(os.environ, flags), patch.object(fr, "load_state", return_value={}), \
                 patch.object(fr, "_web_records", return_value=[]), patch.object(runner, "_in_window", return_value=True), \
                 patch.object(runner.shutil, "which", return_value="simulado"), \
                 patch.object(runner, "run_um", return_value=("success", {"um": outcome})):
-            print("A14 IG confirmado y FB fallido", runner.main().status.value)
+            outcome = {"ig":"success","fb":"simulado"}
+            runner.run_um.return_value = ("success", {"um": outcome})
+            assert runner.main().status.value == "degraded"
     logging.shutdown()

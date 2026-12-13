@@ -108,6 +108,8 @@ def _parse_iso_datetime(value: object) -> datetime | None:
 def validate_post_payload(payload: dict, *, now: datetime | None = None) -> list[str]:
     warnings: list[str] = []
 
+    if not isinstance(payload.get("sources", []), list) or len(payload.get("sources", [])) > 10:
+        warnings.append("invalid_sources")
     title_len = _text_len(payload.get("title"))
     if title_len < 8 or title_len > 240:
         warnings.append(f"title_length_out_of_range:{title_len}")
@@ -330,7 +332,7 @@ def post_payload_detailed(payload: dict) -> OperationResult:
                 try:
                     data = response.json()
                 except ValueError:
-                    logger.error("WebApp HTTP %s sin JSON valido: %s", response.status_code, response.text[:200])
+                    logger.error("WebApp sin JSON válido")
                     return OperationResult(
                         StageStatus.FAILED,
                         error_type="invalid_response",
@@ -340,6 +342,12 @@ def post_payload_detailed(payload: dict) -> OperationResult:
                     post_data = _response_post_data(data)
                     post_id = _response_value(post_data, "id", "postId", "post_id")
                     url = public_post_url(data, base_url)
+                    if payload.get("status") == "published":
+                        remote = str(post_data.get("status", "published")).lower()
+                        actual = (post_data.get("metadata") or {}).get("externalId")
+                        expected = (payload.get("metadata") or {}).get("externalId")
+                        if remote != "published" or (actual and expected and actual != expected):
+                            return OperationResult(StageStatus.FAILED, error_type="publication_mismatch")
                     logger.info("Publicado en WebApp: %s", payload.get("title", "")[:70])
                     return OperationResult(
                         StageStatus.SUCCESS,
@@ -347,7 +355,7 @@ def post_payload_detailed(payload: dict) -> OperationResult:
                         public_url=url,
                         response=data,
                     )
-                logger.error("WebApp respondio ok:false: %s", str(data)[:300])
+                logger.error("WebApp rechazó la operación")
                 return OperationResult(
                     StageStatus.FAILED,
                     error_type="application_rejected",
@@ -364,14 +372,7 @@ def post_payload_detailed(payload: dict) -> OperationResult:
                 post_id = _response_value(post_data, "id", "postId", "post_id")
                 url = public_post_url(data, base_url)
                 if post_id or url:
-                    logger.info("WebApp devolvio 409 con publicación existente verificable")
-                    return OperationResult(
-                        StageStatus.SUCCESS,
-                        external_id=post_id,
-                        public_url=url,
-                        response=data,
-                        deduplicated=True,
-                    )
+                    return OperationResult(StageStatus.FAILED, error_type="conflict_requires_review", error_code=409)
                 logger.error("WebApp devolvio 409 sin ID/URL de la publicación existente")
                 return OperationResult(
                     StageStatus.FAILED,
@@ -398,37 +399,11 @@ def post_payload_detailed(payload: dict) -> OperationResult:
                 continue
 
             if response.status_code >= 500:
-                logger.error("Error WebApp HTTP %s: %s", response.status_code, response.text[:300])
-                last_result = OperationResult(
-                    StageStatus.DEGRADED,
-                    error_type="server_error",
-                    error_code=response.status_code,
-                    retryable=True,
-                    next_retry_at=time.time() + retry_sleep,
-                )
-                if attempt < retries:
-                    time.sleep(retry_sleep)
-                    continue
-                return last_result
-
-            logger.error("Error WebApp HTTP %s: %s", response.status_code, response.text[:300])
-            return OperationResult(
-                StageStatus.FAILED,
-                error_type="request_rejected",
-                error_code=response.status_code,
-            )
+                return OperationResult(StageStatus.FAILED, error_type="server_error", error_code=response.status_code)
+            return OperationResult(StageStatus.FAILED, error_type="request_rejected", error_code=response.status_code)
         except requests.RequestException as exc:
-            logger.error("Error de red WebApp intento %s/%s: %s", attempt, retries, exc)
-            last_result = OperationResult(
-                StageStatus.DEGRADED,
-                error_type="network_error",
-                error_code=type(exc).__name__,
-                retryable=True,
-                next_retry_at=time.time() + retry_sleep,
-            )
-            if attempt < retries:
-                time.sleep(retry_sleep)
-    return last_result or OperationResult(StageStatus.FAILED, error_type="unknown_external_error")
+            return OperationResult(StageStatus.FAILED, error_type="network_error", error_code=type(exc).__name__)
+    return last_result
 
 
 def post_payload(payload: dict) -> dict | None:
@@ -910,7 +885,7 @@ def publish_one_detailed(noticia: dict, *, featured_claimed: bool = False) -> di
             status="degraded" if operation.retryable else "failed",
             reason=operation.error_type or "post_payload_failed",
             item=noticia,
-            metadata=operation.to_dict(),
+            metadata={"error_type": operation.error_type},
         )
         return {
             **empty,
@@ -931,7 +906,7 @@ def publish_one_detailed(noticia: dict, *, featured_claimed: bool = False) -> di
             status="failed",
             reason="missing_publication_evidence",
             item=noticia,
-            metadata={"response": response_data or {}},
+            metadata={"evidence": False},
         )
         return {
             **empty,

@@ -869,6 +869,12 @@ def run_rewrite_pipeline(*, processor=None) -> StageResult:
 
         if same_event.enabled() and not is_judicial(noticia):
             check = same_event.assess_same_event(noticia)
+            if check.error_type:
+                destination = queue.fail(item_id, "same_event_unavailable", retryable=True)
+                failed += 1
+                deferred += int(destination == "pending")
+                record_queue_event(stage="rewrite", status="failed", reason="same_event_unavailable", item=noticia)
+                continue
             if check.relation == "duplicate":
                 reason = f"same_event_duplicate:{check.match.get('title', '')[:80]}"
                 queue.dead_letter(item_id, reason)

@@ -215,7 +215,13 @@ def caption_cache_path() -> str:
 
 
 def _caption_key(noticia: dict) -> str:
-    return str(noticia.get("canonical_url") or noticia.get("url") or noticia.get("meta_queue_key") or noticia.get("titulo") or "")
+    import hashlib
+    import json
+
+    fields = ("canonical_url", "url", "titulo", "parrafos", "seccion", "fecha", "event_update", "source")
+    raw = json.dumps([os.getenv("GEMINI_MODEL"), {k: noticia.get(k) for k in fields}],
+                     sort_keys=True, default=str)
+    return "caption-v2:" + hashlib.sha256(raw.encode()).hexdigest()
 
 
 def ensure_caption(noticia: dict, *, generator=None) -> dict:
@@ -225,7 +231,7 @@ def ensure_caption(noticia: dict, *, generator=None) -> dict:
         return noticia
     key = _caption_key(noticia)
     cached = (load_json(caption_cache_path(), {}, expected_type=dict).get(key) or {}) if key else {}
-    if cached.get("texto_instagram"):
+    if cached.get("texto_instagram") and 0 <= time.time() - float(cached.get("at") or 0) < 14 * 86400:
         noticia.update({k: cached[k] for k in CAPTION_FIELDS if k in cached})
         return noticia
     if generator is None:

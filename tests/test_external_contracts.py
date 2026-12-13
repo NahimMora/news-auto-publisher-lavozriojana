@@ -91,8 +91,8 @@ class CmsContractTests(unittest.TestCase):
         )
         without_evidence = self._call(FakeResponse(409, {"ok": False, "error": "conflict"}))
 
-        self.assertTrue(with_evidence.ok)
-        self.assertTrue(with_evidence.deduplicated)
+        self.assertFalse(with_evidence.ok)
+        self.assertEqual("conflict_requires_review", with_evidence.error_type)
         self.assertFalse(without_evidence.ok)
         self.assertEqual("conflict_without_evidence", without_evidence.error_type)
 
@@ -142,9 +142,9 @@ class CmsContractTests(unittest.TestCase):
                 )
 
         self.assertEqual(1, len(created))
-        self.assertTrue(all(result.ok for result in results))
-        self.assertEqual(1, sum(result.deduplicated for result in results))
-        self.assertEqual({"post-1"}, {result.external_id for result in results})
+        self.assertEqual(1, sum(result.ok for result in results))
+        self.assertEqual(1, sum(result.error_type == "conflict_requires_review" for result in results))
+        self.assertEqual({"post-1"}, {result.external_id for result in results if result.ok})
 
     def test_429_exposes_retry_time(self):
         result = self._call(
@@ -160,7 +160,7 @@ class CmsContractTests(unittest.TestCase):
         self.assertTrue(result.retryable)
         self.assertIsNotNone(result.next_retry_at)
 
-    def test_network_error_is_retryable_and_typed(self):
+    def test_network_error_requires_review(self):
         from pipeline.node_webapp import publisher
 
         with mock.patch.object(
@@ -171,7 +171,7 @@ class CmsContractTests(unittest.TestCase):
             result = publisher.post_payload_detailed({"title": "Nota"})
 
         self.assertFalse(result.ok)
-        self.assertTrue(result.retryable)
+        self.assertFalse(result.retryable)
         self.assertEqual("network_error", result.error_type)
 
     def test_publish_is_not_completed_without_external_id_or_public_url(self):

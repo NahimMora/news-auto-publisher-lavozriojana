@@ -1131,7 +1131,8 @@ def publish(kind: str, url: str, rendered: Rendered, caption: str, *, title: str
         ambiguous = (result.details or {}).get("publication_outcome") == "unknown"
         outcome["ig"] = "ambiguous" if ambiguous else (result.error_type or "failed")
         mark(kind, url, status="ambiguous" if ambiguous else "failed", error=outcome["ig"])
-    if _flag("FORMAT_REELS_FACEBOOK", "true") and outcome["ig"] == "success":
+    from utils.deployment import deployment_plan
+    if deployment_plan().channel_enabled("facebook") and _flag("FORMAT_REELS_FACEBOOK", "true") and outcome["ig"] == "success":
         fb = fb_client.post_reel_video_to_facebook(item)
         outcome["fb"] = "success" if fb.ok and fb.external_id else (fb.error_type or "failed")
         if fb.ok and fb.external_id:

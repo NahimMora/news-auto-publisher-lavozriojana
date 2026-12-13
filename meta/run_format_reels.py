@@ -331,7 +331,8 @@ def main() -> StageResult:
                  or (isinstance(v, str) and v in {"render_failed", "lista_ilegible", "fuente_ilegible"}))
     if not published and not failed:
         return StageResult(STAGE, StageStatus.NO_WORK, details=details, duration_seconds=time.monotonic() - started)
-    status = StageStatus.SUCCESS if not failed else StageStatus.DEGRADED
+    partial = any(isinstance(v, dict) and v.get("fb") not in (None, "success", "skipped") for v in details.values())
+    status = StageStatus.SUCCESS if not failed and not partial else StageStatus.DEGRADED
     return StageResult(STAGE, status, received=published + failed, processed=published + failed, succeeded=published, failed=failed,
                        details=details, duration_seconds=time.monotonic() - started)
 

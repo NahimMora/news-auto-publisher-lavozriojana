@@ -52,7 +52,9 @@ def _morning_brief(instagram: bool, facebook: bool) -> str:
     if brief is None:
         return "failed"
     outcome = sf.publish_morning_brief(brief, instagram=instagram, facebook=facebook)
-    return "success" if "success" in outcome.values() else "failed"
+    if "success" not in outcome.values():
+        return "failed"
+    return "partial" if any(v not in ("success", "skipped") for v in outcome.values()) else "success"
 
 
 def _weekly_recap(instagram: bool, facebook: bool) -> str:
@@ -74,7 +76,9 @@ def _weekly_recap(instagram: bool, facebook: bool) -> str:
             os.unlink(video)
         except OSError:
             pass
-    return "success" if "success" in outcome.values() else "failed"
+    if "success" not in outcome.values():
+        return "failed"
+    return "partial" if any(v not in ("success", "skipped") for v in outcome.values()) else "success"
 
 
 def _updates(instagram: bool, facebook: bool) -> tuple[int, int]:
@@ -233,13 +237,13 @@ def main() -> StageResult:
     service_ok, service_failed = _service_posts(instagram, facebook)
     results["service_posts"] = {"published": service_ok, "failed": service_failed}
     attempted = [v for k, v in results.items() if k not in {"updates", "service_posts"} and v != "not_due"]
-    succeeded = sum(1 for v in attempted if v == "success") + updates_ok + service_ok
+    succeeded = sum(1 for v in attempted if v in ("success", "partial")) + updates_ok + service_ok
     failed = sum(1 for v in attempted if v != "success") + updates_failed + service_failed
     extra = updates_ok + updates_failed + service_ok + service_failed
     return result_from_counts(
         STAGE,
-        received=len(attempted) + extra,
-        selected=len(attempted) + extra,
+        received=succeeded + failed,
+        selected=succeeded + failed,
         processed=succeeded + failed,
         succeeded=succeeded,
         failed=failed,
