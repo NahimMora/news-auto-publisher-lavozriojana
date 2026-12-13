@@ -1,0 +1,68 @@
+{
+  "valid": {
+    "version": 2,
+    "article": {
+      "title": "El taller del barrio cambia de horario",
+      "excerpt": "Ejercicio de integración con datos sintéticos.",
+      "contentHtml": "<p>El horario de la actividad se actualizó.</p>",
+      "status": "published",
+      "sourceUrl": "https://example.org/barrio",
+      "categorySlug": "sociedad",
+      "authorSlug": "qa",
+      "tags": [
+        "horario"
+      ]
+    },
+    "digest": "2415da43fee98eeffe85f963b8bdeb57dd2ee50c147142ca4e144a524476d23e",
+    "externalId": "example:01",
+    "revision": 1,
+    "expectedRevision": 0,
+    "reason": "initial"
+  },
+  "invalid": [
+    {
+      "version": 2,
+      "article": {
+        "title": "El taller del barrio cambia de horario",
+        "excerpt": "Ejercicio de integración con datos sintéticos.",
+        "contentHtml": "<p>El horario de la actividad se actualizó.</p>",
+        "status": "published",
+        "sourceUrl": "https://example.org/barrio",
+        "categorySlug": "sociedad",
+        "authorSlug": "qa",
+        "tags": [
+          "horario"
+        ]
+      },
+      "digest": "2415da43fee98eeffe85f963b8bdeb57dd2ee50c147142ca4e144a524476d23e",
+      "externalId": "example:01",
+      "revision": 2,
+      "expectedRevision": 0,
+      "reason": "initial"
+    },
+    {
+      "version": 2,
+      "article": {
+        "title": "El taller del barrio cambia de horario",
+        "excerpt": "Ejercicio de integración con datos sintéticos.",
+        "contentHtml": "<p>El horario de la actividad se actualizó.</p>",
+        "status": "published",
+        "sourceUrl": "https://example.org/barrio",
+        "categorySlug": "sociedad",
+        "authorSlug": "qa",
+        "tags": [
+          "horario"
+        ]
+      },
+      "digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "externalId": "example:01",
+      "revision": 1,
+      "expectedRevision": 0,
+      "reason": "initial"
+    }
+  ],
+  "week": {
+    "version": "C3.2",
+    "zone": "America/Argentina/La_Rioja"
+  }
+}

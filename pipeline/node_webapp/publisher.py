@@ -264,6 +264,11 @@ def build_post_payload(
         "metadata": metadata,
     }
 
+    if os.getenv("IMPORT_V2_ENABLED", "false").lower() == "true":
+        metadata["externalId"] = noticia.get("import_id") or (
+            "feed:" + hashlib.sha256(source_url.encode()).hexdigest() if source_url else "")
+        metadata["revision"] = noticia.get("revision", 1)
+        metadata["reason"] = noticia.get("revision_reason", "initial")
     if is_breaking:
         payload["isBreaking"] = True
     if is_featured:
@@ -298,6 +303,10 @@ def post_payload_detailed(payload: dict) -> OperationResult:
     """Reservar el canal web antes del POST operativo cuando se activa la guarda."""
     import json
     from utils.queue_events import reserve_web, finish_web
+
+    if os.getenv("IMPORT_V2_ENABLED", "false").lower() == "true":
+        from .import_v2 import submit
+        return submit(payload, _webapp_config()[0], requests.post)
 
     if (os.getenv("WEB_PUBLICATION_GUARD_ENABLED", "false").lower() != "true"
             or str(payload.get("status", "")).lower() != "published"):

@@ -1,0 +1,10 @@
+﻿
+## HF1 · Confirmar revisiones por identidad remota
+
+**PARCIAL · A02/A03/W01.** Antes solo el piloto tenía identidad remota. ADR 04.1. Reservar el ID externo estable y la revisión, no el título ni la plantilla. SHA-256 de JSON UTF-8 con claves ASCII ordenadas, enteros seguros y sin espacios. [Contrato con ejemplos](contract-v2.json). SourceUrl existente exige conciliación humana para históricos. Preferir import_id persistente, el identificador derivado de URL solo sirve si la URL canónica es estable. Una corrección usa el mismo ID, revision anterior + 1, expectedRevision y reason correction. Novedad de la misma nota usa update. Otra fuente requiere decisión de identidad. Sin backfill automático.
+
+IMPORT_V2_ENABLED=false. POST /api/private/import-v2 con x-api-key de importación o de confirmación separada. Lectura por POST para omitir identificadores en URLs. 201 creado, 200 replay o lectura. 404 sin evidencia y 409 conflicto quedan retenidos, igual que 429 (conservar Retry-After), redirección o 5xx. Sin ciclos de retry. Nunca liberar un DRAFT. Si el escritor pierde la respuesta se consulta con la clave de lectura. Retener reservas ante incertidumbre, conciliar antes de volver al binario v0. No ejecutar simultáneamente v0 y v2 para el mismo inventario.
+
+QA MySQL 8.4.13 local, puerto 49389, esquema lvr_qa, LVR_MYSQL_QA=isolated. node tests/import-v2.mjs, dos procesos Node con el mismo ID generan una fila y un replay. Probados conflicto de digest, CAS atrasado, edición de rechazado, voto concurrente, entrada inválida sin alta. python docs/refactor/evidence/high-final/bridge.py RUTA_WEB usa el publisher y el handler reales con transporte por stdin, respuesta 201 perdida y dos lecturas 200, un único ID. No equivale a probar proxy, TLS o caída física. python -m unittest tests.test_import_v2 2/2, incluido rechazo de futuro y URL ajena. Integración real bloqueada hasta verificar receptor y mapeos.
+
+Código en pipeline/node_webapp/import_v2.py y publisher.py. El journal evita reenvío local. Una reserva sin evidencia queda para revisión.
