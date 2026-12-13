@@ -28,3 +28,30 @@ C = evidencia de código/medición (el daño potencial no implica incidente). H 
 |A20 P2 C L S|Perfil línea 85 forzaba brief activo|Resuelto en rama 7b55248. Verificar apagado y restauración sin tocar weekly y servicio. Sin cambio operativo|
 |A21 P2 H H S|No hay atribución local por seguidores. Gran alcance de espectáculos puede sesgar agenda|Cohortes ADR 5 y protección de utilidad. No incrementar cuota sin evidencia|
 |A22 P3 H H L|Avatar, otra base y proveedor externo sin beneficio medido|Diferidos. Reabrir solo con prueba de comprensión, derechos y costo marginal justificado|
+
+## MEDIUM · revisión sobre M0 sin despliegue
+
+|ID|Cambio y alcance pendiente|
+|---|---|
+|A01|M0 aislado. SHA de procesos y hosting pendientes.|
+|A02|Reserva en journal bajo flag, sin reintento incierto. Falta recuperación remota de v0 entre hosts.|
+|A03|409 retenido. Estado, fecha e identidad. Piloto C2 con hash. Falta lectura canónica para convencionales.|
+|A04|Se omiten seis campos internos y cuerpos de errores del evento. Falta auditoría histórica privada.|
+|A05|Guarda de localidad y EF, hashtag y rectificación optativos. Faltan licencias por activo y equivalencia judicial amplia.|
+|A06|Error de same_event retiene en cola. No ampliar a judicial sin validar política.|
+|A07|Siete bases usan safe_get. Falta medir extracción en campo por origen.|
+|A08|Huella de entrada y desagregación SDK en SQLite derivado. Faltan conciliación de factura y cobertura por artículo.|
+|A09|Caption v3 por contenido con reserva. Ficha en sombra. Falta equivalencia factual y caché de otras etapas.|
+|A10|RSS CRILAR 0 → 10 entradas. Verificar actualización continuada y cuerpo completo.|
+|A11|Locks ordenados, cupo opcional por día y URL. Falta cubrir corte entre ficheros con consumo y cambios a igual URL.|
+|A12|Reserva 7d opcional sin más consultas. Falta medir sesgo y cobertura.|
+|A13|Formato tardío y T02 incorporados. Referencia 1554 + 122 = 1676 en M0. Sin reconstruir alcance.|
+|A14|Resultado parcial degraded. Falta recuperación integral por canal tras caída.|
+|A15|WA revalida destino y caducidad. Grupos FB requieren localidad explícita. Adhesiones ND.|
+|A16|Kill switch FB probado con cero intentos. Permisos y clientes no oficiales a HIGH.|
+|A17|Borrador sintético Python → MySQL, veinte notas web contrastadas estructuralmente. Sin serie verificada ni distribución.|
+|A18|V5 agota fotos antes de repetir bajo flag. Falta comparación audiovisual final y gestión de voz larga.|
+|A19|Papel, localidad, bloque, PremiumSlide y portada de reel QA. Pendientes contraste premium y revisión con contenidos variados.|
+|A20|Brief apagado conservado. No alterado el calendario real.|
+|A21|Saldo IG exacto si existen extremos. Atribución local y likes sin datos adecuados.|
+|A22|Avatar y proveedores diferidos por diseño.|

@@ -3305,3 +3305,9 @@ partes iguales por hora de la franja y lo no usado se acumula
 `paparazzi_pacing` (distinto de `paparazzi_daily_cap`). Sin la variable no hay reparto.
 **Evidencia**: `tests/test_cost_controls.py`.
 **Rollback**: `PAPARAZZI_DAILY_MAX=10` y quitar `PAPARAZZI_PACING_HOURS` del script de arranque.
+
+## MEDIUM · 12/12/2026 · solo rama de QA
+
+[Resultados](refactor/evidence/02-MEDIUM-REPORT.md) · [Decisiones](refactor/evidence/02-ADR.md). Producción sin cambios. Mantener apagados EDITORIAL_CARD_SHADOW, GROWTH_RESERVE_7D, NIGHTLY_NEWSCAST_DIVERSITY_V5 y WEB_STATS_V1 fuera de pruebas. Persisten bloqueos C2, permisos y verificación del hosting. Ante resultado incierto detener el reenvío y conciliar por identidad. No ejecutar despliegues ni reinicios con esta entrega.
+
+[Memoria y metodología de los cortes](analytics/INDEX.md). La reserva CMS usa el journal actual. El contador opcional Paparazzi agrega por primera necesidad un mapa de huellas por día bajo update_json con backup predeterminado. ai_usage_details es una ampliación idempotente del índice derivado y nunca gobierna publicación. [Estado de los 22 hallazgos](refactor/evidence/FINDINGS.md).

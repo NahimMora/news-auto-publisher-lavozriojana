@@ -1,9 +1,9 @@
 # MEDIUM · 12/12/2026
 
 ## MEDIUM · rama aislada, integración bloqueada
-[Informe](02-MEDIUM-REPORT.md) · [Resultados](02-RESULTS.json) · [Traspaso](02-HANDOFF.md) · [Revisión](FINDINGS.md). Se conserva el corte anterior como histórico. LOW pendiente de autorización.
+[Informe](02-MEDIUM-REPORT.md) · [Resultados](02-RESULTS.json) · [Traspaso](02-HANDOFF.md) · [Revisión](FINDINGS.md). Se conserva el corte anterior como histórico. LOW autorizado el 13/12. Se conserva el orden cronológico de la evidencia.
 
-﻿
+
 ## M1 · proteger confirmaciones, canales, caché y datos públicos
 
 Desde d2c546d. check.py reproduce 1 POST en vez de 3, localidad ajena detectada y once fuentes rechazadas. m0_check.py con mocks verifica corrección de caption, cero envíos con FB apagado y degraded parcial. Se separó el mock de fallo FB del caso de canal apagado. 409 sin prueba de revisión, 5xx y red incierta requieren conciliación por journal antes de reencolar. Se mantiene 429. No se implementó reserva durable ni índice de idempotencia. Escalar C2 a HIGH con migración aprobada y MySQL aislado. No desplegar.
@@ -60,6 +60,10 @@ python docs/refactor/evidence/visual_medium.py con el mismo recurso original. [P
 
 ## M2.2 · separar consumo informado y estimado y detectar rectificaciones tardías
 
-ai_usage_details amplía la base SQLite derivada sin cambios en colas. Se preservan métricas originales. Detecta ID ausente por huella de entrada y distingue el enlace editorial. total, cached y thoughts admiten nulos, no se suman entre sí. Caso de prueba con 40 de entrada, 10 de salida, total 55, caché 30 y pensamiento 5 conserva 55. Las 26 pruebas focales de instrumentación, contexto y costo pasan. Las precios de DEFAULT_PRICES son supuestos locales, no factura. No se cambió de proveedor.
+ai_usage_details amplía la base SQLite derivada sin cambios en colas. Se preservan métricas originales. Detecta ID ausente por huella de entrada y distingue el enlace editorial. total, cached y thoughts admiten nulos, no se suman entre sí. Caso de prueba con 40 de entrada, 10 de salida, total 55, caché 30 y pensamiento 5 conserva 55. Las 26 pruebas focales de instrumentación, contexto y costo pasan. Los precios de DEFAULT_PRICES son supuestos locales, no factura. No se cambió de proveedor.
 
 EDITORIAL_TITLE_GUARD=false. Con true ambas rutas de redacción incluyen el cierre y priorizan una aclaración tardía dentro de 1500 caracteres. Filtro por hashtag explícito y retención por cifras, incertidumbre, cambio judicial o rectificación faltante. Se advierte con códigos sin guardar la fuente en métricas. El caso largo de golden conserva suspensión tras 2000 caracteres. Esto no equivale a validación semántica completa ni se habilitó sobre material real.
+
+## M1–M5 · Cierre MEDIUM y traspaso a LOW
+
+Suite local de 1530 pruebas OK (61,826 s). Ver [informe web](https://github.com/NahimMora/lavozriojana-news-app/blob/base/refactor-editorial-2026-12-m0/docs/refactor/evidence/02-WEB-REPORT.md) y 02-RESULTS.json. Sin activación.

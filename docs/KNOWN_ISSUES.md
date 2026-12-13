@@ -1660,3 +1660,7 @@
   decisión del responsable). Tiempo Popular y Medios Rioja no se revisaron por
   bajadas omitidas. El caption de Instagram usa otro generador y no tiene el
   control temporal.
+
+## MEDIUM · 12/12/2026 · solo rama de QA
+
+[Resultados](refactor/evidence/02-MEDIUM-REPORT.md) · [Decisiones](refactor/evidence/02-ADR.md). Producción sin cambios. Mantener apagados EDITORIAL_CARD_SHADOW, GROWTH_RESERVE_7D, NIGHTLY_NEWSCAST_DIVERSITY_V5 y WEB_STATS_V1 fuera de pruebas. Persisten bloqueos C2, permisos y verificación del hosting. Ante resultado incierto detener el reenvío y conciliar por identidad. No ejecutar despliegues ni reinicios con esta entrega.
