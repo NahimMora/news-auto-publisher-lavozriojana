@@ -3315,3 +3315,8 @@ partes iguales por hora de la franja y lo no usado se acumula
 ## HIGH-FINAL · 13/12/2026
 
 ADR 04.7. La identidad remota y el voto quedan en MySQL. La reserva local conserva incertidumbre. La caché v3 solo evita generación repetida y nunca confirma entrega. Se reutiliza la misma reserva con TTL distintos para redacción y caption. [Dictamen y condiciones](refactor/evidence/high-final/FINAL-HIGH-REVIEW.md).
+
+
+## Cierre editorial del 13/12/2026
+
+Se reutilizan la ficha, la caché, las familias gráficas y el contrato actuales. La extensión depende del detalle respaldado. Los cierres largos solo se distribuyen entre cuerpo y cierre si hay una separación segura. Se conserva la revisión humana en contenido sensible. [Evidencia y condiciones](refactor/evidence/high-final/release-ready/README.md).

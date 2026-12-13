@@ -1054,3 +1054,8 @@ el merge que trae los `.tsx` sí exige matar el render server y borrar
 ## HIGH-FINAL · 13/12/2026
 
 Antes de una integración futura, verificar versión y backup restaurable, roles y preflight. Receptor compatible primero, lectura por identidad y emisor después. Ante duda detener altas, preservar reservas y cotejar digest antes de cualquier reparación. No ejecutar DDL en build. [Dictamen y condiciones](refactor/evidence/high-final/FINAL-HIGH-REVIEW.md).
+
+
+## Cierre editorial del 13/12/2026
+
+No desplegar con este resultado solamente. Ver el plan progresivo, los controles de parada y el procedimiento local de reproducción. No se autorizaron cambios productivos. [Evidencia y condiciones](refactor/evidence/high-final/release-ready/DESPLIEGUE.md).

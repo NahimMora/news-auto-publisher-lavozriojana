@@ -1668,3 +1668,8 @@
 ## HIGH-FINAL · 13/12/2026
 
 Salida bloqueada por SHA efectivo, permisos, derechos y P0 incompletos. No habilitar envío ni atribuir interés a clics. Se probaron cuatro interrupciones abruptas de proceso. Falta recuperación integral por destino y detectar cambios de contenido en fuentes ya archivadas. Falta conciliar facturación. [Dictamen y condiciones](refactor/evidence/high-final/FINAL-HIGH-REVIEW.md).
+
+
+## Cierre editorial del 13/12/2026
+
+Se retuvieron dos captions por negación y horario superado y cuatro combinadas por evidencia. Las validaciones automáticas pueden rechazar paráfrasis fieles o admitir inferencias. Las aprobaciones humanas, permisos, versiones, facturación y preflight de CMS continúan pendientes. [Evidencia y condiciones](refactor/evidence/high-final/release-ready/README.md).
