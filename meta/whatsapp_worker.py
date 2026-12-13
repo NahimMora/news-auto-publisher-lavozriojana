@@ -63,6 +63,12 @@ def run(*, sleep=time.sleep, now=time.time) -> int:
         thumb = wf.thumbnail_b64(preview.pop("image_url", ""))
         if thumb:
             preview["thumb_b64"] = thumb
+        # La pausa y la miniatura pueden cruzar el vencimiento o el horario de descanso.
+        if now() - float(payload.get("posted_at") or entry.get("queued_at") or 0) > wf.max_age_seconds():
+            wf.record({key: {"status": wf.STALE}}, {})
+            continue
+        if not payload.get("breaking") and wf.quiet_hours(window=os.getenv("WHATSAPP_QUIET_HOURS", "0-7")):
+            break
         wf.mark_status(key, wf.SENDING)
         code, lines = send([{"key": key, "jid": payload["jid"], "text": payload["text"], "preview": preview}])
         results = wf.parse_results(lines, [key])

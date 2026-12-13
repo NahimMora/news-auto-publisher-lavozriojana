@@ -59,7 +59,8 @@ class QueueTests(unittest.TestCase):
     def test_plan_routes_and_caps(self):
         from utils import fb_groups as fg
 
-        self.seed([_note(1, "Obra en Chilecito"), _note(2, "Choque en barrio de La Rioja"), _note(3, "Otro choque en La Rioja")],
+        self.assertEqual(fg.localities_for(_note(3, "Otro choque en La Rioja")), [])
+        self.seed([_note(1, "Obra en Chilecito"), _note(2, "Choque en barrio de La Rioja"), _note(3, "Otro choque en la ciudad de La Rioja")],
                   [30, 20, 10])
         fg.start_watermark(NOW - 3600)
         self.assertEqual(fg.plan(now=NOW), 1 + 2 + 2)
@@ -85,6 +86,7 @@ class QueueTests(unittest.TestCase):
     def test_old_items_expire_and_block_stops(self):
         from utils import fb_groups as fg
 
+        self.assertEqual(fg.localities_for(_note(3, "Otro choque en La Rioja")), [])
         self.seed([_note(1, "Obra en Chilecito")], [30])
         fg.start_watermark(NOW - 3600)
         fg.plan(now=NOW)

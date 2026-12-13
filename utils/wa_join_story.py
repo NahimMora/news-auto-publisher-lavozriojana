@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import os
 import tempfile
+import re
 from datetime import datetime
 from urllib.parse import urlsplit
 
@@ -42,7 +43,11 @@ def join_url() -> str:
     """Enlace de invitación validado (https y de WhatsApp). ``ValueError`` si no."""
     url = os.getenv("WHATSAPP_JOIN_URL", "").strip()
     parts = urlsplit(url)
-    if parts.scheme != "https" or (parts.hostname or "").lower() not in _ALLOWED_HOSTS or len(parts.path) < 6:
+    group = os.getenv("WA_JOIN_DESTINATION", "channel") == "group"
+    hosts = {"chat.whatsapp.com"} if group else _ALLOWED_HOSTS - {"chat.whatsapp.com"}
+    prefix = "/" if group else "/channel/"
+    if (parts.scheme != "https" or parts.netloc.lower() not in hosts or parts.query or parts.fragment
+            or not re.fullmatch(prefix + r"[A-Za-z0-9_-]{6,}", parts.path)):
         raise ValueError("WHATSAPP_JOIN_URL no es un enlace de WhatsApp")
     return url
 

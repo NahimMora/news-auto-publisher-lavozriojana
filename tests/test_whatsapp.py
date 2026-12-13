@@ -228,10 +228,10 @@ class JoinStoryTests(_Data):
     def test_join_url_only_whatsapp(self):
         from utils import wa_join_story as js
 
-        for url in ("https://whatsapp.com/channel/0029Vb", "https://chat.whatsapp.com/HIeEAR"):
+        for url in ("https://whatsapp.com/channel/0029Vb",):
             with mock.patch.dict(os.environ, {"WHATSAPP_JOIN_URL": url}):
                 self.assertEqual(js.join_url(), url)
-        for url in ("http://whatsapp.com/channel/0029Vb", "https://evil.com/channel/x", ""):
+        for url in ("https://chat.whatsapp.com/HIeEAR", "http://whatsapp.com/channel/0029Vb", "https://evil.com/channel/x", ""):
             with mock.patch.dict(os.environ, {"WHATSAPP_JOIN_URL": url}), self.assertRaises(ValueError):
                 js.join_url()
 

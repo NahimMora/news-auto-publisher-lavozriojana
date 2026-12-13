@@ -100,7 +100,7 @@ def localities_for(item: dict) -> list[str]:
     interior = [name for _, name in sorted(found) if name != "Capital"]
     if interior:
         return interior[:2]
-    if found or detect_riojan_link(item)[0]:
+    if found or (detect_riojan_link(item)[0] and re.search(r"\b(?:barrio|capital|ciudad de la rioja)\b", text)):
         return ["Capital"] if "Capital" in config() else []
     return []
 
