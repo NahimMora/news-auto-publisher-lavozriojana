@@ -68,7 +68,7 @@ def scrap_links_result() -> LinkScrapeResult:
     """Extrae URLs de artículos desde el home de paparazzi.com.ar (cruza categorías)."""
     logger = setup_logger(f"scraper.{SECTION_NAME}.links", "scrapers.log")
     try:
-        r = requests.get(SECTION_URL, headers=HEADERS, timeout=25)
+        r = safe_get(SECTION_URL, headers=HEADERS, timeout=25)
         r.raise_for_status()
     except Exception as e:
         logger.error(f"Error accediendo a {SECTION_URL}: {e}")
@@ -122,7 +122,7 @@ def scrap_noticia_result(url: str) -> ArticleScrapeResult:
     if REQUEST_DELAY_SECONDS > 0:
         time.sleep(REQUEST_DELAY_SECONDS)
     try:
-        r = requests.get(url, headers=HEADERS, timeout=25)
+        r = safe_get(url, headers=HEADERS, timeout=25)
         r.raise_for_status()
     except Exception as e:
         logger.error(f"Error accediendo a {url}: {e}")

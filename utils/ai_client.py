@@ -8,7 +8,10 @@ Gemini queda encapsulado acá.
 """
 from __future__ import annotations
 
+from contextvars import ContextVar
 import os
+
+article_context = ContextVar("article_context", default="")
 import time
 from typing import Mapping, Sequence
 
@@ -87,6 +90,7 @@ def _record_instrumentation(
     output_chars: int,
     usage_metadata: object,
     success: bool,
+    attempt: int = 1,
 ) -> None:
     stage = stage or _caller_stage()
     if not stage:
@@ -114,7 +118,8 @@ def _record_instrumentation(
             tokens_out=tokens_out,
             tokens_estimated=tokens_estimated,
             success=success,
-            article_id=article_id or "",
+            article_id=article_id or article_context.get(),
+            attempt=attempt,
         )
     except Exception:
         pass
@@ -131,6 +136,7 @@ def chat_completion(
     json_mode: bool = False,
     stage: str | None = None,
     article_id: str | None = None,
+    attempt: int = 1,
 ) -> str:
     """Ejecuta una llamada de chat contra Gemini y devuelve el texto de la respuesta.
 
@@ -168,7 +174,7 @@ def chat_completion(
     except Exception:
         _record_instrumentation(
             stage=stage,
-            article_id=article_id,
+            article_id=article_id, attempt=attempt,
             model_used=model_used,
             started_at=started_at,
             input_chars=input_chars,
@@ -181,7 +187,7 @@ def chat_completion(
     text = (response.text or "").strip()
     _record_instrumentation(
         stage=stage,
-        article_id=article_id,
+        article_id=article_id, attempt=attempt,
         model_used=model_used,
         started_at=started_at,
         input_chars=input_chars,

@@ -50,7 +50,7 @@ def scrap_links_result(section_url: str, section_name: str) -> LinkScrapeResult:
     """Extract article URLs from a Nueva Rioja section."""
     logger = setup_logger(f"scraper.nuevarioja.{section_name}.links", "scrapers.log")
     try:
-        r = requests.get(section_url, headers=HEADERS, timeout=25)
+        r = safe_get(section_url, headers=HEADERS, timeout=25)
         r.raise_for_status()
     except Exception as e:
         logger.error(f"Error accediendo a {section_url}: {e}")
@@ -138,7 +138,7 @@ def scrap_noticia_result(url: str, section_name: str) -> ArticleScrapeResult:
     logger = setup_logger(f"scraper.nuevarioja.{section_name}.noticia", "scrapers.log")
     url = canonical_url(_absolute_url(url))
     try:
-        r = requests.get(url, headers=HEADERS, timeout=25)
+        r = safe_get(url, headers=HEADERS, timeout=25)
         r.raise_for_status()
     except Exception as e:
         logger.error(f"Error accediendo a {url}: {e}")

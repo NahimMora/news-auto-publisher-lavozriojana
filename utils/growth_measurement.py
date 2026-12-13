@@ -159,6 +159,10 @@ def load_inventory() -> list[dict]:
     for key, record in _posted("premium_ig_posted.json").items():
         if isinstance(record, dict):
             add(record.get("external_id"), {"dedup_key": key, "media_type": "carousel", **record}, "premium")
+    for key, record in (_load("format_reels.json", {}, dict).get("items") or {}).items():
+        if isinstance(record, dict) and record.get("ig_id"):
+            add(record["ig_id"], {**record, "media_type": "reel", "posted_at": record.get("at")},
+                "format_reels", format_kind=key.partition(":")[0], time_basis="pre_send")
     formats = _load("social_formats_state.json", {}, dict)
     for kind in ("brief", "weekly"):
         for day, record in (formats.get(kind) or {}).items():

@@ -69,7 +69,7 @@ def scrap_links_result() -> LinkScrapeResult:
     """Lista las notas de la sección Locales de Fénix."""
     logger = setup_logger("scraper.fenix.links", "scrapers.log")
     try:
-        r = requests.get(SECTION_URL, headers=HEADERS, timeout=25)
+        r = safe_get(SECTION_URL, headers=HEADERS, timeout=25)
         r.raise_for_status()
     except Exception as e:
         logger.error(f"Error accediendo a {SECTION_URL}: {e}")
@@ -117,7 +117,7 @@ def scrap_noticia_result(url: str) -> ArticleScrapeResult:
             message="url_without_article_id",
         )
     try:
-        r = requests.get(canonical, headers=HEADERS, timeout=25)
+        r = safe_get(canonical, headers=HEADERS, timeout=25)
         r.raise_for_status()
     except Exception as e:
         logger.error(f"Error accediendo a {canonical}: {e}")

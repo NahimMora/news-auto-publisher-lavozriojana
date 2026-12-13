@@ -31,7 +31,7 @@ def parse_rss(xml_text: str, *, source_id: str, category: str = "", max_items: i
     if not xml_text or not xml_text.strip():
         return []
     try:
-        root = ET.fromstring(xml_text)
+        root = ET.fromstring(xml_text.lstrip("\ufeff \r\n\t"))
     except ET.ParseError as exc:
         logger.warning("RSS/Atom inválido para %s: %s", source_id, exc)
         return []

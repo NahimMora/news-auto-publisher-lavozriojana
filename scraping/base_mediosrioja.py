@@ -62,7 +62,7 @@ def scrap_links_result() -> LinkScrapeResult:
     """URLs de las últimas notas locales y departamentales del RSS."""
     logger = setup_logger("scraper.mediosrioja.links", "scrapers.log")
     try:
-        r = requests.get(FEED_URL, headers=HEADERS, timeout=25)
+        r = safe_get(FEED_URL, headers=HEADERS, timeout=25)
         r.raise_for_status()
         root = ET.fromstring(r.content)
     except ET.ParseError as e:
@@ -122,7 +122,7 @@ def scrap_noticia_result(url: str) -> ArticleScrapeResult:
             message="url_outside_site",
         )
     try:
-        r = requests.get(url, headers=HEADERS, timeout=25)
+        r = safe_get(url, headers=HEADERS, timeout=25)
         r.raise_for_status()
     except Exception as e:
         logger.error(f"Error accediendo a {url}: {e}")

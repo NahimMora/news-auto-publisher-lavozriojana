@@ -897,7 +897,17 @@ def run_rewrite_pipeline(*, processor=None) -> StageResult:
 
         original = copy.deepcopy(noticia)
         try:
-            rewritten = processor(noticia)
+            from utils import editorial_card
+            from utils.ai_client import article_context
+
+            token = article_context.set(editorial_card.identity(original))
+            try:
+                rewritten = processor(noticia)
+            finally:
+                article_context.reset(token)
+            if os.getenv("EDITORIAL_CARD_SHADOW", "false").lower() == "true":
+                card = editorial_card.derive(original, rewritten)
+                logger.info("Ficha sombra %s evidencias=%d", card["schema"], len(card["evidence"]))
         except Exception as exc:
             destination = queue.fail(
                 item_id,

@@ -1257,6 +1257,7 @@ def _call_ai_enricher(
     for attempt in range(1, retry_count + 1):
         try:
             content = chat_completion(
+                attempt=attempt,
                 messages=[
                     {"role": "system", "content": _SYSTEM_PROMPT},
                     {"role": "user", "content": json.dumps(user_payload, ensure_ascii=False)},

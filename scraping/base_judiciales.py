@@ -74,7 +74,7 @@ def scrap_links_result(key: str) -> LinkScrapeResult:
     config = SOURCES[key]
     logger = setup_logger(f"scraper.judicial.{key}.links", "scrapers.log")
     try:
-        r = requests.get(config["feed"], headers=HEADERS, timeout=25)
+        r = safe_get(config["feed"], headers=HEADERS, timeout=25)
         r.raise_for_status()
         root = ET.fromstring(r.content)
     except ET.ParseError as e:
@@ -120,7 +120,7 @@ def scrap_noticia_result(url: str, key: str) -> ArticleScrapeResult:
     config = SOURCES[key]
     logger = setup_logger(f"scraper.judicial.{key}.noticia", "scrapers.log")
     try:
-        r = requests.get(url, headers=HEADERS, timeout=25)
+        r = safe_get(url, headers=HEADERS, timeout=25)
         r.raise_for_status()
     except Exception as e:
         logger.error(f"Error accediendo a {url}: {e}")

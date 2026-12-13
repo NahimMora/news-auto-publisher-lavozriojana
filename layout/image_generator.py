@@ -678,6 +678,7 @@ def _record_render_metadata(article: dict, engine: str, meta: dict, started: flo
         "composition": meta.get("composition"),
         "visual_style_version": meta.get("visual_style_version"),
         "growth_rules": meta.get("growth_rules"),
+        "t02_layout": meta.get("t02_layout"),
         "fallback_reason": meta.get("fallback_reason"),
         "render_ms": round((time.monotonic() - started) * 1000),
         "rendered_at": int(time.time()),

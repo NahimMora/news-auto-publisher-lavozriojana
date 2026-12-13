@@ -195,6 +195,7 @@ def generate_caption(noticia: dict) -> dict:
     for attempt in range(1, retry_count + 1):
         try:
             content = chat_completion(
+                attempt=attempt,
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user",   "content": user_content + correction},
@@ -263,7 +264,11 @@ def invented_riojan_reference(source: str, output: str) -> set[str]:
 
     Si la fuente ya tiene un vínculo riojano no se marca nada: el control
     sólo evita ubicar en La Rioja hechos cuya fuente no la menciona."""
-    return _riojan_terms(output) - _riojan_terms(source)
+    known = _riojan_terms(source)
+    missing = _riojan_terms(output) - known
+    if known & _riojan_terms(output):
+        missing -= {"la rioja", "rioja"}
+    return missing
 
 
 # ── Localidad + bajada para piezas de una sola imagen ──────────
@@ -564,6 +569,7 @@ def generate_locality_and_deck(noticia: dict, *, include_highlight: bool = False
     for attempt in range(1, retry_count + 1):
         try:
             content = chat_completion(
+                attempt=attempt,
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user",   "content": user_content},
