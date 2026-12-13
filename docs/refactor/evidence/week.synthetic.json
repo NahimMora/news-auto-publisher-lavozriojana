@@ -1,0 +1,20 @@
+{
+  "id": "ops-v1-20261207-0000-7",
+  "days": 7,
+  "endAR": "2026-12-07T00:00:00-03:00",
+  "metrics": {
+    "instagram": 14,
+    "facebook": null,
+    "web": 20,
+    "weekly_recaps": null,
+    "ai_calls": null,
+    "ai_failed": null,
+    "official_total": null,
+    "ig_net": null,
+    "ig_likes": null,
+    "rioja": null,
+    "wa_joins": null,
+    "render_ms": null,
+    "revenue": null
+  }
+}
