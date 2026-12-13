@@ -53,6 +53,16 @@ class CmsContractTests(unittest.TestCase):
         with mock.patch.object(publisher.requests, "post", return_value=response):
             return publisher.post_payload_detailed({"title": "Nota"})
 
+    def test_published_requires_confirmation(self):
+        from pipeline.node_webapp import publisher
+        payload = {"status": "published", "metadata": {"externalId": "same"}}
+        post = {**payload, "id": 4, "slug": "nota", "status": "PUBLISHED", "publishedAt": "2026-01-01T00:00:00Z"}
+        for change in ({}, {"status": "DRAFT"}, {"metadata": None}, {"metadata": {"externalId": "other"}},
+                       {"publishedAt": "2099-12-12T00:00:00Z"}, {"status": None}):
+            response = FakeResponse(201, {"ok": True, "data": {**post, **change}})
+            with self.subTest(change=change), mock.patch.object(publisher.requests, "post", return_value=response):
+                self.assertEqual(publisher.post_payload_detailed(payload).ok, not change)
+
     def test_200_and_201_require_ok_true(self):
         for status in (200, 201):
             with self.subTest(status=status):

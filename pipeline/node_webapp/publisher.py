@@ -237,12 +237,6 @@ def build_post_payload(
         "scrapedPublishedDate": clean_text(noticia.get("fecha") or ""),
         "importedAt": imported_at,
         "focusKeyword": editorial.focus_keyword,
-        "editorialQualityScore": editorial.quality_score,
-        "editorialFallbackUsed": editorial.fallback_used,
-        "editorialWarnings": editorial.warnings,
-        "editorialAttemptCount": getattr(editorial, "attempt_count", 0),
-        "editorialFinalAttemptUsed": getattr(editorial, "final_attempt_used", False),
-        "editorialRevisionHistory": getattr(editorial, "revision_history", []),
     }
     if archive_context:
         # "En contexto" en la web (Parte 38): antecedentes propios cuando no
@@ -342,11 +336,14 @@ def post_payload_detailed(payload: dict) -> OperationResult:
                     post_data = _response_post_data(data)
                     post_id = _response_value(post_data, "id", "postId", "post_id")
                     url = public_post_url(data, base_url)
-                    if payload.get("status") == "published":
-                        remote = str(post_data.get("status", "published")).lower()
-                        actual = (post_data.get("metadata") or {}).get("externalId")
+                    if str(payload.get("status") or "").lower() == "published":
+                        remote = str(post_data.get("status") or "").lower()
+                        metadata = post_data.get("metadata")
+                        actual = metadata.get("externalId") if isinstance(metadata, dict) else None
                         expected = (payload.get("metadata") or {}).get("externalId")
-                        if remote != "published" or (actual and expected and actual != expected):
+                        date = _parse_iso_datetime(post_data.get("publishedAt"))
+                        if (remote != "published" or not date or date > datetime.now(timezone.utc)
+                                or not post_id or not url or (expected and actual != expected)):
                             return OperationResult(StageStatus.FAILED, error_type="publication_mismatch")
                     logger.info("Publicado en WebApp: %s", payload.get("title", "")[:70])
                     return OperationResult(
