@@ -218,13 +218,26 @@ def _guarded_transfer(output, history, article):
     uid = sha256(key.encode()).hexdigest()
     with FileLock(path+".owner"):
         known = load_json(path,{},expected_type=dict)
-        def has(rows):
-            return any(_url_key(row)==key for row in rows if isinstance(row,dict))
-        if uid in known and not has(load_json(history,[],expected_type=list)) and not has(load_json(output,[],expected_type=list)):
+        def matches(rows):
+            return [row for row in rows if isinstance(row, dict) and _url_key(row) == key]
+
+        def check_revision(row):
+            if not isinstance(row, dict):
+                raise JsonStateError("Intención de transferencia inválida")
+            for field in ("revision", "titulo", "parrafos", "content", "texto"):
+                if row.get(field) != article.get(field):
+                    raise JsonStateError("Contenido distinto en una misma URL. Conciliar la revisión")
+
+        if uid in known:
+            check_revision(known[uid])
+        if uid in known and not matches(load_json(history,[],expected_type=list)) and not matches(load_json(output,[],expected_type=list)):
             raise JsonStateError("Transferencia incierta, conciliar el historial antes de reencolar")
         update_json(path,lambda rows:{**rows,uid:known.get(uid,article)}, {},expected_type=dict)
         def persist(state):
-            if not has(state[history]):
+            previous = matches(state[history])
+            for row in previous + matches(state[output]):
+                check_revision(row)
+            if not previous:
                 pending = next((x for x in state[output] if isinstance(x,dict) and _url_key(x)==key),None)
                 if pending is None:
                     if uid in known:

@@ -9,7 +9,79 @@ from utils import format_reels as fr, file_manager as fm
 from scraping.runner import _store_candidate
 
 
+def _process_transfer(folder, point):
+    """Proceso hijo de prueba. Cortar sin ejecutar finally tras la escritura elegida."""
+    import time
+    queue, hist = str(Path(folder)/"q"), str(Path(folder)/"h")
+    article = {"url":"https://example.org/demo", "titulo":"Original"}
+    if point == "consume":
+        deadline = time.monotonic() + 12
+        while not Path(queue).exists():
+            if time.monotonic() > deadline:
+                raise RuntimeError("Cola ausente")
+            time.sleep(0.02)
+        def consume(rows):
+            if rows != [article]:
+                raise AssertionError("Entrega duplicada o ausente")
+            return []
+        fm.update_json(queue, consume, [], expected_type=list)
+        return
+    save = fm._save_json_unlocked
+    def interrupt(path, value):
+        save(path, value)
+        if (point == "intent" and path == queue+".transfer.json" and value or
+                point == "queue" and path == queue or point == "history" and path == hist):
+            os._exit(71)
+    with patch.object(fm, "_save_json_unlocked", side_effect=interrupt):
+        _store_candidate(queue, hist, article)
+
+
 class Transfer(TestCase):
+    @patch.dict(os.environ, SCRAPE_TRANSFER_GUARD="true", JSON_LOCK_STALE_SECONDS="0.01")
+    def test_physical_cuts(self):
+        import multiprocessing
+        import time
+        spawn = multiprocessing.get_context("spawn")
+        article = {"url":"https://example.org/demo", "titulo":"Original"}
+        for point in ("intent", "queue", "history", "consumed"):
+            with self.subTest(point=point), TemporaryDirectory() as folder:
+                queue, hist = str(Path(folder)/"q"), str(Path(folder)/"h")
+                child = spawn.Process(target=_process_transfer,
+                                      args=(folder, "queue" if point == "consumed" else point))
+                child.start()
+                child.join(30)
+                self.assertEqual(child.exitcode, 71)
+                time.sleep(0.04)
+                if point == "consumed":
+                    fm.update_json(queue, lambda rows: [], [], expected_type=list)
+                with self.assertRaises(fm.JsonStateError):
+                    _store_candidate(queue, hist, dict(article, titulo="Rectificado"))
+                if point in ("intent", "consumed"):
+                    with self.assertRaises(fm.JsonStateError):
+                        _store_candidate(queue, hist, article)
+                    self.assertEqual(fm.load_json(queue, []), [])
+                    self.assertTrue(fm.load_json(queue+".transfer.json", {}))
+                else:
+                    _store_candidate(queue, hist, article)
+                    self.assertEqual(fm.load_json(queue, []), [article])
+                    self.assertEqual(fm.load_json(hist, []), [article])
+                    self.assertEqual(fm.load_json(queue+".transfer.json", {}), {})
+
+    @patch.dict(os.environ, SCRAPE_TRANSFER_GUARD="true")
+    def test_two_producers_one_consumer(self):
+        import multiprocessing
+        spawn = multiprocessing.get_context("spawn")
+        with TemporaryDirectory() as folder:
+            children = [spawn.Process(target=_process_transfer, args=(folder, action))
+                        for action in ("consume", "send", "send")]
+            for child in children:
+                child.start()
+            for child in children:
+                child.join(30)
+            self.assertEqual([child.exitcode for child in children], [0,0,0])
+            self.assertEqual(fm.load_json(Path(folder)/"q", []), [])
+            self.assertEqual(len(fm.load_json(Path(folder)/"h", [])), 1)
+
     @patch.dict(os.environ,SCRAPE_TRANSFER_GUARD="true")
     def test_crash(self):
         with TemporaryDirectory() as d:
