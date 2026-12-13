@@ -1,0 +1,2250 @@
+{
+  "schema": "high.1",
+  "timezone": "America/Argentina/La_Rioja",
+  "end_exclusive": "2026-12-12T00:00:00-03:00",
+  "definitions": "01-HIGH-REPORT.md",
+  "windows": {
+    "7": {
+      "inventory": 324,
+      "instagram": {
+        "days_observed": 8,
+        "first": 18593,
+        "last": 18755,
+        "net": 162,
+        "daily_delta": [
+          7,
+          6,
+          16,
+          37,
+          72
+        ]
+      },
+      "facebook": {
+        "days_observed": 8,
+        "first": 1659,
+        "last": 1669,
+        "net": 10,
+        "daily_delta": [
+          7,
+          0,
+          1,
+          3,
+          4
+        ]
+      },
+      "renders_ms": [
+        275,
+        1687,
+        1890,
+        2328,
+        3187
+      ],
+      "24h": {
+        "eligible": 223,
+        "reach": [
+          213,
+          327,
+          513,
+          1168,
+          20241
+        ],
+        "interactions": [
+          213,
+          0,
+          2,
+          7,
+          85
+        ],
+        "total_interactions": 6401,
+        "ratio": 0.00369
+      },
+      "7d": {
+        "eligible": 0,
+        "reach": null,
+        "interactions": null,
+        "total_interactions": null,
+        "ratio": null
+      },
+      "ai": [
+        3564,
+        3554,
+        892,
+        10
+      ]
+    },
+    "30": {
+      "inventory": 1554,
+      "instagram": {
+        "days_observed": 31,
+        "first": 16506,
+        "last": 18755,
+        "net": 2249,
+        "daily_delta": [
+          30,
+          37,
+          65.5,
+          93,
+          194
+        ]
+      },
+      "facebook": {
+        "days_observed": 31,
+        "first": 1462,
+        "last": 1669,
+        "net": 207,
+        "daily_delta": [
+          30,
+          1,
+          3.0,
+          4,
+          8
+        ]
+      },
+      "renders_ms": [
+        1246,
+        1734,
+        1985.0,
+        2375,
+        3531
+      ],
+      "24h": {
+        "eligible": 1453,
+        "reach": [
+          1357,
+          313,
+          550,
+          1322,
+          18499
+        ],
+        "interactions": [
+          1357,
+          0,
+          2,
+          9,
+          102
+        ],
+        "total_interactions": 49958,
+        "ratio": 0.0066,
+        "by": {
+          "category/cultura": {
+            "reach": [
+              24,
+              176,
+              256.5,
+              321,
+              676
+            ],
+            "interactions": [
+              24,
+              0,
+              1.0,
+              2,
+              4
+            ],
+            "total_interactions": 53,
+            "ratio": 0.0079
+          },
+          "category/economia": {
+            "reach": [
+              71,
+              234,
+              320,
+              490,
+              879
+            ],
+            "interactions": [
+              71,
+              0,
+              0,
+              1,
+              2
+            ],
+            "total_interactions": 51,
+            "ratio": 0.00178
+          },
+          "category/educacion": {
+            "reach": [
+              52,
+              196,
+              241.5,
+              357,
+              814
+            ],
+            "interactions": [
+              52,
+              0,
+              0.0,
+              1,
+              9
+            ],
+            "total_interactions": 73,
+            "ratio": 0.0045
+          },
+          "category/espectaculos": {
+            "reach": [
+              292,
+              1436,
+              2706.5,
+              11800,
+              108000
+            ],
+            "interactions": [
+              292,
+              9,
+              28.0,
+              70,
+              669
+            ],
+            "total_interactions": 37992,
+            "ratio": 0.00618
+          },
+          "category/interior": {
+            "reach": [
+              70,
+              301,
+              492.0,
+              699,
+              1522
+            ],
+            "interactions": [
+              70,
+              0,
+              1.0,
+              2,
+              4
+            ],
+            "total_interactions": 85,
+            "ratio": 0.00183
+          },
+          "category/policiales": {
+            "reach": [
+              458,
+              396,
+              678.0,
+              1202,
+              4460
+            ],
+            "interactions": [
+              458,
+              1,
+              2.0,
+              6,
+              48
+            ],
+            "total_interactions": 7974,
+            "ratio": 0.00902
+          },
+          "category/politica": {
+            "reach": [
+              107,
+              193,
+              283,
+              409,
+              778
+            ],
+            "interactions": [
+              107,
+              0,
+              0,
+              2,
+              4
+            ],
+            "total_interactions": 1376,
+            "ratio": 0.01529
+          },
+          "category/salud": {
+            "reach": [
+              73,
+              236,
+              367,
+              565,
+              1236
+            ],
+            "interactions": [
+              73,
+              0,
+              1,
+              2,
+              7
+            ],
+            "total_interactions": 137,
+            "ratio": 0.00318
+          },
+          "category/sociedad": {
+            "reach": [
+              210,
+              243,
+              368.0,
+              595,
+              1566
+            ],
+            "interactions": [
+              210,
+              0,
+              1.0,
+              2,
+              21
+            ],
+            "total_interactions": 2217,
+            "ratio": 0.00724
+          },
+          "content_type/image": {
+            "reach": [
+              466,
+              724,
+              1010.0,
+              4135,
+              55069
+            ],
+            "interactions": [
+              466,
+              1,
+              4.0,
+              16,
+              162
+            ],
+            "total_interactions": 19078,
+            "ratio": 0.00325
+          },
+          "content_type/reel": {
+            "reach": [
+              288,
+              492,
+              1344.5,
+              2219,
+              16490
+            ],
+            "interactions": [
+              288,
+              4,
+              18.0,
+              41,
+              345
+            ],
+            "total_interactions": 30284,
+            "ratio": 0.02001
+          },
+          "content_type/unknown": {
+            "reach": [
+              603,
+              222,
+              313,
+              404,
+              540
+            ],
+            "interactions": [
+              603,
+              0,
+              0,
+              1,
+              3
+            ],
+            "total_interactions": 596,
+            "ratio": 0.00311
+          },
+          "hour/0": {
+            "reach": [
+              21,
+              507,
+              1378,
+              1710,
+              3578
+            ],
+            "interactions": [
+              21,
+              1,
+              15,
+              46,
+              99
+            ],
+            "total_interactions": 1173,
+            "ratio": 0.02389
+          },
+          "hour/1": {
+            "reach": [
+              11,
+              379,
+              1386,
+              1875,
+              4460
+            ],
+            "interactions": [
+              11,
+              7,
+              14,
+              31,
+              167
+            ],
+            "total_interactions": 347,
+            "ratio": 0.01999
+          },
+          "hour/10": {
+            "reach": [
+              107,
+              331,
+              475,
+              794,
+              5026
+            ],
+            "interactions": [
+              107,
+              0,
+              1,
+              5,
+              49
+            ],
+            "total_interactions": 1011,
+            "ratio": 0.00548
+          },
+          "hour/11": {
+            "reach": [
+              60,
+              310,
+              544.0,
+              943,
+              10033
+            ],
+            "interactions": [
+              60,
+              1,
+              2.0,
+              7,
+              73
+            ],
+            "total_interactions": 1439,
+            "ratio": 0.01401
+          },
+          "hour/12": {
+            "reach": [
+              97,
+              294,
+              481,
+              1187,
+              7663
+            ],
+            "interactions": [
+              97,
+              0,
+              2,
+              10,
+              70
+            ],
+            "total_interactions": 1602,
+            "ratio": 0.0022
+          },
+          "hour/13": {
+            "reach": [
+              81,
+              321,
+              431,
+              995,
+              26988
+            ],
+            "interactions": [
+              81,
+              0,
+              1,
+              4,
+              72
+            ],
+            "total_interactions": 1796,
+            "ratio": 0.00345
+          },
+          "hour/14": {
+            "reach": [
+              68,
+              288,
+              567.5,
+              1311,
+              29583
+            ],
+            "interactions": [
+              68,
+              0,
+              2.0,
+              15,
+              102
+            ],
+            "total_interactions": 1853,
+            "ratio": 0.00879
+          },
+          "hour/15": {
+            "reach": [
+              86,
+              328,
+              596.5,
+              1499,
+              10586
+            ],
+            "interactions": [
+              86,
+              0,
+              1.5,
+              12,
+              248
+            ],
+            "total_interactions": 10422,
+            "ratio": 0.01343
+          },
+          "hour/16": {
+            "reach": [
+              90,
+              342,
+              524.5,
+              1535,
+              21870
+            ],
+            "interactions": [
+              90,
+              0,
+              1.0,
+              14,
+              52
+            ],
+            "total_interactions": 1435,
+            "ratio": 0.00469
+          },
+          "hour/17": {
+            "reach": [
+              71,
+              280,
+              507,
+              1309,
+              39242
+            ],
+            "interactions": [
+              71,
+              0,
+              1,
+              7,
+              307
+            ],
+            "total_interactions": 3714,
+            "ratio": 0.00696
+          },
+          "hour/18": {
+            "reach": [
+              68,
+              326,
+              815.0,
+              1566,
+              63041
+            ],
+            "interactions": [
+              68,
+              1,
+              3.0,
+              18,
+              345
+            ],
+            "total_interactions": 3619,
+            "ratio": 0.00443
+          },
+          "hour/19": {
+            "reach": [
+              66,
+              277,
+              546.5,
+              1232,
+              12408
+            ],
+            "interactions": [
+              66,
+              0,
+              2.0,
+              5,
+              106
+            ],
+            "total_interactions": 1359,
+            "ratio": 0.00731
+          },
+          "hour/20": {
+            "reach": [
+              74,
+              327,
+              773.0,
+              2141,
+              43136
+            ],
+            "interactions": [
+              74,
+              1,
+              2.0,
+              16,
+              900
+            ],
+            "total_interactions": 6030,
+            "ratio": 0.00926
+          },
+          "hour/21": {
+            "reach": [
+              78,
+              257,
+              551.0,
+              1220,
+              20241
+            ],
+            "interactions": [
+              78,
+              0,
+              2.0,
+              9,
+              81
+            ],
+            "total_interactions": 3739,
+            "ratio": 0.01276
+          },
+          "hour/22": {
+            "reach": [
+              54,
+              399,
+              880.5,
+              3019,
+              55711
+            ],
+            "interactions": [
+              54,
+              1,
+              3.0,
+              21,
+              629
+            ],
+            "total_interactions": 3098,
+            "ratio": 0.00585
+          },
+          "hour/23": {
+            "reach": [
+              76,
+              301,
+              554.0,
+              1277,
+              40764
+            ],
+            "interactions": [
+              76,
+              0,
+              1.5,
+              6,
+              69
+            ],
+            "total_interactions": 3657,
+            "ratio": 0.00435
+          },
+          "hour/7": {
+            "reach": [
+              109,
+              301,
+              538,
+              918,
+              16066
+            ],
+            "interactions": [
+              109,
+              0,
+              1,
+              6,
+              43
+            ],
+            "total_interactions": 1006,
+            "ratio": 0.00299
+          },
+          "hour/8": {
+            "reach": [
+              52,
+              242,
+              418.5,
+              779,
+              14497
+            ],
+            "interactions": [
+              52,
+              0,
+              1.0,
+              3,
+              59
+            ],
+            "total_interactions": 806,
+            "ratio": 0.00335
+          },
+          "hour/9": {
+            "reach": [
+              72,
+              260,
+              460.5,
+              786,
+              3795
+            ],
+            "interactions": [
+              72,
+              0,
+              1.0,
+              4,
+              33
+            ],
+            "total_interactions": 1523,
+            "ratio": 0.00738
+          },
+          "source/fenix_locales": {
+            "reach": [
+              292,
+              273,
+              438.0,
+              704,
+              1875
+            ],
+            "interactions": [
+              292,
+              0,
+              1.0,
+              2,
+              7
+            ],
+            "total_interactions": 2106,
+            "ratio": 0.00458
+          },
+          "source/infobae_policiales": {
+            "reach": [
+              126,
+              417,
+              1234.0,
+              1535,
+              8236
+            ],
+            "interactions": [
+              126,
+              3,
+              13.0,
+              31,
+              223
+            ],
+            "total_interactions": 6369,
+            "ratio": 0.027
+          },
+          "source/mediosrioja_interior": {
+            "reach": [
+              23,
+              387,
+              615,
+              850,
+              995
+            ],
+            "interactions": [
+              23,
+              0,
+              1,
+              2,
+              3
+            ],
+            "total_interactions": 27,
+            "ratio": 0.00187
+          },
+          "source/mediosrioja_locales": {
+            "reach": [
+              67,
+              230,
+              360,
+              643,
+              966
+            ],
+            "interactions": [
+              67,
+              0,
+              1,
+              2,
+              3
+            ],
+            "total_interactions": 79,
+            "ratio": 0.00247
+          },
+          "source/nuevarioja_deportes": {
+            "reach": [
+              17,
+              149,
+              354,
+              430,
+              1811
+            ],
+            "interactions": [
+              17,
+              0,
+              1,
+              2,
+              4
+            ],
+            "total_interactions": 21,
+            "ratio": 0.00284
+          },
+          "source/nuevarioja_interior": {
+            "reach": [
+              45,
+              226,
+              314,
+              471,
+              781
+            ],
+            "interactions": [
+              45,
+              0,
+              1,
+              1,
+              4
+            ],
+            "total_interactions": 50,
+            "ratio": 0.0028
+          },
+          "source/nuevarioja_internacionales": {
+            "reach": [
+              19,
+              181,
+              295,
+              428,
+              529
+            ],
+            "interactions": [
+              19,
+              0,
+              1,
+              2,
+              4
+            ],
+            "total_interactions": 23,
+            "ratio": 0.00429
+          },
+          "source/nuevarioja_policiales": {
+            "reach": [
+              102,
+              450,
+              629.5,
+              996,
+              4655
+            ],
+            "interactions": [
+              102,
+              1,
+              1.0,
+              4,
+              11
+            ],
+            "total_interactions": 377,
+            "ratio": 0.00289
+          },
+          "source/nuevarioja_politica": {
+            "reach": [
+              48,
+              207,
+              304.0,
+              497,
+              1152
+            ],
+            "interactions": [
+              48,
+              0,
+              0.5,
+              1,
+              6
+            ],
+            "total_interactions": 78,
+            "ratio": 0.00334
+          },
+          "source/nuevarioja_sociedad": {
+            "reach": [
+              202,
+              258,
+              383.0,
+              626,
+              1657
+            ],
+            "interactions": [
+              202,
+              0,
+              1.0,
+              3,
+              9
+            ],
+            "total_interactions": 560,
+            "ratio": 0.00417
+          },
+          "source/paparazzi": {
+            "reach": [
+              303,
+              1402,
+              2707,
+              12677,
+              108000
+            ],
+            "interactions": [
+              303,
+              9,
+              29,
+              71,
+              669
+            ],
+            "total_interactions": 40137,
+            "ratio": 0.00622
+          },
+          "source/tiempopopular_interior": {
+            "reach": [
+              10,
+              176,
+              219.5,
+              343,
+              881
+            ],
+            "interactions": [
+              10,
+              0,
+              1.0,
+              2,
+              4
+            ],
+            "total_interactions": 14,
+            "ratio": 0.00481
+          },
+          "source/tiempopopular_locales": {
+            "reach": [
+              65,
+              201,
+              257,
+              397,
+              632
+            ],
+            "interactions": [
+              65,
+              0,
+              0,
+              1,
+              3
+            ],
+            "total_interactions": 57,
+            "ratio": 0.00275
+          },
+          "source/tiempopopular_policiales": {
+            "reach": [
+              29,
+              389,
+              635,
+              834,
+              1232
+            ],
+            "interactions": [
+              29,
+              1,
+              1,
+              3,
+              5
+            ],
+            "total_interactions": 51,
+            "ratio": 0.00238
+          },
+          "template/AutomaticInstagramCardV2": {
+            "reach": [
+              1067,
+              290,
+              478,
+              886,
+              18499
+            ],
+            "interactions": [
+              1067,
+              0,
+              1,
+              4,
+              61
+            ],
+            "total_interactions": 19674,
+            "ratio": 0.00325
+          },
+          "template/None": {
+            "reach": [
+              288,
+              492,
+              1344.5,
+              2219,
+              16490
+            ],
+            "interactions": [
+              288,
+              4,
+              18.0,
+              41,
+              345
+            ],
+            "total_interactions": 30284,
+            "ratio": 0.02001
+          },
+          "weekday/0": {
+            "reach": [
+              206,
+              322,
+              516.5,
+              1331,
+              17552
+            ],
+            "interactions": [
+              206,
+              0,
+              2.0,
+              14,
+              126
+            ],
+            "total_interactions": 8999,
+            "ratio": 0.00387
+          },
+          "weekday/1": {
+            "reach": [
+              188,
+              319,
+              531.0,
+              1187,
+              10219
+            ],
+            "interactions": [
+              188,
+              0,
+              1.0,
+              9,
+              76
+            ],
+            "total_interactions": 6092,
+            "ratio": 0.00818
+          },
+          "weekday/2": {
+            "reach": [
+              159,
+              242,
+              402,
+              1258,
+              14497
+            ],
+            "interactions": [
+              159,
+              0,
+              1,
+              9,
+              113
+            ],
+            "total_interactions": 4371,
+            "ratio": 0.00998
+          },
+          "weekday/3": {
+            "reach": [
+              223,
+              252,
+              454,
+              1277,
+              27531
+            ],
+            "interactions": [
+              223,
+              0,
+              2,
+              9,
+              197
+            ],
+            "total_interactions": 10103,
+            "ratio": 0.00779
+          },
+          "weekday/4": {
+            "reach": [
+              238,
+              307,
+              600.0,
+              1236,
+              7663
+            ],
+            "interactions": [
+              238,
+              0,
+              2.0,
+              8,
+              48
+            ],
+            "total_interactions": 4270,
+            "ratio": 0.00562
+          },
+          "weekday/5": {
+            "reach": [
+              179,
+              366,
+              615,
+              1535,
+              35826
+            ],
+            "interactions": [
+              179,
+              0,
+              2,
+              7,
+              185
+            ],
+            "total_interactions": 7263,
+            "ratio": 0.00697
+          },
+          "weekday/6": {
+            "reach": [
+              164,
+              346,
+              722.0,
+              1875,
+              24700
+            ],
+            "interactions": [
+              164,
+              0,
+              2.0,
+              11,
+              85
+            ],
+            "total_interactions": 8860,
+            "ratio": 0.00924
+          },
+          "workflow/automatic": {
+            "reach": [
+              1069,
+              290,
+              478,
+              886,
+              18499
+            ],
+            "interactions": [
+              1069,
+              0,
+              1,
+              4,
+              61
+            ],
+            "total_interactions": 19674,
+            "ratio": 0.00325
+          },
+          "workflow/paparazzi_reels": {
+            "reach": [
+              288,
+              492,
+              1344.5,
+              2219,
+              16490
+            ],
+            "interactions": [
+              288,
+              4,
+              18.0,
+              41,
+              345
+            ],
+            "total_interactions": 30284,
+            "ratio": 0.02001
+          }
+        }
+      },
+      "7d": {
+        "eligible": 1166,
+        "reach": [
+          51,
+          334,
+          495,
+          934,
+          8686
+        ],
+        "interactions": [
+          51,
+          0,
+          2,
+          5,
+          154
+        ],
+        "total_interactions": 1704,
+        "ratio": 0.00848,
+        "by": {
+          "category/espectaculos": {
+            "reach": [
+              13,
+              1066,
+              3402,
+              7477,
+              120254
+            ],
+            "interactions": [
+              13,
+              9,
+              9,
+              84,
+              1018
+            ],
+            "total_interactions": 1646,
+            "ratio": 0.00903
+          },
+          "category/policiales": {
+            "reach": [
+              23,
+              334,
+              443,
+              682,
+              1092
+            ],
+            "interactions": [
+              23,
+              0,
+              1,
+              3,
+              5
+            ],
+            "total_interactions": 45,
+            "ratio": 0.00373
+          },
+          "content_type/image": {
+            "reach": [
+              16,
+              682,
+              879.0,
+              1353,
+              120254
+            ],
+            "interactions": [
+              16,
+              0,
+              1.5,
+              4,
+              232
+            ],
+            "total_interactions": 304,
+            "ratio": 0.00209
+          },
+          "content_type/reel": {
+            "reach": [
+              15,
+              334,
+              454,
+              4399,
+              25472
+            ],
+            "interactions": [
+              15,
+              2,
+              9,
+              68,
+              1018
+            ],
+            "total_interactions": 1377,
+            "ratio": 0.02831
+          },
+          "content_type/unknown": {
+            "reach": [
+              20,
+              277,
+              353.0,
+              433,
+              537
+            ],
+            "interactions": [
+              20,
+              0,
+              0.5,
+              2,
+              4
+            ],
+            "total_interactions": 23,
+            "ratio": 0.00319
+          },
+          "hour/20": {
+            "reach": [
+              11,
+              362,
+              585,
+              5317,
+              25472
+            ],
+            "interactions": [
+              11,
+              2,
+              2,
+              68,
+              1018
+            ],
+            "total_interactions": 1257,
+            "ratio": 0.02937
+          },
+          "source/paparazzi": {
+            "reach": [
+              14,
+              669,
+              3102.0,
+              7477,
+              120254
+            ],
+            "interactions": [
+              14,
+              7,
+              9.0,
+              84,
+              1018
+            ],
+            "total_interactions": 1647,
+            "ratio": 0.00902
+          },
+          "template/AutomaticInstagramCardV2": {
+            "reach": [
+              36,
+              321,
+              516.0,
+              849,
+              8686
+            ],
+            "interactions": [
+              36,
+              0,
+              1.0,
+              2,
+              42
+            ],
+            "total_interactions": 327,
+            "ratio": 0.00215
+          },
+          "template/None": {
+            "reach": [
+              15,
+              334,
+              454,
+              4399,
+              25472
+            ],
+            "interactions": [
+              15,
+              2,
+              9,
+              68,
+              1018
+            ],
+            "total_interactions": 1377,
+            "ratio": 0.02831
+          },
+          "weekday/3": {
+            "reach": [
+              36,
+              334,
+              482.5,
+              849,
+              8686
+            ],
+            "interactions": [
+              36,
+              0,
+              2.0,
+              4,
+              68
+            ],
+            "total_interactions": 428,
+            "ratio": 0.0027
+          },
+          "workflow/automatic": {
+            "reach": [
+              36,
+              321,
+              516.0,
+              849,
+              8686
+            ],
+            "interactions": [
+              36,
+              0,
+              1.0,
+              2,
+              42
+            ],
+            "total_interactions": 327,
+            "ratio": 0.00215
+          },
+          "workflow/paparazzi_reels": {
+            "reach": [
+              15,
+              334,
+              454,
+              4399,
+              25472
+            ],
+            "interactions": [
+              15,
+              2,
+              9,
+              68,
+              1018
+            ],
+            "total_interactions": 1377,
+            "ratio": 0.02831
+          }
+        }
+      },
+      "ai": [
+        13603,
+        12671,
+        3610,
+        928
+      ]
+    },
+    "60": {
+      "inventory": 2844,
+      "instagram": {
+        "days_observed": 61,
+        "first": 7874,
+        "last": 18755,
+        "net": 10881,
+        "daily_delta": [
+          60,
+          57,
+          94.5,
+          223,
+          518
+        ]
+      },
+      "facebook": {
+        "days_observed": 61,
+        "first": 909,
+        "last": 1669,
+        "net": 760,
+        "daily_delta": [
+          60,
+          2,
+          5.0,
+          10,
+          28
+        ]
+      },
+      "renders_ms": [
+        1766,
+        1718,
+        1953.0,
+        2328,
+        3453
+      ],
+      "24h": {
+        "eligible": 2743,
+        "reach": [
+          2065,
+          322,
+          559,
+          1408,
+          20001
+        ],
+        "interactions": [
+          2065,
+          0,
+          2,
+          11,
+          116
+        ],
+        "total_interactions": 74057,
+        "ratio": 0.00609
+      },
+      "7d": {
+        "eligible": 2456,
+        "reach": [
+          125,
+          407,
+          669,
+          1695,
+          33978
+        ],
+        "interactions": [
+          125,
+          1,
+          3,
+          17,
+          258
+        ],
+        "total_interactions": 6476,
+        "ratio": 0.00558
+      },
+      "ai": [
+        16599,
+        15591,
+        6565,
+        1000
+      ]
+    },
+    "90": {
+      "inventory": 3696,
+      "instagram": {
+        "days_observed": 70,
+        "first": null,
+        "last": 18755,
+        "net": null,
+        "daily_delta": [
+          69,
+          60,
+          112,
+          261,
+          599
+        ]
+      },
+      "facebook": {
+        "days_observed": 70,
+        "first": null,
+        "last": 1669,
+        "net": null,
+        "daily_delta": [
+          69,
+          2,
+          5,
+          12,
+          28
+        ]
+      },
+      "renders_ms": [
+        1766,
+        1718,
+        1953.0,
+        2328,
+        3453
+      ],
+      "24h": {
+        "eligible": 3595,
+        "reach": [
+          2065,
+          322,
+          559,
+          1408,
+          20001
+        ],
+        "interactions": [
+          2065,
+          0,
+          2,
+          11,
+          116
+        ],
+        "total_interactions": 74057,
+        "ratio": 0.00609
+      },
+      "7d": {
+        "eligible": 3308,
+        "reach": [
+          125,
+          407,
+          669,
+          1695,
+          33978
+        ],
+        "interactions": [
+          125,
+          1,
+          3,
+          17,
+          258
+        ],
+        "total_interactions": 6476,
+        "ratio": 0.00558
+      },
+      "ai": [
+        19300,
+        18283,
+        9266,
+        1005
+      ]
+    }
+  },
+  "unavailable": {
+    "likes": null,
+    "likes_per_reach": null,
+    "audience_la_rioja": null,
+    "nonfollower_reach": null,
+    "retention": null,
+    "completions": null,
+    "clicks": null,
+    "sessions": null,
+    "wa_join": null,
+    "billed_usd": null,
+    "cost_article": null,
+    "cost_result": null,
+    "locality": null,
+    "hook": null,
+    "cpu": null,
+    "ram": null
+  },
+  "ai_by_stage": [
+    [
+      "editorial_enricher",
+      "gemini-3.1-flash-lite",
+      3610,
+      3439,
+      2222,
+      1,
+      6125584,
+      2710327,
+      167,
+      275097,
+      0
+    ],
+    [
+      "rewrite_combined",
+      "gemini-3.1-flash-lite",
+      2643,
+      2592,
+      0,
+      1,
+      2078688,
+      123808,
+      51,
+      38182,
+      0
+    ],
+    [
+      "auto:caption_generator",
+      "gemini-3.1-flash-lite",
+      2387,
+      2226,
+      0,
+      1,
+      1362280,
+      285959,
+      161,
+      90181,
+      0
+    ],
+    [
+      "auto:same_event",
+      "gemini-3.1-flash-lite",
+      2184,
+      2052,
+      0,
+      1,
+      2637495,
+      81799,
+      132,
+      172194,
+      0
+    ],
+    [
+      "format_reels_script",
+      "gemini-3.1-flash-lite",
+      648,
+      648,
+      0,
+      1,
+      776943,
+      372265,
+      0,
+      null,
+      null
+    ],
+    [
+      "reel_value_gate",
+      "gemini-3.1-flash-lite",
+      550,
+      530,
+      0,
+      1,
+      426684,
+      24151,
+      20,
+      18572,
+      0
+    ],
+    [
+      "vision:newscast_media",
+      "gemini-3.1-flash-lite",
+      441,
+      441,
+      0,
+      1,
+      831535,
+      70715,
+      0,
+      null,
+      null
+    ],
+    [
+      "vision:check_photo",
+      "gemini-3.1-flash-lite",
+      200,
+      200,
+      0,
+      1,
+      237763,
+      5200,
+      0,
+      null,
+      null
+    ],
+    [
+      "auto:__main__",
+      "gemini-3.1-flash-lite",
+      188,
+      7,
+      0,
+      1,
+      4710,
+      201,
+      181,
+      119950,
+      0
+    ],
+    [
+      "auto:classifier",
+      "gemini-3.1-flash-lite",
+      187,
+      7,
+      0,
+      1,
+      3381,
+      16,
+      180,
+      92265,
+      0
+    ],
+    [
+      "tts",
+      "gemini-2.5-pro-preview-tts",
+      178,
+      178,
+      0,
+      1,
+      35453,
+      52871,
+      0,
+      null,
+      null
+    ],
+    [
+      "tts",
+      "gemini-3.8-flash-tts",
+      157,
+      157,
+      0,
+      1,
+      15606,
+      83206,
+      0,
+      null,
+      null
+    ],
+    [
+      "nightly_newscast",
+      "gemini-3.1-flash-lite",
+      67,
+      67,
+      0,
+      1,
+      455943,
+      111834,
+      0,
+      null,
+      null
+    ],
+    [
+      "auto:judicial_sources",
+      "gemini-3.1-flash-lite",
+      37,
+      37,
+      0,
+      1,
+      94461,
+      562,
+      0,
+      null,
+      null
+    ],
+    [
+      "auto:paparazzi_relevance",
+      "gemini-3.1-flash-lite",
+      37,
+      1,
+      0,
+      1,
+      524,
+      1,
+      36,
+      20544,
+      0
+    ],
+    [
+      "format_reels_ef_script",
+      "gemini-3.1-flash-lite",
+      36,
+      36,
+      0,
+      1,
+      107967,
+      11715,
+      0,
+      null,
+      null
+    ],
+    [
+      "format_reels_ef_pick",
+      "gemini-3.1-flash-lite",
+      30,
+      30,
+      0,
+      1,
+      38580,
+      2813,
+      0,
+      null,
+      null
+    ],
+    [
+      "vision:format_reels",
+      "gemini-3.1-flash-lite",
+      12,
+      12,
+      0,
+      1,
+      119838,
+      1927,
+      0,
+      null,
+      null
+    ],
+    [
+      "ops_report",
+      "gemini-3.1-flash-lite",
+      9,
+      9,
+      0,
+      1,
+      17707,
+      1642,
+      0,
+      null,
+      null
+    ],
+    [
+      "comment_reply",
+      "gemini-3.1-flash-lite",
+      2,
+      2,
+      0,
+      1,
+      2194,
+      69,
+      0,
+      null,
+      null
+    ]
+  ],
+  "editorial_calls_per_id": [
+    2222,
+    1,
+    1.0,
+    2,
+    4
+  ],
+  "wa": {
+    "sent": 748,
+    "skipped_stale": 293
+  },
+  "official": [
+    [
+      "agua_energia_larioja",
+      106,
+      0,
+      387,
+      14,
+      0,
+      0,
+      1326.0
+    ],
+    [
+      "arca",
+      105,
+      0,
+      1050,
+      6,
+      0,
+      0,
+      258.0
+    ],
+    [
+      "bcra",
+      105,
+      0,
+      1050,
+      3,
+      0,
+      0,
+      495.0
+    ],
+    [
+      "crilar",
+      57,
+      0,
+      0,
+      0,
+      56,
+      1,
+      1432.0
+    ],
+    [
+      "educacion_nacion",
+      56,
+      0,
+      560,
+      0,
+      0,
+      0,
+      617.0
+    ],
+    [
+      "energia_nacion",
+      56,
+      0,
+      560,
+      3,
+      0,
+      0,
+      313.0
+    ],
+    [
+      "estadisticas_larioja",
+      30,
+      0,
+      29,
+      0,
+      0,
+      1,
+      622.0
+    ],
+    [
+      "gendarmeria",
+      106,
+      0,
+      1590,
+      52,
+      0,
+      0,
+      203.0
+    ],
+    [
+      "gobierno_larioja",
+      527,
+      0,
+      5240,
+      62,
+      0,
+      0,
+      984.0
+    ],
+    [
+      "hacienda_larioja",
+      527,
+      0,
+      5230,
+      17,
+      0,
+      1,
+      555.0
+    ],
+    [
+      "justicia_larioja",
+      531,
+      0,
+      4752,
+      37,
+      0,
+      0,
+      685.0
+    ],
+    [
+      "legislatura_larioja",
+      527,
+      0,
+      5240,
+      17,
+      0,
+      0,
+      244.0
+    ],
+    [
+      "mpf_larioja",
+      533,
+      520,
+      100,
+      10,
+      0,
+      0,
+      480.0
+    ],
+    [
+      "pfa",
+      56,
+      0,
+      560,
+      4,
+      0,
+      0,
+      672.0
+    ],
+    [
+      "prefectura",
+      29,
+      0,
+      145,
+      50,
+      0,
+      0,
+      951.0
+    ],
+    [
+      "salud_nacion",
+      106,
+      0,
+      1060,
+      25,
+      0,
+      0,
+      231.0
+    ],
+    [
+      "seguridad_nacion",
+      106,
+      0,
+      1060,
+      32,
+      0,
+      0,
+      416.0
+    ],
+    [
+      "senasa",
+      56,
+      0,
+      560,
+      46,
+      0,
+      0,
+      88.0
+    ],
+    [
+      "turismo_larioja",
+      106,
+      0,
+      1050,
+      5,
+      0,
+      1,
+      589.0
+    ],
+    [
+      "vialidad_nacional",
+      106,
+      0,
+      1050,
+      6,
+      0,
+      1,
+      388.0
+    ]
+  ],
+  "retained": {
+    "deportes": [
+      407,
+      407,
+      407,
+      407,
+      407,
+      407,
+      0,
+      0
+    ],
+    "fenix": [
+      1422,
+      1422,
+      1422,
+      1422,
+      1422,
+      1422,
+      0,
+      0
+    ],
+    "infobae_policiales": [
+      2666,
+      2666,
+      2666,
+      2666,
+      2666,
+      2666,
+      747,
+      0
+    ],
+    "interior": [
+      151,
+      151,
+      151,
+      151,
+      151,
+      151,
+      0,
+      0
+    ],
+    "judiciales_justicia": [
+      74,
+      74,
+      74,
+      74,
+      74,
+      74,
+      0,
+      0
+    ],
+    "judiciales_mpf": [
+      27,
+      27,
+      27,
+      27,
+      27,
+      27,
+      0,
+      0
+    ],
+    "locales": [
+      899,
+      899,
+      899,
+      899,
+      899,
+      899,
+      0,
+      0
+    ],
+    "mediosrioja": [
+      436,
+      436,
+      436,
+      436,
+      436,
+      436,
+      0,
+      0
+    ],
+    "nuevarioja_deportes": [
+      2514,
+      2514,
+      2514,
+      2514,
+      2514,
+      2514,
+      0,
+      0
+    ],
+    "nuevarioja_interior": [
+      461,
+      461,
+      461,
+      461,
+      461,
+      461,
+      0,
+      0
+    ],
+    "nuevarioja_internacionales": [
+      455,
+      455,
+      455,
+      455,
+      455,
+      455,
+      0,
+      0
+    ],
+    "nuevarioja_policiales": [
+      1220,
+      1220,
+      1220,
+      1220,
+      1220,
+      1220,
+      0,
+      0
+    ],
+    "nuevarioja_politica": [
+      1319,
+      1319,
+      1319,
+      1319,
+      1319,
+      1319,
+      0,
+      0
+    ],
+    "nuevarioja_sociedad": [
+      2471,
+      2471,
+      2471,
+      2471,
+      2471,
+      2471,
+      0,
+      0
+    ],
+    "paparazzi": [
+      3909,
+      3909,
+      3909,
+      3909,
+      3909,
+      3909,
+      1850,
+      0
+    ],
+    "policiales": [
+      289,
+      289,
+      289,
+      289,
+      289,
+      289,
+      0,
+      0
+    ]
+  },
+  "nightly": {
+    "render": [
+      27,
+      113.39,
+      139.12,
+      230.88,
+      382.02
+    ],
+    "locucion": [
+      29,
+      74.19,
+      82.14,
+      90.66,
+      116.68
+    ],
+    "alineamiento": [
+      29,
+      36.93,
+      44.23,
+      88.94,
+      135.9
+    ],
+    "portada": [
+      27,
+      6.22,
+      6.94,
+      17.12,
+      187.33
+    ],
+    "three_plus": 175,
+    "same_media": 158,
+    "ppm": [
+      193,
+      167.3,
+      168.0,
+      168.0,
+      177.2
+    ]
+  },
+  "bundle": [
+    2226,
+    153,
+    36,
+    1015,
+    385
+  ],
+  "archive": [
+    9827,
+    9827,
+    9823
+  ]
+}

@@ -1,0 +1,38 @@
+﻿{
+  "title": "Ejemplo simulado de seguimiento de temperaturas",
+  "excerpt": "Ejercicio de lectura de observaciones diarias con faltantes.",
+  "contentHtml": "<p class=\"lr-context\">Muestra ficticia de dos días con un registro válido.</p>",
+  "categorySlug": "sociedad",
+  "status": "draft",
+  "mainImage": {
+    "url": "https://example.org/grafico.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "Un registro sobre dos días de ejemplo"
+  },
+  "sourceName": "Serie simulada",
+  "sourceUrl": "https://example.org/serie",
+  "sources": [
+    {
+      "name": "Serie simulada",
+      "url": "https://example.org/serie",
+      "type": "DOCUMENTO"
+    }
+  ],
+  "storyKey": "event:demo-temperatura",
+  "metadata": {
+    "externalId": "demo-01",
+    "editorialV1": {
+      "kind": "data",
+      "origin": "analysis",
+      "contribution": "Cobertura calculada",
+      "accessedAt": "2026-12-10T15:00:00Z",
+      "dataset": "demo@1",
+      "method": "Días únicos con máxima válida",
+      "unit": "días",
+      "numerator": 1,
+      "denominator": 2,
+      "limits": "Un día sin medición"
+    }
+  }
+}
