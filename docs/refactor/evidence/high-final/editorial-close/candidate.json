@@ -1,0 +1,1037 @@
+[
+  {
+    "id": 1,
+    "headline": "La biblioteca suma los sábados a su horario",
+    "ig": "La sala abre los sábados por la mañana.",
+    "fb": "La biblioteca suma los sábados a su horario\n\nLa sala abre los sábados por la mañana.\n\nhttps://example.org/noticias/prueba",
+    "wa": "La biblioteca suma los sábados a su horario\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2259,
+        123
+      ],
+      [
+        "caption",
+        1706,
+        156
+      ],
+      [
+        "editorial_enricher",
+        2677,
+        415
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "breve",
+    "template": "v3/registro",
+    "webHeadline": "La biblioteca suma los sábados a su horario",
+    "html": "<p class=\"lr-lead\">La sala recibirá al público los sábados por la mañana.</p>",
+    "excerpt": "El préstamo de libros seguirá siendo gratuito.",
+    "wire": {
+      "version": 2,
+      "externalId": "feed:49045e338b15f76d8db92e5dd4341b59ea1cccfe4096dfc5d564049cbc2d2932",
+      "revision": 1,
+      "expectedRevision": 0,
+      "digest": "de4ae931e77401d08b36bf534f540f9be8b6082f0d1a5ac5e401af3777995b59",
+      "article": {
+        "title": "La biblioteca suma los sábados a su horario",
+        "excerpt": "El préstamo de libros seguirá siendo gratuito.",
+        "contentHtml": "<p class=\"lr-lead\">La sala recibirá al público los sábados por la mañana.</p>",
+        "categorySlug": "sociedad",
+        "categoryName": "Sociedad",
+        "tags": [
+          "Sociedad"
+        ],
+        "sourceName": "Nuevarioja",
+        "sourceUrl": "https://example.org/demo/1",
+        "mainImage": {
+          "url": "https://media.lavozriojana.com/qa/sintetica.jpg",
+          "width": 800,
+          "height": 600,
+          "alt": "La biblioteca suma los sábados a su horario"
+        },
+        "ogImageUrl": "https://media.lavozriojana.com/qa/sintetica.jpg",
+        "seoTitle": "La biblioteca suma los sábados a su horario",
+        "seoDescription": "El préstamo de libros seguirá siendo gratuito.",
+        "ogTitle": "La biblioteca suma atención los sábados",
+        "ogDescription": "El préstamo de libros seguirá siendo gratuito.",
+        "status": "published",
+        "sources": [
+          {
+            "name": "Documento de prueba",
+            "type": "DOCUMENTO",
+            "url": "https://example.org/demo/1"
+          }
+        ]
+      },
+      "reason": "initial"
+    },
+    "reused": "La sala recibirá al público los sábados por la mañana.\nEl préstamo de libros seguirá siendo gratuito."
+  },
+  {
+    "id": 2,
+    "headline": "La fiscalía investiga una denuncia en Chilecito",
+    "ig": "La fiscalía investiga una denuncia en Chilecito.\nLa causa sigue sin imputación.",
+    "fb": "La fiscalía investiga una denuncia en Chilecito.\nLa causa sigue sin imputación.\n\nhttps://example.org/noticias/prueba",
+    "wa": "La fiscalía investiga una denuncia en Chilecito\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2245,
+        131
+      ],
+      [
+        "caption",
+        1725,
+        186
+      ],
+      [
+        "editorial_enricher",
+        2696,
+        371
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "judicial",
+    "template": "v3/registro",
+    "webHeadline": "La fiscalía investiga una denuncia en Chilecito",
+    "html": "<p class=\"lr-lead\">En Chilecito, la fiscalía investiga una denuncia.</p>",
+    "excerpt": "La causa sigue sin imputación.",
+    "wire": {
+      "version": 2,
+      "externalId": "feed:8a148fcd7f7fa5d60ea36fb4be113e8abef0930381e182f2e6e463c64b748d30",
+      "revision": 1,
+      "expectedRevision": 0,
+      "digest": "55e829fb549f14b3b936b2ecc8e72112f22e9beb144803e42d97209b1c0c6947",
+      "article": {
+        "title": "La fiscalía investiga una denuncia en Chilecito",
+        "excerpt": "La causa sigue sin imputación.",
+        "contentHtml": "<p class=\"lr-lead\">En Chilecito, la fiscalía investiga una denuncia.</p>",
+        "categorySlug": "policiales",
+        "categoryName": "Policiales",
+        "tags": [
+          "Policiales",
+          "Chilecito"
+        ],
+        "sourceName": "Nuevarioja",
+        "sourceUrl": "https://example.org/demo/2",
+        "mainImage": {
+          "url": "https://media.lavozriojana.com/qa/sintetica.jpg",
+          "width": 800,
+          "height": 600,
+          "alt": "La fiscalía investiga una denuncia en Chilecito"
+        },
+        "ogImageUrl": "https://media.lavozriojana.com/qa/sintetica.jpg",
+        "seoTitle": "La fiscalía investiga una denuncia en Chilecito",
+        "seoDescription": "La causa sigue sin imputación.",
+        "ogTitle": "En Chilecito se investiga una denuncia",
+        "ogDescription": "La causa sigue sin imputación.",
+        "status": "published",
+        "sources": [
+          {
+            "name": "Documento de prueba",
+            "type": "DOCUMENTO",
+            "url": "https://example.org/demo/2"
+          }
+        ]
+      },
+      "reason": "initial"
+    },
+    "reused": "En Chilecito, la fiscalía investiga una denuncia.\nLa causa sigue sin imputación."
+  },
+  {
+    "id": 3,
+    "headline": "En Chepes abre el registro de turnos a las 09:00",
+    "ig": "En Chepes abre el registro a las 09:00.\nPara pedir un turno hay que llevar el documento.",
+    "fb": "En Chepes abre el registro a las 09:00.\nPara pedir un turno hay que llevar el documento.\n\nhttps://example.org/noticias/prueba",
+    "wa": "En Chepes abre el registro de turnos a las 09:00\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2256,
+        123
+      ],
+      [
+        "caption",
+        1737,
+        192
+      ],
+      [
+        "editorial_enricher",
+        2706,
+        378
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "servicio",
+    "template": "v3/agenda",
+    "webHeadline": "En Chepes abre el registro de turnos a las 09:00",
+    "html": "<p class=\"lr-lead\">El registro de turnos abre a las 09:00 en Chepes.</p>",
+    "excerpt": "Hay que presentar el documento para pedir turno.",
+    "wire": {
+      "version": 2,
+      "externalId": "feed:876bef08f70e7f31db8b7c0c80f0baaa4a9e4a0326298728eacf5fba5d73f81a",
+      "revision": 1,
+      "expectedRevision": 0,
+      "digest": "05a53747a1d1e76eb2199f44cc0fa6686c9dfd7fe6c226cc8e871da9f869d5ff",
+      "article": {
+        "title": "En Chepes abre el registro de turnos a las 09:00",
+        "excerpt": "Hay que presentar el documento para pedir turno.",
+        "contentHtml": "<p class=\"lr-lead\">El registro de turnos abre a las 09:00 en Chepes.</p>",
+        "categorySlug": "sociedad",
+        "categoryName": "Sociedad",
+        "tags": [
+          "Sociedad",
+          "Chepes"
+        ],
+        "sourceName": "Nuevarioja",
+        "sourceUrl": "https://example.org/demo/3",
+        "mainImage": {
+          "url": "https://media.lavozriojana.com/qa/sintetica.jpg",
+          "width": 800,
+          "height": 600,
+          "alt": "En Chepes abre el registro de turnos a las 09:00"
+        },
+        "ogImageUrl": "https://media.lavozriojana.com/qa/sintetica.jpg",
+        "seoTitle": "En Chepes abre el registro de turnos a las 09:00",
+        "seoDescription": "Hay que presentar el documento para pedir turno.",
+        "ogTitle": "Chepes abre el registro de turnos a las 09:00",
+        "ogDescription": "Hay que presentar el documento para pedir turno.",
+        "status": "published",
+        "sources": [
+          {
+            "name": "Documento de prueba",
+            "type": "DOCUMENTO",
+            "url": "https://example.org/demo/3"
+          }
+        ],
+        "metadata": {
+          "guide": {
+            "version": 1,
+            "kind": "service",
+            "url": "https://example.org/demo/3",
+            "impact": "En Chepes abre el registro a las 09:00.",
+            "contribution": "Requisitos del registro",
+            "items": [
+              "Para pedir un turno hay que llevar el documento."
+            ]
+          }
+        }
+      },
+      "reason": "initial"
+    },
+    "reused": "El registro de turnos abre a las 09:00 en Chepes.\nHay que presentar el documento para pedir turno."
+  },
+  {
+    "id": 4,
+    "headline": "El teatro vuelve a abrir tras las obras",
+    "ig": "El teatro vuelve a abrir después de las obras.",
+    "fb": "El teatro vuelve a abrir después de las obras.\n\nhttps://example.org/noticias/prueba",
+    "wa": "El teatro vuelve a abrir tras las obras\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2267,
+        112
+      ],
+      [
+        "caption",
+        1728,
+        151
+      ],
+      [
+        "editorial_enricher",
+        2924,
+        482
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "contexto",
+    "template": "v3/registro",
+    "webHeadline": "El teatro vuelve a abrir tras las obras",
+    "html": "<p class=\"lr-lead\">El teatro vuelve a recibir al público tras las obras.</p>\n<h2>Las obras del techo</h2>\n<p>Según el acta de 2024, las obras incluyeron el techo.</p>",
+    "excerpt": "Las obras del teatro llegaron a su fin.",
+    "wire": {
+      "version": 2,
+      "externalId": "feed:9fa319f02ff0622c61c9aa26a2cffc2a8d4226ca37dd52683d80cfd9aa44e282",
+      "revision": 1,
+      "expectedRevision": 0,
+      "digest": "bbd9002d0e1b9b0f5e7d0c0249fabd96fc561e6c1ed9421ecaf7fd59846c5ee7",
+      "article": {
+        "title": "El teatro vuelve a abrir tras las obras",
+        "excerpt": "Las obras del teatro llegaron a su fin.",
+        "contentHtml": "<p class=\"lr-lead\">El teatro vuelve a recibir al público tras las obras.</p>\n<h2>Las obras del techo</h2>\n<p>Según el acta de 2024, las obras incluyeron el techo.</p>",
+        "categorySlug": "cultura",
+        "categoryName": "Cultura",
+        "tags": [
+          "Cultura"
+        ],
+        "sourceName": "Nuevarioja",
+        "sourceUrl": "https://example.org/demo/4",
+        "mainImage": {
+          "url": "https://media.lavozriojana.com/qa/sintetica.jpg",
+          "width": 800,
+          "height": 600,
+          "alt": "El teatro vuelve a abrir tras las obras"
+        },
+        "ogImageUrl": "https://media.lavozriojana.com/qa/sintetica.jpg",
+        "seoTitle": "El teatro vuelve a abrir tras las obras",
+        "seoDescription": "Las obras del teatro llegaron a su fin.",
+        "ogTitle": "El teatro reabre después de las obras",
+        "ogDescription": "Las obras del teatro llegaron a su fin.",
+        "status": "published",
+        "sources": [
+          {
+            "name": "Documento de prueba",
+            "type": "DOCUMENTO",
+            "url": "https://example.org/demo/4"
+          },
+          {
+            "name": "Acta de 2024",
+            "type": "DOCUMENTO",
+            "url": "https://example.org/acta"
+          }
+        ]
+      },
+      "reason": "initial"
+    },
+    "reused": "El teatro vuelve a recibir al público tras las obras."
+  },
+  {
+    "id": 5,
+    "headline": "Se suspendió el festival",
+    "ig": "Se suspendió el festival",
+    "fb": "Se suspendió el festival\n\nhttps://example.org/noticias/prueba",
+    "wa": "Se suspendió el festival\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        3789,
+        104
+      ],
+      [
+        "caption",
+        3236,
+        143
+      ],
+      [
+        "editorial_enricher",
+        3235,
+        375
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "actualizacion",
+    "template": "v3/registro",
+    "webHeadline": "Se suspendió el festival",
+    "html": "<p class=\"lr-lead\">El festival del sábado se suspendió, según la comuna.</p>",
+    "excerpt": "La comuna corrigió el aviso para el sábado.",
+    "wire": {
+      "version": 2,
+      "externalId": "feed:774c399517e62346e68317e5524ef19327e4fdcf19e965665eac9d84b8a13d2b",
+      "revision": 1,
+      "expectedRevision": 0,
+      "digest": "3eff58d803a986242f2a2e07b1a11c219c56d58817cd0872cbdddc02cbbfc616",
+      "article": {
+        "title": "Se suspendió el festival",
+        "excerpt": "La comuna corrigió el aviso para el sábado.",
+        "contentHtml": "<p class=\"lr-lead\">El festival del sábado se suspendió, según la comuna.</p>",
+        "categorySlug": "sociedad",
+        "categoryName": "Sociedad",
+        "tags": [
+          "Sociedad"
+        ],
+        "sourceName": "Nuevarioja",
+        "sourceUrl": "https://example.org/demo/5",
+        "mainImage": {
+          "url": "https://media.lavozriojana.com/qa/sintetica.jpg",
+          "width": 800,
+          "height": 600,
+          "alt": "Se suspendió el festival"
+        },
+        "ogImageUrl": "https://media.lavozriojana.com/qa/sintetica.jpg",
+        "seoTitle": "Se suspendió el festival",
+        "seoDescription": "La comuna corrigió el aviso para el sábado.",
+        "ogTitle": "El festival se suspendió tras la rectificación",
+        "ogDescription": "La comuna corrigió el aviso para el sábado.",
+        "status": "published",
+        "sources": [
+          {
+            "name": "Documento de prueba",
+            "type": "DOCUMENTO",
+            "url": "https://example.org/demo/5"
+          }
+        ]
+      },
+      "reason": "initial"
+    },
+    "reused": "El festival del sábado se suspendió, según la comuna.\nLa comuna corrigió el aviso para el sábado."
+  },
+  {
+    "id": 6,
+    "headline": "Dos de cuatro centros abren los sábados",
+    "ig": "",
+    "fb": "",
+    "wa": "",
+    "calls": [
+      [
+        "rewrite_combined",
+        2255,
+        119
+      ],
+      [
+        "editorial_enricher",
+        2691,
+        382
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "investigacion",
+    "webHeadline": "Dos de cuatro centros abren los sábados",
+    "html": "<p class=\"lr-lead\">Dos centros abren los sábados, sobre un total de cuatro.</p>",
+    "excerpt": "El padrón de 2026 incluye cuatro centros.",
+    "wire": {
+      "version": 2,
+      "externalId": "feed:48f487cc4b6c168732aabaa3ab49dd4a7deb25b6c6786d1b4ea039c153413473",
+      "revision": 1,
+      "expectedRevision": 0,
+      "digest": "d8814cf484148d0e9c2d629d361c9e4b8a53a3b6498d1e1bd4e06687f611ed62",
+      "article": {
+        "title": "Dos de cuatro centros abren los sábados",
+        "excerpt": "El padrón de 2026 incluye cuatro centros.",
+        "contentHtml": "<p class=\"lr-lead\">Dos centros abren los sábados, sobre un total de cuatro.</p>",
+        "categorySlug": "economia",
+        "categoryName": "Economía",
+        "tags": [
+          "Economia"
+        ],
+        "sourceName": "Nuevarioja",
+        "sourceUrl": "https://example.org/demo/6",
+        "mainImage": {
+          "url": "https://media.lavozriojana.com/qa/sintetica.jpg",
+          "width": 800,
+          "height": 600,
+          "alt": "Dos de cuatro centros abren los sábados"
+        },
+        "ogImageUrl": "https://media.lavozriojana.com/qa/sintetica.jpg",
+        "seoTitle": "Dos de cuatro centros abren los sábados",
+        "seoDescription": "El padrón de 2026 incluye cuatro centros.",
+        "ogTitle": "Dos de cuatro centros atienden los sábados",
+        "ogDescription": "El padrón de 2026 incluye cuatro centros.",
+        "status": "draft",
+        "storyKey": "event:centros",
+        "sources": [
+          {
+            "name": "Documento de prueba",
+            "type": "DOCUMENTO",
+            "url": "https://example.org/demo/6"
+          }
+        ],
+        "metadata": {
+          "editorialV1": {
+            "kind": "data",
+            "origin": "analysis",
+            "contribution": "Atención los sábados",
+            "accessedAt": "2026-12-01T00:00:00Z",
+            "dataset": "Padrón sintético de 2026",
+            "method": "Contar los centros con atención los sábados",
+            "unit": "centros",
+            "numerator": 2,
+            "denominator": 4,
+            "limits": "Solo los cuatro centros del padrón"
+          }
+        }
+      },
+      "reason": "initial"
+    }
+  },
+  {
+    "id": 7,
+    "headline": "El pasaje subió un 5% en marzo",
+    "ig": "El pasaje subió un 5% en marzo respecto de febrero.\nEl informe abarca el transporte urbano.",
+    "fb": "El pasaje subió un 5% en marzo respecto de febrero.\nEl informe abarca el transporte urbano.\n\nhttps://example.org/noticias/prueba",
+    "wa": "El pasaje subió un 5% en marzo\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2258,
+        110
+      ],
+      [
+        "caption",
+        1719,
+        204
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "economia",
+    "template": "v3/cifra"
+  },
+  {
+    "id": 8,
+    "headline": "La banda anunció otra función",
+    "ig": "La banda anunció otra función en la gira.",
+    "fb": "La banda anunció otra función en la gira.\n\nhttps://example.org/noticias/prueba",
+    "wa": "La banda anunció otra función\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2253,
+        122
+      ],
+      [
+        "caption",
+        1694,
+        154
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "espectaculos",
+    "template": "v3/registro"
+  },
+  {
+    "id": 9,
+    "headline": "El equipo ganó la final por 2 a 1",
+    "ig": "El equipo ganó la final por 2 a 1.\nEl gol decisivo llegó en el segundo tiempo.",
+    "fb": "El equipo ganó la final por 2 a 1.\nEl gol decisivo llegó en el segundo tiempo.\n\nhttps://example.org/noticias/prueba",
+    "wa": "El equipo ganó la final por 2 a 1\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2239,
+        113
+      ],
+      [
+        "caption",
+        1669,
+        189
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "deportes",
+    "template": "v3/registro"
+  },
+  {
+    "id": 10,
+    "headline": "El concejo debatirá el presupuesto",
+    "ig": "El concejo debatirá el presupuesto el jueves.\nLa propuesta aún no fue votada.",
+    "fb": "El concejo debatirá el presupuesto el jueves.\nLa propuesta aún no fue votada.\n\nhttps://example.org/noticias/prueba",
+    "wa": "El concejo debatirá el presupuesto\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2240,
+        114
+      ],
+      [
+        "caption",
+        1683,
+        188
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "politica",
+    "template": "v3/registro"
+  },
+  {
+    "id": 11,
+    "headline": "En Famatina se realizará una feria de libros",
+    "ig": "La feria de libros se realizará en Famatina.",
+    "fb": "La feria de libros se realizará en Famatina.\n\nhttps://example.org/noticias/prueba",
+    "wa": "En Famatina se realizará una feria de libros\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2245,
+        122
+      ],
+      [
+        "caption",
+        1695,
+        147
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "cultura",
+    "template": "v3/registro"
+  },
+  {
+    "id": 12,
+    "headline": "La campaña de vacunación tiene alcance nacional",
+    "ig": "La campaña de vacunación tiene alcance nacional.",
+    "fb": "La campaña de vacunación tiene alcance nacional.\n\nhttps://example.org/noticias/prueba",
+    "wa": "La campaña de vacunación tiene alcance nacional\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2258,
+        126
+      ],
+      [
+        "caption",
+        1702,
+        168
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "breve",
+    "template": "v3/registro"
+  },
+  {
+    "id": 13,
+    "headline": "Hay cortes en Chepes y Chamical",
+    "ig": "Hay cortes en Chepes y Chamical por obras.\nLas cuadrillas trabajan en la red de agua.",
+    "fb": "Hay cortes en Chepes y Chamical por obras.\nLas cuadrillas trabajan en la red de agua.\n\nhttps://example.org/noticias/prueba",
+    "wa": "Hay cortes en Chepes y Chamical\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2251,
+        106
+      ],
+      [
+        "caption",
+        1718,
+        185
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "breve",
+    "template": "v3/registro"
+  },
+  {
+    "id": 14,
+    "headline": "La entidad abrió una oficina en Mendoza",
+    "ig": "La entidad abrió una oficina en Mendoza",
+    "fb": "La entidad abrió una oficina en Mendoza\n\nhttps://example.org/noticias/prueba",
+    "wa": "La entidad abrió una oficina en Mendoza\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2236,
+        119
+      ],
+      [
+        "caption",
+        1683,
+        139
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "breve",
+    "template": "v3/registro"
+  },
+  {
+    "id": 15,
+    "headline": "La muestra se realizará en Logroño",
+    "ig": "La muestra se realizará en Logroño, España.",
+    "fb": "La muestra se realizará en Logroño, España.\n\nhttps://example.org/noticias/prueba",
+    "wa": "La muestra se realizará en Logroño\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2256,
+        117
+      ],
+      [
+        "caption",
+        1696,
+        163
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "cultura",
+    "template": "v3/registro"
+  },
+  {
+    "id": 16,
+    "headline": "La escuela abrió la inscripción",
+    "ig": "La escuela abrió la inscripción.",
+    "fb": "La escuela abrió la inscripción.\n\nhttps://example.org/noticias/prueba",
+    "wa": "La escuela abrió la inscripción\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2226,
+        118
+      ],
+      [
+        "caption",
+        1700,
+        131
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "servicio",
+    "template": "v3/registro"
+  },
+  {
+    "id": 17,
+    "headline": "La ruta podría reabrir el martes",
+    "ig": "La ruta podría reabrir el martes.",
+    "fb": "La ruta podría reabrir el martes.\n\nhttps://example.org/noticias/prueba",
+    "wa": "La ruta podría reabrir el martes\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2230,
+        112
+      ],
+      [
+        "caption",
+        1677,
+        133
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "breve",
+    "template": "v3/registro"
+  },
+  {
+    "id": 18,
+    "headline": "No se abrirá la guardia nueva",
+    "ig": "No se abrirá la guardia nueva.",
+    "fb": "No se abrirá la guardia nueva.\n\nhttps://example.org/noticias/prueba",
+    "wa": "No se abrirá la guardia nueva\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2235,
+        103
+      ],
+      [
+        "caption",
+        1679,
+        127
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "breve",
+    "template": "v3/registro"
+  },
+  {
+    "id": 19,
+    "headline": "Según la comuna, llegaron 12 equipos",
+    "ig": "Según la comuna, llegaron 12 equipos.\nLa entrega fue en el centro vecinal.",
+    "fb": "Según la comuna, llegaron 12 equipos.\nLa entrega fue en el centro vecinal.\n\nhttps://example.org/noticias/prueba",
+    "wa": "Según la comuna, llegaron 12 equipos\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2237,
+        116
+      ],
+      [
+        "caption",
+        1684,
+        179
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "breve",
+    "template": "v3/registro"
+  },
+  {
+    "id": 20,
+    "headline": "La artista dijo «Voy a cantar»",
+    "ig": "La artista dijo «Voy a cantar».",
+    "fb": "La artista dijo «Voy a cantar».\n\nhttps://example.org/noticias/prueba",
+    "wa": "La artista dijo «Voy a cantar»\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2235,
+        113
+      ],
+      [
+        "caption",
+        1675,
+        140
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "cultura",
+    "template": "v3/registro"
+  },
+  {
+    "id": 21,
+    "headline": "El museo recibe visitas",
+    "ig": "El museo recibe visitas.",
+    "fb": "El museo recibe visitas.\n\nhttps://example.org/noticias/prueba",
+    "wa": "El museo recibe visitas\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2207,
+        98
+      ],
+      [
+        "caption",
+        1654,
+        111
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "breve",
+    "template": "v3/registro"
+  },
+  {
+    "id": 22,
+    "headline": "El kilo de pan cuesta 900 pesos",
+    "ig": "El kilo de pan cuesta 900 pesos.",
+    "fb": "El kilo de pan cuesta 900 pesos.\n\nhttps://example.org/noticias/prueba",
+    "wa": "El kilo de pan cuesta 900 pesos\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2228,
+        106
+      ],
+      [
+        "caption",
+        1689,
+        130
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "economia",
+    "template": "v3/cifra"
+  },
+  {
+    "id": 23,
+    "headline": "El debate pasó al viernes",
+    "ig": "La comisión pasó el debate al viernes.",
+    "fb": "La comisión pasó el debate al viernes.\n\nhttps://example.org/noticias/prueba",
+    "wa": "El debate pasó al viernes\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2221,
+        105
+      ],
+      [
+        "caption",
+        1668,
+        156
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "actualizacion",
+    "template": "v3/registro"
+  },
+  {
+    "id": 24,
+    "headline": "El club habilitó la pileta",
+    "ig": "El club habilitó la pileta.",
+    "fb": "El club habilitó la pileta.\n\nhttps://example.org/noticias/prueba",
+    "wa": "El club habilitó la pileta\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2227,
+        106
+      ],
+      [
+        "caption",
+        1674,
+        132
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "breve",
+    "template": "v3/registro"
+  },
+  {
+    "id": 25,
+    "headline": "Se investigan presuntas irregularidades",
+    "ig": "Se investigan presuntas irregularidades.\nLa fiscalía recibió la documentación.",
+    "fb": "Se investigan presuntas irregularidades.\nLa fiscalía recibió la documentación.\n\nhttps://example.org/noticias/prueba",
+    "wa": "Se investigan presuntas irregularidades\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2242,
+        118
+      ],
+      [
+        "caption",
+        1711,
+        204
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "judicial",
+    "template": "v3/registro"
+  },
+  {
+    "id": 26,
+    "headline": "El parque abre los domingos",
+    "ig": "El parque abre los domingos.",
+    "fb": "El parque abre los domingos.\n\nhttps://example.org/noticias/prueba",
+    "wa": "El parque abre los domingos\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2227,
+        102
+      ],
+      [
+        "caption",
+        1674,
+        113
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "breve",
+    "template": "v3/registro"
+  },
+  {
+    "id": 27,
+    "headline": "El taller será en Villa Unión",
+    "ig": "El taller será en Villa Unión, provincia de La Rioja.",
+    "fb": "El taller será en Villa Unión, provincia de La Rioja.\n\nhttps://example.org/noticias/prueba",
+    "wa": "El taller será en Villa Unión\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2242,
+        112
+      ],
+      [
+        "caption",
+        1695,
+        163
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "cultura",
+    "template": "v3/registro"
+  },
+  {
+    "id": 28,
+    "headline": "El partido se juega en Chilecito",
+    "ig": "El partido se juega en Chilecito.",
+    "fb": "El partido se juega en Chilecito.\n\nhttps://example.org/noticias/prueba",
+    "wa": "El partido se juega en Chilecito\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2220,
+        107
+      ],
+      [
+        "caption",
+        1661,
+        127
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "deportes",
+    "template": "v3/registro"
+  },
+  {
+    "id": 29,
+    "headline": "El registro abre a las 11:00",
+    "ig": "El registro abre a las 11:00",
+    "fb": "El registro abre a las 11:00\n\nhttps://example.org/noticias/prueba",
+    "wa": "El registro abre a las 11:00\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        3764,
+        103
+      ],
+      [
+        "caption",
+        3211,
+        114
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "actualizacion",
+    "template": "v3/registro"
+  },
+  {
+    "id": 30,
+    "headline": "La fecha no está confirmada",
+    "ig": "La fecha no está confirmada.",
+    "fb": "La fecha no está confirmada.\n\nhttps://example.org/noticias/prueba",
+    "wa": "La fecha no está confirmada\nFuente · nuevarioja\nhttps://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2230,
+        107
+      ],
+      [
+        "caption",
+        1677,
+        132
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "intent": "breve",
+    "template": "v3/registro"
+  }
+]

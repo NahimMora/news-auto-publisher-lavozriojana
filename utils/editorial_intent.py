@@ -64,6 +64,8 @@ def windows(paragraphs, limit=3200):
     lines = [compact(p) for p in paragraphs if isinstance(p, str)]
     if not lines:
         return []
+    if any(ORDER.search(p) and CORRECTION.search(p) for p in lines):
+        raise ValueError("Rectificación no confiable")
     order = list(reversed([i for i, p in enumerate(lines) if CORRECTION.search(p)]))
     order += [0, len(lines)-1, *range(len(lines))]
     refs = []
@@ -92,9 +94,9 @@ def material(item):
         return item["editorial_card"]["material"]
     title = original(item)
     refs = windows(item.get("parrafos") or [])
-    if ORDER.search(title) or not refs:
+    if ORDER.search(title) or not refs or not title or len(title)>400:
         raise ValueError("Fuente insuficiente o instrucciones incrustadas")
-    return dict(original=title[:400], excerpts=refs, source=compact(item.get("source"))[:100],
+    return dict(original=title, excerpts=refs, source=compact(item.get("source"))[:100],
                 published=item.get("fecha"), eventDate=item.get("event_date"),
                 update=bool(item.get("event_update")))
 
@@ -219,6 +221,11 @@ def warnings(item, text, *, headline=True):
         name = re.sub(r"^(?:El|La|Los|Las|En|Desde|Hasta|Según) ", "", name)
         if name.casefold() not in source.casefold():
             flags.append("nombre_ajeno")
+    if re.search(r"\b(?:anunci[oó]|prev[eé]|proyecta|planea|debatir[aá])\b",source,re.I) and re.search(
+            r"\b(?:inauguró|aprobó|entró en vigor|confirmó|ya funciona)\b", text,re.I):
+        if not all(word.lower() in source.lower() for word in re.findall(
+                r"inauguró|aprobó|entró en vigor|confirmó|ya funciona",text,re.I)):
+            flags.append("anuncio_como_hecho")
     if ORDER.search(text) or "#" in text or re.search(r"\b(?:DNI|domicilio particular)\b", text, re.I):
         flags.append("dato_inadmisible")
     if headline and (not 8 <= len(text) <= 100 or text.endswith(("…", "..."))):
@@ -261,6 +268,9 @@ def design(item, headline):
         context = next(row for row in chunks if row["index"] == card["factRefs"][0])
         value, signal = card["eventPlaces"][0], "lugar"
     deck = context["text"]
+    if focus == "servicio" and value:
+        deck = next((x["text"] for x in chunks if value not in x["text"] and
+                     re.search(r"presentar|llevar|requisito|turno|documento", x["text"], re.I)),source)
     if len(deck) > 150 or deck.casefold().rstrip(".") == headline.casefold().rstrip("."):
         deck = source
     return dict(item, titulo=headline, judicial=focus=="judicial", seccion=card["topic"],

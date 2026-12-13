@@ -178,6 +178,13 @@ def compose(entry: dict, *, medium: str) -> dict | None:
         title = card["headline"]
         web = _verified_web(item)
         detail = web[1] if web and web[1] != title else ""
+        if detail:
+            from utils.social_caption import _similar_opening
+            lines = detail.splitlines()
+            import re
+            words = lambda s: set(re.findall(r"\w+",s.lower())) - {"a","al","de","el","en","las","los"}
+            if _similar_opening(title,detail) and words(lines[0]) <= words(title):
+                detail = "\n".join(lines[1:])
         prefix = "Alerta · " if medium == "canal" and breaking else ""
         source = card["material"]["source"]
         text = "\n".join(filter(None, [prefix+title, detail, "Fuente · "+source if source else "", link]))

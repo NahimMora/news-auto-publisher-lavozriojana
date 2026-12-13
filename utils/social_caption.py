@@ -127,7 +127,19 @@ def _verified_web(item):
     lead = web.get("lead")
     if not title or not lead or len(lead) > 420 or intent.warnings(item, title) or intent.warnings(item, lead, headline=False):
         return None
+    excerpt = web.get("excerpt")
+    if (excerpt and isinstance(excerpt,str) and len(excerpt)<=240
+            and excerpt.casefold() not in lead.casefold()
+            and card["editorialIntent"] in ("judicial","servicio","breve","actualizacion")):
+        if intent.warnings(item, lead+" "+excerpt, headline=False):
+            return None
+        lead += "\n" + excerpt
     return title, lead
+
+
+def _similar_opening(title, body):
+    tokens = _words(title)
+    return bool(tokens) and len(tokens & _words(body.splitlines()[0])) >= 0.7 * len(tokens)
 
 
 def body_for(item, channel):
@@ -141,7 +153,7 @@ def body_for(item, channel):
     web = _verified_web(item) if _caption_from_web_enabled() else None
     if web:
         title, lead = web
-        if channel == "ig" and title.casefold() == card["headline"].casefold():
+        if channel == "ig" or _similar_opening(title,lead):
             return lead
         return "\n\n".join(dict.fromkeys((title, lead)))
     if not item.get("texto_instagram"):
@@ -151,7 +163,7 @@ def body_for(item, channel):
     body = item["texto_instagram"]
     cta = item.get("cta")
     parts = [body]
-    if channel == "fb" and card["headline"].casefold() not in body.casefold():
+    if channel == "fb" and not _similar_opening(card["headline"],body):
         parts.insert(0,card["headline"])
     if cta and cta not in body:
         parts.append(cta)

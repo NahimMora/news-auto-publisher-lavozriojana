@@ -1332,6 +1332,9 @@ def _call_ai_enricher(
         user_payload["fechaHecho"] = card["material"].get("eventDate")
         for key in ("archive_context","official_context","enrichment_hints","context_depth"):
             user_payload.pop(key,None)
+        official = ((context_bundle or {}).get("prompt_fragment") or {}).get("official_context")
+        if isinstance(official,str) and official and official in intent.source_text(noticia):
+            user_payload["coincidencia_oficial"] = official
         if intent.background(noticia):
             user_payload["antecedente_verificado"] = intent.background(noticia)
         if feedback:
@@ -1401,6 +1404,8 @@ def _web_generation_key(noticia):
         card = noticia["editorial_card"]
         material[-1] = {k:noticia.get(k) for k in ("editorial_card","rights","license","context_verified",
             "editorialV1","guide","fecha","event_update","_editorial_context_bundle","parrafos","source","categoria")}
+        material[-1]["_editorial_context_bundle"] = ((noticia.get("_editorial_context_bundle") or {})
+            .get("prompt_fragment") or {}).get("official_context")
         material[-4] = [_SYSTEM_PROMPT, intent.profile(card), intent.VERSION]
     return hashlib.sha256(json.dumps(material, sort_keys=True, default=str, allow_nan=False).encode()).hexdigest()
 

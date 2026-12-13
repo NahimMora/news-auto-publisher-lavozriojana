@@ -1,0 +1,92 @@
+[
+  {
+    "case": 2,
+    "rule": "escalada",
+    "accepted": true
+  },
+  {
+    "case": 2,
+    "rule": "lugar",
+    "accepted": true
+  },
+  {
+    "case": 12,
+    "rule": "etiqueta",
+    "accepted": true
+  },
+  {
+    "case": 14,
+    "rule": "sede",
+    "accepted": true
+  },
+  {
+    "case": 7,
+    "rule": "cifra",
+    "accepted": true
+  },
+  {
+    "case": 10,
+    "rule": "modalidad",
+    "accepted": true
+  },
+  {
+    "case": 18,
+    "rule": "negación",
+    "accepted": true
+  },
+  {
+    "case": 19,
+    "rule": "atribución",
+    "accepted": true
+  },
+  {
+    "case": 20,
+    "rule": "cita",
+    "accepted": true
+  },
+  {
+    "case": 25,
+    "rule": "presunción",
+    "accepted": true
+  },
+  {
+    "case": 5,
+    "rule": "rectificación",
+    "accepted": true
+  },
+  {
+    "case": 29,
+    "rule": "hora anterior",
+    "accepted": true
+  },
+  {
+    "case": 1,
+    "rule": "límite",
+    "accepted": true
+  },
+  {
+    "case": 1,
+    "rule": "tipo",
+    "accepted": true
+  },
+  {
+    "case": 1,
+    "rule": "vacío",
+    "accepted": false
+  },
+  {
+    "case": 1,
+    "rule": "campo ausente",
+    "accepted": true
+  },
+  {
+    "case": 26,
+    "rule": "control válido con negación ajena",
+    "accepted": true
+  },
+  {
+    "case": 2,
+    "rule": "control válido de interior",
+    "accepted": true
+  }
+]

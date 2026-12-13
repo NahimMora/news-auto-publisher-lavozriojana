@@ -315,8 +315,10 @@ def _call_combined(noticia: dict, reglas_fuente: str) -> dict | None:
     if intent.enabled():
         try:
             return _candidate_title(noticia, True, kind)
-        except ValueError:
+        except (TypeError,ValueError):
             return None  # Solo una respuesta mal formada admite la ruta separada.
+        except Exception as exc:
+            raise RuntimeError("Proveedor de titulares no disponible: " + type(exc).__name__) from None
     texto = _title_context(noticia.get("parrafos") or [])
     prompt = _LEGACY_COMBINED_PROMPT.format(
         reglas_fuente=f"- {reglas_fuente}\n" if reglas_fuente else "",
@@ -522,7 +524,8 @@ def build_meta_item(noticia: dict) -> dict:
     parrafos = noticia.get("parrafos") or []
     if parrafos:
         item["excerpt"] = str(parrafos[0]).strip()
-    if intent.active(noticia):
+    if noticia.get("editorial_card"):
+        item["caption_deferred"] = bool(noticia.get("caption_deferred"))
         item["excerpt"] = noticia["editorial_card"]["headline"]
     item["meta_queue_key"] = _queue_key(noticia)
     item.setdefault("queued_at", int(time.time()))

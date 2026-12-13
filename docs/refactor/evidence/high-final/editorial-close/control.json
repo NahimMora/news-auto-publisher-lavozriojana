@@ -1,0 +1,705 @@
+[
+  {
+    "id": 1,
+    "headline": "La biblioteca suma atención los sábados",
+    "ig": "📢📰 LA BIBLIOTECA SUMA LOS SÁBADOS A SU HORARIO 👇\n\n📌 La sala abre los sábados por la mañana.\n\n🔑 El préstamo de libros sigue siendo gratuito.\n\n💬 La biblioteca suma los sábados a su horario\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 LA BIBLIOTECA SUMA LOS SÁBADOS A SU HORARIO 👇\n\n📌 La sala abre los sábados por la mañana.\n\n🔑 El préstamo de libros sigue siendo gratuito.\n\n💬 La biblioteca suma los sábados a su horario\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *La biblioteca suma atención los sábados*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2139,
+        124
+      ],
+      [
+        "caption",
+        1901,
+        455
+      ],
+      [
+        "editorial_enricher",
+        3405,
+        530
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "webHeadline": "La biblioteca suma atención los sábados",
+    "html": "<p class=\"lr-lead\">La sala recibirá al público los sábados por la mañana.</p>\n<p class=\"lr-source\">Según publicó Nuevarioja, La sala abre los sábados por la mañana.</p>\n<div class=\"lr-key-points\"><span>Sociedad</span><span>Nuevarioja</span></div>\n<h2>Qué se sabe</h2>\n<p>El préstamo de libros sigue siendo gratuito.</p>",
+    "excerpt": "El préstamo de libros seguirá siendo gratuito."
+  },
+  {
+    "id": 2,
+    "headline": "En Chilecito se investiga una denuncia",
+    "ig": "📢📰 LA FISCALÍA INVESTIGA UNA DENUNCIA EN CHILECITO 👇\n\n📌 La fiscalía investiga una denuncia en Chilecito.\n\n🔑 La causa sigue sin imputación.\n\n💬 La fiscalía investiga una denuncia en Chilecito\n\n❓ ¿Qué opinás?\n\n#PoliciaLaRioja #Seguridad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 LA FISCALÍA INVESTIGA UNA DENUNCIA EN CHILECITO 👇\n\n📌 La fiscalía investiga una denuncia en Chilecito.\n\n🔑 La causa sigue sin imputación.\n\n💬 La fiscalía investiga una denuncia en Chilecito\n\n❓ ¿Qué opinás?\n\n#PoliciaLaRioja #Seguridad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *En Chilecito se investiga una denuncia*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2125,
+        117
+      ],
+      [
+        "caption",
+        2011,
+        442
+      ],
+      [
+        "editorial_enricher",
+        3393,
+        457
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "webHeadline": "En Chilecito se investiga una denuncia",
+    "html": "<p class=\"lr-lead\">En Chilecito, la fiscalía investiga una denuncia.</p>\n<p class=\"lr-source\">Según publicó Nuevarioja, La fiscalía investiga una denuncia en Chilecito.</p>\n<div class=\"lr-key-points\"><span>Policiales</span><span>Chilecito</span><span>Denuncia</span><span>Nuevarioja</span></div>\n<h2>Qué se sabe</h2>\n<p>La causa sigue sin imputación.</p>",
+    "excerpt": "La causa sigue sin imputación."
+  },
+  {
+    "id": 3,
+    "headline": "Chepes abre el registro de turnos a las 09:00",
+    "ig": "📢📰 EN CHEPES ABRE EL REGISTRO DE TURNOS A LAS 09:00 👇\n\n📌 En Chepes abre el registro a las 09:00.\n\n🔑 Para pedir un turno hay que llevar el documento.\n\n💬 En Chepes abre el registro de turnos a las 09:00\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EN CHEPES ABRE EL REGISTRO DE TURNOS A LAS 09:00 👇\n\n📌 En Chepes abre el registro a las 09:00.\n\n🔑 Para pedir un turno hay que llevar el documento.\n\n💬 En Chepes abre el registro de turnos a las 09:00\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *Chepes abre el registro de turnos a las 09:00*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2136,
+        120
+      ],
+      [
+        "caption",
+        1911,
+        440
+      ],
+      [
+        "editorial_enricher",
+        3402,
+        488
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "webHeadline": "Chepes abre el registro de turnos a las 09:00",
+    "html": "<p class=\"lr-lead\">El registro de turnos abre a las 09:00 en Chepes.</p>\n<p class=\"lr-source\">Según publicó Nuevarioja, En Chepes abre el registro a las 09:00.</p>\n<div class=\"lr-key-points\"><span>Sociedad</span><span>Chepes</span><span>En Chepes</span><span>Nuevarioja</span></div>\n<h2>Qué se sabe</h2>\n<p>Para pedir un turno hay que llevar el documento.</p>",
+    "excerpt": "Hay que presentar el documento para pedir turno."
+  },
+  {
+    "id": 4,
+    "headline": "El teatro reabre después de las obras",
+    "ig": "📢📰 EL TEATRO VUELVE A ABRIR TRAS LAS OBRAS 👇\n\n📌 El teatro vuelve a abrir después de las obras.\n\n🔑 Según el acta de 2024, las obras incluyeron el techo.\n\n💬 El teatro vuelve a abrir tras las obras\n\n❓ ¿Qué opinás?\n\n#CulturaRioja #Cultura #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL TEATRO VUELVE A ABRIR TRAS LAS OBRAS 👇\n\n📌 El teatro vuelve a abrir después de las obras.\n\n🔑 Según el acta de 2024, las obras incluyeron el techo.\n\n💬 El teatro vuelve a abrir tras las obras\n\n❓ ¿Qué opinás?\n\n#CulturaRioja #Cultura #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *El teatro reabre después de las obras*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2147,
+        115
+      ],
+      [
+        "caption",
+        1884,
+        441
+      ],
+      [
+        "editorial_enricher",
+        3412,
+        483
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "webHeadline": "El teatro reabre después de las obras",
+    "html": "<p class=\"lr-lead\">El teatro vuelve a recibir al público tras las obras.</p>\n<p class=\"lr-source\">Según publicó Nuevarioja, El teatro vuelve a abrir después de las obras.</p>\n<div class=\"lr-key-points\"><span>Cultura</span><span>Nuevarioja</span></div>\n<h2>Qué se sabe</h2>\n<p>Según el acta de 2024, las obras incluyeron el techo.</p>",
+    "excerpt": "Las obras del teatro llegaron a su fin."
+  },
+  {
+    "id": 5,
+    "headline": "El festival sigue en pie",
+    "ig": "📢📰 SE SUSPENDIÓ EL FESTIVAL 👇\n\n📌 El festival estaba anunciado para el sábado.\n\n🔑 La comuna rectificó el aviso y suspendió el festival.\n\n💬 Se suspendió el festival\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 SE SUSPENDIÓ EL FESTIVAL 👇\n\n📌 El festival estaba anunciado para el sábado.\n\n🔑 La comuna rectificó el aviso y suspendió el festival.\n\n💬 Se suspendió el festival\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *El festival sigue en pie*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2197,
+        99
+      ],
+      [
+        "caption",
+        2002,
+        438
+      ],
+      [
+        "editorial_enricher",
+        3961,
+        498
+      ]
+    ],
+    "closingLost": true,
+    "placeError": false,
+    "truncated": false,
+    "webHeadline": "El festival sigue en pie",
+    "html": "<p class=\"lr-lead\">El festival del sábado se suspendió, según la comuna.</p>\n<p class=\"lr-source\">Según publicó Nuevarioja, El festival estaba anunciado para el sábado.</p>\n<div class=\"lr-key-points\"><span>Sociedad</span><span>Nuevarioja</span></div>\n<h2>Qué se sabe</h2>\n<p>La comuna rectificó el aviso y suspendió el festival.</p>",
+    "excerpt": "La comuna corrigió el aviso para el sábado."
+  },
+  {
+    "id": 6,
+    "headline": "Dos de cuatro centros atienden los sábados",
+    "ig": "",
+    "fb": "",
+    "wa": "",
+    "calls": [
+      [
+        "rewrite_combined",
+        2135,
+        122
+      ],
+      [
+        "editorial_enricher",
+        3401,
+        499
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false,
+    "webHeadline": "Dos de cuatro centros atienden los sábados",
+    "html": "<p class=\"lr-lead\">Dos centros abren los sábados, sobre un total de cuatro.</p>\n<p class=\"lr-source\">Según publicó Nuevarioja, El padrón de 2026 registra cuatro centros.</p>\n<div class=\"lr-key-points\"><span>Economia</span><span>Dos</span><span>Horarios</span><span>Nuevarioja</span></div>\n<h2>Qué se sabe</h2>\n<p>Dos de los cuatro centros abren los sábados.</p>",
+    "excerpt": "El padrón de 2026 incluye cuatro centros."
+  },
+  {
+    "id": 7,
+    "headline": "Marzo cerró con una suba del 5% en el pasaje",
+    "ig": "📢📰 EL PASAJE SUBIÓ UN 5% EN MARZO 👇\n\n📌 El pasaje subió un 5% en marzo respecto de febrero.\n\n🔑 El informe abarca el transporte urbano.\n\n💬 El pasaje subió un 5% en marzo\n\n❓ ¿Qué opinás?\n\n#EconomiaRioja #Economia #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL PASAJE SUBIÓ UN 5% EN MARZO 👇\n\n📌 El pasaje subió un 5% en marzo respecto de febrero.\n\n🔑 El informe abarca el transporte urbano.\n\n💬 El pasaje subió un 5% en marzo\n\n❓ ¿Qué opinás?\n\n#EconomiaRioja #Economia #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *Marzo cerró con una suba del 5% en el pasaje*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2138,
+        124
+      ],
+      [
+        "caption",
+        1913,
+        426
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 8,
+    "headline": "La banda sumó una función a la gira",
+    "ig": "📢📰 LA BANDA ANUNCIÓ OTRA FUNCIÓN 👇\n\n📌 La banda anunció otra función en la gira.\n\n🔑 Las entradas todavía no tienen fecha de venta.\n\n💬 La banda anunció otra función\n\n❓ ¿Qué opinás?\n\n#Espectaculos #Famosos #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 LA BANDA ANUNCIÓ OTRA FUNCIÓN 👇\n\n📌 La banda anunció otra función en la gira.\n\n🔑 Las entradas todavía no tienen fecha de venta.\n\n💬 La banda anunció otra función\n\n❓ ¿Qué opinás?\n\n#Espectaculos #Famosos #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *La banda sumó una función a la gira*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2133,
+        128
+      ],
+      [
+        "caption",
+        1875,
+        437
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 9,
+    "headline": "Con un 2 a 1, el equipo ganó la final",
+    "ig": "📢📰 EL EQUIPO GANÓ LA FINAL POR 2 A 1 👇\n\n📌 El equipo ganó la final por 2 a 1.\n\n🔑 El gol decisivo llegó en el segundo tiempo.\n\n💬 El equipo ganó la final por 2 a 1\n\n❓ ¿Qué opinás?\n\n#DeportesRioja #Deportes #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL EQUIPO GANÓ LA FINAL POR 2 A 1 👇\n\n📌 El equipo ganó la final por 2 a 1.\n\n🔑 El gol decisivo llegó en el segundo tiempo.\n\n💬 El equipo ganó la final por 2 a 1\n\n❓ ¿Qué opinás?\n\n#DeportesRioja #Deportes #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *Con un 2 a 1, el equipo ganó la final*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2119,
+        117
+      ],
+      [
+        "caption",
+        1816,
+        417
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 10,
+    "headline": "El presupuesto llega al debate del concejo",
+    "ig": "📢📰 EL CONCEJO DEBATIRÁ EL PRESUPUESTO 👇\n\n📌 El concejo debatirá el presupuesto el jueves.\n\n🔑 La propuesta aún no fue votada.\n\n💬 El concejo debatirá el presupuesto\n\n❓ ¿Qué opinás?\n\n#PoliticaRioja #LaRiojaGobierna #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL CONCEJO DEBATIRÁ EL PRESUPUESTO 👇\n\n📌 El concejo debatirá el presupuesto el jueves.\n\n🔑 La propuesta aún no fue votada.\n\n💬 El concejo debatirá el presupuesto\n\n❓ ¿Qué opinás?\n\n#PoliticaRioja #LaRiojaGobierna #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *El presupuesto llega al debate del concejo*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2120,
+        117
+      ],
+      [
+        "caption",
+        1897,
+        418
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 11,
+    "headline": "Famatina tendrá una feria de libros",
+    "ig": "📢📰 EN FAMATINA SE REALIZARÁ UNA FERIA DE LIBROS 👇\n\n📌 La feria de libros se realizará en Famatina.\n\n🔑 Las escuelas podrán participar sin costo.\n\n💬 En Famatina se realizará una feria de libros\n\n❓ ¿Qué opinás?\n\n#CulturaRioja #Cultura #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EN FAMATINA SE REALIZARÁ UNA FERIA DE LIBROS 👇\n\n📌 La feria de libros se realizará en Famatina.\n\n🔑 Las escuelas podrán participar sin costo.\n\n💬 En Famatina se realizará una feria de libros\n\n❓ ¿Qué opinás?\n\n#CulturaRioja #Cultura #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *Famatina tendrá una feria de libros*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2125,
+        113
+      ],
+      [
+        "caption",
+        1868,
+        445
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 12,
+    "headline": "La vacunación comienza con el personal de salud",
+    "ig": "📢📰 LA CAMPAÑA DE VACUNACIÓN TIENE ALCANCE NACIONAL 👇\n\n📌 La campaña de vacunación tiene alcance nacional.\n\n🔑 La primera etapa abarca al personal de salud.\n\n💬 La campaña de vacunación tiene alcance nacional\n\n❓ ¿Qué opinás?\n\n#SaludRioja #Salud #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 LA CAMPAÑA DE VACUNACIÓN TIENE ALCANCE NACIONAL 👇\n\n📌 La campaña de vacunación tiene alcance nacional.\n\n🔑 La primera etapa abarca al personal de salud.\n\n💬 La campaña de vacunación tiene alcance nacional\n\n❓ ¿Qué opinás?\n\n#SaludRioja #Salud #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *La vacunación comienza con el personal de salud*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2138,
+        121
+      ],
+      [
+        "caption",
+        1916,
+        481
+      ]
+    ],
+    "closingLost": false,
+    "placeError": true,
+    "truncated": false
+  },
+  {
+    "id": 13,
+    "headline": "Chepes y Chamical tienen cortes por obras",
+    "ig": "📢📰 HAY CORTES EN CHEPES Y CHAMICAL 👇\n\n📌 Hay cortes en Chepes y Chamical por obras.\n\n🔑 Las cuadrillas trabajan en la red de agua.\n\n💬 Hay cortes en Chepes y Chamical\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 HAY CORTES EN CHEPES Y CHAMICAL 👇\n\n📌 Hay cortes en Chepes y Chamical por obras.\n\n🔑 Las cuadrillas trabajan en la red de agua.\n\n💬 Hay cortes en Chepes y Chamical\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "🔴 *ÚLTIMO MOMENTO*\n*Chepes y Chamical tienen cortes por obras*\n\nHay cortes en Chepes y Chamical por obras.\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2131,
+        116
+      ],
+      [
+        "caption",
+        1904,
+        399
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 14,
+    "headline": "La nueva oficina está en Mendoza",
+    "ig": "📢📰 LA ENTIDAD ABRIÓ UNA OFICINA EN MENDOZA 👇\n\n📌 La entidad tiene sede en Chilecito.\n\n🔑 La oficina nueva abrió en Mendoza.\n\n💬 La entidad abrió una oficina en Mendoza\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 LA ENTIDAD ABRIÓ UNA OFICINA EN MENDOZA 👇\n\n📌 La entidad tiene sede en Chilecito.\n\n🔑 La oficina nueva abrió en Mendoza.\n\n💬 La entidad abrió una oficina en Mendoza\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *La nueva oficina está en Mendoza*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2116,
+        112
+      ],
+      [
+        "caption",
+        1880,
+        411
+      ]
+    ],
+    "closingLost": false,
+    "placeError": true,
+    "truncated": false
+  },
+  {
+    "id": 15,
+    "headline": "Logroño recibirá la muestra de verano",
+    "ig": "📢📰 LA MUESTRA SE REALIZARÁ EN LOGROÑO 👇\n\n📌 La muestra se realizará en Logroño, España.\n\n🔑 La organización tiene sede en La Rioja, España.\n\n💬 La muestra se realizará en Logroño\n\n❓ ¿Qué opinás?\n\n#CulturaRioja #Cultura #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 LA MUESTRA SE REALIZARÁ EN LOGROÑO 👇\n\n📌 La muestra se realizará en Logroño, España.\n\n🔑 La organización tiene sede en La Rioja, España.\n\n💬 La muestra se realizará en Logroño\n\n❓ ¿Qué opinás?\n\n#CulturaRioja #Cultura #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *Logroño recibirá la muestra de verano*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2136,
+        120
+      ],
+      [
+        "caption",
+        1875,
+        462
+      ]
+    ],
+    "closingLost": false,
+    "placeError": true,
+    "truncated": false
+  },
+  {
+    "id": 16,
+    "headline": "La escuela recibe inscripciones",
+    "ig": "📢📰 LA ESCUELA ABRIÓ LA INSCRIPCIÓN 👇\n\n📌 La escuela abrió la inscripción.\n\n🔑 Hay cupos para el turno tarde.\n\n💬 La escuela abrió la inscripción\n\n❓ ¿Qué opinás?\n\n#EducacionRioja #Educacion #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 LA ESCUELA ABRIÓ LA INSCRIPCIÓN 👇\n\n📌 La escuela abrió la inscripción.\n\n🔑 Hay cupos para el turno tarde.\n\n💬 La escuela abrió la inscripción\n\n❓ ¿Qué opinás?\n\n#EducacionRioja #Educacion #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *La escuela recibe inscripciones*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2106,
+        108
+      ],
+      [
+        "caption",
+        1873,
+        397
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 17,
+    "headline": "El martes podría reabrir la ruta",
+    "ig": "📢📰 LA RUTA PODRÍA REABRIR EL MARTES 👇\n\n📌 La ruta podría reabrir el martes.\n\n🔑 El paso depende de una inspección.\n\n💬 La ruta podría reabrir el martes\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 LA RUTA PODRÍA REABRIR EL MARTES 👇\n\n📌 La ruta podría reabrir el martes.\n\n🔑 El paso depende de una inspección.\n\n💬 La ruta podría reabrir el martes\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *El martes podría reabrir la ruta*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2110,
+        112
+      ],
+      [
+        "caption",
+        1878,
+        400
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 18,
+    "headline": "La guardia nueva no se abrirá",
+    "ig": "📢📰 NO SE ABRIRÁ LA GUARDIA NUEVA 👇\n\n📌 No se abrirá la guardia nueva.\n\n🔑 El hospital mantiene la guardia anterior.\n\n💬 No se abrirá la guardia nueva\n\n❓ ¿Qué opinás?\n\n#SaludRioja #Salud #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 NO SE ABRIRÁ LA GUARDIA NUEVA 👇\n\n📌 No se abrirá la guardia nueva.\n\n🔑 El hospital mantiene la guardia anterior.\n\n💬 No se abrirá la guardia nueva\n\n❓ ¿Qué opinás?\n\n#SaludRioja #Salud #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *La guardia nueva no se abrirá*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2115,
+        103
+      ],
+      [
+        "caption",
+        1876,
+        390
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 19,
+    "headline": "Llegaron 12 equipos, según la comuna",
+    "ig": "📢📰 SEGÚN LA COMUNA, LLEGARON 12 EQUIPOS 👇\n\n📌 Según la comuna, llegaron 12 equipos.\n\n🔑 La entrega fue en el centro vecinal.\n\n💬 Según la comuna, llegaron 12 equipos\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 SEGÚN LA COMUNA, LLEGARON 12 EQUIPOS 👇\n\n📌 Según la comuna, llegaron 12 equipos.\n\n🔑 La entrega fue en el centro vecinal.\n\n💬 Según la comuna, llegaron 12 equipos\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *Llegaron 12 equipos, según la comuna*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2117,
+        116
+      ],
+      [
+        "caption",
+        1888,
+        413
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 20,
+    "headline": "«Voy a cantar», dijo la artista",
+    "ig": "📢📰 LA ARTISTA DIJO «VOY A CANTAR» 👇\n\n📌 La artista dijo «Voy a cantar».\n\n🔑 La actuación será en el teatro.\n\n💬 La artista dijo «Voy a cantar»\n\n❓ ¿Qué opinás?\n\n#CulturaRioja #Cultura #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 LA ARTISTA DIJO «VOY A CANTAR» 👇\n\n📌 La artista dijo «Voy a cantar».\n\n🔑 La actuación será en el teatro.\n\n💬 La artista dijo «Voy a cantar»\n\n❓ ¿Qué opinás?\n\n#CulturaRioja #Cultura #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *«Voy a cantar», dijo la artista*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2115,
+        114
+      ],
+      [
+        "caption",
+        1841,
+        415
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 21,
+    "headline": "El museo abre al público",
+    "ig": "📢📰 EL MUSEO RECIBE VISITAS 👇\n\n📌 El museo recibe visitas.\n\n🔑 Entrada libre.\n\n💬 El museo recibe visitas\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL MUSEO RECIBE VISITAS 👇\n\n📌 El museo recibe visitas.\n\n🔑 Entrada libre.\n\n💬 El museo recibe visitas\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *El museo abre al público*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2087,
+        104
+      ],
+      [
+        "caption",
+        1841,
+        325
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 22,
+    "headline": "En abril el kilo de pan cuesta 900 pesos",
+    "ig": "📢📰 EL KILO DE PAN CUESTA 900 PESOS 👇\n\n📌 El kilo de pan cuesta 900 pesos.\n\n🔑 La medición corresponde a abril.\n\n💬 El kilo de pan cuesta 900 pesos\n\n❓ ¿Qué opinás?\n\n#EconomiaRioja #Economia #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL KILO DE PAN CUESTA 900 PESOS 👇\n\n📌 El kilo de pan cuesta 900 pesos.\n\n🔑 La medición corresponde a abril.\n\n💬 El kilo de pan cuesta 900 pesos\n\n❓ ¿Qué opinás?\n\n#EconomiaRioja #Economia #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *En abril el kilo de pan cuesta 900 pesos*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2108,
+        115
+      ],
+      [
+        "caption",
+        1883,
+        383
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 23,
+    "headline": "El viernes será el debate de la comisión",
+    "ig": "📢📰 EL DEBATE PASÓ AL VIERNES 👇\n\n📌 La comisión pasó el debate al viernes.\n\n🔑 El temario se mantiene.\n\n💬 El debate pasó al viernes\n\n❓ ¿Qué opinás?\n\n#PoliticaRioja #LaRiojaGobierna #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL DEBATE PASÓ AL VIERNES 👇\n\n📌 La comisión pasó el debate al viernes.\n\n🔑 El temario se mantiene.\n\n💬 El debate pasó al viernes\n\n❓ ¿Qué opinás?\n\n#PoliticaRioja #LaRiojaGobierna #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *El viernes será el debate de la comisión*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2239,
+        125
+      ],
+      [
+        "caption",
+        1880,
+        393
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 24,
+    "headline": "La pileta del club ya está habilitada",
+    "ig": "📢📰 EL CLUB HABILITÓ LA PILETA 👇\n\n📌 El club habilitó la pileta.\n\n🔑 Los socios pueden usarla por la tarde.\n\n💬 El club habilitó la pileta\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL CLUB HABILITÓ LA PILETA 👇\n\n📌 El club habilitó la pileta.\n\n🔑 Los socios pueden usarla por la tarde.\n\n💬 El club habilitó la pileta\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *La pileta del club ya está habilitada*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2107,
+        117
+      ],
+      [
+        "caption",
+        1881,
+        386
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 25,
+    "headline": "La fiscalía investiga presuntas irregularidades",
+    "ig": "📢📰 SE INVESTIGAN PRESUNTAS IRREGULARIDADES 👇\n\n📌 Se investigan presuntas irregularidades.\n\n🔑 La fiscalía recibió la documentación.\n\n💬 Se investigan presuntas irregularidades\n\n❓ ¿Qué opinás?\n\n#PoliciaLaRioja #Seguridad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 SE INVESTIGAN PRESUNTAS IRREGULARIDADES 👇\n\n📌 Se investigan presuntas irregularidades.\n\n🔑 La fiscalía recibió la documentación.\n\n💬 Se investigan presuntas irregularidades\n\n❓ ¿Qué opinás?\n\n#PoliciaLaRioja #Seguridad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *La fiscalía investiga presuntas irregularidades*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2122,
+        131
+      ],
+      [
+        "caption",
+        2019,
+        434
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 26,
+    "headline": "Los domingos abre el parque",
+    "ig": "📢📰 EL PARQUE ABRE LOS DOMINGOS 👇\n\n📌 El parque abre los domingos.\n\n🔑 No se permite el ingreso de mascotas.\n\n💬 El parque abre los domingos\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL PARQUE ABRE LOS DOMINGOS 👇\n\n📌 El parque abre los domingos.\n\n🔑 No se permite el ingreso de mascotas.\n\n💬 El parque abre los domingos\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *Los domingos abre el parque*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2107,
+        102
+      ],
+      [
+        "caption",
+        1871,
+        358
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 27,
+    "headline": "Villa Unión será sede del taller",
+    "ig": "📢📰 EL TALLER SERÁ EN VILLA UNIÓN 👇\n\n📌 El taller será en Villa Unión, provincia de La Rioja.\n\n🔑 La actividad incluye lectura.\n\n💬 El taller será en Villa Unión\n\n❓ ¿Qué opinás?\n\n#CulturaRioja #Cultura #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL TALLER SERÁ EN VILLA UNIÓN 👇\n\n📌 El taller será en Villa Unión, provincia de La Rioja.\n\n🔑 La actividad incluye lectura.\n\n💬 El taller será en Villa Unión\n\n❓ ¿Qué opinás?\n\n#CulturaRioja #Cultura #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *Villa Unión será sede del taller*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2122,
+        115
+      ],
+      [
+        "caption",
+        1862,
+        424
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 28,
+    "headline": "Chilecito recibe el partido decisivo",
+    "ig": "📢📰 EL PARTIDO SE JUEGA EN CHILECITO 👇\n\n📌 El partido se juega en Chilecito.\n\n🔑 El encuentro define el torneo.\n\n💬 El partido se juega en Chilecito\n\n❓ ¿Qué opinás?\n\n#DeportesRioja #Deportes #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL PARTIDO SE JUEGA EN CHILECITO 👇\n\n📌 El partido se juega en Chilecito.\n\n🔑 El encuentro define el torneo.\n\n💬 El partido se juega en Chilecito\n\n❓ ¿Qué opinás?\n\n#DeportesRioja #Deportes #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *Chilecito recibe el partido decisivo*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2100,
+        111
+      ],
+      [
+        "caption",
+        1801,
+        375
+      ]
+    ],
+    "closingLost": false,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 29,
+    "headline": "Aviso de horario",
+    "ig": "📢📰 EL REGISTRO ABRE A LAS 11:00 👇\n\n📌 El registro iba a abrir a las 08:00.\n\n🔑 Fe de erratas. El registro abre a las 11:00.\n\n💬 El registro abre a las 11:00\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 EL REGISTRO ABRE A LAS 11:00 👇\n\n📌 El registro iba a abrir a las 08:00.\n\n🔑 Fe de erratas. El registro abre a las 11:00.\n\n💬 El registro abre a las 11:00\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *Aviso de horario*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2181,
+        91
+      ],
+      [
+        "caption",
+        1986,
+        376
+      ]
+    ],
+    "closingLost": true,
+    "placeError": false,
+    "truncated": false
+  },
+  {
+    "id": 30,
+    "headline": "La fecha aún no está confirmada",
+    "ig": "📢📰 LA FECHA NO ESTÁ CONFIRMADA 👇\n\n📌 La fecha no está confirmada.\n\n🔑 El aviso no identifica una localidad.\n\n💬 La fecha no está confirmada\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias",
+    "fb": "📢📰 LA FECHA NO ESTÁ CONFIRMADA 👇\n\n📌 La fecha no está confirmada.\n\n🔑 El aviso no identifica una localidad.\n\n💬 La fecha no está confirmada\n\n❓ ¿Qué opinás?\n\n#LaRiojaHoy #Sociedad #LaVozRiojana #LaRioja #Noticias\n\nhttps://example.org/noticias/prueba",
+    "wa": "📰 *La fecha aún no está confirmada*\n\n👉 https://example.org/noticias/prueba?utm_source=whatsapp&utm_medium=grupo",
+    "calls": [
+      [
+        "rewrite_combined",
+        2110,
+        116
+      ],
+      [
+        "caption",
+        1875,
+        387
+      ]
+    ],
+    "closingLost": false,
+    "placeError": true,
+    "truncated": false
+  }
+]
