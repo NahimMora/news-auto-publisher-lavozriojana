@@ -1011,8 +1011,23 @@ def _quality_score(value: object) -> float:
     return max(0.0, min(1.0, score))
 
 
+def _distribute_closing(data: dict) -> dict:
+    """Reubicar oraciones completas en el cuerpo sin acortar ni saltear validaciones."""
+    closing = data.get("closing_paragraph")
+    sections = data.get("sections", [])
+    if (not isinstance(closing, str) or not 420 < len(closing) <= 840 or
+            not isinstance(sections, list) or "<" in closing):
+        return data
+    for boundary in re.finditer(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])", closing):
+        body, end = closing[:boundary.start()], closing[boundary.end():]
+        if len(body) <= 420 and len(end) <= 420:
+            return dict(data, sections=[*sections, {"paragraphs":[body]}], closing_paragraph=end)
+    return data
+
+
 def _result_from_ai_payload(data: dict, noticia: dict) -> EditorialResult:
     if intent.active(noticia):
+        data = _distribute_closing(data)
         limits = dict(title=100, excerpt=240, lead=420, source_paragraph=260, closing_paragraph=420,
                       seo_title=90, meta_description=180, social_title=80, social_description=180, focus_keyword=50)
         for k, n in limits.items():
@@ -1082,7 +1097,12 @@ def _result_from_ai_payload(data: dict, noticia: dict) -> EditorialResult:
 from utils import editorial_intent as intent
 
 _SYSTEM_PROMPT = intent.CORE + """
-Elegí la forma según el material. En una breve alcanzan una bajada y un lead distintos.
+El cuerpo debe entenderse sin bajada ni metadatos. Abrí con sujeto, acción y alcance.
+Desarrollá en el cuerpo los demás hechos útiles, incluidos requisitos, excepciones, plazos
+y qué queda pendiente. Si hay varios aspectos, agrupá el desarrollo en párrafos y secciones
+según la pregunta que resuelven, con transiciones naturales. No encierres información clave
+solo en tags, puntos clave, bajada o SEO. Reservá la breve para fuentes de un solo dato.
+Una fecha de publicación no prueba la fecha del hecho. No atribuyas declaraciones al medio.
 El título comunica lo nuevo, la bajada amplía y el lead precisa. Omití cierres repetidos.
 Solo agregá secciones con función concreta y subtítulos específicos. No uses títulos de
 relleno como Qué se sabe o El contexto. Puntos clave solo si permiten actuar o comparar.
@@ -1094,9 +1114,13 @@ de investigaciones es humana. SEO y redes conservan hechos, reservas y rectifica
 Devolvé solo JSON. Cadenas title (8-100), excerpt (20-240), lead (hasta 420),
 source_paragraph (hasta 260), closing_paragraph (420), seo_title (90), meta_description (180),
 social_title (80), social_description (180), focus_keyword (50). Listas de cadenas tags,
-key_points (cada punto hasta 32), sections (objetos con heading hasta 90 y listas de cadenas
+key_points (opcional, hasta tres palabras por punto y 32 caracteres), sections (objetos con heading hasta 90 y listas de cadenas
 paragraphs e items). Usá listas o cadenas vacías en los campos opcionales sin evidencia.
-Texto plano. No te asignes una nota de calidad."""
+Dejá source_paragraph vacío salvo que exista una atribución explícita en los párrafos.
+En notas sin una lista imprescindible, usá key_points vacío. En excerpt contá un detalle
+concreto que complemente el lead para quien lee en redes. No uses frases promocionales.
+No agregues fechas de redacción ni de publicación a la salida. Ante material breve
+preferí campos opcionales vacíos a repetir datos. Texto plano. No te asignes una nota de calidad."""
 _LEGACY_SYSTEM_PROMPT = """
 Sos editor web de La Voz Riojana. Devolve solo JSON valido, sin markdown.
 No escribas HTML. No inventes cifras, fechas, nombres, instituciones, lugares ni contexto.
@@ -1330,7 +1354,7 @@ def _call_ai_enricher(
         user_payload["hechos"] = {k:card[k] for k in ("topic","eventPlaces","geographicScope","factRefs","revision")}
         user_payload["fechaFuente"] = card["material"].get("published")
         user_payload["fechaHecho"] = card["material"].get("eventDate")
-        for key in ("archive_context","official_context","enrichment_hints","context_depth"):
+        for key in ("archive_context","official_context","enrichment_hints","context_depth","contexto_temporal"):
             user_payload.pop(key,None)
         official = ((context_bundle or {}).get("prompt_fragment") or {}).get("official_context")
         if isinstance(official,str) and official and official in intent.source_text(noticia):
@@ -1406,7 +1430,7 @@ def _web_generation_key(noticia):
             "editorialV1","guide","fecha","event_update","_editorial_context_bundle","parrafos","source","categoria")}
         material[-1]["_editorial_context_bundle"] = ((noticia.get("_editorial_context_bundle") or {})
             .get("prompt_fragment") or {}).get("official_context")
-        material[-4] = [_SYSTEM_PROMPT, intent.profile(card), intent.VERSION]
+        material[-4] = [_SYSTEM_PROMPT, intent.profile(card), intent.VERSION, "cierre-2"]
     return hashlib.sha256(json.dumps(material, sort_keys=True, default=str, allow_nan=False).encode()).hexdigest()
 
 
@@ -1501,7 +1525,7 @@ def _prepare_uncached(noticia: dict) -> EditorialResult:
 
         last_warnings = warnings
         if attempt < attempts:
-            feedback = (", ".join(warnings) if intent.active(noticia)
+            feedback = (", ".join(warnings) + " " + intent.revision_hint(warnings) if intent.active(noticia)
                         else _feedback_for_warnings(warnings, min_score=min_score))
             previous_attempt = current_attempt
             logger.warning(

@@ -149,9 +149,17 @@ _PROMPT_BY_SECTION = {
 _REGLAS_COMUNES = intent.CORE + """
 Devolvé solo JSON con titulo_instagram (8–80 caracteres, sin cortar una palabra),
 texto_instagram (hasta 1800 caracteres) y cta (cadena opcional, por defecto vacía).
-Complementá la placa. Elegí una frase, relato o lista según los hechos. Caja natural.
+Escribí para quien lee sin ver la placa. Abrí con una oración completa que ubique al lector.
+Desarrollá los demás hechos útiles en frases conectadas. Si hay varios aspectos,
+separá en párrafos el cambio, sus condiciones y los pasos. Conservá horarios, restricciones,
+comparaciones y lo que sigue sin definirse. Usá una sola frase únicamente si hay un solo dato.
+Evitá repetir literalmente el titular, copiar la fuente o rellenar con conclusiones.
+No uses el día de publicación como fecha del hecho. No añadas CTA si ya diste los pasos.
 Sin cuotas de párrafos, preguntas de relleno, hashtags, flechas ni emojis obligatorios.
-Incluí una acción concreta aparte solo cuando conste y ayude a resolver un trámite."""
+Dejá cta vacía. Solo en trámites podés copiar una instrucción literal si no figura ya en el cuerpo.
+Cuando la fuente es escasa, explicá sus límites sin estirar ni hacer suposiciones.
+Usá el espacio para los detalles que cambian una decisión. Evitá "se informa",
+"en el marco de" y "cabe destacar". No agregues nada sobre el medio que difundió la noticia."""
 _NEWS_PROMPT = _REGLAS_COMUNES + intent.PROFILES["breve"]
 _POLICIAL_PROMPT = _REGLAS_COMUNES + intent.PROFILES["judicial"]
 _DEPORTES_PROMPT = _REGLAS_COMUNES + intent.PROFILES["deportes"]
@@ -183,6 +191,9 @@ def caption_errors(item, data):
         return ["limites"]
     profile = item["editorial_card"]["editorialIntent"]
     errors = intent.warnings(item, title) + intent.warnings(item, body, headline=False)
+    if (body.casefold().rstrip(".") == title.casefold().rstrip(".")
+            and len({r["text"] for r in item["editorial_card"]["material"]["excerpts"]}) > 1):
+        errors.append("falta_desarrollo")
     if cta and (profile != "servicio" or cta not in intent.source_text(item)):
         errors.append("acción_sin_respaldo")
     if re.search(r"qué opinás|qué te parece|contanos|[❓👇]", body+cta, re.I):
@@ -210,6 +221,7 @@ def _write_social(item):
             if not errors:
                 return {k: raw.get(k,"").strip() for k in ("titulo_instagram","texto_instagram","cta")}
             data["correccion"] = sorted(set(errors))
+            data["indicacion"] = intent.revision_hint(errors)
         except (TypeError, ValueError):
             data["correccion"] = ["JSON inválido"]
         except Exception as exc:

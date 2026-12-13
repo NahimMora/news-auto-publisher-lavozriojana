@@ -183,12 +183,19 @@ Texto: {texto}
 PROMPT_TEMPLATE = intent.CORE + """
 Titular concreto de 8 a 100 caracteres. Hecho, acción y sujeto antes que trámite institucional.
 Conservá atribución y modalidad. Ubicá si evita confusiones, solo con evidencia del hecho.
+Aprovechá el espacio para el dato que distingue esta noticia de otra, como un plazo,
+una condición o una comparación. Si el título de origen quedó desmentido, descartalo.
 No cortes nombres ni cifras. Devolvé solo JSON con titulo y hashtag, ambos cadenas.
 Sin # en titulo. Hashtag separado del catálogo solo para un lugar inequívoco, si no cadena vacía."""
 COMBINED_PROMPT = PROMPT_TEMPLATE + """
 Sumá categoria (clasificación operativa) y topic (tema independiente de geografía).
 Interior es geografía y nunca topic. Una investigación en Chilecito es Policiales.
-Los dos campos son cadenas del catálogo. Solo sumá el puntaje indicado cuando se solicita."""
+Para ambos campos copiá un valor EXACTO de categories. El tema también debe ser una categoría
+del catálogo, nunca una subcategoría libre. La categoría describe el hecho central, aunque aparezcan otros temas secundarios.
+Clasificá las investigaciones de fiscalía en Policiales, los precios en Economia,
+la actividad artística en Cultura o Espectaculos y las escuelas en Educacion.
+En hashtag preferí la cadena vacía. Si elegís una etiqueta debe incluir su # inicial.
+Solo sumá el puntaje indicado cuando se solicita."""
 
 
 def _candidate_title(item, combined, score=""):

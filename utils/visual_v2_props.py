@@ -214,6 +214,10 @@ def instagram_props_v2(
         props.update(titulo=headline, locality=places[0] if len(places)==1 else "", deck="")
         if os.getenv("EDITORIAL_DESIGN_V3") == "true":
             article = intent.design(article, headline)
+            if width > 0 and height > 0:
+                article["edition"]["orientation"] = (
+                    "landscape" if width > height else "portrait" if height > width else "square"
+                )
     if article.get("edition") and os.getenv("EDITORIAL_DESIGN_V3") == "true":
         from utils.edition import plan_card
         from utils.paths import data_dir

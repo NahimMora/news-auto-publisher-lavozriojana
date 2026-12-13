@@ -125,15 +125,26 @@ def _verified_web(item):
         return None
     title = web.get("social_title") or web.get("title")
     lead = web.get("lead")
-    if not title or not lead or len(lead) > 420 or intent.warnings(item, title) or intent.warnings(item, lead, headline=False):
+    if (not isinstance(title, str) or not isinstance(lead, str) or not lead.strip()
+            or len(lead) > 420 or _is_truncated(lead) or intent.warnings(item, title)
+            or intent.warnings(item, lead, headline=False)):
         return None
+    # La bajada puede contener plazos o condiciones que no entraron en el copete.
+    # No concatenar variantes SEO ni completar fragmentos por cuenta propia.
     excerpt = web.get("excerpt")
-    if (excerpt and isinstance(excerpt,str) and len(excerpt)<=240
-            and excerpt.casefold() not in lead.casefold()
-            and card["editorialIntent"] in ("judicial","servicio","breve","actualizacion")):
-        if intent.warnings(item, lead+" "+excerpt, headline=False):
+    if excerpt:
+        if not isinstance(excerpt, str) or len(excerpt) > 240 or _is_truncated(excerpt):
             return None
-        lead += "\n" + excerpt
+        combined = lead + "\n\n" + excerpt.strip()
+        if intent.warnings(item, combined, headline=False):
+            return None
+        tokens = _words(excerpt)
+        novel = tokens - _words(lead)
+        details = set(re.findall(r"\b(?:\d+(?::\d+)?|sin|no|hasta|excepto)\b",excerpt.casefold()))
+        existing = set(re.findall(r"\b\w+(?::\d+)?\b", lead.casefold()))
+        if (excerpt.strip().casefold() not in lead.casefold() and
+                (len(novel) > .25 * len(tokens) or details - existing)):
+            lead = combined
     return title, lead
 
 

@@ -59,10 +59,10 @@ def select_family(item, asset):
         return "agenda"
     if signal in ("cifra","cita"):
         return "cifra" if signal=="cifra" else "documento"
-    if asset and signal=="lugar":
-        return "territorio"
     if asset and item.get("seccion") in ("cultura","espectaculos") and spec.get("orientation")=="portrait":
         return "cultura"
+    if asset and signal=="lugar":
+        return "territorio"
     return "registro"
 
 
@@ -86,6 +86,8 @@ def plan_card(item, asset, path):
     record = update_json(str(path),save,{},expected_type=dict)[pid]
     if record["family"] in ("cultura","territorio") and not asset:
         raise ValueError("Falta el activo de la pieza reservada")
+    if record["family"] not in ("registro", props["edition"]["family"]):
+        raise ValueError("La evidencia no coincide con la variante reservada")
     props["templateId"] = record["templateId"]
     props["edition"]["family"] = record["family"]
     return props
