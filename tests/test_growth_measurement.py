@@ -185,7 +185,8 @@ class IgInsightsCohortTests(unittest.TestCase):
             def json(self):
                 return payload
 
-        def fake_get(url, params=None, timeout=None):
+        def fake_get(url, params=None, timeout=None, allow_redirects=True):
+            self.assertFalse(allow_redirects)
             calls.append(url)
             return Resp()
 

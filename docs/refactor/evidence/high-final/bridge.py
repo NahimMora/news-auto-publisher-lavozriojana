@@ -37,3 +37,16 @@ if __name__ == "__main__":
         b = publisher.post_payload_detailed(payload)
         assert a.external_id and a.external_id == b.external_id and sent == [201,200,200], sent
         print("Una creación, pérdida simulada y dos lecturas confirmadas")
+
+    from utils.weekly_export import read_week
+    from datetime import date
+
+    def weekly(url, *, params, **kw):
+        output = subprocess.check_output(["node","tests/import-v2.mjs","c3"],input=json.dumps({"params":params}).encode(),
+            cwd=sys.argv[1],timeout=30)
+        status,record=json.loads(output.splitlines()[-1])
+        return Mock(status_code=status,content=output,json=lambda:record)
+    with patch.dict(os.environ, WEB_STATS_V1="true",WEB_STATS_READ_KEY=uuid.uuid4().hex):
+        row=read_week(date(2026,12,7),"https://example.org",os.environ["WEB_STATS_READ_KEY"],request=weekly)
+        assert row["views"]>=10
+        print("C3.2 validado con semana de prueba de MySQL")

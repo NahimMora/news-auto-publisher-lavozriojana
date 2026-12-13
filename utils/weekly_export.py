@@ -162,3 +162,112 @@ def collect_closed(monday, root, *, page_views=()):
         "messages":list(_load("whatsapp_state.json", {}, dict).get("messages", {}).values()),
         "updates":[entry for group in updates.values() for entry in group.get("log", [])]})
     return freeze(row, root)
+
+
+def media_kit(monday, data):
+    """Privado. Una pieza por ID y cohorte, sin confundir resultados de edades distintas."""
+    if monday.weekday():
+        raise ValueError("Cierre inválido")
+    cutoff = datetime.combine(monday,time(),tzinfo=AR_TZ).timestamp()
+    pieces = {str(r["media_id"]):r for r in data.get("inventory",[]) if r.get("media_id")}
+    rows = []
+    for label, age, stop in [("24h",24,72),("7d",168,240)]:
+        valid = []
+        eligible = 0
+        for uid,row in pieces.items():
+            stamp = row.get("posted_at") or 0
+            if row.get("time_basis")=="pre_send" or not (cutoff-stop*3600-604800<=stamp<cutoff-stop*3600):
+                continue
+            eligible += 1
+            obs = data.get("media",{}).get(uid,{}).get("cohorts",{}).get(label,{})
+            if age*3600 <= (obs.get("at") or 0)-stamp < stop*3600:
+                valid.append(obs)
+        stats = {}
+        for key in ("likes","reach","saved","shares"):
+            numbers = sorted(o[key] for o in valid if type(o.get(key)) is int and o[key]>=0)
+            stats[key] = dict(n=len(numbers),median=median(numbers) if len(numbers)>=10 else None,
+                              p75=numbers[(len(numbers)*3-1)//4] if len(numbers)>=10 else None)
+        rows.append(dict(cohort=label, eligible=eligible, observed=len(valid), stats=stats))
+    return dict(schema="kit.private.1",end=monday.isoformat(),rows=rows,
+                geography=None, geographyReason="no_verified_export", attribution=None)
+
+
+def read_week(monday, origin, key, *, request=None):
+    """Una consulta por semana, sin redirecciones ni reintentos ocultos."""
+    from urllib.parse import urlsplit
+    from utils.safe_http import safe_get
+    from utils.social_time import now_ar
+    parts=urlsplit(origin)
+    if (parts.scheme!="https" or not parts.hostname or parts.username or parts.path.strip("/") or
+            parts.query or parts.fragment or monday.weekday() or monday>now_ar().date() or len(key)<32):
+        raise ValueError("Revisá configuración y fecha")
+    end=datetime.combine(monday,time(),tzinfo=AR_TZ)
+    dates={"from":(end-timedelta(days=7)).isoformat(),"to":end.isoformat()}
+    response=(request or safe_get)(origin.rstrip("/")+"/api/private/stats/posts",
+        params={"aggregate":"week2",**dates}, headers={"x-api-key":key},timeout=10,max_redirects=0)
+    if response.status_code==429:
+        raise TimeoutError("Cuota agotada, diferir al próximo corte")
+    if response.status_code!=200 or len(response.content)>16384:
+        raise ValueError("Corte no confirmado")
+    body=response.json()
+    record=body.get("data") or {}
+    fixed={"contract":"C3.2","unit":"rows","interval":"[from,to)","coverage":"unknown",
+           "denominator":"observed_rows","missing":{"sessions":"unavailable","waClicks":"unavailable"},
+           "source":"PageView","method":"rows_v1","zone":"America/Argentina/La_Rioja",
+           "quality":"partial","eligible":None,"observed":None,"sessions":None,"waClicks":None,
+           "rows":[],"v":1,**dates}
+    count=record.get("views")
+    if (body.get("ok") is not True or set(record)!=set(fixed)|{"views","generatedAt","reason"} or
+            any(record[k]!=value for k,value in fixed.items()) or type(record["v"]) is not int or
+            (count is not None and (type(count) is not int or not 10<=count<=10**10)) or
+            record["reason"]!=("insufficient" if count is None else None)):
+        raise ValueError("Agregado fuera del contrato")
+    generated=datetime.fromisoformat(record["generatedAt"].replace("Z","+00:00"))
+    if generated<end or generated>now_ar()+timedelta(minutes=5):
+        raise ValueError("Corte incompleto")
+    return {k:record[k] for k in ("v","source","method","zone","from","to","views")}
+
+
+def archive(row, root, *, revision=1):
+    """Una versión se hace visible solamente tras READY. Índice reconstruible."""
+    from utils.file_manager import FileLock,save_json,load_json
+    from hashlib import sha256
+    validate(row)
+    root=Path(root)
+    root.mkdir(parents=True,exist_ok=True)
+    if type(revision) is not int or revision<1:
+        raise ValueError("Revisión inválida")
+    with FileLock(str(root/"archive.lock")):
+        week=row["week"]
+        registry=root/"index.json"
+        index=load_json(str(registry),{},expected_type=dict)
+        current=index.get(week,{}).get("revision",0)
+        if revision not in (current,current+1):
+            raise ValueError("Secuencia inválida")
+        digest=sha256((json.dumps(row,indent=2,sort_keys=True)+"\n").encode()).hexdigest()
+        if revision>current and index.get(week,{}).get("digest")==digest:
+            raise ValueError("Sin cambios")
+        target=freeze(row,root/f"v{revision}")
+        info=dict(revision=revision,week=week,digest=digest,path=target.relative_to(root).as_posix(),
+                  supersedes=revision-1 if revision>1 else None)
+        _freeze(target/"manifest.json",json.dumps(info,sort_keys=True).encode())
+        index[week]=info
+        save_json(str(registry),index)
+        save_json(str(root/"latest.json"),index[max(index)])
+        return target
+
+
+def reconcile_push(commit, remote, send):
+    """Transporte inyectado. Un resultado perdido obliga a leer el SHA remoto."""
+    import re
+    if not re.fullmatch("[0-9a-f]{40}",commit):
+        raise ValueError("SHA inválido")
+    previous=remote()
+    if previous==commit:
+        return "confirmed"
+    try:
+        send(commit,previous)
+    except (OSError,TimeoutError):
+        pass
+    actual=remote()
+    return "confirmed" if actual==commit else "hold" if actual==previous else "conflict"

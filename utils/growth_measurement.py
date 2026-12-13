@@ -56,7 +56,7 @@ def cohort_for(age_hours: float | None) -> str | None:
     return label
 
 
-def update_cohorts(record: dict, *, at: int, reach, interactions) -> None:
+def update_cohorts(record: dict, *, at: int, reach, interactions, metrics=None) -> None:
     """Agrega la medición a ``record["cohorts"]`` según su edad real.
 
     ``lt24h`` guarda la última lectura temprana; desde 24 h se conserva la
@@ -74,6 +74,10 @@ def update_cohorts(record: dict, *, at: int, reach, interactions) -> None:
     if label != "lt24h" and label in cohorts:
         return
     cohorts[label] = {"at": at, "age_h": age_h, "reach": reach, "interactions": interactions}
+    for field in ("likes","saved","shares"):
+        number = (metrics or {}).get(field)
+        if type(number) is int and number >= 0:
+            cohorts[label][field] = number
 
 
 # ── Inventario unificado ─────────────────────────────────────────────────

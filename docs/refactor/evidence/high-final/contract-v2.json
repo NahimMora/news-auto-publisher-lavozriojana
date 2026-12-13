@@ -63,6 +63,17 @@
   ],
   "week": {
     "version": "C3.2",
-    "zone": "America/Argentina/La_Rioja"
+    "zone": "America/Argentina/La_Rioja",
+    "query": "aggregate=week2",
+    "source": "PageView",
+    "method": "rows_v1",
+    "interval": "[from,to)",
+    "unit": "rows",
+    "coverage": "unknown",
+    "denominator": "observed_rows",
+    "missing": {
+      "sessions": "unavailable",
+      "waClicks": "unavailable"
+    }
   }
 }

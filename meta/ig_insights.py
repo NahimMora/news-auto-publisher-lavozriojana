@@ -58,11 +58,14 @@ def _fetch_insights(media_id: str) -> dict | None:
     try:
         response = requests.get(
             f"{GRAPH_API}/{media_id}/insights",
-            params={"metric": "reach,total_interactions", "access_token": IG_ACCESS_TOKEN},
+            params={"metric": ("reach,total_interactions,likes,saved,shares" if
+                    os.getenv("IG_EXTENDED_INSIGHTS") == "true" else "reach,total_interactions"),
+                    "access_token": IG_ACCESS_TOKEN},
+            allow_redirects=False,
             timeout=REQUEST_TIMEOUT,
         )
     except requests.RequestException as exc:
-        logger.info("Insights: error de red para %s: %s", media_id, exc)
+        logger.info("Insights: error de red %s", type(exc).__name__)
         return None
     if response.status_code != 200:
         return None
@@ -83,7 +86,7 @@ def _followers_count(url: str, token: str) -> int | None:
     if not token:
         return None
     try:
-        response = requests.get(url, params={"fields": "followers_count", "access_token": token}, timeout=REQUEST_TIMEOUT)
+        response = requests.get(url, params={"fields": "followers_count", "access_token": token}, timeout=REQUEST_TIMEOUT, allow_redirects=False)
         value = response.json().get("followers_count") if response.status_code == 200 else None
     except (requests.RequestException, ValueError) as exc:
         logger.info("KPIs: no se pudo leer seguidores: %s", type(exc).__name__)
@@ -185,6 +188,7 @@ def main() -> StageResult:
                 "seccion": category,
                 "reach": reach,
                 "interactions": interactions,
+            **{k:values[k] for k in ("likes","saved","shares") if type(values.get(k)) is int and values[k]>=0},
             }
         )
         bucket = category_sums.setdefault(
@@ -265,6 +269,7 @@ def _cohort_entries(already_fetched: set[str]) -> dict:
             "seccion": item.get("category") or "",
             "reach": reach,
             "interactions": interactions,
+            **{k:values[k] for k in ("likes","saved","shares") if type(values.get(k)) is int and values[k]>=0},
         })
     return {"due": len(due), "measured": len(entries), "missing": len(due) - len(entries), "entries": entries}
 

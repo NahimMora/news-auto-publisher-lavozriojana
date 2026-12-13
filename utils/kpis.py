@@ -56,7 +56,7 @@ def record_media_insights(
                 "updated_at": current,
             }
             if with_cohorts:
-                update_cohorts(record, at=current, reach=entry.get("reach"), interactions=entry.get("interactions"))
+                update_cohorts(record, at=current, reach=entry.get("reach"), interactions=entry.get("interactions"), metrics=entry)
             media[media_id] = record
         state["media"] = {
             key: value

@@ -58,7 +58,8 @@ class IgInsightsStageTests(unittest.TestCase):
             "media-3": _insights_payload(200, 4),
         }
 
-        def fake_get(url, params=None, timeout=None):
+        def fake_get(url, params=None, timeout=None, allow_redirects=True):
+            self.assertFalse(allow_redirects)
             media_id = url.rsplit("/", 2)[-2]
             return FakeResponse(200, insights_by_media[media_id])
 
@@ -109,7 +110,8 @@ class IgInsightsStageTests(unittest.TestCase):
             }
         }
 
-        def fake_get(url, params=None, timeout=None):
+        def fake_get(url, params=None, timeout=None, allow_redirects=True):
+            self.assertFalse(allow_redirects)
             if "media-1" in url:
                 return FakeResponse(200, _insights_payload(100, 10))
             return FakeResponse(400, {})

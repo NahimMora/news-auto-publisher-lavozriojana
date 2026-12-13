@@ -1,3 +1,9 @@
+# Corte HIGH-FINAL · 13/12/2026
+
+[Instrucciones](../refactor/evidence/high-final/HF5.md). Sin programación, datos reales ni rama de métricas activa. En QA, con LVR_DATA_DIR temporal y sin .env, usar python scripts/weekly_private.py 2026-12-07 --folder RUTA_PRIVADA. El lunes es el primer día excluido. latest.json apunta al último cierre. index.json identifica por semana y revisión la carpeta con snapshot, manifiesto, editoriales, rendimiento y kit privado. Verificar READY y manifiesto antes de leer. Para corregir, conservar la anterior y pasar --revision 2. Misma semana y revisión con datos distintos debe fallar.
+
+Lectura futura de C3 con --c3, WEBAPP_BASE_URL HTTPS y WEB_STATS_READ_KEY propia solo tras autorización. La tarea semanal del operador podría invocar ese comando al terminar el reporte existente. No hay subida de esa carpeta. No copiar staged, kit, índices ni registros de lectores a un repositorio público. Antes de aprobar cualquier agregado revisar diferencias entre semanas, supresión y cambios de método. Al revisar desde ChatGPT cotejar semana, período anterior, código, versión del diseño, cambios de cobertura y edad antes de atribuir resultados.
+
 ﻿# Memoria editorial · índice estable
 
 ## MEDIUM · 13/12 · histórico local
