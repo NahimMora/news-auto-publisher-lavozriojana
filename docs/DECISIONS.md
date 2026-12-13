@@ -3311,3 +3311,7 @@ partes iguales por hora de la franja y lo no usado se acumula
 [Resultados](refactor/evidence/02-MEDIUM-REPORT.md) · [Decisiones](refactor/evidence/02-ADR.md). Producción sin cambios. Mantener apagados EDITORIAL_CARD_SHADOW, GROWTH_RESERVE_7D, NIGHTLY_NEWSCAST_DIVERSITY_V5 y WEB_STATS_V1 fuera de pruebas. Persisten bloqueos C2, permisos y verificación del hosting. Ante resultado incierto detener el reenvío y conciliar por identidad. No ejecutar despliegues ni reinicios con esta entrega.
 
 [Memoria y metodología de los cortes](analytics/INDEX.md). La reserva CMS usa el journal actual. El contador opcional Paparazzi agrega por primera necesidad un mapa de huellas por día bajo update_json con backup predeterminado. ai_usage_details es una ampliación idempotente del índice derivado y nunca gobierna publicación. [Estado de los 22 hallazgos](refactor/evidence/FINDINGS.md).
+
+## HIGH-FINAL · 13/12/2026
+
+ADR 04.7. La identidad remota y el voto quedan en MySQL. La reserva local conserva incertidumbre. La caché v3 solo evita generación repetida y nunca confirma entrega. Se reutiliza la misma reserva con TTL distintos para redacción y caption. [Dictamen y condiciones](refactor/evidence/high-final/FINAL-HIGH-REVIEW.md).

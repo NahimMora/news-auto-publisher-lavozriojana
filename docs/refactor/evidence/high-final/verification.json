@@ -1,0 +1,258 @@
+{
+  "date": "2026-12-13",
+  "scope": "QA local aislada",
+  "deployed": false,
+  "implementation": {
+    "python": "d3a717525475615537a7389c749ba43d4382f70e",
+    "web": "12c467157176c2bd222484fd303a81ab63577387"
+  },
+  "baseline": [
+    "d6914e12d31ac603e59d595c69eaea5249da159f",
+    "794300369b46dda75e1eb68759ff024a486a50a5"
+  ],
+  "afterPull": [
+    "dbf1f8a93252a8d387f9da3d53f697ced05528ed",
+    "0f0e27147d78b505b13f83ef7f55000205e350dc"
+  ],
+  "main": [
+    "4c919af2f098046738b1d11c6e2240d74d525bd6",
+    "73487c5a399dc271e39435732a8eadf7aa356a7e"
+  ],
+  "contractSha256": "112d54a4a3864557d97277a25993525e9e138c266188a49349ecc338a2b10f9e",
+  "python": {
+    "tests": 1548,
+    "seconds": 114.967,
+    "e2e": 17,
+    "doctorCore": 0,
+    "compileall": 0,
+    "productionCalls": false
+  },
+  "web": {
+    "tests": 69,
+    "build": 32,
+    "lint": 0,
+    "typecheck": 0,
+    "consentOff": [],
+    "consentOn": [
+      "visible",
+      "wa_service"
+    ],
+    "viewEvents": 12,
+    "viewProcesses": 3,
+    "views": 1,
+    "concurrentVisibility": 12
+  },
+  "mysql": {
+    "version": "8.4.13",
+    "migrations": 7,
+    "matchingTableChecksums": 19,
+    "posts": 39,
+    "revisions": 37
+  },
+  "findings": {
+    "A01": {
+      "priority": "P0",
+      "module": 6,
+      "status": "BLOQUEADO",
+      "feedback": "Heartbeat y manifiesto privado de prueba. Falta identificar hijos, hosting y SHA efectivo. Bloquear release."
+    },
+    "A02": {
+      "priority": "P0",
+      "module": 1,
+      "status": "PARCIAL",
+      "feedback": "Reserva por revisión y confirmación tras pérdida. Sin reenvío v0 ni cambio de emisor con reservas abiertas."
+    },
+    "A03": {
+      "priority": "P0",
+      "module": 1,
+      "status": "PARCIAL",
+      "feedback": "Lectura autenticada exige digest, ID, URL, fecha y aprobación. Bloquear salida social hasta verificar proxy y receptor reales."
+    },
+    "A04": {
+      "priority": "P0",
+      "module": 2,
+      "status": "PARCIAL",
+      "feedback": "Menos metadatos y errores del proveedor sin texto crudo. Aislar respuestas antiguas hasta revisar historial y cachés."
+    },
+    "A05": {
+      "priority": "P0",
+      "module": 2,
+      "status": "PARCIAL",
+      "feedback": "Mutaciones de modalidad, fecha y atribución. Sin evidencia de licencia o con duda judicial, retener la pieza."
+    },
+    "A06": {
+      "priority": "P0",
+      "module": 2,
+      "status": "PARCIAL",
+      "feedback": "Se conserva la retención ante same_event incierto. Prohibido ampliar automatización sensible sin revisión de falsos positivos."
+    },
+    "A07": {
+      "priority": "P0",
+      "module": 2,
+      "status": "PARCIAL",
+      "feedback": "Credenciales sin redirects en rutas revisadas. Falta cubrir MIME, tamaños y recorrido de todos los orígenes. No habilitar fuentes nuevas."
+    },
+    "A08": {
+      "priority": "P0",
+      "module": 2,
+      "status": "BLOQUEADO",
+      "feedback": "Trabajo y etapa instrumentados. Falta conciliación por pieza, SDK, hosting y factura. No subir cuota."
+    },
+    "A09": {
+      "priority": "P0",
+      "module": 2,
+      "status": "PARCIAL",
+      "feedback": "Reserva v3 y revalidación web. Correcciones regeneran. Sin validación humana ciega, mantener variantes apagadas."
+    },
+    "A10": {
+      "priority": "P1",
+      "module": 4,
+      "status": "PARCIAL",
+      "feedback": "CRILAR devuelve diez enlaces. Repetir extracción y confirmar derechos de las demás bases."
+    },
+    "A11": {
+      "priority": "P1",
+      "module": 6,
+      "status": "PARCIAL",
+      "feedback": "Cuatro cortes abruptos de proceso y tres procesos concurrentes. Ante revisiones distintas se retiene. Falta detección continua de cambios sobre URL archivada."
+    },
+    "A12": {
+      "priority": "P1",
+      "module": 5,
+      "status": "PARCIAL",
+      "feedback": "Ventanas por edad y supresión. Falta cobertura y sesgo de selección en muestras reales."
+    },
+    "A13": {
+      "priority": "P1",
+      "module": 5,
+      "status": "PARCIAL",
+      "feedback": "Se conserva T02 y se separan horizontes. No reconstruir alcance ni sumar cortes solapados."
+    },
+    "A14": {
+      "priority": "P0",
+      "module": 6,
+      "status": "PARCIAL",
+      "feedback": "IG confirmado se conserva tras caída. Apagar recuperación automática en flujos sin evidencia terminal por destino."
+    },
+    "A15": {
+      "priority": "P1",
+      "module": 6,
+      "status": "PARCIAL",
+      "feedback": "Texto de utilidad al canal y conversación al grupo. Conservar vencimiento y exigir localidad. Faltan adhesiones verificables."
+    },
+    "A16": {
+      "priority": "P0",
+      "module": 6,
+      "status": "BLOQUEADO",
+      "feedback": "Cero tráfico en observe para 14 entradas con guarda. Sin habilitar Meta o WA hasta verificar permisos y versiones."
+    },
+    "A17": {
+      "priority": "P1",
+      "module": 4,
+      "status": "PARCIAL",
+      "feedback": "Cálculo reproducible y borrador privado. Faltan corroboración local y segunda revisión de la normativa vigente."
+    },
+    "A18": {
+      "priority": "P1",
+      "module": 3,
+      "status": "PARCIAL",
+      "feedback": "Voz local, subtítulos y edición inspeccionados. Faltan control audiovisual emparejado y prueba extensa de voz larga."
+    },
+    "A19": {
+      "priority": "P2",
+      "module": 3,
+      "status": "PARCIAL",
+      "feedback": "Seis diseños y doce pares. Pendientes activos autorizados y contraste completo de premium."
+    },
+    "A20": {
+      "priority": "P2",
+      "module": 3,
+      "status": "RESUELTO",
+      "feedback": "Carrusel matutino apagado en candidato y ejemplo. Comprobado en scripts/start_24x7_production.ps1 y .env.example. Sin cambio de perfil operativo."
+    },
+    "A21": {
+      "priority": "P2",
+      "module": 5,
+      "status": "BLOQUEADO",
+      "feedback": "Kit privado con denominadores. Faltan series autorizadas de seguidores, likes y ubicación."
+    },
+    "A22": {
+      "priority": "P3",
+      "module": 3,
+      "status": "DIFERIDO",
+      "feedback": "Avatar y proveedores nuevos fuera del alcance aprobado."
+    },
+    "W01": {
+      "priority": "P0",
+      "module": 1,
+      "status": "PARCIAL",
+      "feedback": "CAS, transacción y restricciones únicas probados en MySQL. Bloquear migración real hasta inventariar históricos y versiones."
+    },
+    "W02": {
+      "priority": "P0",
+      "module": 2,
+      "status": "PARCIAL",
+      "feedback": "Marcador sintético ausente en SSR y detalle. Revisar exportaciones y respuestas históricas antes de liberar datos."
+    },
+    "W03": {
+      "priority": "P0",
+      "module": 2,
+      "status": "BLOQUEADO",
+      "feedback": "Salto de runtime y roles en QA. Faltan soporte en hosting, límite distribuido, rotación y revocación multiinstancia."
+    },
+    "W04": {
+      "priority": "P1",
+      "module": 4,
+      "status": "PARCIAL",
+      "feedback": "Particiones y News probadas localmente. Falta Search Console y carga real."
+    },
+    "W05": {
+      "priority": "P1",
+      "module": 4,
+      "status": "PARCIAL",
+      "feedback": "Fecha editorial separada para cambios de contenido. Revisar ediciones exclusivas de fuentes."
+    },
+    "W06": {
+      "priority": "P1",
+      "module": 4,
+      "status": "BLOQUEADO",
+      "feedback": "25 notas observadas, 21 cotejos automáticos. Sin verificación de audiencia ni decisión favorable de AdSense."
+    },
+    "W07": {
+      "priority": "P1",
+      "module": 5,
+      "status": "PARCIAL",
+      "feedback": "Tres procesos, doce eventos, una vista por nota en la ventana. Sin sesiones, geografía ni validación del proxy."
+    },
+    "W08": {
+      "priority": "P1",
+      "module": 5,
+      "status": "PARCIAL",
+      "feedback": "Entrega, visibilidad opcional y clic separados. Falta medir navegador con campaña consentida y validar antifraude. No facturar con QA."
+    },
+    "W09": {
+      "priority": "P1",
+      "module": 2,
+      "status": "PARCIAL",
+      "feedback": "Consentimiento versionado para altas nuevas. Revisar retención, revocación y datos antiguos sin migrar consentimientos."
+    },
+    "W10": {
+      "priority": "P1",
+      "module": 3,
+      "status": "PARCIAL",
+      "feedback": "Revisión exacta, corrección de título y nuevo voto. Pendientes edición integral, paginación y paridad del preview."
+    },
+    "W11": {
+      "priority": "P2",
+      "module": 3,
+      "status": "PARCIAL",
+      "feedback": "24 capturas y 12 verificaciones de tamaño de texto duplicado. Falta lector humano y nueva medición de latencia."
+    },
+    "W12": {
+      "priority": "P3",
+      "module": 6,
+      "status": "DIFERIDO",
+      "feedback": "Se conserva el stack actual. Sin evidencia que justifique una nueva plataforma."
+    }
+  }
+}

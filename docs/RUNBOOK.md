@@ -1050,3 +1050,7 @@ el merge que trae los `.tsx` sí exige matar el render server y borrar
 ## MEDIUM · 12/12/2026 · solo rama de QA
 
 [Resultados](refactor/evidence/02-MEDIUM-REPORT.md) · [Decisiones](refactor/evidence/02-ADR.md). Producción sin cambios. Mantener apagados EDITORIAL_CARD_SHADOW, GROWTH_RESERVE_7D, NIGHTLY_NEWSCAST_DIVERSITY_V5 y WEB_STATS_V1 fuera de pruebas. Persisten bloqueos C2, permisos y verificación del hosting. Ante resultado incierto detener el reenvío y conciliar por identidad. No ejecutar despliegues ni reinicios con esta entrega.
+
+## HIGH-FINAL · 13/12/2026
+
+Antes de una integración futura, verificar versión y backup restaurable, roles y preflight. Receptor compatible primero, lectura por identidad y emisor después. Ante duda detener altas, preservar reservas y cotejar digest antes de cualquier reparación. No ejecutar DDL en build. [Dictamen y condiciones](refactor/evidence/high-final/FINAL-HIGH-REVIEW.md).
