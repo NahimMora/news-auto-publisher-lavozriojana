@@ -20,3 +20,17 @@ class MemoryTests(unittest.TestCase):
             facts["period"]["days"] = 90
             with self.assertRaises(ValueError):
                 snapshot(facts)
+
+    def test_comparacion_fechas_exactas(self):
+        from datetime import datetime, timedelta
+        from utils.editorial_memory import report
+        end = datetime(2026, 12, 7)
+        daily = {day: {"followers": {"instagram": count}} for day, count in
+                 [("2026-12-07", 130), ("2026-11-30", 143), ("2026-11-23", 100)]}
+        facts = [{"daily": daily, "period": {"days": n, "to": "2026-12-07 00:00",
+                  "from": (end - timedelta(days=n)).strftime("%Y-%m-%d %H:%M")}} for n in (7, 30, 90)]
+        with tempfile.TemporaryDirectory() as folder:
+            paths = report(facts, folder)
+            self.assertEqual(report(facts, folder), paths)
+            self.assertIn("ig_net | -13 | ND | ND", paths[0].with_suffix(".md").read_text(encoding="utf8"))
+            self.assertEqual(snapshot(facts[0])["metrics"]["ig_previous"], 43)
