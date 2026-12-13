@@ -41,3 +41,7 @@ Tres controles de visión, voz y preflight instrumentados también ante excepci�
 ## M4.3 · cruzar borrador de estación y veinte artículos públicos
 
 utils/weather_pilot.draft reutiliza el cálculo de HIGH. Entrada por estación, día, versión, enlace y fecha de consulta, huella privada del original, serie cerrada y sin media si falta un día. python -m unittest tests.test_weather_pilot y python docs/refactor/evidence/pilot.py OK. pilot.synthetic.json con una máxima válida de dos días y una repetición exacta se validó en MySQL por duplicado, mismo ID en DRAFT. El adaptador genera un documento sin enviarlo. Queda pendiente disponer de la serie oficial con derechos y validar el gráfico real. Comparación web documentada en el informe coordinado.
+
+## M4.4 · cerrar semanas y probar medición concurrente
+
+[Índice estable](../../analytics/INDEX.md). weekly_export toma el lunes local de cierre y compara 7/30/90 sin texto libre. Ensayo de veinte piezas ficticias y saldo −12. Once reels se suprimen para evitar revelar las nueve restantes. python -m unittest tests.test_weekly_export, tres OK. Mediana de tiempos en ms y de alcance solo con muestra suficiente. Seguidores por extremos exactos. Los datos ajenos al catálogo, nulos obligatorios adulterados, no finitos y archivos mayores de 256 KiB se rechazan. Sin cron ni volcado privado.

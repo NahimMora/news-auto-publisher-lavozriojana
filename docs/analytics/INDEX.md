@@ -1,5 +1,13 @@
 ﻿# Memoria editorial · índice estable
 
+## MEDIUM · 13/12 · histórico local
+
+Entrada utils.weekly_export.collect_closed(lunes, carpeta_privada, page_views=()). Reutiliza lectura de ops_report, el inventario consolidado y las instantáneas de kpis. Intervalos locales semiabiertos de 7, 30 y 90 días con el lunes excluido y su período anterior disjunto. Datos derivados con la cobertura disponible, sin imputación de días faltantes. Antes de interpretar tendencias, verificar continuidad de archivos. Las llamadas usan instante UTC convertido por SQLite. Las solicitudes de fuentes usan la fecha de la tabla, cuya equivalencia local requiere validación. Los segmentos por edad de IG usan publicación desplazada diez días y mediana de alcance de observaciones de 7 a menos de 10 días. Se excluyen marcas preenvío en esa mediana. render_ms es la mediana de piezas con tiempo registrado. El saldo es diferencia de snapshots de cuenta, nunca atribuible a una nota. Las visitas requieren datos C3 compatibles de dos semanas. No se suman períodos móviles.
+
+[Ejemplo sintético](synthetic/2026/W49/snapshot.json) · [Editorial](synthetic/2026/W49/EDITORIAL_REPORT.md) · [Rendimiento](synthetic/2026/W49/PERFORMANCE_REPORT.md). Los tres archivos se congelan por semana y se consideran completos sólo con READY. No se activó ningún cron. Si se interrumpe la escritura, repetir con la misma entrada. Un resultado diferente genera conflicto. Este subconjunto interno semanal no implementa el contrato público completo que se describe debajo. Nunca exportar automáticamente al repositorio de informes. Falta la revisión humana de cobertura, supresión complementaria entre ventanas y método de costos. No hay rama pública de cortes.
+
+## Diseño histórico HIGH
+
 Estado 12/12/2026: diseño HIGH, sin automatización ni rama de informes creada. [Baseline](../refactor/evidence/01-BASELINE.json) · [informe y definiciones](../refactor/evidence/01-HIGH-REPORT.md) · [contrato web C3](../refactor/evidence/CONTRACT.md). Punto de entrada futuro en la rama pública analytics-weekly, ruta docs/analytics/INDEX.md. No usar enlaces de latest como si ya hubiera datos publicados.
 
 ## Árbol y algoritmo
