@@ -1,0 +1,182 @@
+{
+  "groups": {
+    "A": {
+      "calls": 67,
+      "inputs": 49963,
+      "outputs": 8487,
+      "units": 100885,
+      "usd": 0.02522125,
+      "first_pass_per_task": {
+        "title": [
+          3,
+          30
+        ],
+        "ig": [
+          16,
+          29
+        ],
+        "web": [
+          0,
+          8
+        ]
+      }
+    },
+    "B": {
+      "calls": 67,
+      "inputs": 55243,
+      "outputs": 8752,
+      "units": 107755,
+      "usd": 0.02693875,
+      "first_pass_per_task": {
+        "title": [
+          5,
+          30
+        ],
+        "ig": [
+          10,
+          29
+        ],
+        "web": [
+          0,
+          8
+        ]
+      }
+    },
+    "C": {
+      "calls": 67,
+      "inputs": 67662,
+      "outputs": 7857,
+      "units": 114804,
+      "usd": 0.028701,
+      "first_pass_per_task": {
+        "title": [
+          22,
+          30
+        ],
+        "ig": [
+          18,
+          29
+        ],
+        "web": [
+          1,
+          8
+        ]
+      }
+    },
+    "D": {
+      "calls": 67,
+      "inputs": 80615,
+      "outputs": 7183,
+      "units": 123713,
+      "usd": 0.03092825,
+      "first_pass_per_task": {
+        "title": [
+          26,
+          30
+        ],
+        "ig": [
+          18,
+          29
+        ],
+        "web": [
+          4,
+          8
+        ]
+      }
+    },
+    "E": {
+      "calls": 6,
+      "inputs": 3547,
+      "outputs": 1484,
+      "units": 12451,
+      "usd": 0.00311275,
+      "first_pass_per_task": {
+        "ig": [
+          2,
+          3
+        ],
+        "web": [
+          0,
+          3
+        ]
+      }
+    },
+    "F": {
+      "calls": 6,
+      "inputs": 7271,
+      "outputs": 2509,
+      "units": 22325,
+      "usd": 0.00558125,
+      "first_pass_per_task": {
+        "ig": [
+          3,
+          3
+        ],
+        "web": [
+          2,
+          3
+        ]
+      }
+    },
+    "G": {
+      "calls": 16,
+      "inputs": 20140,
+      "outputs": 2739,
+      "units": 36574,
+      "usd": 0.0091435,
+      "first_pass_per_task": {
+        "ig": [
+          9,
+          11
+        ],
+        "web": [
+          5,
+          5
+        ]
+      }
+    }
+  },
+  "usd": 0.12962675,
+  "limit_usd": 0.5,
+  "billing_verified": false,
+  "model": "gemini-3.1-flash-lite",
+  "total_calls": 296,
+  "production_calls": false,
+  "tests": {
+    "python": 1565,
+    "web": 69,
+    "contract": 11,
+    "e2e": 17,
+    "doctor_core": 0,
+    "compileall": 0
+  },
+  "flags_activated_in_production": [],
+  "approved_by_human": false,
+  "deployment": false,
+  "visual": {
+    "before": {
+      "registro": 25,
+      "agenda": 1,
+      "cifra": 2,
+      "territorio": 1
+    },
+    "after": {
+      "registro": 19,
+      "agenda": 4,
+      "cifra": 3,
+      "territorio": 1,
+      "cultura": 1,
+      "documento": 1
+    }
+  },
+  "after_review": {
+    "ig": [
+      30,
+      32
+    ],
+    "web": [
+      11,
+      11
+    ]
+  }
+}

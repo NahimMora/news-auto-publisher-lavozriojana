@@ -1,0 +1,700 @@
+{
+  "1": {
+    "titulo": "La biblioteca suma los sábados a su horario",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "biblioteca suma los sábados"
+    ],
+    "locality": "",
+    "deck": "La sala abre los sábados por la mañana.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "e067cb964b30dda5e3393722af9db976ccdc9c1c47404e96636c1ab5d2fb1d8e",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "BREVE",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "2": {
+    "titulo": "La fiscalía investiga una denuncia en Chilecito",
+    "seccion": "Policiales",
+    "assetFile": "",
+    "highlightTerms": [
+      "fiscalía investiga una denuncia"
+    ],
+    "locality": "Chilecito",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "a4f6c126533743dacd522e3557c24ef8d5bbf45fa63091e634d81bbdfc73e024",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "JUDICIAL",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "3": {
+    "titulo": "En Chepes abre el registro de turnos a las 09:00",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "Abre el registro"
+    ],
+    "locality": "Chepes",
+    "deck": "Para pedir un turno hay que llevar el documento.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "e4766b195205bda5d51af56aad6de43fb0cb35a4e1714e09be73125d0b51496d",
+    "templateId": "v3/agenda",
+    "edition": {
+      "family": "agenda",
+      "label": "SERVICIO",
+      "value": "09:00",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "4": {
+    "titulo": "El teatro vuelve a abrir tras las obras",
+    "seccion": "Cultura",
+    "assetFile": "",
+    "highlightTerms": [
+      "teatro vuelve a abrir"
+    ],
+    "locality": "",
+    "deck": "El teatro vuelve a abrir después de las obras.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "9829a8c34ed03d8210998ad64ad86f849a3a429b5b37dd5907415a35812af2e0",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "CONTEXTO",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "5": {
+    "titulo": "Se suspendió el festival",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "suspendió el festival"
+    ],
+    "locality": "",
+    "deck": "La comuna rectificó el aviso y suspendió el festival.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "85a7091d815803afc51a15a54c853d37b50586ab9a585f3223878ba653d316d8",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "ACTUALIZACION",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "7": {
+    "titulo": "El pasaje subió un 5% en marzo",
+    "seccion": "Economia",
+    "assetFile": "",
+    "highlightTerms": [
+      "pasaje subió un 5%"
+    ],
+    "locality": "",
+    "deck": "El pasaje subió un 5% en marzo respecto de febrero.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "e9fa05797260aeba4b9494ca84a006597e28b8ebba5318ad86fd5d00043257c3",
+    "templateId": "v3/cifra",
+    "edition": {
+      "family": "cifra",
+      "label": "ECONOMIA",
+      "value": "5%",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "8": {
+    "titulo": "La banda anunció otra función",
+    "seccion": "Espectaculos",
+    "assetFile": "",
+    "highlightTerms": [
+      "banda anunció otra función"
+    ],
+    "locality": "",
+    "deck": "La banda anunció otra función en la gira.",
+    "assetWidth": 600,
+    "assetHeight": 900,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "1e576dfeba94e0768b9d88ca2b9c7b3d45f3f1e49d26b7596ac48076b143a281",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "ESPECTACULOS",
+      "value": "",
+      "credit": "SIMULACIÓN   /   ARTE PROPIO"
+    },
+    "assetOrientation": "portrait"
+  },
+  "9": {
+    "titulo": "El equipo ganó la final por 2 a 1",
+    "seccion": "Deportes",
+    "assetFile": "",
+    "highlightTerms": [
+      "equipo ganó la final"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "a3dca1dbadd8788436b0f894f39ef4bb6b0b93df66cceb7dabdfe6d223306bd4",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "DEPORTES",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "10": {
+    "titulo": "El concejo debatirá el presupuesto",
+    "seccion": "Politica",
+    "assetFile": "",
+    "highlightTerms": [
+      "concejo debatirá el presupuesto"
+    ],
+    "locality": "",
+    "deck": "El concejo debatirá el presupuesto el jueves.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "9ff917e14e92ef462ab77c405a33c4f57e9c3a7f82641bb392229c9c2d3357f5",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "POLITICA",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "11": {
+    "titulo": "En Famatina se realizará una feria de libros",
+    "seccion": "Cultura",
+    "assetFile": "",
+    "highlightTerms": [
+      "realizará una feria"
+    ],
+    "locality": "Famatina",
+    "deck": "La feria de libros se realizará en Famatina.",
+    "assetWidth": 1500,
+    "assetHeight": 900,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "3eae661fdc7f5d82a207fb8d32dd25e2e3c14ee1aee16e8fd10cf3e5637e0740",
+    "templateId": "v3/territorio",
+    "edition": {
+      "family": "territorio",
+      "label": "CULTURA",
+      "value": "Famatina",
+      "credit": "SIMULACIÓN   /   ARTE PROPIO"
+    },
+    "assetOrientation": "landscape"
+  },
+  "12": {
+    "titulo": "La campaña de vacunación tiene alcance nacional",
+    "seccion": "Salud",
+    "assetFile": "",
+    "highlightTerms": [
+      "vacunación tiene alcance nacional"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "1337c14112f35a2acc9381e6199be37ff06160c8f75969c80a90214df362b15c",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "BREVE",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "13": {
+    "titulo": "Hay cortes en Chepes y Chamical",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "Hay cortes en Chepes"
+    ],
+    "locality": "",
+    "deck": "Hay cortes en Chepes y Chamical por obras.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "91450350ce147f9062c32324ea40e3f3e79543bc97ad001f6c6c6a3867282fcc",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "BREVE",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "14": {
+    "titulo": "La entidad abrió una oficina en Mendoza",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "entidad abrió una oficina"
+    ],
+    "locality": "",
+    "deck": "La entidad tiene sede en Chilecito.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "0f35d88cf711604d758ed72edfb7ea6bcefdaa780c8cbf7d3634c67b6d408eb4",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "BREVE",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "15": {
+    "titulo": "La muestra se realizará en Logroño",
+    "seccion": "Cultura",
+    "assetFile": "",
+    "highlightTerms": [
+      "realizará en Logroño"
+    ],
+    "locality": "",
+    "deck": "La muestra se realizará en Logroño, España.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "d11f7a53019b2a1d373e5ea29f501d11f570684db2fa4c0feb5fdbd901e8dfc1",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "CULTURA",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "16": {
+    "titulo": "La escuela abrió la inscripción",
+    "seccion": "Educacion",
+    "assetFile": "",
+    "highlightTerms": [
+      "escuela abrió la inscripción"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "6bcdd9e2e63443ac0c7b402742310d584ddfab8d841189d958fbc0b0bdbb021d",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "SERVICIO",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "17": {
+    "titulo": "La ruta podría reabrir el martes",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "ruta podría reabrir"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "e34a8bd5c361f463e6a613e5a43a7c49387ee0ea855e125677612ae840cae183",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "BREVE",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "18": {
+    "titulo": "No se abrirá la guardia nueva",
+    "seccion": "Salud",
+    "assetFile": "",
+    "highlightTerms": [
+      "abrirá la guardia"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "1d4897b84a302d784a50962c3ac54e583dd1c4c91999e2a06506d75806d727be",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "BREVE",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "19": {
+    "titulo": "Según la comuna, llegaron 12 equipos",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "llegaron 12 equipos"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "1d3e0f2bc9ba3c57f2f7795e464a0bca9e30b70916f58d1313afccf3d3280d11",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "BREVE",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "20": {
+    "titulo": "La artista dijo «Voy a cantar»",
+    "seccion": "Cultura",
+    "assetFile": "",
+    "highlightTerms": [
+      "artista dijo «Voy"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "e5d74d2e924ed5f3e8bde142f54e4d5bac704d6d5137c0106b430d5cc4c6939c",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "CULTURA",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "21": {
+    "titulo": "El museo recibe visitas",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "museo recibe visitas"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "4af4fc99e1e513b1f02113fadf78ca286850df708762b5e3d3a5541cb10a36b8",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "BREVE",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "22": {
+    "titulo": "El kilo de pan cuesta 900 pesos",
+    "seccion": "Economia",
+    "assetFile": "",
+    "highlightTerms": [
+      "pan cuesta 900 pesos"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "f1a11d8731027db2d500a28af0610a53eeaf585f3a9c9ffe47bb980eb5dc874e",
+    "templateId": "v3/cifra",
+    "edition": {
+      "family": "cifra",
+      "label": "ECONOMIA",
+      "value": "900 pesos",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "23": {
+    "titulo": "El debate pasó al viernes",
+    "seccion": "Politica",
+    "assetFile": "",
+    "highlightTerms": [
+      "debate pasó"
+    ],
+    "locality": "",
+    "deck": "La comisión pasó el debate al viernes.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "d8c2c14fbb32691d9e8339c0089a5af98e5e870936b235dea5ebda14fdfabdc5",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "ACTUALIZACION",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "24": {
+    "titulo": "El club habilitó la pileta",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "club habilitó la pileta"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "eb9f2afc47e1f10ad3840c39324fc5cacf5b1ba18caaa45d9ed71c5f9e6612aa",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "BREVE",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "25": {
+    "titulo": "Se investigan presuntas irregularidades",
+    "seccion": "Policiales",
+    "assetFile": "",
+    "highlightTerms": [
+      "investigan presuntas irregularidades"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "fc4c70c791e974195703a5843d7b45752ca744bf2877e50fdf490c5499f48992",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "JUDICIAL",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "26": {
+    "titulo": "El parque abre los domingos",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "parque abre los domingos"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "c223493c31fdb8cf66b7236cddc688d92745a9d5f480df1db6c0b380fb3761ce",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "BREVE",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "27": {
+    "titulo": "El taller será en Villa Unión",
+    "seccion": "Cultura",
+    "assetFile": "",
+    "highlightTerms": [
+      "Villa Unión"
+    ],
+    "locality": "Villa Unión",
+    "deck": "El taller será en Villa Unión, provincia de La Rioja.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "ef08edbc1352c729b0aa7c705567cc39c1e38d63b64585c3fb5dd69fe5ecea68",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "CULTURA",
+      "value": "Villa Unión",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "28": {
+    "titulo": "El partido se juega en Chilecito",
+    "seccion": "Deportes",
+    "assetFile": "",
+    "highlightTerms": [
+      "partido se juega"
+    ],
+    "locality": "Chilecito",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "716c5d2712f005ad8974d8c82d2611f0cfcfd36b0482cdc5e121f789ed4ffd73",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "DEPORTES",
+      "value": "Chilecito",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "29": {
+    "titulo": "El registro abre a las 11:00",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "registro abre"
+    ],
+    "locality": "",
+    "deck": "Fe de erratas. El registro abre a las 11:00.",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "919568932468a2313773ec64d872dfd915d9e2cf482f7741e405821148ebeb19",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "ACTUALIZACION",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  },
+  "30": {
+    "titulo": "La fecha no está confirmada",
+    "seccion": "Sociedad",
+    "assetFile": "",
+    "highlightTerms": [
+      "fecha no está confirmada"
+    ],
+    "locality": "",
+    "deck": "SIMULACIÓN",
+    "assetWidth": 0,
+    "assetHeight": 0,
+    "breaking": false,
+    "update": false,
+    "layout": "auto",
+    "dateLabel": "domingo 13 de diciembre",
+    "pieceId": "6944c5f4732af1a554e152b3271b84fb35141f87d9ef4a3ed706e1b5447fec6c",
+    "templateId": "v3/registro",
+    "edition": {
+      "family": "registro",
+      "label": "BREVE",
+      "value": "",
+      "credit": "SIMULACIÓN"
+    }
+  }
+}

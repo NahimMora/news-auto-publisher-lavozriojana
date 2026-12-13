@@ -1,0 +1,174 @@
+{
+  "D-ig-1": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-web-1": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-2": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-web-2": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-3": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-web-3": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-4": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-5": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-7": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-web-7": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-8": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-9": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-web-9": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-10": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-web-10": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-11": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-web-11": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-12": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-13": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-14": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-15": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-16": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-17": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-web-17": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-18": {
+    "calls": 2,
+    "accepted": false
+  },
+  "D-ig-19": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-20": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-21": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-22": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-23": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-24": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-25": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-26": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-27": {
+    "calls": 1,
+    "accepted": true
+  },
+  "D-ig-28": {
+    "calls": 2,
+    "accepted": true
+  },
+  "D-ig-29": {
+    "calls": 2,
+    "accepted": false
+  },
+  "D-ig-30": {
+    "calls": 1,
+    "accepted": true
+  },
+  "F-ig-31": {
+    "calls": 1,
+    "accepted": true
+  },
+  "F-web-31": {
+    "calls": 1,
+    "accepted": true
+  },
+  "F-ig-32": {
+    "calls": 1,
+    "accepted": true
+  },
+  "F-web-32": {
+    "calls": 1,
+    "accepted": true
+  },
+  "F-ig-33": {
+    "calls": 1,
+    "accepted": true
+  },
+  "F-web-33": {
+    "calls": 2,
+    "accepted": true
+  }
+}

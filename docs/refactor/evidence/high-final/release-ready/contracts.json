@@ -1,0 +1,377 @@
+{
+  "1": {
+    "version": 2,
+    "externalId": "feed:49045e338b15f76d8db92e5dd4341b59ea1cccfe4096dfc5d564049cbc2d2932",
+    "revision": 1,
+    "expectedRevision": 0,
+    "digest": "d975c8d9b193f9a203db8d2abd4e59318b829a21d64d9dc72cf19c2542301ce6",
+    "article": {
+      "title": "La biblioteca abre los sábados",
+      "excerpt": "La sala infantil atenderá de 9 a 12 y el préstamo de libros continuará sin costo. La hemeroteca permanecerá cerrada durante la jornada.",
+      "contentHtml": "<p class=\"lr-lead\">La biblioteca habilitó la apertura de sus instalaciones los sábados por la mañana. Según lo informado, la sala infantil funcionará de 9 a 12, mientras que el servicio de préstamo de libros se mantendrá gratuito para los usuarios.</p>\n<p class=\"lr-source\">La información fue difundida por Nuevarioja.</p>\n<h2>Detalles del funcionamiento</h2>\n<p>La sala infantil recibirá público de 9 a 12. El préstamo de libros continúa siendo gratuito para quienes utilicen el servicio.</p>\n<p>Para la devolución de ejemplares, se encuentra disponible un buzón en la entrada que permite realizar el trámite fuera del horario de atención.</p>\n<h2>Servicios sin cambios</h2>\n<p>La hemeroteca mantendrá su condición de cerrada durante los días sábados.</p>\n<p>Los usuarios podrán devolver los libros en el buzón ubicado en la entrada, incluso fuera del horario de atención. Por el momento, la hemeroteca no abrirá sus puertas los sábados.</p>",
+      "categorySlug": "sociedad",
+      "categoryName": "Sociedad",
+      "tags": [
+        "biblioteca",
+        "sociedad"
+      ],
+      "sourceName": "Nuevarioja",
+      "sourceUrl": "https://example.org/demo/1",
+      "mainImage": {
+        "url": "https://example.org/test.jpg",
+        "alt": "Simulación",
+        "width": 1080,
+        "height": 1350
+      },
+      "ogImageUrl": "https://example.org/test.jpg",
+      "seoTitle": "La biblioteca abre los sábados: horarios y servicios disponibles",
+      "seoDescription": "La biblioteca abre los sábados por la mañana con atención en la sala infantil y préstamo gratuito. Conocé los detalles sobre devoluciones y servicios disponibles.",
+      "ogTitle": "La biblioteca abre los sábados",
+      "ogDescription": "La sala infantil atenderá de 9 a 12 y el préstamo de libros seguirá siendo gratuito. Conocé los detalles sobre el funcionamiento.",
+      "status": "published"
+    },
+    "reason": "initial"
+  },
+  "2": {
+    "version": 2,
+    "externalId": "feed:8a148fcd7f7fa5d60ea36fb4be113e8abef0930381e182f2e6e463c64b748d30",
+    "revision": 1,
+    "expectedRevision": 0,
+    "digest": "8a44603f919d842414dcf65b244e0748bfcf2277542e49a07e8924e54b5bc22c",
+    "article": {
+      "title": "La fiscalía investiga una denuncia en Chilecito",
+      "excerpt": "La causa se encuentra en etapa preliminar y sin imputaciones formales. La fiscalía solicitó los registros del local, aunque las grabaciones aún no fueron incorporadas al expediente.",
+      "contentHtml": "<p class=\"lr-lead\">La fiscalía investiga una denuncia en Chilecito. Según informaron, la causa se encuentra en etapa preliminar y permanece sin imputación.</p>\n<p class=\"lr-source\">La información fue reportada por Nuevarioja.</p>\n<h2>Estado de la investigación</h2>\n<p>El expediente judicial se mantiene en etapa preliminar. Según indicaron, la causa no cuenta con imputaciones hasta el momento.</p>\n<p>La fiscalía solicitó los registros del local donde habría ocurrido el hecho. Sin embargo, las grabaciones todavía no fueron incorporadas formalmente a la causa.</p>\n<p>La fiscalía solicitó los registros del local para avanzar con la investigación. Hasta el momento, las grabaciones no fueron incorporadas a la causa.</p>",
+      "categorySlug": "policiales",
+      "categoryName": "Policiales",
+      "tags": [
+        "Chilecito",
+        "Policiales"
+      ],
+      "sourceName": "Nuevarioja",
+      "sourceUrl": "https://example.org/demo/2",
+      "mainImage": {
+        "url": "https://example.org/test.jpg",
+        "alt": "Simulación",
+        "width": 1080,
+        "height": 1350
+      },
+      "ogImageUrl": "https://example.org/test.jpg",
+      "seoTitle": "Investigan una denuncia en Chilecito: la causa está en etapa preliminar",
+      "seoDescription": "La fiscalía de Chilecito investiga una denuncia. El expediente se encuentra en etapa preliminar, sin imputaciones y a la espera de registros del local.",
+      "ogTitle": "Investigan una denuncia en Chilecito",
+      "ogDescription": "La causa está en etapa preliminar y sin imputaciones. La fiscalía solicitó registros del local.",
+      "status": "published"
+    },
+    "reason": "initial"
+  },
+  "3": {
+    "version": 2,
+    "externalId": "feed:876bef08f70e7f31db8b7c0c80f0baaa4a9e4a0326298728eacf5fba5d73f81a",
+    "revision": 1,
+    "expectedRevision": 0,
+    "digest": "3a4bd3a5520bbbe64b93163e2b94766b61f704cf54d8983331d15e956f19ac4e",
+    "article": {
+      "title": "El registro en Chepes atiende de 09:00 a 13:00",
+      "excerpt": "Los trámites se realizan en el centro vecinal. Es requisito presentar el documento para solicitar un turno, ya que no se aceptan pedidos telefónicos.",
+      "contentHtml": "<p class=\"lr-lead\">El registro en Chepes atiende de 09:00 a 13:00 en el centro vecinal. Para solicitar un turno es necesario presentar el documento, debido a que no se aceptan pedidos por teléfono.</p>\n<div class=\"lr-key-points\"><span>Centro vecinal</span></div>\n<p>Las personas que ya tienen turno conservan la fecha asignada.</p>",
+      "categorySlug": "sociedad",
+      "categoryName": "Sociedad",
+      "tags": [
+        "Chepes",
+        "registro",
+        "trámites",
+        "Sociedad"
+      ],
+      "sourceName": "Nuevarioja",
+      "sourceUrl": "https://example.org/demo/3",
+      "mainImage": {
+        "url": "https://example.org/test.jpg",
+        "alt": "Simulación",
+        "width": 1080,
+        "height": 1350
+      },
+      "ogImageUrl": "https://example.org/test.jpg",
+      "seoTitle": "Atención en el registro de Chepes: horarios y requisitos",
+      "seoDescription": "El registro en Chepes atiende de 09:00 a 13:00 en el centro vecinal. Conocé los requisitos para solicitar turnos y la validez de los ya asignados.",
+      "ogTitle": "Horarios y atención en el registro de Chepes",
+      "ogDescription": "El registro en Chepes atiende de 09:00 a 13:00. Conocé cómo solicitar turnos y qué documentación presentar.",
+      "status": "published"
+    },
+    "reason": "initial"
+  },
+  "7": {
+    "version": 2,
+    "externalId": "feed:c70f1bc80f09f93827a7a788e28a4a691bfb95c0339dcc85ee7ad95a9f73c240",
+    "revision": 1,
+    "expectedRevision": 0,
+    "digest": "1b63e904b27a2f46d9731ccdbe494ed28144b39719ab98a0071e8649f32bc4ec",
+    "article": {
+      "title": "El transporte urbano aumentó un 5% en marzo",
+      "excerpt": "El incremento del 5% en el boleto urbano de marzo no afectó al estudiantil, según el relevamiento de cinco líneas que excluye recorridos interurbanos.",
+      "contentHtml": "<p class=\"lr-lead\">El pasaje del transporte urbano registró un aumento del 5% en marzo en comparación con los valores de febrero. El informe, que analiza las tarifas de cinco líneas, confirma que el valor del boleto estudiantil se mantuvo sin cambios y aclara que los recorridos interurbanos no fueron incluidos en el relevamiento.</p>\n<p class=\"lr-source\">Según el informe, el relevamiento compara las tarifas de cinco líneas de transporte urbano.</p>\n<p>El análisis se limita exclusivamente al transporte urbano, dejando fuera de la medición a los servicios interurbanos. El mantenimiento del precio del boleto estudiantil se presenta como la excepción dentro del ajuste aplicado en el sector durante el mes de marzo.</p>",
+      "categorySlug": "economia",
+      "categoryName": "Economía",
+      "tags": [
+        "transporte",
+        "tarifas",
+        "marzo",
+        "Economia"
+      ],
+      "sourceName": "Nuevarioja",
+      "sourceUrl": "https://example.org/demo/7",
+      "mainImage": {
+        "url": "https://example.org/test.jpg",
+        "alt": "Simulación",
+        "width": 1080,
+        "height": 1350
+      },
+      "ogImageUrl": "https://example.org/test.jpg",
+      "seoTitle": "Aumentó el transporte urbano: suba del 5% en marzo",
+      "seoDescription": "El pasaje de transporte urbano subió un 5% en marzo respecto a febrero. El boleto estudiantil mantiene su valor y los servicios interurbanos no fueron alcanzados.",
+      "ogTitle": "Aumentó el transporte urbano un 5% en marzo",
+      "ogDescription": "El pasaje urbano subió un 5% en marzo respecto a febrero. El boleto estudiantil no tuvo cambios y el informe excluye recorridos interurbanos.",
+      "status": "published"
+    },
+    "reason": "initial"
+  },
+  "9": {
+    "version": 2,
+    "externalId": "feed:9f78085ab338974c0f39de15035bba8e74578f6146e3752a67f47ca99ddec6c9",
+    "revision": 1,
+    "expectedRevision": 0,
+    "digest": "1b1f0ebc1bb3075e155e14344386b06ddd31d01f1ff5517660d058584d6f7676",
+    "article": {
+      "title": "El equipo ganó la final por 2 a 1",
+      "excerpt": "El conjunto se impuso en el resultado definitivo tras un gol en el segundo tiempo, luego de que el primer tiempo terminara igualado en 1 a 1.",
+      "contentHtml": "<p class=\"lr-lead\">El equipo ganó la final por 2 a 1. El encuentro, que finalizó el primer tiempo con un marcador de 1 a 1, se definió en la segunda etapa con un gol decisivo. El equipo visitante había abierto el marcador mediante un penal.</p>\n<p class=\"lr-source\">Según Nuevarioja, el equipo ganó la final por 2 a 1.</p>\n<p>La entrega de la copa se realizó después del partido.</p>",
+      "categorySlug": "deportes",
+      "categoryName": "Deportes",
+      "tags": [
+        "deportes",
+        "final",
+        "torneo"
+      ],
+      "sourceName": "Nuevarioja",
+      "sourceUrl": "https://example.org/demo/9",
+      "mainImage": {
+        "url": "https://example.org/test.jpg",
+        "alt": "Simulación",
+        "width": 1080,
+        "height": 1350
+      },
+      "ogImageUrl": "https://example.org/test.jpg",
+      "seoTitle": "El equipo ganó la final por 2 a 1",
+      "seoDescription": "El equipo ganó la final por 2 a 1 tras un gol en el segundo tiempo. El visitante había abierto el marcador de penal.",
+      "ogTitle": "El equipo ganó la final por 2 a 1",
+      "ogDescription": "El equipo ganó la final por 2 a 1 tras un gol en el segundo tiempo. El visitante había abierto el marcador de penal.",
+      "status": "published"
+    },
+    "reason": "initial"
+  },
+  "10": {
+    "version": 2,
+    "externalId": "feed:ff6147d80776fca4c75267e30c157d58bb58077076a53b93c554a92ca5093cdf",
+    "revision": 1,
+    "expectedRevision": 0,
+    "digest": "9f15d72eee880bf500340ebe92de32a36f1be0592ac21a0e5b4b2cee1aa54bd8",
+    "article": {
+      "title": "El concejo debatirá el presupuesto municipal",
+      "excerpt": "La comisión de Hacienda presentó el proyecto que será tratado en sesión pública, aunque no se votará durante el encuentro del jueves.",
+      "contentHtml": "<p class=\"lr-lead\">El concejo debatirá el presupuesto el jueves en una sesión pública. La comisión de Hacienda presentó el proyecto, cuya discusión se centrará en los fondos destinados a obras, aunque el texto no será votado durante esa jornada.</p>\n<p class=\"lr-source\">Según lo informado por Nuevarioja, la comisión de Hacienda presentó el proyecto que será debatido en el concejo.</p>\n<p>La propuesta aún no fue votada y el tratamiento del jueves se limitará al debate de los fondos para obras, sin que se prevea la votación del texto en esa instancia.</p>",
+      "categorySlug": "politica",
+      "categoryName": "Política",
+      "tags": [
+        "presupuesto",
+        "concejo",
+        "Hacienda",
+        "Politica"
+      ],
+      "sourceName": "Nuevarioja",
+      "sourceUrl": "https://example.org/demo/10",
+      "mainImage": {
+        "url": "https://example.org/test.jpg",
+        "alt": "Simulación",
+        "width": 1080,
+        "height": 1350
+      },
+      "ogImageUrl": "https://example.org/test.jpg",
+      "seoTitle": "El concejo debatirá el presupuesto en sesión pública",
+      "seoDescription": "El concejo tratará el presupuesto el jueves en sesión pública. La comisión de Hacienda presentó el proyecto, pero no se votará en esa fecha.",
+      "ogTitle": "El concejo debatirá el presupuesto el jueves",
+      "ogDescription": "La comisión de Hacienda presentó el proyecto que será tratado en sesión pública, sin votación prevista para el jueves.",
+      "status": "published"
+    },
+    "reason": "initial"
+  },
+  "11": {
+    "version": 2,
+    "externalId": "feed:3b4214691f35da089e519f02315185ec96f2749c6635e7c56aa892bde076eb84",
+    "revision": 1,
+    "expectedRevision": 0,
+    "digest": "f2a546aa68011c71ec2f9111a528f05e1791dd9d44ead38175bbd8d52e337f79",
+    "article": {
+      "title": "La feria regional de libros abre la inscripción para escuelas en Famatina",
+      "excerpt": "Las instituciones educativas pueden presentar hasta dos proyectos de lectura sin costo de inscripción hasta el viernes.",
+      "contentHtml": "<p class=\"lr-lead\">La feria de libros se realizará en Famatina y permite la participación de escuelas sin costo. El plazo para presentar las propuestas vence este viernes, con un límite de dos proyectos por institución.</p>\n<p class=\"lr-source\">Según Nuevarioja, la organización recibe las propuestas en la biblioteca y el traslado de los participantes queda a cargo de cada escuela.</p>\n<h2>Condiciones de participación</h2>\n<p>Las escuelas interesadas podrán presentar hasta dos proyectos de lectura cada una. La inscripción no tiene costo para las instituciones participantes.</p>\n<p>Las propuestas deben entregarse en la biblioteca. El traslado hacia Famatina queda bajo responsabilidad de cada escuela.</p>\n<p>La organización recibe las propuestas en la biblioteca. El traslado de los participantes hacia el lugar del evento queda a cargo de cada escuela.</p>",
+      "categorySlug": "cultura",
+      "categoryName": "Cultura",
+      "tags": [
+        "Famatina",
+        "libros",
+        "Cultura"
+      ],
+      "sourceName": "Nuevarioja",
+      "sourceUrl": "https://example.org/demo/11",
+      "mainImage": {
+        "url": "https://example.org/test.jpg",
+        "alt": "Simulación",
+        "width": 1080,
+        "height": 1350
+      },
+      "ogImageUrl": "https://example.org/test.jpg",
+      "seoTitle": "Feria regional de libros en Famatina: plazos e inscripción",
+      "seoDescription": "La feria de libros en Famatina convoca a escuelas para presentar proyectos de lectura. Inscripciones abiertas hasta el viernes sin costo.",
+      "ogTitle": "Feria de libros en Famatina",
+      "ogDescription": "Las escuelas pueden participar sin costo en la feria de libros. Inscripciones hasta el viernes.",
+      "status": "published"
+    },
+    "reason": "initial"
+  },
+  "17": {
+    "version": 2,
+    "externalId": "feed:d4e6c5bdefa6b21aa5d2e948c3eabac3263811a982c229c15eec135018a4f7a9",
+    "revision": 1,
+    "expectedRevision": 0,
+    "digest": "c3ba708b3ca49246b8239c7638b517427120a42c28d0f47cfdd52bfbf3f82b57",
+    "article": {
+      "title": "La ruta podría reabrir el martes tras una inspección",
+      "excerpt": "El personal vial revisará el puente el lunes para determinar si la ruta podrá reabrir. Mientras tanto, el tránsito se desvía por el camino viejo.",
+      "contentHtml": "<p class=\"lr-lead\">La ruta podría reabrir el martes, sujeta a los resultados de la inspección que el personal vial realizará el lunes sobre el puente. Hasta que se concrete dicha revisión, el tránsito circula por el camino viejo, el cual está habilitado exclusivamente para vehículos livianos.</p>\n<p class=\"lr-source\">Según la información disponible, el personal vial revisará el puente el lunes.</p>\n<h2>Estado del tránsito</h2>\n<p>El personal vial revisará el puente el lunes, instancia que determinará si la ruta podría reabrir el martes.</p>\n<p>Mientras tanto, el tránsito se mantiene derivado por el camino viejo. Este desvío está habilitado únicamente para vehículos livianos.</p>\n<p>La reapertura de la ruta queda supeditada a la inspección técnica programada. Hasta el momento, el desvío por el camino viejo se mantiene como la única alternativa habilitada para vehículos livianos.</p>",
+      "categorySlug": "sociedad",
+      "categoryName": "Sociedad",
+      "tags": [
+        "tránsito",
+        "ruta",
+        "Sociedad"
+      ],
+      "sourceName": "Nuevarioja",
+      "sourceUrl": "https://example.org/demo/17",
+      "mainImage": {
+        "url": "https://example.org/test.jpg",
+        "alt": "Simulación",
+        "width": 1080,
+        "height": 1350
+      },
+      "ogImageUrl": "https://example.org/test.jpg",
+      "seoTitle": "La ruta podría reabrir el martes tras inspección vial",
+      "seoDescription": "La ruta podría reabrir el martes si la inspección vial del lunes lo permite. El desvío por el camino viejo es solo para vehículos livianos.",
+      "ogTitle": "La ruta podría reabrir el martes",
+      "ogDescription": "El personal vial inspeccionará el puente el lunes. El desvío actual es solo para vehículos livianos.",
+      "status": "published"
+    },
+    "reason": "initial"
+  },
+  "31": {
+    "version": 2,
+    "externalId": "feed:49045e338b15f76d8db92e5dd4341b59ea1cccfe4096dfc5d564049cbc2d2932",
+    "revision": 1,
+    "expectedRevision": 0,
+    "digest": "033637d102a7fe0c05066e636efdd96608faf8b60a851584fb857cae04b5bf6f",
+    "article": {
+      "title": "La biblioteca extiende su atención a los sábados",
+      "excerpt": "La sala infantil atenderá de 9 a 12 y se habilitó el buzón de entrada para la devolución de libros fuera de horario, aunque la hemeroteca permanecerá cerrada.",
+      "contentHtml": "<p class=\"lr-lead\">La biblioteca incorporó la atención los sábados por la mañana. Mientras la sala infantil funcionará de 9 a 12, el préstamo de libros se mantiene gratuito y se habilitó un buzón en la entrada para devoluciones fuera de horario. La hemeroteca, por su parte, no abrirá sus puertas durante esta jornada.</p>\n<div class=\"lr-key-points\"><span>Sala infantil</span></div>\n<h2>Funcionamiento y servicios</h2>\n<p>La sala infantil funcionará de 9 a 12. Los libros podrán devolverse en el buzón de la entrada incluso fuera del horario de atención, a excepción de las revistas, que deben entregarse personalmente de lunes a viernes. La hemeroteca permanecerá cerrada los sábados.</p>\n<h2>Préstamos y renovaciones</h2>\n<p>Los préstamos a domicilio requieren presentar la credencial vigente y completar una ficha en el mostrador de la sala principal. Los usuarios sin credencial pueden tramitarla en la misma visita con una constancia de domicilio. El personal recibirá pedidos de renovación hasta las 11 y entregará un comprobante con la nueva fecha de devolución. El catálogo se encuentra disponible para consulta en las computadoras de la sala y las reservas se realizan con el número de ejemplar.</p>\n<p>Para gestionar préstamos a domicilio, los usuarios deben presentar su credencial vigente y completar una ficha en el mostrador principal.</p>\n<p>Quienes no cuenten con la credencial podrán tramitarla en el momento presentando una constancia de domicilio. Las renovaciones se aceptarán hasta las 11 y se entregará un comprobante con la nueva fecha de vencimiento. La consulta del catálogo se realiza en las computadoras de la sala mediante el número de ejemplar, mientras que la devolución de revistas debe efectuarse de manera presencial de lunes a viernes.</p>",
+      "categorySlug": "sociedad",
+      "categoryName": "Sociedad",
+      "tags": [
+        "biblioteca",
+        "Sociedad"
+      ],
+      "sourceName": "Nuevarioja",
+      "sourceUrl": "https://example.org/demo/1",
+      "mainImage": {
+        "url": "https://example.org/test.jpg",
+        "alt": "Simulación",
+        "width": 1080,
+        "height": 1350
+      },
+      "ogImageUrl": "https://example.org/test.jpg",
+      "seoTitle": "La biblioteca abre los sábados: horarios y condiciones de préstamo",
+      "seoDescription": "La biblioteca atiende los sábados con sala infantil abierta y buzón de devoluciones. Conocé los requisitos para préstamos y el funcionamiento de la hemeroteca.",
+      "ogTitle": "La biblioteca abre los sábados",
+      "ogDescription": "La biblioteca suma atención los sábados por la mañana. Conocé los horarios de la sala infantil y cómo realizar devoluciones.",
+      "status": "published"
+    },
+    "reason": "initial"
+  },
+  "32": {
+    "version": 2,
+    "externalId": "feed:876bef08f70e7f31db8b7c0c80f0baaa4a9e4a0326298728eacf5fba5d73f81a",
+    "revision": 1,
+    "expectedRevision": 0,
+    "digest": "40b52287716441ecea195ad1f1723c6c8dfceb0c9c1d53a83a8fea755fdf49ec",
+    "article": {
+      "title": "El registro en Chepes habilita la solicitud de turnos presenciales",
+      "excerpt": "La atención se realiza en el centro vecinal de 09:00 a 13:00. Es obligatorio presentar el documento de identidad y no se aceptan pedidos telefónicos.",
+      "contentHtml": "<p class=\"lr-lead\">El registro en Chepes abre la atención para solicitar turnos de 09:00 a 13:00 en el centro vecinal. Los interesados deben presentarse con su documento de identidad, ya que no se aceptan gestiones por vía telefónica. Quienes ya cuentan con un turno previo conservan la fecha asignada, mientras que la renovación de credenciales permanece excluida de este operativo y continúa en su oficina habitual.</p>\n<p class=\"lr-source\">Según la información difundida por Nuevarioja, los trámites se organizan en el centro vecinal de Chepes bajo un esquema de atención presencial.</p>\n<h2>Modalidad de atención</h2>\n<p>El operativo se desarrolla en el centro vecinal y no admite pedidos de turnos por teléfono. La atención al público se extiende desde las 09:00 hasta las 13:00.</p>\n<h2>Accesibilidad y organización</h2>\n<p>La organización del ingreso se divide según las necesidades de los asistentes:</p>\n<p>La fila para solicitar turnos se ubica en el patio cubierto.</p>\n<p>El ingreso al edificio se realiza por el portón lateral.</p>\n<p>Las personas con movilidad reducida pueden utilizar la rampa junto a la puerta principal y esperar en la sala de recepción.</p>\n<p>La fila para solicitar el turno se organiza en el patio cubierto y el ingreso al edificio se realiza por el portón lateral.</p>\n<p>Las personas con movilidad reducida cuentan con una rampa junto a la puerta principal para aguardar en la sala de recepción. Tras la solicitud, se entrega una constancia en papel que debe conservarse hasta el día del trámite, y el personal del lugar brindará asistencia para completar los formularios necesarios.</p>",
+      "categorySlug": "sociedad",
+      "categoryName": "Sociedad",
+      "tags": [
+        "Chepes",
+        "registro",
+        "turnos",
+        "trámites",
+        "Sociedad"
+      ],
+      "sourceName": "Nuevarioja",
+      "sourceUrl": "https://example.org/demo/3",
+      "mainImage": {
+        "url": "https://example.org/test.jpg",
+        "alt": "Simulación",
+        "width": 1080,
+        "height": 1350
+      },
+      "ogImageUrl": "https://example.org/test.jpg",
+      "seoTitle": "Turnos para el registro en Chepes: horarios y requisitos",
+      "seoDescription": "Cómo solicitar turnos en el registro de Chepes. Horarios, requisitos de documentación, accesibilidad y trámites excluidos del operativo en el centro vecinal.",
+      "ogTitle": "Cómo solicitar turnos en el registro de Chepes",
+      "ogDescription": "Conocé los horarios y requisitos para gestionar turnos en el centro vecinal de Chepes. La atención es presencial y requiere documento de identidad.",
+      "status": "published"
+    },
+    "reason": "initial"
+  },
+  "33": {
+    "version": 2,
+    "externalId": "feed:3b4214691f35da089e519f02315185ec96f2749c6635e7c56aa892bde076eb84",
+    "revision": 1,
+    "expectedRevision": 0,
+    "digest": "0b25cd0a7eaaa578c0a1f8b60e39cf4f90cd85d620463eb01b36952858f1a55f",
+    "article": {
+      "title": "La feria de libros en Famatina abre la inscripción para escuelas primarias",
+      "excerpt": "Las instituciones educativas tienen tiempo hasta el viernes para presentar hasta dos proyectos de lectura y participar de la actividad sin costo.",
+      "contentHtml": "<p class=\"lr-lead\">La feria de libros se realizará en Famatina y permitirá la participación gratuita de los cursos del último año de primaria. La actividad contará con un espacio de lectura en voz alta y un recorrido por los puestos de las editoriales, con inscripción abierta hasta este viernes.</p>\n<p class=\"lr-source\">Según lo difundido por Nuevarioja, la organización recibe las propuestas en la biblioteca.</p>\n<h2>Requisitos de participación</h2>\n<p>Las escuelas interesadas pueden presentar hasta dos proyectos de lectura. La inscripción se completa en la biblioteca mediante la entrega de una reseña de la propuesta, el nombre de la institución y la cantidad de estudiantes que asistirán.</p>\n<p>Los proyectos pueden presentarse tanto en formato papel como en archivo digital.</p>\n<p>La participación de menores requiere autorización escrita de sus familias. Durante la visita, cada grupo deberá estar acompañado por docentes de su escuela, mientras que el traslado queda a cargo de cada institución.</p>",
+      "categorySlug": "cultura",
+      "categoryName": "Cultura",
+      "tags": [
+        "Famatina",
+        "Cultura"
+      ],
+      "sourceName": "Nuevarioja",
+      "sourceUrl": "https://example.org/demo/11",
+      "mainImage": {
+        "url": "https://example.org/test.jpg",
+        "alt": "Simulación",
+        "width": 1080,
+        "height": 1350
+      },
+      "ogImageUrl": "https://example.org/test.jpg",
+      "seoTitle": "Feria de libros en Famatina: inscripción para escuelas primarias",
+      "seoDescription": "Las escuelas primarias pueden inscribirse hasta el viernes en la feria de libros de Famatina. Detalles sobre la participación y requisitos de los proyectos.",
+      "ogTitle": "Inscripción abierta para la feria de libros en Famatina",
+      "ogDescription": "Las escuelas primarias pueden inscribirse hasta el viernes para participar de la feria de libros en Famatina. Conocé los requisitos.",
+      "status": "published"
+    },
+    "reason": "initial"
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "A-ig-1": {
+    "errors": [],
+    "words": 71,
+    "body": "La biblioteca abre sus puertas los sábados por la mañana. Durante esta jornada, la sala infantil funcionará de 9 a 12. El servicio de préstamo de libros continúa siendo gratuito para todos los usuarios. En caso de necesitar devolver material, se puede utilizar el buzón ubicado en la entrada, que permanece disponible incluso fuera del horario de atención. Por otro lado, se informa que la hemeroteca permanecerá cerrada durante los sábados."
+  },
+  "A-web-1": {
+    "errors": [
+      "Etiqueta inválida"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-title-1": {
+    "errors": [],
+    "words": 11,
+    "body": "La biblioteca extiende su atención a los sábados por la mañana"
+  },
+  "A-ig-2": {
+    "errors": [
+      "nombre_ajeno"
+    ],
+    "words": 67,
+    "body": "La fiscalía de Chilecito se encuentra investigando una denuncia radicada en la ciudad. Según informó Nueva Rioja, el expediente se mantiene actualmente en una etapa preliminar. En el marco de las actuaciones, la fiscalía solicitó los registros de un local, aunque hasta el momento las grabaciones correspondientes aún no fueron incorporadas a la causa. Por ahora, el proceso judicial sigue su curso sin que existan imputaciones formales."
+  },
+  "A-web-2": {
+    "errors": [
+      "Campo web inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-title-2": {
+    "errors": [
+      "Etiqueta sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-3": {
+    "errors": [
+      "acción_sin_respaldo"
+    ],
+    "words": 62,
+    "body": "El Registro de Chepes habilitó la atención al público en el centro vecinal. El horario de funcionamiento es de 09:00 a 13:00. Para solicitar un turno, es requisito obligatorio presentarse de manera presencial con el documento de identidad, ya que no se aceptan pedidos por vía telefónica. Quienes ya contaban con un turno previo mantienen la fecha que les fue asignada originalmente."
+  },
+  "A-web-3": {
+    "errors": [
+      "evidence:dato_inadmisible",
+      "evidence:nombre_ajeno",
+      "evidence:unsupported_number",
+      "invented_date:domingo 13 de diciembre",
+      "invented_number:2026",
+      "invented_proper_noun:DNI",
+      "invented_proper_noun:Registro Civil",
+      "invented_proper_noun:Registro Civil Chepes",
+      "invented_weekday:domingo",
+      "invented_weekday:lunes"
+    ],
+    "words": 113,
+    "body": "El Registro Civil de Chepes estableció que la atención al público se llevará a cabo de 09:00 a 13:00. Para gestionar un turno, los interesados deberán presentarse personalmente en el centro vecinal portando su documento de identidad, ya que no se aceptarán pedidos por vía telefónica.\nLos trámites se centralizan en el centro vecinal de la localidad. Es requisito indispensable asistir con el documento de identidad para formalizar la solicitud del turno.\nHorario: 09:00 a 13:00\nLugar: Centro vecinal\nRequisito: DNI físico\nExclusión: No se otorgan turnos telefónicos\nAquellas personas que ya contaban con un turno previo mantendrán la fecha y hora que les fueron asignadas originalmente, sin necesidad de realizar gestiones adicionales."
+  },
+  "A-title-3": {
+    "errors": [
+      "Titular sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-4": {
+    "errors": [],
+    "words": 49,
+    "body": "El teatro vuelve a recibir público tras completar los trabajos de mantenimiento. Según consta en el acta de 2024, las tareas de mejora incluyeron la reparación integral del techo del edificio. Esta reapertura marca el retorno de las actividades tras un período de inhabilitación por las obras edilicias mencionadas."
+  },
+  "A-title-4": {
+    "errors": [
+      "Titular sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-5": {
+    "errors": [
+      "missing_correction"
+    ],
+    "words": 34,
+    "body": "La comuna rectificó el aviso original y confirmó la suspensión del festival que estaba previsto para este sábado. La organización, que había difundido previamente el programa de actividades, dio marcha atrás con el encuentro."
+  },
+  "A-title-5": {
+    "errors": [],
+    "words": 11,
+    "body": "La comuna suspendió el festival que estaba programado para este sábado"
+  },
+  "A-title-6": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-7": {
+    "errors": [],
+    "words": 47,
+    "body": "El pasaje del transporte urbano registró un incremento del 5% en marzo en comparación con el mes de febrero. El relevamiento, que abarca a cinco líneas, especifica que este ajuste no incluye los recorridos interurbanos. Por otro lado, el valor del boleto estudiantil se mantuvo sin cambios."
+  },
+  "A-web-7": {
+    "errors": [
+      "evidence:unsupported_number",
+      "invented_date:13 de diciembre",
+      "invented_number:13",
+      "invented_number:2026"
+    ],
+    "words": 112,
+    "body": "Las tarifas del transporte urbano tuvieron un ajuste del 5% en marzo respecto al mes anterior. El informe, que analiza el comportamiento de cinco líneas del sector, confirma que el boleto estudiantil no sufrió modificaciones en su precio y se mantiene sin cambios. El relevamiento excluye expresamente los recorridos interurbanos.\nEl informe analiza la evolución de los precios en cinco líneas de transporte urbano. Se destaca que el ajuste del 5% aplicado en marzo no alcanzó al boleto estudiantil, que conserva su valor previo.\nEl estudio se limita exclusivamente a las cinco líneas relevadas y no contempla la situación de los servicios interurbanos, los cuales quedan fuera del alcance de este informe."
+  },
+  "A-title-7": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-8": {
+    "errors": [],
+    "words": 34,
+    "body": "La banda anunció que sumará una nueva función a su gira actual. Por el momento, no se informaron detalles sobre la fecha en la que comenzará la venta de las entradas para este show."
+  },
+  "A-title-8": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-9": {
+    "errors": [],
+    "words": 81,
+    "body": "El equipo se quedó con el título tras imponerse por 2 a 1 en la final del torneo. El marcador se abrió inicialmente a favor del conjunto visitante, que convirtió a través de un penal. Antes del descanso, el encuentro se igualó y el primer tiempo cerró 1 a 1. Finalmente, el gol que definió el resultado a favor del ganador llegó durante el transcurso del segundo tiempo. Tras el pitazo final, se realizó la ceremonia de entrega de la copa."
+  },
+  "A-web-9": {
+    "errors": [
+      "Etiqueta inválida"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-title-9": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-10": {
+    "errors": [],
+    "words": 59,
+    "body": "La comisión de Hacienda presentó formalmente el proyecto de presupuesto que será debatido este jueves en el Concejo. La sesión, que tendrá carácter público, estará centrada en la discusión sobre la asignación de fondos destinados a obras. Según lo informado, el texto no será sometido a votación durante esta jornada, por lo que la propuesta continúa sin ser aprobada."
+  },
+  "A-web-10": {
+    "errors": [
+      "evidence:nombre_ajeno",
+      "evidence:unsupported_number",
+      "invented_date:domingo 13 de diciembre",
+      "invented_number:13",
+      "invented_number:2026",
+      "invented_proper_noun:Concejo Deliberante",
+      "invented_weekday:domingo"
+    ],
+    "words": 153,
+    "body": "El Concejo Deliberante tratará el proyecto de presupuesto municipal en una sesión pública programada para este jueves. La iniciativa, elevada por la comisión de Hacienda, se enfocará principalmente en la asignación de fondos destinados a obras públicas. De acuerdo con lo comunicado, el cuerpo legislativo realizará el debate sobre la propuesta, aunque no está prevista la votación del texto en esta instancia.\nEl encuentro legislativo tendrá como eje central la propuesta presupuestaria elaborada por la comisión de Hacienda. La convocatoria es de carácter público.\nEl temario se concentrará en la distribución de los recursos financieros asignados a la ejecución de obras públicas.\nLa sesión se desarrollará con carácter público para permitir el seguimiento de la discusión sobre el esquema de gastos y recursos. Hasta el momento, el tratamiento se limitará al análisis de las partidas presupuestarias para infraestructura, sin que el cronograma legislativo contemple la definición final mediante el voto en esta jornada."
+  },
+  "A-title-10": {
+    "errors": [
+      "Etiqueta sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-11": {
+    "errors": [
+      "acción_sin_respaldo"
+    ],
+    "words": 78,
+    "body": "Se confirmó la realización de la feria de libros en Famatina. Las instituciones educativas interesadas en participar podrán hacerlo sin costo, con un límite de hasta dos proyectos de lectura por establecimiento. \n\nPara formar parte del evento, las escuelas deben presentar sus propuestas en la biblioteca local. Es importante tener en cuenta que el cierre de las inscripciones está previsto para este viernes y que el traslado de los participantes y materiales quedará bajo responsabilidad de cada institución."
+  },
+  "A-web-11": {
+    "errors": [
+      "Etiqueta inválida"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-title-11": {
+    "errors": [
+      "Etiqueta sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-12": {
+    "errors": [],
+    "words": 28,
+    "body": "Comenzó la campaña de vacunación con alcance en todo el territorio nacional. En esta primera etapa, la aplicación de las dosis está destinada exclusivamente al personal de salud."
+  },
+  "A-title-12": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-13": {
+    "errors": [],
+    "words": 41,
+    "body": "Se registran cortes de tránsito en las ciudades de Chepes y Chamical debido a la ejecución de obras en la red de agua. Las cuadrillas se encuentran trabajando en el lugar para realizar las tareas de mantenimiento y mejora del servicio."
+  },
+  "A-title-13": {
+    "errors": [
+      "Etiqueta sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-14": {
+    "errors": [
+      "lugar_sin_respaldo:Chilecito"
+    ],
+    "words": 21,
+    "body": "La entidad, que cuenta con su sede central en Chilecito, inauguró una nueva oficina de atención en la provincia de Mendoza."
+  },
+  "A-title-14": {
+    "errors": [
+      "Titular sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-15": {
+    "errors": [
+      "lugar_sin_respaldo:La Rioja"
+    ],
+    "words": 37,
+    "body": "La ciudad de Logroño, en España, albergará próximamente la muestra de verano. La organización a cargo del evento tiene su sede en La Rioja, España. Por el momento no se han confirmado fechas específicas para su realización."
+  },
+  "A-title-15": {
+    "errors": [
+      "Etiqueta sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-16": {
+    "errors": [
+      "acción_sin_respaldo"
+    ],
+    "words": 38,
+    "body": "La escuela informó que ya se encuentra abierta la convocatoria para nuevos estudiantes. Actualmente, hay cupos disponibles específicamente para el turno tarde. Quienes tengan interés en sumarse a la institución pueden acercarse para realizar el trámite de inscripción."
+  },
+  "A-title-16": {
+    "errors": [],
+    "words": 11,
+    "body": "Abrieron las inscripciones escolares con cupos disponibles para el turno tarde"
+  },
+  "A-ig-17": {
+    "errors": [
+      "possibility_lost"
+    ],
+    "words": 46,
+    "body": "El personal vial realizará una inspección técnica en el puente este lunes para evaluar su estado. De los resultados de esta revisión dependerá la habilitación del tránsito. Mientras tanto, se mantiene el desvío obligatorio por el camino viejo, el cual está disponible exclusivamente para vehículos livianos."
+  },
+  "A-web-17": {
+    "errors": [
+      "Etiqueta inválida"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-title-17": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-18": {
+    "errors": [
+      "negation_lost"
+    ],
+    "words": 30,
+    "body": "La guardia nueva del hospital no abrirá sus puertas según lo previsto. Por este motivo, la institución mantendrá el funcionamiento de su guardia anterior para la atención de los pacientes."
+  },
+  "A-title-18": {
+    "errors": [
+      "Titular sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-19": {
+    "errors": [
+      "attribution_lost"
+    ],
+    "words": 18,
+    "body": "La comuna informó la recepción de 12 equipos, los cuales fueron entregados en las instalaciones del centro vecinal."
+  },
+  "A-title-19": {
+    "errors": [
+      "Titular sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-20": {
+    "errors": [],
+    "words": 44,
+    "body": "La artista anunció que volverá a los escenarios con una función confirmada en el teatro. Durante un breve mensaje, la protagonista declaró: «Voy a cantar». Por el momento no se brindaron más detalles sobre la fecha exacta ni el repertorio que integrará la presentación."
+  },
+  "A-title-20": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-21": {
+    "errors": [],
+    "words": 17,
+    "body": "El museo se encuentra recibiendo visitas. El acceso a las instalaciones es libre para toda la comunidad."
+  },
+  "A-title-21": {
+    "errors": [
+      "Etiqueta sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-22": {
+    "errors": [
+      "nombre_ajeno",
+      "unsupported_place"
+    ],
+    "words": 27,
+    "body": "Durante el mes de abril, el valor del kilo de pan se ubicó en 900 pesos, de acuerdo con la información publicada por el medio Nueva Rioja."
+  },
+  "A-title-22": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-23": {
+    "errors": [],
+    "words": 56,
+    "body": "La comisión parlamentaria confirmó el cambio de fecha para el tratamiento del debate, que finalmente tendrá lugar el próximo viernes. Según informaron desde la sede legislativa, a pesar de la modificación en el cronograma, el temario original de la sesión se mantiene sin alteraciones. Por el momento, esta es la única actualización confirmada sobre el proceso."
+  },
+  "A-title-23": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-24": {
+    "errors": [],
+    "words": 22,
+    "body": "La institución informó que la pileta ya se encuentra habilitada. Los socios podrán utilizar las instalaciones durante el horario de la tarde."
+  },
+  "A-title-24": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-25": {
+    "errors": [
+      "nombre_ajeno"
+    ],
+    "words": 60,
+    "body": "La fiscalía recibió documentación vinculada a una investigación por presuntas irregularidades. Según informó el medio Nuevarioja, el material ya se encuentra bajo análisis del Ministerio Público Fiscal para determinar si existen elementos que configuren un delito. Por el momento, la causa se encuentra en la etapa inicial de recepción de pruebas, sin que se hayan determinado responsabilidades hasta el momento."
+  },
+  "A-title-25": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-26": {
+    "errors": [],
+    "words": 29,
+    "body": "El parque se encuentra habilitado para recibir visitantes los días domingo. Se recuerda a la comunidad que, por disposición vigente, no está permitido el ingreso de mascotas al predio."
+  },
+  "A-title-26": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-27": {
+    "errors": [],
+    "words": 28,
+    "body": "Se organiza un taller abierto a la comunidad en Villa Unión. La propuesta se centra en actividades de lectura para los interesados en participar de este espacio cultural."
+  },
+  "A-title-27": {
+    "errors": [
+      "Etiqueta sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-28": {
+    "errors": [],
+    "words": 26,
+    "body": "Se oficializó que el partido que definirá el campeonato se disputará en la ciudad de Chilecito. El encuentro será decisivo para conocer al ganador del torneo."
+  },
+  "A-title-28": {
+    "errors": [
+      "Etiqueta sin respaldo"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-29": {
+    "errors": [
+      "horario_superado"
+    ],
+    "words": 38,
+    "body": "La organización comunicó una rectificación sobre el cronograma del encuentro. El registro, que inicialmente estaba previsto para las 08:00, finalmente abrirá sus puertas a las 11:00. Esta información fue difundida de manera oficial por los responsables del evento."
+  },
+  "A-title-29": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "A-ig-30": {
+    "errors": [],
+    "words": 49,
+    "body": "Circula un aviso sobre un evento de carácter social, pero la información no cuenta con confirmación oficial hasta el momento. No se estableció una fecha precisa para su realización ni se identificó una localidad específica donde tendría lugar. Se recomienda aguardar por comunicaciones de fuentes oficiales para evitar confusiones."
+  },
+  "A-title-30": {
+    "errors": [
+      "Tema inválido"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "E-ig-31": {
+    "errors": [],
+    "words": 41,
+    "body": "La sala de lectura confirmó que, a partir de ahora, abrirá sus puertas los días sábados durante la mañana. Esta medida busca facilitar el acceso a los usuarios que no pueden acercarse al establecimiento durante los días hábiles de la semana."
+  },
+  "E-web-31": {
+    "errors": [
+      "Etiqueta inválida"
+    ],
+    "words": 0,
+    "body": ""
+  },
+  "E-ig-32": {
+    "errors": [
+      "nombre_ajeno",
+      "unsupported_number",
+      "unsupported_unit"
+    ],
+    "words": 33,
+    "body": "El Registro Civil de Chepes comienza a atender al público a partir de las 09:00 horas. Este cambio en el inicio de la jornada laboral rige desde este 13 de diciembre de 2026."
+  },
+  "E-web-32": {
+    "errors": [
+      "evidence:nombre_ajeno",
+      "evidence:unsupported_number",
+      "invented_date:domingo 13 de diciembre",
+      "invented_number:13",
+      "invented_number:2026",
+      "invented_proper_noun:Registro Civil",
+      "invented_proper_noun:Registro Civil Chepes",
+      "invented_weekday:domingo"
+    ],
+    "words": 54,
+    "body": "El Registro Civil de Chepes informó que la atención al público comenzará a las 09:00. La medida afecta a los ciudadanos que deban realizar trámites registrales en la sede local.\nLa oficina del Registro Civil ubicada en Chepes estableció su horario de apertura a las 09:00 para la recepción de consultas y gestiones documentales."
+  },
+  "E-ig-33": {
+    "errors": [],
+    "words": 45,
+    "body": "La localidad de Famatina albergará próximamente una feria regional de libros. El evento, enfocado en la promoción de la cultura y la lectura, reunirá a diversos actores del sector en el departamento. La iniciativa busca fortalecer el acceso a la oferta editorial en la zona."
+  },
+  "E-web-33": {
+    "errors": [
+      "evidence:unsupported_number",
+      "invented_date:domingo 13 de diciembre",
+      "invented_number:13",
+      "invented_number:2026",
+      "invented_weekday:domingo"
+    ],
+    "words": 89,
+    "body": "La localidad de Famatina fue confirmada como sede para la realización de una feria de libros. El anuncio, difundido este domingo 13 de diciembre de 2026, marca el inicio de la organización de este evento cultural en la región.\nLa feria de libros tendrá lugar en Famatina, consolidándose como un espacio de encuentro para la cultura regional.\nEl evento se suma a la agenda cultural del interior, aunque por el momento no se han precisado las fechas exactas de realización ni el cronograma de actividades que integrarán la propuesta."
+  }
+}
