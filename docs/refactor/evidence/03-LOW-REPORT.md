@@ -18,3 +18,7 @@
 El fixture contract.json coincide en ambos árboles, SHA-256 79db799e62f5caeb19c2eeface322ca787fc4258cf8a9600fb1419968038895c. Enlaces Markdown relativos de evidence comprobados localmente. git diff --check desde M0 limpio. El rango anterior contra main incluye espacios heredados. Revisamos altas de texto con patrones de claves, Bearer y correos. Una coincidencia web corresponde al rechazo de user@example.org en check.mjs. Sin cambios de estado operativo ni .env. El barrido por patrones no certifica ausencia absoluta de información sensible.
 
 [Comparación a 360 px](low-360.png). python docs/refactor/evidence/low_visual.py RUTA_CHROME genera papel con deckRequired y compara con localidad y bloque archivados. Las tres conservan el título hasta «sierra» y la localidad. Solo papel conserva la bajada hasta «ficticia.». No hubo primer corte de título. Bajada pequeña en papel, validar legibilidad con más textos. [Ejemplo semanal](week.synthetic.md) rotulado como simulación, ND por supresión o ausencia. No usar el saldo ficticio del test como cifra de la semana. MORNING_BRIEF_ENABLED sigue false en línea 85 por inspección.
+
+## Cierre · Matriz de 34 hallazgos y dictamen de entrega
+
+[Revisión final](FINAL-REVIEW.md) · [Web](https://github.com/NahimMora/lavozriojana-news-app/blob/base/refactor-editorial-2026-12-m0/docs/refactor/evidence/FINAL-WEB-REVIEW.md) · [Archivos](03-FILES.md). Los controles LOW no autorizan instalación.

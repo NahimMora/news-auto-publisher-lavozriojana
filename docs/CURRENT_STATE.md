@@ -1,5 +1,11 @@
 # Estado actual
 
+## 13/12/2026 · Rama aislada
+
+[Revisión MEDIUM y LOW](refactor/evidence/FINAL-REVIEW.md). QA local completada. No habilita producción. Sin cambios de versión operativa durante esta entrega.
+
+## Historial
+
 Última actualización: 2026-11-15 (Reel "Un día como hoy"; el resto del
 documento describe el estado previo y sigue vigente).
 
