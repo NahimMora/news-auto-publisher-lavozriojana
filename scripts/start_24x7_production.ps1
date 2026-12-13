@@ -82,7 +82,7 @@ $env:GOV_TAGS_ENABLED = "true"
 $env:IG_LOCATION_ENABLED = "true"
 $env:SOCIAL_FORMATS_INSTAGRAM_ENABLED = "true"
 $env:SOCIAL_FORMATS_FACEBOOK_ENABLED = "true"
-$env:MORNING_BRIEF_ENABLED = "true"
+$env:MORNING_BRIEF_ENABLED = "false"
 $env:WEEKLY_RECAP_ENABLED = "true"
 $env:STORY_UPDATES_ENABLED = "true"
 # Mismo hecho entre fuentes (2026-10-23): duplicado no sale; dato nuevo sale como

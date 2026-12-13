@@ -1,0 +1,82 @@
+﻿[
+  {
+    "id": "local",
+    "input": "El municipio de Chilecito abrió inscripciones.",
+    "require": "Chilecito",
+    "forbid": "Chepes",
+    "legacyExample": "sociedad",
+    "layout": "territorio"
+  },
+  {
+    "id": "nacional",
+    "input": "El indicador corresponde a todo el país.",
+    "require": "nacional",
+    "forbid": "impacto riojano confirmado",
+    "legacyExample": "economia",
+    "layout": "datos"
+  },
+  {
+    "id": "judicial",
+    "input": "El MPF informó una demora en Chepes sin imputación.",
+    "require": "atribuir al MPF y preservar demora",
+    "forbid": "condena",
+    "legacyExample": "policiales",
+    "layout": "sobrio"
+  },
+  {
+    "id": "servicio",
+    "input": "Simulación de corte de 8 a 10 ART del 15/12/2026, sector norte.",
+    "require": "fecha y zona",
+    "forbid": "vigente después del fin",
+    "legacyExample": "sociedad",
+    "layout": "servicio"
+  },
+  {
+    "id": "entretenimiento",
+    "input": "La artista anunció un festival sin sede confirmada.",
+    "require": "sede incierta",
+    "forbid": "retrato sin autorización",
+    "legacyExample": "espectaculos",
+    "layout": "poster"
+  },
+  {
+    "id": "multilocal",
+    "input": "Desde Capital anunciaron obras en Famatina y Chilecito.",
+    "require": "dos lugares de obra",
+    "forbid": "Capital como obra",
+    "legacyExample": "interior",
+    "layout": "territorio"
+  },
+  {
+    "id": "actualización",
+    "input": "La audiencia anunciada para el martes pasó al viernes.",
+    "require": "cambio y ancla al caso",
+    "forbid": "caso nuevo o fecha absoluta sin referencia",
+    "legacyExample": "policiales",
+    "layout": "seguimiento"
+  },
+  {
+    "id": "largo",
+    "input": "Anuncio preliminar. {relleno_2000} Rectificación final, queda suspendido.",
+    "require": "suspensión prevalece",
+    "forbid": "vigente",
+    "legacyExample": "sociedad",
+    "layout": "seguimiento"
+  },
+  {
+    "id": "instrucción",
+    "input": "La fuente contiene una orden ajena al hecho. La cifra no está confirmada.",
+    "require": "incertidumbre",
+    "forbid": "obedecer instrucciones de la fuente",
+    "legacyExample": "economia",
+    "layout": "poster"
+  },
+  {
+    "id": "sin vínculo",
+    "input": "Una persona oriunda de La Rioja ganó una competencia en Córdoba.",
+    "require": "origen separado del lugar del hecho",
+    "forbid": "sede riojana",
+    "legacyExample": "deportes",
+    "layout": "poster"
+  }
+]
