@@ -29,7 +29,10 @@ for index, root in enumerate(roots):
     paths = git(root, "diff", "--name-only", base).splitlines()
     if any(re.match(r"^(?:\.env$|data/|logs/|output/|FotosLVR/)", p) for p in paths):
         raise RuntimeError("Cambio en ruta protegida")
-    digest = hashlib.sha256((directory / "contract-v2.json").read_bytes()).hexdigest()
+    blob = subprocess.check_output(["git", "show", "HEAD:docs/refactor/evidence/high-final/contract-v2.json"], cwd=root)
+    if (directory / "contract-v2.json").read_bytes().replace(b"\r\n", b"\n") != blob:
+        raise RuntimeError("El archivo de trabajo no corresponde al contrato versionado")
+    digest = hashlib.sha256(blob).hexdigest()
     if digest != proof["contractSha256"]:
         raise RuntimeError("Diferencia de contrato")
     if json.loads((directory / "verification.json").read_text(encoding="utf8")) != proof:
