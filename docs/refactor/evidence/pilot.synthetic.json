@@ -1,0 +1,39 @@
+{
+  "title": "La estación DEMO tiene máximas válidas para 1 de 2 días",
+  "excerpt": "Entre el 01/12/2026 y el 02/12/2026 se verificó la cobertura de la serie demo@1.",
+  "authorSlug": "qa",
+  "categorySlug": "sociedad",
+  "status": "draft",
+  "storyKey": "event:daily-max:DEMO:2026-12-01:2",
+  "sourceName": "demo@1",
+  "sourceUrl": "https://example.org/serie",
+  "sources": [
+    {
+      "name": "demo@1",
+      "url": "https://example.org/serie",
+      "type": "DOCUMENTO"
+    }
+  ],
+  "metadata": {
+    "externalId": "daily-max:DEMO:2026-12-01:2",
+    "editorialV1": {
+      "kind": "data",
+      "origin": "analysis",
+      "contribution": "Cobertura diaria por estación",
+      "accessedAt": "2026-12-10T00:00:00+00:00",
+      "dataset": "demo@1",
+      "method": "Un registro por día civil. Se unifican repeticiones idénticas y se excluyen días con máximas contradictorias.",
+      "unit": "días",
+      "numerator": 1,
+      "denominator": 2,
+      "limits": "Se excluyeron 0 días por conflicto. Una estación no representa a toda la provincia."
+    }
+  },
+  "mainImage": {
+    "url": "https://example.org/demo.png",
+    "alt": "Una máxima disponible en dos días simulados",
+    "width": 1200,
+    "height": 630
+  },
+  "contentHtml": "<p>Entre el 01/12/2026 y el 02/12/2026 se verificó la cobertura de la serie demo@1.</p><p>No se calculó la media porque la serie está incompleta.</p><p>Un registro por día civil. Se unifican repeticiones idénticas y se excluyen días con máximas contradictorias.</p><p>Se excluyeron 0 días por conflicto. Una estación no representa a toda la provincia.</p>"
+}

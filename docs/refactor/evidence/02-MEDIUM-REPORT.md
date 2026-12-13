@@ -1,3 +1,8 @@
+# MEDIUM · 12/12/2026
+
+## MEDIUM · rama aislada, integración bloqueada
+[Informe](02-MEDIUM-REPORT.md) · [Resultados](02-RESULTS.json) · [Traspaso](02-HANDOFF.md) · [Revisión](FINDINGS.md). Se conserva el corte anterior como histórico. LOW pendiente de autorización.
+
 ﻿
 ## M1 · proteger confirmaciones, canales, caché y datos públicos
 
@@ -32,3 +37,7 @@ Tres controles de visión, voz y preflight instrumentados también ante excepci�
 ## M4.1 · comparar saldos con extremos diarios verificables
 
 [Ejemplo simulado](week.synthetic.md). Se añade informe Markdown y saldo IG de cada horizonte con su período anterior únicamente cuando hay dos observaciones exactas. Una caída de 143 a 130 se registra como −13, faltantes de 30 y 90 días quedan ND. Test de reejecución y supresión OK. No se generaron cortes del host. El portal [Datos Argentina](https://datos.gob.ar/es/dataset/smn-registro-temperatura-365-dias) y su variante sin idioma devolvieron 404 en el cliente local y la [descarga SMN](https://www.smn.gob.ar/descarga-de-datos) 403. Sin serie ni permiso verificados, se conserva piloto sintético. HIGH debe validar procedencia y derechos.
+
+## M4.3 · cruzar borrador de estación y veinte artículos públicos
+
+utils/weather_pilot.draft reutiliza el cálculo de HIGH. Entrada por estación, día, versión, enlace y fecha de consulta, huella privada del original, serie cerrada y sin media si falta un día. python -m unittest tests.test_weather_pilot y python docs/refactor/evidence/pilot.py OK. pilot.synthetic.json con una máxima válida de dos días y una repetición exacta se validó en MySQL por duplicado, mismo ID en DRAFT. El adaptador genera un documento sin enviarlo. Queda pendiente disponer de la serie oficial con derechos y validar el gráfico real. Comparación web documentada en el informe coordinado.

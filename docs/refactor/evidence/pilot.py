@@ -1,23 +1,10 @@
 ﻿"""Piloto HIGH sin red ni persistencia. Datos sintéticos por estación y día."""
-from datetime import date, timedelta
-from math import isfinite
+from datetime import date
+from pathlib import Path
+import sys
 
-
-def resumen(rows, station, start, days):
-    if days <= 0:
-        raise ValueError("Período inválido")
-    series = {start + timedelta(days=n): set() for n in range(days)}
-    for key, day, value in rows:
-        if key != station or day not in series or value is None:
-            continue
-        if type(value) not in (int, float) or not isfinite(value):
-            raise ValueError("Medición inválida")
-        series[day].add(value)
-    values = [next(iter(v)) for v in series.values() if len(v) == 1]
-    return {"validos": len(values), "esperados": days,
-            "conflictos": sum(len(v) > 1 for v in series.values()),
-            "media_maximas_c": sum(values) / days if len(values) == days else None}
-
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from utils.weather_pilot import resumen
 
 if __name__ == "__main__":
     a, b = date(2026, 12, 1), date(2026, 12, 2)
