@@ -849,16 +849,16 @@ def classify_frames(paths: list[str]) -> list[str]:
                 parts += [f"cuadro {i}", types.Part.from_bytes(data=fh.read(), mime_type="image/jpeg")]
         client = genai.Client(api_key=key)
         vision_model = os.getenv("NIGHTLY_NEWSCAST_VISION_MODEL") or os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
-        started_at = time.perf_counter()
-        response = client.models.generate_content(
-            model=vision_model,
-            contents=[*parts, SCENE_PROMPT],
-            config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
-        )
-        from utils.ai_client import record_usage
-
-        record_usage(stage="vision:format_reels", model=vision_model, response=response, started_at=started_at, success=True)
-        out = json.loads(response.text or "{}")
+        from utils.ai_client import measured_sdk
+        with measured_sdk("vision:format_reels", vision_model, text=SCENE_PROMPT, media=parts) as metric:
+            response = client.models.generate_content(
+                model=vision_model,
+                contents=[*parts, SCENE_PROMPT],
+                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
+            )
+            metric["response"] = response
+            metric["chars"] = len(response.text or "")
+            out = json.loads(response.text or "")
         kinds = ["?"] * len(paths)  # sin respuesta para un cuadro = no verificado
         for row in out.get("cuadros") or []:
             i = int(row.get("i", -1))
@@ -1084,9 +1084,9 @@ def caption_for(plan: Plan, cand: nn.Candidate) -> str:
         if plan.scope == "riojana":
             tags = " ".join(t for t in ("#LaRioja", hashtag_place(plan.place), "#UnDíaComoHoy", "#HistoriaRiojana", "#LaVozRiojana") if t)
         elif plan.scope == "nacional":
-            tags = "#UnDíaComoHoy #Efemérides #Argentina #LaRioja #LaVozRiojana"
+            tags = "#UnDíaComoHoy #Efemérides #Argentina #LaVozRiojana"
         else:
-            tags = "#UnDíaComoHoy #Efemérides #LaRioja #LaVozRiojana"
+            tags = "#UnDíaComoHoy #Efemérides #LaVozRiojana"
         credit = f"\n\n📷 Foto: {plan.credit}" if plan.credit else ""
         return f"📅 UN DÍA COMO HOY | {plan.beats[0].text}\n\n{body}{credit}\n\n{tags}"[:2200]
     if plan.kind == "um":

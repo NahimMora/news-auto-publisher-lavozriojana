@@ -155,7 +155,7 @@ class ExtraDiscardRunnerTests(unittest.TestCase):
 
         article = {"titulo": "x", "url": "https://example.com/a", "canonical_url": "https://example.com/a"}
         with patch("scraping.runner.load_json", return_value=[]), patch(
-            "scraping.runner.append_json_items"
+            "scraping.runner._store_candidate"
         ) as append_mock, patch("scraping.runner.record_queue_event"):
             result = scraping_runner.run_section(
                 stage="test_stage",
@@ -166,7 +166,7 @@ class ExtraDiscardRunnerTests(unittest.TestCase):
                 fetch_article=lambda url: ArticleScrapeResult(status=StageStatus.SUCCESS, article=article),
             )
         self.assertEqual(1, result.succeeded)
-        self.assertEqual(2, append_mock.call_count)  # output + history
+        append_mock.assert_called_once_with("out.json", "hist.json", article)
 
     def test_extra_discard_true_writes_only_to_history(self):
         from utils.scraper_contract import ArticleScrapeResult, LinkScrapeResult

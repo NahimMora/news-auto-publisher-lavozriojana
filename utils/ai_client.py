@@ -8,16 +8,17 @@ Gemini queda encapsulado acá.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from contextvars import ContextVar
+import hashlib
 import os
-
-article_context = ContextVar("article_context", default="")
 import time
 from typing import Mapping, Sequence
 
 from google import genai
 from google.genai import types
 
+article_context = ContextVar("article_context", default="")
 DEFAULT_MODEL = "gemini-3.1-flash-lite"
 
 
@@ -63,6 +64,28 @@ def _caller_stage() -> str:
             return "auto:" + name.rsplit(".", 1)[-1]
         frame = frame.f_back
     return "auto:desconocido"
+
+
+@contextmanager
+def measured_sdk(stage, model, *, attempt=1, text="", media=()):
+    """Un evento por intento, incluso si falla la conversión de audio o JSON."""
+    digest = hashlib.sha256(str(text).encode("utf-8", "replace"))
+    for part in media:
+        data = getattr(getattr(part, "inline_data", None), "data", None)
+        if isinstance(data, bytes):
+            digest.update(hashlib.sha256(data).digest())
+    metric = {}
+    started = time.perf_counter()
+    ok = False
+    try:
+        yield metric
+        ok = True
+    finally:
+        response = metric.get("response")
+        _record_instrumentation(stage=stage, model_used=model, attempt=attempt,
+                                article_id=article_context.get() or "input:" + digest.hexdigest(),
+                                started_at=started, input_chars=len(text), output_chars=metric.get("chars", 0),
+                                usage_metadata=getattr(response, "usage_metadata", None), success=ok)
 
 
 def record_usage(*, stage: str, model: str, response: object = None, started_at: float, success: bool,
@@ -184,7 +207,14 @@ def chat_completion(
         )
         raise
 
-    text = (response.text or "").strip()
+    try:
+        text = (response.text or "").strip()
+    except Exception:
+        _record_instrumentation(stage=stage, article_id=article_id, attempt=attempt,
+                                model_used=model_used, started_at=started_at,
+                                input_chars=input_chars, output_chars=0,
+                                usage_metadata=getattr(response, "usage_metadata", None), success=False)
+        raise
     _record_instrumentation(
         stage=stage,
         article_id=article_id, attempt=attempt,

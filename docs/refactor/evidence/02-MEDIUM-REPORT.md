@@ -24,3 +24,7 @@ V5 elegía A,B,A aun con C disponible. NIGHTLY_NEWSCAST_DIVERSITY_V5=true agota 
 ## M1.1 · exigir confirmación de identidad y fecha del CMS
 
 La revisión de la respuesta mostró que un estado ausente se trataba como publicado. Para envíos published se exige estado explícito, fecha no futura, ID, URL y eco de externalId si se envió. Se quitaron del POST seis campos internos de score, advertencias e historial. Prueba con seis respuestas incluyendo identidad distinta, futuro y borrador. 59 pruebas junto con reels OK. Asegurar respuesta privada compatible del hosting antes de integrar. Conservar la conciliación ante faltantes, sin volver a enviar automáticamente.
+
+## M2.1 · registrar fallos del SDK y reservar captions concurrentes
+
+Tres controles de visión, voz y preflight instrumentados también ante excepción o JSON/audio inválido. El ID input es huella de entrada, no ID editorial. La respuesta válida a nivel de SDK no certifica veracidad. Caption v3 invalida por fecha local, modelo y evidencia, TTL de un día. Reserva auxiliar de cinco minutos por clave, espera máxima 60 s, liberación por propietario y sin lock durante red. Dos procesos, una generación ficticia. Scraper revalida dentro de update_json_files en orden cola → historial. Con consumidor entre productores ya no reencola si existe historial. Sigue abierta la caída física entre escrituras con consumo y la política de correcciones a igual URL. EF no local pierde el hashtag provincial. 21 pruebas de test_medium y test_cost_controls OK.

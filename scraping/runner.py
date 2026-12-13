@@ -5,7 +5,7 @@ import os
 import time
 from typing import Callable
 
-from utils.file_manager import JsonStateError, append_json_items, load_json
+from utils.file_manager import JsonStateError, append_json_items, load_json, update_json_files
 from utils.logging_setup import setup_logger
 from utils.news_filters import is_blocked
 from utils.queue_events import record_queue_event
@@ -18,6 +18,24 @@ logger = setup_logger("scraping.runner", "scrapers.log")
 
 def _url_key(item: dict) -> str:
     return canonical_url(str(item.get("canonical_url") or item.get("url") or ""))
+
+
+def _store_candidate(output_path, history_path, article):
+    """Revalidar con ambos locks. Persistir siempre la cola antes del historial."""
+    key = _url_key(article)
+
+    def persist(state):
+        def contains(path):
+            return any(isinstance(row, dict) and _url_key(row) == key for row in state[path])
+
+        if contains(history_path):
+            return
+        if not contains(output_path):
+            state[output_path].append(article)
+        state[history_path].append(article)
+
+    update_json_files({output_path: ([], list), history_path: ([], list)}, persist,
+                      save_order=[output_path, history_path])
 
 
 def run_section(
@@ -151,8 +169,7 @@ def run_section(
         try:
             # Orden deliberado: la cola durable/consumible se guarda antes del
             # histórico. Un corte puede causar re-fetch, nunca pérdida.
-            append_json_items(output_path, [article], key=_url_key)
-            append_json_items(history_path, [article], key=_url_key)
+            _store_candidate(output_path, history_path, article)
             succeeded += 1
             known_urls.add(_url_key(article))
         except JsonStateError as exc:

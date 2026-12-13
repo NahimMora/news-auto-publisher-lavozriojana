@@ -218,10 +218,11 @@ def _caption_key(noticia: dict) -> str:
     import hashlib
     import json
 
-    fields = ("canonical_url", "url", "titulo", "parrafos", "seccion", "fecha", "event_update", "source")
-    raw = json.dumps([os.getenv("GEMINI_MODEL"), {k: noticia.get(k) for k in fields}],
+    fields = ("canonical_url", "url", "titulo", "parrafos", "seccion", "fecha", "event_update",
+              "source", "sources", "judicial", "revision", "license", "locality", "editorial_context")
+    raw = json.dumps([os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"), now_ar().date().isoformat(), {k: noticia.get(k) for k in fields}],
                      sort_keys=True, default=str)
-    return "caption-v2:" + hashlib.sha256(raw.encode()).hexdigest()
+    return "caption-v3:" + hashlib.sha256(raw.encode()).hexdigest()
 
 
 def ensure_caption(noticia: dict, *, generator=None) -> dict:
@@ -230,23 +231,67 @@ def ensure_caption(noticia: dict, *, generator=None) -> dict:
     if not noticia.get("caption_deferred") or str(noticia.get("texto_instagram") or "").strip():
         return noticia
     key = _caption_key(noticia)
-    cached = (load_json(caption_cache_path(), {}, expected_type=dict).get(key) or {}) if key else {}
-    if cached.get("texto_instagram") and 0 <= time.time() - float(cached.get("at") or 0) < 14 * 86400:
-        noticia.update({k: cached[k] for k in CAPTION_FIELDS if k in cached})
-        return noticia
-    if generator is None:
-        from openIA.caption_generator import generate_caption as generator
-    data = generator(noticia) or {}
-    noticia.update(data)
-    if key and data.get("texto_instagram") and not data.get("caption_fallback_used"):
+    from uuid import uuid4
+    from utils.file_manager import FileLock, JsonLockTimeout
+
+    path = caption_cache_path()
+    leases = path + ".leases.json"
+    guard = path + ".reservation"
+    owner = uuid4().hex
+    deadline = time.monotonic() + 60
+
+    def active(state):
+        lease = state.get(key) or {}
+        return lease.get("owner") if 0 < float(lease.get("until", 0)) - time.time() <= 300 else None
+
+    def reserve(state):
         now = time.time()
+        pending = {k: v for k, v in state.items() if 0 < float(v["until"]) - now <= 300}
+        pending[key] = {"owner": owner, "until": now + 300}
+        return pending
 
-        def mutate(state):
-            for k in [k for k, v in state.items() if now - float(v.get("at") or 0) > 14 * 86400]:
-                state.pop(k, None)
-            state[key] = {**{k: data[k] for k in CAPTION_FIELDS if k in data}, "at": int(now)}
-            return state
+    def release(state):
+        if (state.get(key) or {}).get("owner") == owner:
+            state.pop(key, None)
+        return state
 
-        update_json(caption_cache_path(), mutate, {}, expected_type=dict)
-    logger.info("Caption generado bajo demanda: %s", str(noticia.get("titulo") or "")[:70])
-    return noticia
+    while True:
+        with FileLock(guard):
+            cached = load_json(path, {}, expected_type=dict).get(key) or {}
+            if cached.get("texto_instagram") and 0 <= time.time() - float(cached.get("at") or 0) < 86400:
+                noticia.update({k: cached[k] for k in CAPTION_FIELDS if k in cached})
+                return noticia
+            if not active(load_json(leases, {}, expected_type=dict)):
+                update_json(leases, reserve, {}, expected_type=dict)
+                break
+        if time.monotonic() >= deadline:
+            raise JsonLockTimeout("Caption en generación por otro proceso")
+        time.sleep(0.2)
+
+    try:
+        if generator is None:
+            from openIA.caption_generator import generate_caption as generator
+        from utils.ai_client import article_context
+        from utils.editorial_card import identity
+        token = article_context.set(identity(noticia))
+        try:
+            data = generator(noticia) or {}
+        finally:
+            article_context.reset(token)
+        if data.get("texto_instagram") and not data.get("caption_fallback_used"):
+            def mutate(state):
+                now = time.time()
+                for k in [k for k, v in state.items() if now - float(v.get("at") or 0) >= 86400]:
+                    state.pop(k, None)
+                state[key] = {**{k: data[k] for k in CAPTION_FIELDS if k in data}, "at": int(now)}
+                return state
+
+            with FileLock(guard):
+                if active(load_json(leases, {}, expected_type=dict)) != owner:
+                    raise JsonLockTimeout("Venció la reserva del caption")
+                update_json(path, mutate, {}, expected_type=dict)
+        noticia.update(data)
+        return noticia
+    finally:
+        with FileLock(guard):
+            update_json(leases, release, {}, expected_type=dict)

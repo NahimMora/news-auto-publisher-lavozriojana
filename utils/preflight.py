@@ -307,17 +307,21 @@ def check_gemini(
 
             client_factory = genai.Client
         client = client_factory(api_key=key)
-        response = client.models.generate_content(
-            model=str(env.get("GEMINI_MODEL", "gemini-3.1-flash-lite")),
-            contents=(
-                "Respondé únicamente este JSON, sin markdown ni texto adicional: "
-                '{"status":"ok","purpose":"lvr_preflight"}'
-            ),
-        )
-        text = str(getattr(response, "text", "") or "").strip()
-        payload = json.loads(text)
-        if payload != {"status": "ok", "purpose": "lvr_preflight"}:
-            raise ValueError("unexpected_structured_response")
+        from utils.ai_client import measured_sdk
+        model = str(env.get("GEMINI_MODEL", "gemini-3.1-flash-lite"))
+        prompt = ('Respondé únicamente este JSON, sin markdown ni texto adicional: '
+                  '{"status":"ok","purpose":"lvr_preflight"}')
+        with measured_sdk("preflight", model, text=prompt) as metric:
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt,
+            )
+            metric["response"] = response
+            text = str(getattr(response, "text", "") or "").strip()
+            metric["chars"] = len(text)
+            payload = json.loads(text)
+            if payload != {"status": "ok", "purpose": "lvr_preflight"}:
+                raise ValueError("unexpected_structured_response")
         return StageResult(
             "preflight_gemini",
             StageStatus.SUCCESS,
