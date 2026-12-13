@@ -1,5 +1,7 @@
 ﻿# HIGH · qué cambiar primero
 
+> Complemento M0. El inventario de HIGH omite 122 IDs de reels de formato. Ver [alcance, versión de ejecución y pruebas](M0.md) antes de interpretar las tasas.
+
 Corte 12/12/2026. **No habilitar despliegue.** Prioridad a no duplicar escrituras, no atribuir geografía o permisos sin respaldo y aislar diagnósticos privados. Luego medir y mejorar la utilidad de la pieza madre. El alcance excepcional de entretenimiento no demuestra adquisición local. No hay base para pagar un modelo mayor o reducir controles.
 
 ## Estado observado y recorrido

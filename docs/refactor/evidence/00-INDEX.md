@@ -1,5 +1,7 @@
 ﻿# Auditoría HIGH · La Voz Riojana · 12/12/2026
 
+**Actualización del 12/12 · M0 completado para QA aislada.** [Conciliación M0](M0.md) · [Revisión de prioridades](M0-REVIEW.md) · [Handoff vigente](01-HANDOFF.md). Las referencias HIGH siguientes son históricas. La rama de implementación es base/refactor-editorial-2026-12-m0.
+
 **Etapa HIGH documentada. MEDIUM pendiente de aprobación.** No desplegar este árbol sobre el checkout operativo. Hay discrepancias entre ramas y P0 sin resolver. Único cambio funcional del perfil en esta rama, desactivación del carrusel matutino. No se cambió el supervisor.
 
 |Leer en orden|Qué permite revisar|

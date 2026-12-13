@@ -1,5 +1,7 @@
 ﻿# Diseño HIGH · propuestas pendientes de validación
 
+> M0 actualiza el control A de ADR 2. Usar la combinada y T02 existentes según [revisión de base](M0-REVIEW.md). No repetir la implementación ni activar variantes.
+
 No reemplazar colas ni renderer. [Contrato de ambos repos](CONTRACT.md) · [formatos y video](VISUAL.md) · [distribución](SOURCES.md) · [analytics](../../analytics/INDEX.md).
 
 ## ADR 1 · identidad y ficha privada
