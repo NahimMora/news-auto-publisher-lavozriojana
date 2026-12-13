@@ -1,0 +1,26 @@
+[
+  {
+    "layout": "papel",
+    "ms": 6010,
+    "rssMiB": null,
+    "cpuMs": null,
+    "meanAbsRGB": 0.2396,
+    "sameBytes": false
+  },
+  {
+    "layout": "localidad",
+    "ms": 5667,
+    "rssMiB": null,
+    "cpuMs": null,
+    "meanAbsRGB": 0.4447,
+    "sameBytes": false
+  },
+  {
+    "layout": "bloque",
+    "ms": 5838,
+    "rssMiB": null,
+    "cpuMs": null,
+    "meanAbsRGB": 0.6936,
+    "sameBytes": false
+  }
+]

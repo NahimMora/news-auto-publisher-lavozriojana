@@ -27,21 +27,32 @@ def sample():
 
 
 if __name__ == "__main__":
+    cold = "--cold" in sys.argv
+    render = rr._render_still_via_subprocess if cold else rr.render_still
     rows = []
-    for index, layout in enumerate(["papel", "localidad", "bloque"] * 3):
-        before = sample()
+    for index, layout in enumerate(["papel", "localidad", "bloque"] * (1 if cold else 3)):
+        before = {} if cold else sample()
         started = time.perf_counter()
-        image, _ = rr.render_still("AutomaticInstagramCardV2", {
+        image, _ = render("AutomaticInstagramCardV2", {
             "titulo": "Una guía para recorrer los senderos de la sierra",
             "locality": "Chilecito", "seccion": "interior", "layout": layout,
             "deck": "Muestra de diseño con una ilustración ficticia.",
             "growth": True, "dateLabel": "EJEMPLO"},
             asset_paths={"assetFile": str(root / "montes.svg")}, scale=0.5)
         elapsed = time.perf_counter() - started
-        after = sample()
+        after = {} if cold else sample()
         rows.append(dict(layout=layout, ms=round(elapsed*1000),
                          rssMiB=round(sum(v[1] for v in after.values())/2**20) if after else None,
                          cpuMs=round(1000*sum(v[0]-before.get(k,(0,))[0] for k,v in after.items())) if after else None))
-        if index < 3:
+        if cold:
+            import io
+            from PIL import Image
+            with Image.open(io.BytesIO(image)) as new, Image.open(root / (layout+".png")) as old:
+                assert new.size == old.size == (540, 675)
+                a, b = new.convert("RGB").tobytes(), old.convert("RGB").tobytes()
+                rows[-1]["meanAbsRGB"] = round(sum(abs(x-y) for x,y in zip(a,b))/len(a), 4)
+            (root / (layout + "-cold.png")).write_bytes(image)
+            rows[-1]["sameBytes"] = image == (root / (layout+".png")).read_bytes()
+        elif index < 3:
             (root / (layout+".png")).write_bytes(image)
-    (root / "bench.json").write_text(json.dumps(rows, indent=2) + "\n")
+    (root / ("cold.json" if cold else "bench.json")).write_text(json.dumps(rows, indent=2) + "\n")
