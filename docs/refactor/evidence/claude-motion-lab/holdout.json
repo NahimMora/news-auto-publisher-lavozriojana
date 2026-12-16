@@ -1,0 +1,9 @@
+{
+ "freeze_commit": "bd6440a",
+ "registered_at": "2026-12-16",
+ "rule": "Noticias no vistas durante el desarrollo; se renderizan con el commit congelado sin editar código, plan ni props.",
+ "cases": [
+  {"case": "um-un-incendio-dano-una-vivienda-en-tuizon", "kind": "um", "url": "https://lavozriojana.com/noticias/un-incendio-dano-una-vivienda-en-tuizon"},
+  {"case": "du-cuotas-de-colegios-privados-alcanzan-los-500-mil", "kind": "du", "url": "https://lavozriojana.com/noticias/cuotas-de-colegios-privados-alcanzan-los-500-mil-pesos-mensuales"}
+ ]
+}
