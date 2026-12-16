@@ -695,5 +695,15 @@ class ArticleMediaTests(unittest.TestCase):
         self.assertEqual(cut["title"], "Madera criticó el modelo nacional")
 
 
+class ChannelOutcomeTests(unittest.TestCase):
+    def test_one_channel_down_is_partial_not_success(self):
+        from meta import run_social_formats as rsf
+
+        self.assertEqual(rsf._channels_outcome({"ig": "success", "fb": "success"}), "success")
+        self.assertEqual(rsf._channels_outcome({"ig": "success", "fb": "skipped"}), "success")
+        self.assertEqual(rsf._channels_outcome({"ig": "success", "fb": "invalid_credential"}), "partial")
+        self.assertEqual(rsf._channels_outcome({"ig": "invalid_credential", "fb": "failed"}), "failed")
+
+
 if __name__ == "__main__":
     unittest.main()

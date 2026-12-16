@@ -2972,3 +2972,352 @@ pasan a riojanas y las 13 lo son (11 por referente y 2 del MPF); ningún falso
 positivo. Tests en `tests/test_riojan_entities.py`.
 **Rollback**: vaciar `RIOJAN_ENTITY_TERMS` y `RIOJAN_INSTITUTIONAL_SOURCES` en
 `utils/editorial_router.py`.
+
+### 2026-11-14 — Fuentes oficiales sólo con evidencia del mismo hecho y control de fechas en la web
+
+**Contexto**: caso Anguinán (KNOWN_ISSUES 113): fuente oficial de otro caso y
+«este domingo» en lugar de «este viernes».
+**Decisión**:
+- `editorial_context/bundle.py`: las palabras de relato y de tipo de hecho
+  (cuando, primera, joven, choque, homicidio, audiencia, etc.) ya no cuentan
+  como términos en común. En `policiales` hacen falta dos evidencias
+  independientes entre entidad específica, localidad específica y ≥ 2 términos
+  distintivos; una persona (un fiscal), un barrio o el tipo de delito solos no
+  alcanzan. Cada fragmento lleva un rótulo de fecha para la IA: «Comunicado
+  oficial del dd/mm/aaaa» o, si tiene más de `OFFICIAL_STRICT_MAX_AGE_DAYS` (3)
+  días, «Antecedente oficial … no confirma el hecho actual». La evidencia de
+  cada asociación queda en `editorial_context.log`. La forma de `sources[]` del
+  CMS no cambia.
+- `scraping/base_nuevarioja.py`: la bajada visible va como primer párrafo (como
+  el copete de Fénix); nunca la meta description.
+- `pipeline/node_webapp/editorial.py`: la IA recibe `contexto_temporal` (fecha
+  de publicación de la fuente y fecha de redacción, hora argentina) y reglas de
+  fechas en el prompt. `_temporal_warnings` marca `invented_weekday` (día que no
+  está en la fuente ni se deduce de su fecha, de «hoy/ayer/anoche» o de una
+  fecha absoluta), `invented_relative_day` y `stale_relative_day` («ayer» de la
+  fuente usado otro día). Son warnings duros: piden revisión y bloquean el
+  último intento, igual que `invented_date`.
+**Evidencia**: replay de sólo lectura sobre 718 notas reales recientes:
+notas con fuente oficial 329 → 236; se mantienen las asociaciones legítimas
+(Martorelli, Trinidad Ruarte). Suite completa 1385 tests OK.
+**Rollback**: revertir los tres archivos (no hay migración ni cambio de estado).
+Para relajar sólo policiales: quitar `policiales` de `OFFICIAL_STRICT_CATEGORIES`.
+
+### 2026-11-14 — Rotación al azar de diseños de la placa de Instagram (T02)
+
+**Decisión**: con `T02_LAYOUT_ROTATION_ENABLED=true` (default `false`), cada placa
+con foto sale al azar con uno de tres diseños aprobados por el usuario en la mesa
+de formatos: la card V2 actual (`layout: "auto"`, T02-N-0), la portada con
+localidad (`"localidad"`, T02-N-A2, sólo si la nota tiene localidad) o el bloque de
+color (`"bloque"`, T02-N-C2). Sin foto sigue el póster. La foto completa (T02-N-B)
+quedó fuera de la rotación por pedido del usuario.
+**Contexto**: el usuario quiere variar el feed sin reglas fijas («intercalar de
+manera aleatoria»).
+**Implementación**: `utils/growth_image_rules.py::rotation_layout` (azar sembrado
+con la URL de la nota: un reintento del mismo post repite el diseño), cableado en
+`layout/image_generator.py::_generate_instagram_remotion` (queda en
+`render_meta["t02_layout"]`) y dos composiciones nuevas en
+`remotion/src/v2/AutomaticInstagramCardV2.tsx` (`LocalityCover`, `ColorBlock`).
+**Evidencia**: renders reales de los tres diseños con fotos de la semana; tests
+`tests/test_t02_rotation.py`; suite completa 1371 OK en el worktree.
+**Activación**: poner la variable en `true` y reiniciar el render server para que
+cargue el bundle nuevo (ver memoria del render server persistente).
+**Rollback**: `T02_LAYOUT_ROTATION_ENABLED=false`; el render vuelve a ser idéntico.
+**Estado**: activada en producción el 2026-11-14 17:29 UTC por decisión del dueño
+del proyecto (variable en `true` y render server reiniciado entre ciclos).
+
+## 2026-11-14 — Historia "Mandanos tu noticia" por WhatsApp (WA-D4)
+
+**Contexto**: en la mesa de formatos de la Fase 2 el responsable del medio
+aprobó el formato WA-D4 (chat continuo, número 380 492-2704) y decidió que
+salga sólo en historias, justo después de la historia "Sumate a nuestro
+WhatsApp".
+**Decisión**: `meta/run_wa_aportes_story.py` publica, detrás de
+`WA_APORTES_STORY_ENABLED` (default `false`), un video de 11 s
+(`WaAportesStory`: notificación → chat → llamado con número y botón) con un
+sticker de enlace a `wa.me` sobre el botón dibujado, por la sesión de las
+historias nativas. Sólo los días en que la historia "Sumate" ya quedó
+`completed`; una por día; `unverified` no se reintenta. Sin IA: tres textos
+fijos que rotan por día. La foto del chat es un adjunto genérico (ícono de
+cámara), nunca una foto de una nota presentada como aporte de un vecino.
+**Evidencia**: `tests/test_wa_aportes_story.py`; render real 1080×1920, 11 s,
+h264 + aac, 17 s de render.
+**Rollback**: `WA_APORTES_STORY_ENABLED=false`.
+
+## 2026-11-14 — Controles de costo de IA
+
+**Contexto**: los créditos prepagos de Gemini se agotaron dos veces en la
+semana; el responsable pidió bajar el costo, empezando por la reescritura, con
+un volumen más local y sin sacar paparazzi de la web (sólo bajarle el volumen).
+**Decisión** (cada punto detrás de su interruptor, apagado por defecto):
+1. Medición: toda llamada a la IA queda en `ai_call_metrics` (las que no pasan
+   `stage` se registran como `auto:<módulo>`; voz y control de imágenes también)
+   y `python cli.py ai-usage --days N` estima el gasto por etapa y modelo.
+2. `CAPTION_LAZY_ENABLED`: el caption con IA ya no se genera al reescribir cada
+   nota; con `IG_CAPTION_FROM_WEB_ENABLED` las redes usan el texto de la web.
+   Se genera sólo si hace falta y queda en `data/caption_cache.json`. Las notas
+   con video lo siguen generando al reescribir (los Reels lo usan).
+3. `PAPARAZZI_HEURISTIC_ENABLED`: puntaje 0–10 sin IA (figuras de primer nivel,
+   hechos fuertes, relleno) antes de procesar; mínimo `PAPARAZZI_HEURISTIC_MIN`
+   (5) y tope `PAPARAZZI_DAILY_MAX` (10) por día. Calibrado con las 105 notas de
+   la semana: pasa el 70 %.
+4. `REWRITE_SINGLE_CALL_ENABLED`: título, hashtag, sección y puntaje
+   (relevancia/impacto) en una sola llamada JSON; ante una respuesta inválida se
+   usan las llamadas separadas de siempre (nunca se pierde la nota).
+5. `NATIONAL_WEB_SKIP_ENABLED` (queda apagado): las nacionales sin vínculo
+   riojano no van a la web. Como Instagram y Facebook exigen `web_url`, también
+   dejan de salir en redes; activarlo es decisión del responsable.
+**Evidencia**: `tests/test_cost_controls.py`; reporte de uso sobre datos reales.
+**Rollback**: cada interruptor en `false`.
+
+## 2026-11-14 — Reels propios: Último momento y Datos útiles
+
+**Contexto**: criterios del responsable (mesa de formatos, ronda 5): Último
+momento sólo si es primicia, con foto fuerte y video, máximo 2 por día; Datos
+útiles sin tope, sólo notas con muchos datos y alto interés para La Rioja.
+**Decisión**: `meta/run_format_reels.py` (apagado por defecto). Una composición
+Remotion guiada por datos (`FormatReel`): gancho con el título completo que se
+enciende con la voz, chips/sellos/cifra (UM) o tarjetas apiladas (DU),
+subtítulos integrados con un modo distinto por tramo y cierre
+Compartí/Guardá/Seguí. Guion de Gemini controlado contra la nota: cifras,
+nombres, días y "hoy/mañana/ayer/anoche" que no figuran, y toda palabra con
+contenido de lo que se lee en pantalla tiene que estar en la nota (si no, se
+reintenta con la devolución; nunca se relaja). El cuerpo se lee sólo de
+`.article-lead/.lr-key-points/.lr-article` (las cajas de contexto traen datos
+de otras notas). Video de UM: detección de cortes, se usan sólo las tomas
+clasificadas como "lugar" y una revisión final cuadro a cuadro rechaza todo
+el video ante un cuadro de estudio, placa o sin verificar; se acerca el
+encuadre para dejar afuera el zócalo del medio de origen.
+**Voz 3.x**: los modelos de voz 3.x leen en voz alta la dirección larga de los
+2.5 (y a veces una etiqueta corta). `nightly_newscast.synthesize` les manda
+una etiqueta corta y `trim_spoken_preamble` recorta (whisper.cpp local) todo lo
+dicho antes de la primera palabra del texto. El noticiero sigue con
+`gemini-2.5-pro-preview-tts` hasta probar el 3.8 con su voz (retiro del 2.5:
+2026-11-17).
+**Evidencia**: `tests/test_format_reels.py`; renders reales de UM (ATUR, video
+de Fénix) y DU (Rioja Bus).
+**Rollback**: `FORMAT_REELS_UM_ENABLED=false` / `FORMAT_REELS_DU_ENABLED=false`.
+
+## 2026-11-15 — Reel "Un día como hoy" (EF) y recorte de preámbulo con cifras
+
+**Contexto**: el responsable vio en la mesa que UM y DU ya tenían voz más rápida,
+subtítulos integrados y más gráfica, y que Efemérides seguía con el prototipo
+anterior (EF-A4, voz 2.5, 21 s). Criterio de la ronda 5: EF a las 9 h, sólo días
+con fecha riojana, desde una lista fija que revisa él.
+**Decisión**: `FormatReel` gana `kind: "ef"` con las tomas aprobadas de EF-A4
+(titular completo sobre el retrato con la palabra dicha marcada, apodo/nombre y
+cargos con medallón, mapa que se dibuja con mira, regla de décadas + contador de
+años, calendario que pasa las hojas + sello) sobre un retrato de archivo
+continuo (duotono, grano, viñeta). Subtítulos marker/callout/pill/chunk, voz
+`gemini-3.8-flash-tts` con `FORMAT_REELS_EF_TEMPO=1.12` (≈18,6 s en vez de 21).
+El guion NO lo escribe la IA: sale de `config/efemerides_riojanas.json`, se
+controla contra la nota fuente de lavozriojana.com (mismos controles de UM/DU)
+y los años se calculan con el año en curso. Sin `aprobada` y
+`foto_licencia_verificada` en `true` no sale; la entrada queda rechazada en el
+estado con el motivo y no se vuelve a evaluar ese año.
+**Voz 3.x**: el recorte de preámbulo buscaba las primeras palabras literales y
+whisper oye las cifras en letras ("12" → "doce"): no lo ubicaba y la etiqueta de
+estilo quedaba leída al comienzo. Ahora las cifras valen como comodín, un JSON
+roto de whisper.cpp se reintenta (y se lee con `strict=False`), y
+`format_reels.opening_gap` rechaza la locución (no se publica) si arranca tarde
+o tiene un hueco entre las primeras palabras. Vale para UM, DU y EF.
+**Evidencia**: `tests/test_format_reels.py` (EF, recorte con cifras, hueco
+inicial); render real del Chacho Peñaloza sin publicar.
+**Rollback**: `FORMAT_REELS_EF_ENABLED=false`.
+
+## 2026-11-15 — Efemérides automáticas desde Wikipedia (EF)
+
+**Contexto**: con la lista fija sólo había una fecha (el Chacho). El responsable
+pidió ampliar a efemérides más generales "sin dejar de ser de un medio de
+comunicación", desde un lugar fijo scrapeable, y que salgan automáticas. Sobre
+las fechas de noviembre eligió: sí La Rioja (Facundo Quiroga y todo lo riojano),
+ARA San Juan, Día de la Soberanía y 25N; quizá Día del Deportista y de la
+Música; no fundaciones de otras ciudades (Santa Fe, La Plata) ni Lola Mora.
+**Decisión**: fuente fija = página "<día> de <mes>" de Wikipedia en español (API
+`parse`/`query`): acontecimientos argentinos, natalicios y muertes sólo de
+riojanos (por categorías del artículo), celebraciones de Argentina y de la ONU.
+La IA sólo elige (hasta 3, con ese criterio) y redacta desde el texto del
+artículo enlazado + la línea del día + las conmemoraciones del mismo tema (p.
+ej. la ley del Día del ARA San Juan). Todo pasa por `validate_ef` (cifras con
+números: "cuarenta y cuatro" se leía como 40). Foto: imagen principal del
+artículo en Commons, sólo dominio público, CC0, CC BY o CC BY-SA (sin NC/ND,
+verificado por `extmetadata`), y la IA confirma que muestra el hecho; crédito y
+licencia en el posteo. La lista fija sigue teniendo prioridad. Voz EF con
+dirección propia (narrador firme y cálido, sobrio en tragedias). Costo estimado
+≈ USD 0,01 por video (elección + guion con flash-lite y ~20 s de TTS 3.8).
+**Evidencia**: `tests/test_efemerides_auto.py`; pruebas reales sin publicar del
+15/11 (ARA San Juan), 20/11 (Vuelta de Obligado) y 27/11 (Facundo Quiroga).
+**Rollback**: `FORMAT_REELS_EF_AUTO=false` (vuelve a la lista fija).
+**Ajustes del mismo día** (pedido del responsable): retrato de EF en duotono
+rojo/bordó en vez del gris pálido; la voz 3.x termina con un "psh" de ~150 ms
+tras un silencio corto (estaba en todas las locuciones): `trim_tail_noise` lo
+corta antes de alinear (UM/DU/EF). El alineador separa palabras que whisper
+funde ("Arasanjuan", "Bosriojana") y corre hacia atrás el redondeo del último
+segmento (hasta 1,5 s); subtítulo marker con más separación.
+**Misma voz en todo y DU en rojo oscuro** (pedido del responsable, 15/11): le
+gustó mucho la voz del Datos útiles de Vialidad (Gemini 3.8 Flash, Fenrir,
+dirección enérgica, ritmo 1.0, sin el ruido final) y pidió que sea "así
+siempre": EF deja su dirección propia y su ritmo 1.12 y usa la misma. En DU el
+amarillo pasa a rojo oscuro (`#8B0F1D`): donde era fondo va con texto blanco;
+donde era texto sobre el navy, blanco o rojo claro (el rojo oscuro no se lee).
+Corrección del mismo día: en EF el responsable quería en rojo los RESALTADOS, no el
+fondo → el retrato vuelve al gris con duotono navy/bordó y el acento de EF pasa a
+rojo LVR (`#B30000`, texto blanco encima; rojo claro donde es letra sobre oscuro).
+
+## 2026-11-15 — Limpieza automática de disco
+
+**Contexto**: el disco C: quedó con 0,5 GB libres y el render de Remotion falló
+con ENOSPC. `output/web_media` tenía 19 GB de videos bajados por el publicador
+web que nunca se borraban, `output/renders` 5 GB de videos ya publicados y
+`remotion/public/tmp` 3 GB de restos que además Remotion copiaba en cada render.
+**Decisión**: etapa `pipeline/run_disk_cleanup.py` al final del ciclo que borra
+sólo por antigüedad y sólo en esas carpetas (más los bundles de Remotion en
+`%TEMP%`); nunca estado, logs ni FotosLVR. Ninguna cola apunta a archivos de
+`web_media` (sólo el journal histórico); el noticiero reusa fotos de 72 h y
+vuelve a bajar lo que falta. Limpieza manual inicial con autorización del
+responsable: 22,8 GB.
+**Evidencia**: `tests/test_disk_cleanup.py`; simulación sobre producción.
+**Rollback**: `DISK_CLEANUP_ENABLED=false`.
+
+## 2026-11-18 — Más video: Reels locales en todas las secciones y en Facebook, UM hasta 10/día
+
+**Contexto**: el responsable no veía videos y pidió que salgan más. Hay ~17
+videos/día (X, paparazzi/Infobae, DU, noticiero) y en IG rinden ~3 veces más que
+las placas (mediana de alcance 1.918 contra 575, últimos 10 días). Pero de 77
+notas locales con YouTube incrustado sólo salieron 6 Reels: `_video_key` cortaba
+la query y todo `youtube.com/watch?v=...` quedaba con la misma clave, así que se
+descartaban como "video repetido". Mientras tanto `run_ig` tampoco las publicaba
+como imagen (esperaba el Reel) hasta que vencían a las 24 h. Además
+`run_format_reels` moría con `TypeError` (dict comparado contra un set) justo
+después de cada Reel publicado y la etapa figuraba `failed`.
+**Decisión** (pedido explícito del responsable): (1) clave de video con el ID de
+YouTube (`youtube:<id>`); (2) `LOCAL_VIDEO_REEL_CATEGORIES` con las 10 secciones;
+(3) nuevo flag `LOCAL_VIDEO_REEL_FACEBOOK` (apagado por defecto): el Reel local
+sale también como video en Facebook, sin quitar el post con link a la Web;
+(4) `FORMAT_REELS_UM_MAX_PER_DAY=10`. (2)–(4) se activan en
+`scripts/start_24x7_production.ps1`.
+**Riesgo**: cada Reel consume la cuota de IG (100/24 h) que comparte con las placas;
+en Facebook la misma nota aparece como link y como video.
+**Evidencia**: `tests/test_local_video_reels.py`, `tests/test_format_reels.py`.
+**Rollback**: en el script de arranque, `LOCAL_VIDEO_REEL_CATEGORIES=policiales,interior`,
+`LOCAL_VIDEO_REEL_FACEBOOK=false`, `FORMAT_REELS_UM_MAX_PER_DAY=2`, y reiniciar el supervisor.
+
+## 2026-11-18 — Fuera los recortes de radio de Fénix; destrabe de los Reels propios
+
+**Contexto**: con el arreglo del dedup, 12 de 13 Reels locales fueron de Fénix:
+recortes de su programa de radio, gente hablando a cámara. El responsable no los
+quiere. Ese mismo día no salió ningún Reel propio: DU rechazó todos los guiones
+por palabras gramaticales ("también", "pueden", "comienza") y por cifras con unidad
+escritas distinto que en la nota ("30 horas" contra "30 hs", "5 metros" contra
+"cinco metros"); la foto de la EF (Wikimedia) devolvió 429 por el User-Agent
+genérico; UM no tuvo ninguna nota con video del lugar de 6 s o más.
+**Decisión**: `LOCAL_VIDEO_REEL_EXCLUDED_SOURCES` (default `fenix`); los jobs ya
+encolados de esa fuente pasan a `expired` (`source_excluded`) y `run_ig` publica
+la nota como imagen. Stopwords gramaticales en el control de pantalla de DU (los
+sustantivos siguen controlados). Una cifra con unidad vale si la nota trae el mismo
+número con una unidad equivalente (hs/h/horas, m/mts/metros, km/kilómetros, años,
+también en letras); con otra unidad se sigue rechazando. User-Agent con contacto
+para descargas de wikimedia.org/wikipedia.org.
+**Evidencia**: `tests/test_local_video_reels.py`, `tests/test_format_reels.py`.
+**Rollback**: `LOCAL_VIDEO_REEL_EXCLUDED_SOURCES=` (vacío) vuelve a incluir a Fénix.
+
+## 2026-11-18 — DU: se descarta la tarjeta con datos ajenos, no el Reel
+
+**Contexto**: al regenerar los 6 guiones DU rechazados hoy se vio que el control
+tenía razón: el modelo agregaba datos ("30 horas" cuando la nota dice "a las 17:30",
+"sucursales" cuando dice "bocas de pago", cifras que no están). Un solo dato malo
+tiraba el Reel entero tras 4 intentos.
+**Decisión**: si una tarjeta trae algo que no está en la nota, primero se le quitan
+cápsula y detalle (opcionales); si sigue sucia, se descarta la tarjeta entera. El Reel
+sale si quedan al menos `FORMAT_REELS_DU_MIN_CARDS` (4) tarjetas limpias; nunca se
+publica texto sin verificar. El prompt pide 5 tarjetas cuando hay un quinto dato y
+prohíbe calcular o convertir cifras. Resultado sobre los 6 rechazados: pasan 5, con
+guiones revisados a mano contra la nota.
+**Evidencia**: `tests/test_format_reels.py` (tarjeta inventada descartada, detalle quitado).
+**Rollback**: revertir el commit.
+
+## 2026-11-18 — Último momento con fotos (galería de la nota original)
+
+**Contexto**: UM exigía un video de 6 s o más del lugar. En 3 días hubo 27 notas locales
+urgentes y sólo 5 traían video; ninguna sirvió. Las policiales riojanas traen casi
+siempre una foto; Nueva Rioja trae 2 a 5 en aproximadamente la mitad de sus notas.
+El responsable eligió "con foto" y "varias fotos".
+**Decisión**: flag `FORMAT_REELS_UM_PHOTO_ENABLED` (apagado por defecto, activo en el
+script de arranque). Si la nota no trae video, o el video no sirve, UM sale con fotos:
+las del cuerpo de la nota original (`source_gallery`: sólo figuras del cuerpo, nunca
+relacionadas, avatares ni publicidad), si hay 2 o más que pasen `strong_photo`, una por
+tramo; si no, la foto de la nota con zoom y paneo de punta a punta. Crédito
+"FOTO: <medio>". Siguen las exigencias de urgente, riojana, primicia y foto fuerte.
+Remotion: `PhotoBackdrop` en `FormatReel.tsx` y prop `gallery`.
+**QA**: render real sin publicar (granizo en Catuna, 2 fotos, 18,5 s), revisado cuadro
+por cuadro.
+**Rollback**: `FORMAT_REELS_UM_PHOTO_ENABLED=false` en el script de arranque y reiniciar.
+
+## 2026-11-18 — Negaciones juntas en subtítulos; efeméride riojana con vínculo concreto
+
+**Contexto**: en el tramo "balance" de UM, "no hubo personas lesionadas" se mostró como
+"NO HUBO" y después "✓ PERSONAS LESIONADAS", que se lee al revés. La efeméride de Nasif
+Estéfano salió sin mencionar La Rioja (murió en la curva de Aimogasta; nació en
+Concepción, Tucumán). El responsable pidió reglas generales, no correcciones puntuales.
+**Decisión**: (1) subtítulos de Reels de formato (`cuesOf` en `FormatReel.tsx`) y del
+noticiero (`build_cues`): una negación (no, ni, sin, nunca, nadie, ningún, tampoco...)
+queda en el mismo subtítulo que lo que niega, hasta 3 palabras después o hasta el fin de
+la frase. (2) EF automática: el alcance (`scope_of`) llega al guion; si es riojana, el
+gancho tiene que decir el vínculo concreto con La Rioja tal como figura en la fuente
+(nació, murió, vivió en...), nunca "vinculado a"; el validador lo exige (hasta 18
+palabras) y el gancho tiene que priorizar lo más fuerte del texto sobre una descripción
+genérica. No se agrega ningún filtro de fotos crudas: si está en la nota, va.
+**Evidencia**: `tests/test_newscast_v3.py`, `tests/test_format_reels.py`; guion real de
+hoy regenerado sin publicar: "Un 18 de noviembre de 1932 nacía Nasif Estéfano, quien
+murió en Aimogasta, La Rioja."
+
+## 2026-11-19 — Compuerta de valor con IA para Reels locales, Último momento y Datos útiles
+
+**Contexto**: después de abrir los Reels locales a todas las secciones y UM con fotos,
+salieron Reels sin valor: videos institucionales (Quintela recordando un discurso, notas
+de "Medios Provincia"), un tema nacional (UCA/INDEC), un colegio de Santiago del Estero,
+UM que eran advertencias o conflictos y un DU que era un reclamo gremial. Ninguno de esos
+flujos tenía un filtro de valor editorial.
+**Decisión** (el responsable eligió "puntaje IA en todos"): `REEL_VALUE_GATE_ENABLED`
+(apagado por defecto, activo en el script de arranque) con `score_value` en
+`utils/reel_editorial_score.py`: una llamada por candidata con el criterio de cada tipo
+(local: el video muestra el hecho y no es institucional, techo de 50 si no pasó en La
+Rioja; UM: hecho urgente en curso; DU: información que se puede usar). Umbral calibrado
+con los Reels reales del 18-19/11: locales 70, UM y DU 65. Rechazado: el local vence
+(`low_value`) y la nota sale como imagen; UM/DU quedan marcados. IA caída: no se aprueba
+ni se marca, se reintenta en el próximo ciclo. No toca X ni paparazzi.
+**Evidencia**: `tests/test_reel_value_gate.py`; calibración sobre 23 Reels publicados.
+**Rollback**: `REEL_VALUE_GATE_ENABLED=false` en el script de arranque y reiniciar.
+
+## 2026-11-19 — Paparazzi: tope 25 por día, repartido en la jornada
+
+**Contexto**: el responsable vio que paparazzi "no sirve videos ni noticias". El scraper
+trae unas 30 notas por día (casi todas con video JWPlayer propio), pero el tope de costo
+del 14/11 (`PAPARAZZI_DAILY_MAX=10`) se llenaba todos los días desde el 15/11 y los Reels
+de paparazzi cayeron de 11-13 a 1-5 por día. Los otros faltantes no eran fallas: los
+videos de X dependen de los links que manda el backend de HolaSalta (26 el 11/11, 3-5
+por día desde el 17/11); Tiempo Popular no publicó policiales el 19/11; Nueva Rioja trajo
+menos notas nuevas.
+**Decisión** (el responsable: "subí el tope pero que tampoco se llene apenas empieza el
+día"): `PAPARAZZI_DAILY_MAX=25` y `PAPARAZZI_PACING_HOURS=8-24`: el tope se habilita de a
+partes iguales por hora de la franja y lo no usado se acumula
+(`paparazzi_paced_allowance`). La nota fuera de ritmo va a dead-letter con
+`paparazzi_pacing` (distinto de `paparazzi_daily_cap`). Sin la variable no hay reparto.
+**Evidencia**: `tests/test_cost_controls.py`.
+**Rollback**: `PAPARAZZI_DAILY_MAX=10` y quitar `PAPARAZZI_PACING_HOURS` del script de arranque.
+
+
+## 2026-12-16 — Auditoría de lo hecho por Codex: no se integra su rama
+
+**Contexto**: el responsable pidió auditar el trabajo de Codex (prompts
+`01/02/03-CODEX-*.md` y ramas `docs/refactor-editorial-2026-12`,
+`base/refactor-editorial-2026-12-m0`, 65 commits, 80 archivos).
+**Decisión**: no mergear. `publisher.py` de esa rama quita reintentos ante 5xx/red
+(contradice "No retirar backoff/retries"), convierte 409 en fallo y exige un
+"contrato v2" que la web no tiene; sus videos de evidencia son ilustraciones sobre
+fondos vacíos. Se tomaron sólo hallazgos verificados en el código vigente (geografía
+del caption, éxito parcial de formatos, RSS de CRILAR, mismo hecho en el noticiero).
+Del mandato de la conversación con ChatGPT se aplicó apagar el carrusel de la mañana.
+**Rollback**: `MORNING_BRIEF_ENABLED="true"` en `scripts/start_24x7_production.ps1`;
+`META_TOKEN_WATCH_ENABLED=false`; `NIGHTLY_NEWSCAST_GALLERY=0` para volver a una foto
+por nota.

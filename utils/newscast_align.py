@@ -35,7 +35,7 @@ from utils.logging_setup import setup_logger
 
 logger = setup_logger("newscast_align", "nightly_newscast.log")
 
-ALIGNER_VERSION = "lvr-align-3"
+ALIGNER_VERSION = "lvr-align-5"
 WHISPER_RELEASE = "b5454"
 WHISPER_ZIP_URL = f"https://github.com/ggml-org/whisper.cpp/releases/download/{WHISPER_RELEASE}/whisper-bin-x64.zip"
 WHISPER_ZIP_SHA256 = "6ba69e3482d7826214f90a6a9c84ca07782aec1e1d0c6a7c30c994fd5d816ccb"
@@ -191,12 +191,72 @@ def _is_critical(word: str, index: int) -> bool:
     return index > 0 and word[:1].isupper()
 
 
+def _split_merged(script_words: list[str], asr: list[tuple[str, int, int, float]], clip_ms: int) -> list[tuple[str, int, int, float]]:
+    """Dos mañas de whisper en la locución:
+
+    * funde palabras del guion en una ("ARA San Juan" → "Arasanjuan", "Voz
+      Riojana" → "Bosriojana"): si la palabra oída no se parece a ninguna del
+      guion pero sí a 2-4 seguidas juntas (igual, o ≥ 0,78 de similitud con 2-3),
+      se separa en esas palabras con tiempo proporcional a las letras;
+    * redondea el último segmento a un segundo entero que puede quedar hasta
+      1,5 s después del audio (más aún si la voz se recortó): esos tiempos se
+      corren hacia atrás hasta el fin del clip. Un desfase mayor sigue siendo
+      error ("tiempos fuera del clip")."""
+    over = max((e for _w, _s, e, _p in asr), default=0) - clip_ms
+    if 0 < over <= 1500:
+        limit, rev = clip_ms, []
+        for w, start, end, prob in reversed(asr):
+            end = min(end, limit)
+            start = min(start, max(0, end - 60))
+            rev.append((w, start, end, prob))
+            limit = start
+        asr = list(reversed(rev))
+    folded = [fold(re.sub(r"[^\w]", "", w)) for w in script_words]
+    singles = {f for f in folded if f}
+    out: list[tuple[str, int, int, float]] = []
+    for w, start, end, prob in asr:
+        key = fold(re.sub(r"[^\w]", "", w))
+        split: list[str] = []
+        if len(key) >= 6 and key not in singles:
+            for k in (2, 3, 4):
+                for i in range(len(folded) - k + 1):
+                    if all(folded[i:i + k]) and "".join(folded[i:i + k]) == key:
+                        split = script_words[i:i + k]
+                        break
+                if split:
+                    break
+            # "riojana" se parece a "bosriojana" sólo por estar contenida: cuentan las de largo parecido
+            near = [f for f in singles if abs(len(f) - len(key)) <= 2]
+            if not split and max((_similar(key, f) for f in near), default=0.0) < 0.8:
+                best, where = 0.0, (0, 0)
+                for k in (2, 3):
+                    for i in range(len(folded) - k + 1):
+                        cat = "".join(folded[i:i + k])
+                        if all(folded[i:i + k]) and abs(len(cat) - len(key)) <= 2:
+                            ratio = _similar(cat, key)
+                            if ratio > best:
+                                best, where = ratio, (i, k)
+                if best >= 0.78:
+                    split = script_words[where[0]:where[0] + where[1]]
+        if not split:
+            out.append((w, start, end, prob))
+            continue
+        total = sum(len(p) for p in split) or 1
+        cursor = start
+        for n, part in enumerate(split):
+            seg_end = end if n == len(split) - 1 else cursor + (end - start) * len(part) // total
+            out.append((part, cursor, seg_end, prob))
+            cursor = seg_end
+    return out
+
+
 def map_words(script_words: list[str], asr: list[tuple[str, int, int, float]], clip_ms: int) -> Alignment:
     """Alineamiento monótono texto aprobado ↔ palabras reconocidas.
 
     ``asr``: (palabra, inicio_ms, fin_ms, probabilidad). Cada palabra del
     guion se expande a su forma hablada; la programación dinámica empareja
     unidades habladas con palabras ASR (sustitución por similitud ≥ 0,6)."""
+    asr = _split_merged(script_words, asr, clip_ms)
     units: list[tuple[int, str]] = []  # (índice de palabra del guion, unidad hablada)
     for i, word in enumerate(script_words):
         for unit in spoken_forms(word) or [fold(word)]:
@@ -309,7 +369,7 @@ def _asr_words(wav: str, hint: str) -> list[tuple[str, int, int, float]]:
             args += ["--prompt", hint[:200]]
         subprocess.run(args, check=True, capture_output=True, timeout=600)
         with open(base + ".json", encoding="utf-8", errors="replace") as fh:
-            data = json.load(fh)
+            data = json.loads(fh.read(), strict=False)  # tolera caracteres de control de tokens partidos
     words = []
     for seg in data.get("transcription") or []:
         text = str(seg.get("text") or "").strip()
@@ -389,6 +449,20 @@ _NO_BREAK_AFTER = {"el", "la", "los", "las", "un", "una", "unos", "unas", "de", 
                    "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "cien", "mil", "millones"}
 
 
+# Una negación no se separa de lo que niega: "No hubo | personas lesionadas" se lee al
+# revés si el segundo subtítulo queda solo en pantalla.
+_NEGATIONS = {"no", "ni", "sin", "nunca", "jamas", "nadie", "nada", "ningun", "ninguna", "ninguno", "tampoco"}
+_NEGATION_SPAN = 3
+
+
+def _words_after_negation(current: list) -> int | None:
+    """Palabras del cue después de su última negación (``None`` si no hay)."""
+    for k in range(len(current) - 1, -1, -1):
+        if fold(re.sub(r"[^\w]", "", current[k].text)) in _NEGATIONS:
+            return len(current) - 1 - k
+    return None
+
+
 def _can_break_after(prev: str, nxt: str) -> bool:
     p = fold(re.sub(r"[^\w]", "", prev))
     if p in _NO_BREAK_AFTER:
@@ -432,7 +506,12 @@ def build_cues(tokens: list[Token], *, offset_ms: int = 0, max_words: int = CUE_
         clause_end = bool(re.search(r"[,;:]$", token.text))
         too_long = len(text) + 1 + len(nxt.text) > max_chars or len(current) >= max_words
         breakable = _can_break_after(token.text, nxt.text)
-        if sentence_end or (clause_end and len(current) >= 2) or (too_long and breakable) or len(current) >= max_words + 2:
+        after_neg = _words_after_negation(current)
+        negation_open = after_neg is not None and after_neg < _NEGATION_SPAN
+        if negation_open:
+            breakable = False
+        hard_cap = max_words + (_NEGATION_SPAN + 1 if negation_open else 2)
+        if sentence_end or (clause_end and len(current) >= 2) or (too_long and breakable) or len(current) >= hard_cap:
             flush()
     flush()
     # Cues muy breves: se unen al siguiente si caben (sin cruzar oración).

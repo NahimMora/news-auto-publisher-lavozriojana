@@ -46,6 +46,7 @@ export const L = {
   cardCY: 800,
   cardMaxH: 640,
   mapW: 500,
+  safeRight: 930,
   mapTop: 700,
 } as const;
 

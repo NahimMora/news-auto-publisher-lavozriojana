@@ -189,6 +189,14 @@ class NativeStoryClient:
             raise NativeStoryError(UNAVAILABLE, "instagrapi_not_installed") from exc
         except Exception as exc:  # noqa: BLE001 — se clasifica sin propagar datos crudos
             err = _classify(exc, published_phase=False)
+            if err.kind == REJECTED and isinstance(exc, (TypeError, KeyError, AttributeError, IndexError, ValueError)):
+                # Un error interno de instagrapi durante el login (TypeError,
+                # KeyError: Instagram cambió la respuesta; no un corte de red)
+                # es una sesión que no
+                # se puede abrir: se trata como credencial para pausar la etapa
+                # en vez de reintentar el login en cada ciclo (riesgo de bloqueo
+                # de la cuenta; 26 intentos entre el 12 y el 14/12).
+                err = NativeStoryError(CREDENTIAL, f"login_{err.code}")
             logger.error("Sesión de Instagram (app) no disponible: %s/%s", err.kind, err.code)
             raise err from None
         self._save(client)

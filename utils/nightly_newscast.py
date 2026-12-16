@@ -156,6 +156,8 @@ class Candidate:
     sensitive: bool = False
     photo_path: str = ""      # foto ya procesada (biblioteca), si existe
     library_key: str = ""
+    source_url: str = ""      # nota original del medio (galería de fotos)
+    photo_dhash: str = ""     # huella perceptual de la foto (mismo hecho)
 
     @property
     def source_name(self) -> str:
@@ -351,6 +353,34 @@ def _only_at_sentence_start(word: str, text: str) -> bool:
 _ARTICLE = re.compile(r"^(El|La|Los|Las|Un|Una)\s+\S+$")
 
 
+_UNIT_CANON = {"h": "horas", "hs": "horas", "hrs": "horas", "hora": "horas", "horas": "horas", "min": "minutos", "minuto": "minutos",
+               "minutos": "minutos", "m": "metros", "mts": "metros", "metro": "metros", "metros": "metros", "km": "km",
+               "kilometro": "km", "kilometros": "km", "ano": "anos", "anos": "anos"}
+_UNIT_RE = re.compile(r"\b(\d+(?:[.,]\d+)*|[a-z]+)\s?(hs|hrs|h|horas?|min|minutos?|mts|m|metros?|km|kilometros?|anos?)\b")
+
+
+def _unit_key(number: str) -> str | None:
+    """'30horas' → '30|horas'; ``None`` si la cifra no trae unidad."""
+    m = re.fullmatch(r"(\d+(?:[.,]\d+)*)\s?([a-zñ]+)", _fold(number))
+    if not m or m.group(2).replace("ñ", "n") not in _UNIT_CANON:
+        return None
+    return f"{m.group(1)}|{_UNIT_CANON[m.group(2).replace('ñ', 'n')]}"
+
+
+def _unit_keys(original: str) -> set[str]:
+    """Cifras con unidad de la nota, con la unidad normalizada: "30 hs",
+    "treinta horas" y "30 horas" son la misma cifra que "30horas" del guion."""
+    from pipeline.node_webapp.editorial import _SPANISH_NUMBER_WORDS
+
+    keys = set()
+    for m in _UNIT_RE.finditer(_fold(original).replace("ñ", "n")):
+        value = m.group(1)
+        value = value if value[0].isdigit() else _SPANISH_NUMBER_WORDS.get(value, "")
+        if value:
+            keys.add(f"{value}|{_UNIT_CANON[m.group(2)]}")
+    return keys
+
+
 def factual_warnings(text: str, sources: list[Candidate], label: str) -> list[str]:
     """Cifras y nombres propios del guion que no figuran en las notas. Una
     cifra que surge de sumar notas distintas tampoco figura: se rechaza."""
@@ -358,8 +388,11 @@ def factual_warnings(text: str, sources: list[Candidate], label: str) -> list[st
 
     original = "\n".join(f"{c.title}\n{c.body}\n{' '.join(c.localities)}" for c in sources)
     known_numbers = _extract_numbers(original)
+    known_units = _unit_keys(original)
     warnings = []
     for number in sorted(_extract_numbers(text, include_uno=False) - known_numbers):
+        if _unit_key(number) in known_units:
+            continue
         warnings.append(f"{label}: la cifra '{number}' no está en las notas")
     for noun in sorted(_extract_proper_nouns(text)):
         if noun in {"La Voz Riojana", "La Rioja", "Rioja", "Riojana"}:
@@ -536,17 +569,19 @@ def cached_voice(text: str, dest_wav: str) -> float:
     return media_duration(dest_wav)
 
 
-def synthesize(text: str, dest_wav: str, *, retries: int = 3, direction: str | None = None, tempo: str | None = None) -> float:
+def synthesize(text: str, dest_wav: str, *, retries: int = 3, direction: str | None = None, tempo: str | None = None,
+               voice: str | None = None, model: str | None = None) -> float:
     """Locución con tonada riojana (Gemini TTS). Devuelve la duración en s.
-    ``direction``/``tempo`` permiten otra dirección de voz (V3) sin tocar la de V2."""
+    ``direction``/``tempo``/``voice`` permiten otra dirección de voz (V3, Reels de
+    formato) sin tocar la de V2."""
     from google import genai
     from google.genai import types
 
     key = os.getenv("GEMINI_API_KEY", "")
     if not key or key == "PENDIENTE":
         raise RuntimeError("GEMINI_API_KEY no configurada")
-    model = os.getenv("NIGHTLY_NEWSCAST_TTS_MODEL", "gemini-2.5-pro-preview-tts")
-    voice = os.getenv("NIGHTLY_NEWSCAST_VOICE", "Orus")
+    model = model or os.getenv("NIGHTLY_NEWSCAST_TTS_MODEL", "gemini-2.5-pro-preview-tts")
+    voice = voice or os.getenv("NIGHTLY_NEWSCAST_VOICE", "Orus")
     client = genai.Client(api_key=key)
     config = types.GenerateContentConfig(
         response_modalities=["AUDIO"],
@@ -555,7 +590,11 @@ def synthesize(text: str, dest_wav: str, *, retries: int = 3, direction: str | N
     last: Exception | None = None
     for attempt in range(1, retries + 1):
         try:
-            response = client.models.generate_content(model=model, contents=(direction or VOICE_DIRECTION) + text, config=config)
+            started_at = time.perf_counter()
+            response = client.models.generate_content(model=model, contents=_tts_prompt(model, text, direction), config=config)
+            from utils.ai_client import record_usage
+
+            record_usage(stage="tts", model=model, response=response, started_at=started_at, success=True, input_chars=len(text))
             data = response.candidates[0].content.parts[0].inline_data.data
             pcm = base64.b64decode(data) if isinstance(data, str) else data
             if not pcm:
@@ -585,7 +624,64 @@ def synthesize(text: str, dest_wav: str, *, retries: int = 3, direction: str | N
         check=True, capture_output=True, timeout=120,
     )
     os.remove(raw)
+    if model.startswith("gemini-3"):
+        trim_spoken_preamble(dest_wav, text)
     return media_duration(dest_wav)
+
+
+# Los modelos de voz 3.x leen en voz alta la dirección larga que entendían los
+# 2.5 (y a veces también una etiqueta corta): se les manda sólo una etiqueta
+# entre corchetes y, por las dudas, se recorta todo lo que se dijo antes de la
+# primera palabra del texto (whisper.cpp local, sin costo).
+TTS3_TAG_NEWSCAST = "[tonada del noroeste argentino, locutor de radio cercano y con autoridad] "
+TTS3_TAG_URGENT = "[tonada del noroeste argentino, enérgico, urgente] "
+
+
+def _tts_prompt(model: str, text: str, direction: str | None) -> str:
+    if model.startswith("gemini-3"):
+        tag = os.getenv("TTS3_STYLE_TAG") or (TTS3_TAG_URGENT if direction else TTS3_TAG_NEWSCAST)
+        return tag + text
+    return (direction or VOICE_DIRECTION) + text
+
+
+def trim_spoken_preamble(wav: str, text: str, *, asr=None) -> float:
+    """Recorta lo que la voz dijo antes de la primera palabra del texto.
+    Devuelve los segundos recortados (0 si no hizo falta o no se pudo ubicar)."""
+    from utils import newscast_align as na
+
+    script = [na.fold(w) for w in text.split()[:3] if na.fold(w)]
+    if not script or (asr is None and not na.aligner_status()["ok"]):
+        return 0.0
+    words = None
+    for attempt in (1, 2):  # whisper.cpp a veces escribe un JSON roto: un reintento
+        try:
+            words = (asr or na._asr_words)(wav, na._hint(text) or "La Rioja")
+            break
+        except (subprocess.SubprocessError, OSError, ValueError) as exc:
+            logger.warning("No se pudo revisar el comienzo de la locución (intento %s): %s", attempt, type(exc).__name__)
+    if words is None:
+        return 0.0
+    limit = max(4, len(words) - int(len(text.split()) * 0.6))
+    start_ms = None
+    heard = [na.fold(w[0]) for w in words]
+    # Última aparición (en la primera mitad) de las primeras palabras del texto:
+    # el modelo a veces arranca con el texto, se va al preámbulo y vuelve.
+    # Las cifras se oyen en letras ("12" → "doce"): valen como comodín.
+    def same(heard_word: str, script_word: str) -> bool:
+        return any(ch.isdigit() for ch in script_word) or heard_word[:4] == script_word[:4]
+
+    for i in range(min(limit, len(words))):
+        if all(i + k < len(heard) and same(heard[i + k], script[k]) for k in range(len(script))):
+            start_ms = int(words[i][1])
+    if start_ms is None or start_ms < 500:
+        return 0.0
+    cut = max(0.0, start_ms / 1000 - 0.12)
+    tmp = wav + ".trim.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cut:.3f}", "-i", wav, "-c:a", "pcm_s16le", tmp],
+                   check=True, capture_output=True, timeout=120)
+    os.replace(tmp, wav)
+    logger.warning("La voz leyó %.1f s antes del texto: recortados", cut)
+    return cut
 
 
 def media_duration(path: str) -> float:
@@ -677,11 +773,16 @@ def check_photo(path: str) -> dict:
         with open(path, "rb") as fh:
             data = fh.read()
         client = genai.Client(api_key=key)
+        vision_model = os.getenv("NIGHTLY_NEWSCAST_VISION_MODEL") or os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
+        started_at = time.perf_counter()
         response = client.models.generate_content(
-            model=os.getenv("NIGHTLY_NEWSCAST_VISION_MODEL") or os.getenv("GEMINI_MODEL") or "gemini-2.5-flash",
+            model=vision_model,
             contents=[types.Part.from_bytes(data=data, mime_type="image/jpeg"), PHOTO_CHECK_PROMPT],
             config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
         )
+        from utils.ai_client import record_usage
+
+        record_usage(stage="vision:check_photo", model=vision_model, response=response, started_at=started_at, success=True)
         out = json.loads(response.text or "{}")
         return {"face": bool(out.get("persona_primer_plano")), "flyer": bool(out.get("placa_con_texto"))}
     except Exception as exc:  # noqa: BLE001 — sin control visual se sigue; el operador revisa en la prueba

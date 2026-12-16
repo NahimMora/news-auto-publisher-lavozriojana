@@ -1639,3 +1639,48 @@
   o postergan notas.
 - Corrección: ver `docs/DECISIONS.md` (2026-11-13). Tests en
   `tests/test_ig_cycle_window.py`.
+
+## 113. Fuente oficial de otro caso y día de la semana inventado en la web — CORREGIDO en rama 2026-11-14 (sin desplegar)
+
+- Síntoma: la nota «Identificaron al motociclista que murió tras chocar contra un
+  poste en Anguinán» (13/11/2026, fuente Nueva Rioja) decía «este domingo» (la
+  fuente dice «este viernes») y su recuadro «Fuentes consultadas» citaba un
+  comunicado del MPF del 06/11 sobre el juicio por otro homicidio.
+- Causa 1 (reproducida): `_gather_official_snippets` aceptaba un ítem oficial
+  con dos términos en común; los comunes eran «cuando», «primera» y «joven». En
+  un replay de 718 notas reales, ese comunicado aparecía en una docena de notas
+  ajenas (choques, robos, el juicio de Pity Álvarez).
+- Causa 2 (reproducida): `scraping/base_nuevarioja.py` no guardaba la bajada
+  (`section.bajada`), que era el único lugar con el día del hecho; la IA no
+  recibía la fecha de la fuente y el validador sólo controlaba fechas absolutas.
+- Corrección: ver `docs/DECISIONS.md` (2026-11-14). Tests en
+  `tests/test_editorial_context_bundle.py::OfficialSameEventTests`,
+  `tests/test_editorial_temporal.py` y `tests/test_scraper_fixtures.py`.
+- Pendiente: la nota ya publicada sigue con el error (corregirla en el CMS es
+  decisión del responsable). Tiempo Popular y Medios Rioja no se revisaron por
+  bajadas omitidas. El caption de Instagram usa otro generador y no tiene el
+  control temporal.
+
+
+## 114. Token de Meta vencido sin aviso; etapas que insisten — CORREGIDO 2026-12-16 (renovar token: acción del responsable)
+
+- Observado: desde el 14/12 20:51 todo Facebook/Instagram falla con `[190] Session
+  has expired`; 1499 errores en `fb_client.log` en dos días (respuestas a comentarios
+  pedían el token una vez por publicación), 19 Reels de paparazzi en dead-letter por
+  `invalid_credential` después de renderizarse (~11 min por ciclo), historias nativas
+  reintentando un login roto (TypeError de instagrapi 3.1.0) 26 veces.
+- Corrección: aviso por correo (`utils/meta_token_watch.py`), renovación guiada
+  (`scripts/renew_meta_token.py`), rechazo recordado en proceso, paparazzi sin gastar
+  intentos y con chequeo previo, pausa de 6 h para login roto.
+- Pendiente: el responsable debe generar el token de usuario y correr el script; las
+  historias nativas necesitan `python cli.py native-stories login` interactivo.
+  `ALERT_WEBHOOK_URL` no está configurado: las alertas del motor no salen de la outbox.
+
+## 115. Noticiero con hechos repetidos y una sola foto por nota — CORREGIDO 2026-12-16
+
+- Observado (15/12): "Cuatro heridos… San Martín" y "Auto chocó contra una vivienda en
+  San Martín" con la misma foto; una foto en 4-7 tomas seguidas; zócalo de TV cortado
+  ("…O VIAL DE GRAVEDAD"); pin del mapa bajo los botones de Instagram.
+- Corrección y evidencia: `tests/test_newscast_media_variety.py`, render comparado
+  antes/después del 15/12 (92,6 s → 82,7 s, sin duplicado ni zócalos).
+- Pendiente: notas con una sola foto en origen siguen con pocas tomas distintas.

@@ -82,7 +82,7 @@ $env:GOV_TAGS_ENABLED = "true"
 $env:IG_LOCATION_ENABLED = "true"
 $env:SOCIAL_FORMATS_INSTAGRAM_ENABLED = "true"
 $env:SOCIAL_FORMATS_FACEBOOK_ENABLED = "true"
-$env:MORNING_BRIEF_ENABLED = "true"
+$env:MORNING_BRIEF_ENABLED = "false"  # apagado 16/12/2026 por decisión editorial; rollback: "true"
 $env:WEEKLY_RECAP_ENABLED = "true"
 $env:STORY_UPDATES_ENABLED = "true"
 # Mismo hecho entre fuentes (2026-10-23): duplicado no sale; dato nuevo sale como
@@ -156,10 +156,21 @@ $env:PIPELINE_IG_MAX_PER_CYCLE = "12"
 # Fénix 95.1 (Locales): sólo notas con vínculo riojano. Ver docs/DECISIONS.md 2026-10-22.
 $env:SCRAPER_FENIX_ENABLED = "1"
 $env:SCRAPER_MEDIOSRIOJA_ENABLED = "1"
-# Locales de policiales/interior con YouTube incrustado: Reel sólo en Instagram
-# (Facebook sigue con link). Ver docs/DECISIONS.md 2026-10-22.
+# Locales con YouTube incrustado: Reel en Instagram y Facebook, de todas las
+# secciones (Facebook sigue además con su post con link). Ver docs/DECISIONS.md
+# 2026-10-22 y 2026-11-18.
 $env:LOCAL_VIDEO_REEL_ENABLED = "true"
-$env:LOCAL_VIDEO_REEL_CATEGORIES = "policiales,interior"
+$env:LOCAL_VIDEO_REEL_CATEGORIES = "policiales,interior,sociedad,economia,salud,educacion,deportes,cultura,espectaculos,politica"
+$env:LOCAL_VIDEO_REEL_FACEBOOK = "true"
+# Reel "Último momento": hasta 10 por día (antes 2). Ver docs/DECISIONS.md 2026-11-18.
+$env:FORMAT_REELS_UM_MAX_PER_DAY = "10"
+# Último momento sin video: con las fotos de la nota (galería de origen si hay 2+).
+$env:FORMAT_REELS_UM_PHOTO_ENABLED = "true"
+# Puntaje de valor con IA para Reels locales, UM y DU (umbral 70/65/65). Ver docs/DECISIONS.md 2026-11-19.
+$env:REEL_VALUE_GATE_ENABLED = "true"
+# Paparazzi: hasta 25 notas por día (antes 10), repartidas entre las 8 y las 24 h. Ver docs/DECISIONS.md 2026-11-19.
+$env:PAPARAZZI_DAILY_MAX = "25"
+$env:PAPARAZZI_PACING_HOURS = "8-24"
 # MPF y Función Judicial: sólo puntaje >= 7 y sin casos ya cubiertos en 72 h.
 $env:SCRAPER_JUDICIALES_ENABLED = "1"
 $env:JUDICIAL_MIN_SCORE = "7"

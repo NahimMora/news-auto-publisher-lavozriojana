@@ -15,6 +15,8 @@ const Media = z.object({
   label: z.string().default(""),
   sourceInFrames: z.number().default(0),
   durationMs: z.number().default(0),
+  // Fracción inferior del video con zócalo/titular de otro medio que no debe verse.
+  cropBottom: z.number().min(0).max(0.4).default(0),
 });
 
 const Move = z.object({ s0: z.number(), s1: z.number(), x0: z.number(), x1: z.number(), y0: z.number(), y1: z.number(), r0: z.number(), r1: z.number() });

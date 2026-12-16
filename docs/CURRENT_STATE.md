@@ -1,7 +1,93 @@
 # Estado actual
 
-Última actualización: 2026-11-01 (Noticiero V5; el resto del documento
-describe el estado previo y sigue vigente).
+Última actualización: 2026-12-16 (auditoría integral; el resto del
+documento describe el estado previo y sigue vigente).
+
+## Auditoría integral (2026-12-16, rama fix/auditoria-integral-2026-12)
+
+- **Token de Meta**: el token de página compartido (FB/IG) venció el 14/12/2026
+  20:51 AR y Facebook/Instagram dejaron de publicar. `utils/meta_token_watch.py`
+  lo revisa cada 6 h desde el supervisor (sólo con FB o IG habilitados) y avisa
+  por correo una vez por día; `scripts/renew_meta_token.py` canjea un token de
+  usuario del Graph API Explorer por un token de página que no vence, con copia
+  de `.env`. `facebook_token_manager` recuerda el rechazo (código 190) 10 min
+  dentro del proceso.
+- **Paparazzi**: `invalid_credential` devuelve el Reel a `pending` sin gastar
+  intento y la etapa verifica el token antes de renderizar.
+- **Noticiero V5**: notas del mismo hecho con la misma foto (dHash ≤ 6) se fusionan;
+  hasta 3 fotos extra de la nota original (`NIGHTLY_NEWSCAST_GALLERY`); una foto no
+  se repite hasta mostrar las demás; zócalos de TV recortados (`cropBottom`);
+  mapa dentro de la zona segura (x ≤ 930).
+- **Historias nativas/WhatsApp**: un error interno de instagrapi en el login pausa
+  6 h (`NATIVE_STORIES_CREDENTIAL_PAUSE_HOURS`) en vez de reintentar cada ciclo.
+- **Captions**: cada localidad riojana del caption necesita respaldo en la fuente.
+- **Formatos sociales**: un canal caído deja la etapa `degraded` (`partial_channels`).
+- **RSS**: se toleran espacios/BOM antes de `<?xml` (CRILAR).
+- **Carrusel de la mañana**: `MORNING_BRIEF_ENABLED=false` en el perfil productivo.
+- `cli.py status` informa `UNKNOWN` (no `DOWN`) si el Python usado no tiene psutil.
+- La rama de Codex `base/refactor-editorial-2026-12-m0` **no se integró** (ver DECISIONS).
+
+## Limpieza automática de disco (2026-11-15)
+
+Etapa `pipeline/run_disk_cleanup.py` al final del ciclo (`DISK_CLEANUP_ENABLED`,
+apagada por defecto): borra por antigüedad los videos bajados de
+`output/web_media` (7 días), sus fotos (30), `output/renders` (14), restos de
+`remotion/public/tmp` y de `.render-cache/public/tmp` (7) y los bundles de
+Remotion en `%TEMP%` (2). Nunca toca `data/`, `logs/` ni `FotosLVR/`; avisa en
+`logs/disk_cleanup.log` si quedan menos de `DISK_CLEANUP_WARN_FREE_GB` (5).
+
+## Reel de efemérides "Un día como hoy" (EF, 2026-11-15)
+
+Misma etapa `meta/run_format_reels.py`, interruptor `FORMAT_REELS_EF_ENABLED`,
+ventana `FORMAT_REELS_EF_HOURS` (9–12 h), una por día. Sale sólo si el día está
+en `config/efemerides_riojanas.json` con `aprobada` y `foto_licencia_verificada`
+en `true` (hoy la única entrada, el Chacho, tiene la licencia sin verificar: no
+sale hasta que el responsable la marque). Guion de la lista (no de la IA),
+controlado contra la nota fuente; años calculados. Estado en
+`data/format_reels.json` con clave `ef:<id>:<año>`.
+
+Efeméride automática (`FORMAT_REELS_EF_AUTO`, desde el 2026-11-15): si la lista
+no tiene nada para el día, `utils/efemerides_auto.py` lee la página de la fecha
+en Wikipedia en español, la IA elige con el criterio del responsable (La Rioja >
+fechas patrias y memoria > jornadas de servicio > cultura popular; nunca
+fundaciones de otras ciudades, natalicios no riojanos, crímenes ni fechas
+partidarias) y redacta desde el artículo; el guion pasa por `validate_ef`. Foto
+de Commons sólo con licencia libre verificada por API y pertinente; crédito en
+el posteo. Clave de estado `ef:auto:<fecha>`.
+
+## Reels propios de Último momento y Datos útiles (2026-11-14)
+
+`meta/run_format_reels.py`, interruptores `FORMAT_REELS_UM_ENABLED` y
+`FORMAT_REELS_DU_ENABLED`. Criterios y controles en `docs/DECISIONS.md`
+2026-11-14 y `docs/SOCIAL_FORMATS.md`. Estado por nota en `data/format_reels.json`.
+
+## Controles de costo de IA (2026-11-14)
+
+Medición de toda llamada (`python cli.py ai-usage --days 7`), caption bajo
+demanda, paparazzi por puntaje heurístico y llamada única de reescritura. Ver
+`docs/DECISIONS.md` 2026-11-14.
+
+## Rotación de diseños de la placa de Instagram (2026-11-14, activa en producción)
+
+`T02_LAYOUT_ROTATION_ENABLED` (default `false`; producción `true` desde el
+2026-11-14 17:29 UTC, con el render server reiniciado): al azar entre la card V2
+actual, la portada con localidad y el bloque de color. Apagada, la placa es
+idéntica a la anterior. Cada render deja el diseño en `render_meta["t02_layout"]`
+y en el log («Rotación T02: diseño …»). Detalle en `docs/DECISIONS.md` 2026-11-14.
+
+## Fuentes oficiales y fechas en las notas web (2026-11-14, en producción)
+
+La redacción web sólo recibe un comunicado oficial como fuente del hecho cuando
+comparte evidencia del mismo suceso: en policiales hacen falta dos evidencias
+independientes (persona o entidad, localidad, ≥ 2 términos distintivos) y un
+comunicado de más de `OFFICIAL_STRICT_MAX_AGE_DAYS` días (3 por defecto) entra
+rotulado como antecedente que no confirma el hecho actual. El scraper de Nueva
+Rioja guarda la bajada como primer párrafo (ahí suele estar el día del hecho).
+La IA recibe `contexto_temporal` (fecha de la fuente y de redacción) y un día
+de la semana, «hoy», «ayer» o «anoche» que no salga de la fuente es un warning
+duro que obliga a reescribir. Detalle: `docs/KNOWN_ISSUES.md` #113 y
+`docs/DECISIONS.md` 2026-11-14. Rollback: revertir `editorial_context/bundle.py`,
+`scraping/base_nuevarioja.py` y `pipeline/node_webapp/editorial.py`.
 
 ## Noticiero V5 (2026-11-01, publicación diaria activa)
 
@@ -137,11 +223,18 @@ durante 3 noches; después se decide activar la publicación.
 - Reels locales (2026-10-22, `LOCAL_VIDEO_REEL_ENABLED`, apagado por defecto y
   activo en producción): Tiempo Popular, Nueva Rioja y Fénix guardan el primer
   YouTube del cuerpo (`video_embed_url`, `video_embed_author`). Si la nota
-  seleccionada es de `LOCAL_VIDEO_REEL_CATEGORIES` (policiales, interior), en
-  Instagram sale como Reel EditorialReel desde `meta/run_paparazzi_videos.py`, con
-  "Video: <canal>" en pantalla y en el caption, fuera del tope diario y del cupo
-  por ciclo. Web y Facebook (post con link) no cambian. Si el Reel queda en
-  `dead_letter`/`expired`, `run_ig` la publica como imagen.
+  seleccionada es de `LOCAL_VIDEO_REEL_CATEGORIES` (en producción desde 2026-11-18:
+  las 10 secciones; antes policiales e interior), en Instagram sale como Reel
+  EditorialReel desde `meta/run_paparazzi_videos.py`, con "Video: <canal>" en
+  pantalla y en el caption, fuera del tope diario y del cupo por ciclo. Con
+  `LOCAL_VIDEO_REEL_FACEBOOK` (apagado por defecto, activo en producción desde
+  2026-11-18) el Reel sale también como video en Facebook; el post con link de
+  Facebook y la Web no cambian. Si el Reel queda en `dead_letter`/`expired`,
+  `run_ig` la publica como imagen. El dedup por video usa el ID de YouTube
+  (`youtube:<id>`): hasta el 2026-11-18 la clave cortaba la query y todo
+  `watch?v=` colapsaba en una sola, por lo que sólo salió 1 de cada ~12 Reels locales.
+  `LOCAL_VIDEO_REEL_EXCLUDED_SOURCES` (default `fenix`) deja afuera a Fénix: sus videos
+  son recortes de la radio con gente hablando; esas notas salen como imagen.
 - Fuentes judiciales (2026-10-22, `SCRAPER_JUDICIALES_ENABLED`, apagado por
   defecto y activo en producción): `main_judiciales.py` lee los RSS del MPF y de
   la Función Judicial. Antes de reescribir, Gemini puntúa (0–10) y detecta el

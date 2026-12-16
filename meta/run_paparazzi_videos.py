@@ -24,7 +24,8 @@ from utils.deployment import deployment_plan
 from utils.file_manager import JsonStateError
 from utils.logging_setup import setup_logger
 from utils.paparazzi_reels import delete_reel_upload, publish_facebook_reel, render_reel_item
-from utils.publish_selection import video_reels_enabled
+from utils.publish_selection import local_video_reel_source_excluded, video_reels_enabled
+from utils.reel_editorial_score import score_value
 from utils.stage_result import StageResult, StageStatus, emit_stage_result, result_from_counts
 
 logger = setup_logger("run_paparazzi_videos", "run_paparazzi_videos.log")
@@ -60,10 +61,27 @@ def _record_evidence(job_id: str, noticia: dict, *, ig_id: str, fb_id: str, gov_
 
 
 def _process(job_id: str, job: dict, *, instagram: bool, facebook: bool) -> str:
-    """Devuelve ``completed``, ``failed``, ``deferred`` o ``skipped``."""
+    """Devuelve ``completed``, ``failed``, ``deferred``, ``skipped`` o ``dropped``."""
     noticia = dict(job.get("noticia") or {})
-    # Reel local: sólo Instagram (Facebook ya publica la nota con link a la Web).
+    # Reel local: los canales los fija el job (Instagram, y Facebook con LOCAL_VIDEO_REEL_FACEBOOK).
     channels = noticia.get("reel_channels")
+    if channels and local_video_reel_source_excluded(noticia):
+        # Encolado antes de excluir la fuente: se descarta y run_ig la publica como imagen.
+        pv.transition(job_id, status="expired", reason="source_excluded")
+        logger.info("Reel local descartado por fuente excluida: %s", str(noticia.get("titulo") or "")[:80])
+        return "dropped"
+    if channels and not job.get("value_score"):
+        texto = " ".join(str(p) for p in (noticia.get("parrafos") or [])[:4]) or str(noticia.get("texto_instagram") or "")
+        decision = score_value("local_video", title=str(noticia.get("titulo") or ""), section=str(noticia.get("seccion") or ""),
+                               text=texto, video_source=str(noticia.get("video_credit") or ""))
+        if decision.status == "unavailable":
+            return "skipped"  # IA caída: queda pendiente para el próximo ciclo
+        if not decision.allowed:
+            pv.transition(job_id, status="expired", reason="low_value", value_score=decision.score)
+            logger.info("Reel local descartado por poco valor (%s): %s", decision.score, str(noticia.get("titulo") or "")[:80])
+            return "dropped"
+        if decision.score is not None:
+            pv.transition(job_id, value_score=decision.score)
     if channels:
         instagram = instagram and "instagram" in channels
         facebook = facebook and "facebook" in channels
@@ -114,13 +132,34 @@ def _process(job_id: str, job: dict, *, instagram: bool, facebook: bool) -> str:
         if outcome == "unknown":
             pv.transition(job_id, status="dead_letter", reason="ambiguous_publication_outcome")
             return "failed"
-        if ig_result.retryable or ig_result.error_type == "invalid_credential":
+        if ig_result.error_type == "invalid_credential":
+            # El token no es culpa del Reel: vuelve a la cola sin gastar un
+            # intento (antes, tres ciclos con el token vencido lo mandaban a
+            # dead_letter para siempre).
+            pv.transition(job_id, status="pending", reason="invalid_credential")
+            return "blocked"
+        if ig_result.retryable:
             _retry_or_dead(job_id, job, ig_result.error_type or "retryable")
             return "failed"
         pv.transition(job_id, status="dead_letter", reason=ig_result.error_type or "external_failure")
         return "failed"
     _retry_or_dead(job_id, job, "facebook_reel_failed")
     return "failed"
+
+
+def meta_credentials_ok() -> bool:
+    """Token de Meta válido (``debug_token``, sólo lectura). Ante un error de
+    red se asume válido: nunca se frena la etapa por no poder preguntar."""
+    from utils.meta_token_watch import inspect_token
+
+    token = (os.getenv("IG_ACCESS_TOKEN") or os.getenv("FB_PAGE_ACCESS_TOKEN") or "").strip()
+    if not token or token == "PENDIENTE":
+        return True
+    try:
+        return bool(inspect_token(token)["valid"])
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("No se pudo verificar el token de Meta antes de renderizar: %s", type(exc).__name__)
+        return True
 
 
 def main() -> StageResult:
@@ -159,8 +198,16 @@ def main() -> StageResult:
             duration_seconds=time.monotonic() - started,
         )
 
+    if not meta_credentials_ok():
+        # Sin token válido no se renderiza nada (eran ~11 min de CPU por ciclo
+        # para Reels que después no se podían publicar).
+        logger.error("Token de Meta inválido: no se renderizan Reels (%d quedan en cola)", len(selected))
+        return StageResult(STAGE, StageStatus.FAILED, received=len(selected), deferred=len(selected), error_type="invalid_credential",
+                           details=details, duration_seconds=time.monotonic() - started)
+
     succeeded = failed = deferred = processed = left_for_next_cycle = 0
     next_retry_at = None
+    blocked = False
     budget = _time_budget_seconds()
     for index, (job_id, job) in enumerate(selected):
         if processed and time.monotonic() - started >= budget:
@@ -172,9 +219,16 @@ def main() -> StageResult:
             next_retry_at = until
             break
         outcome = _process(job_id, job, instagram=instagram, facebook=facebook)
+        if outcome == "dropped":
+            expired += 1
+            continue
         if outcome == "skipped":
             deferred += 1
             continue
+        if outcome == "blocked":
+            blocked = True
+            deferred += len(selected) - index
+            break
         processed += 1
         if outcome == "completed":
             succeeded += 1
@@ -201,6 +255,9 @@ def main() -> StageResult:
     )
     if deferred and result.status == StageStatus.SUCCESS:
         result.status = StageStatus.DEGRADED
+    if blocked:
+        result.status = StageStatus.FAILED
+        result.error_type = "invalid_credential"
     return result
 
 

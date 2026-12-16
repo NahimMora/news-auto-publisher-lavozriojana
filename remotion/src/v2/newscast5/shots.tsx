@@ -71,15 +71,19 @@ export const PhotoShot: React.FC<{ shot: ShotV5; frame?: number; entering?: bool
   const { s, x, y, r } = pose(shot, frame);
   const hit = punch(frame, entering);
   if (shot.mode === "full") {
+    // Video con zócalo: se dibuja más alto, anclado arriba, y el zócalo queda
+    // fuera del cuadro.
+    const cropFull = media.type === "video" ? media.cropBottom ?? 0 : 0;
     return (
       <AbsoluteFill style={{ backgroundColor: C5.ink, overflow: "hidden" }}>
         <MediaEl
           media={media}
           style={{
             position: "absolute",
-            inset: 0,
+            left: 0,
+            top: 0,
             width: "100%",
-            height: "100%",
+            height: cropFull > 0 ? L.h / (1 - cropFull) : "100%",
             objectPosition: origin(media),
             transform: `translate(${x * L.w}px, ${y * L.h}px) scale(${s * hit})`,
             transformOrigin: origin(media),
@@ -90,7 +94,11 @@ export const PhotoShot: React.FC<{ shot: ShotV5; frame?: number; entering?: bool
     );
   }
   if (shot.mode === "band") {
-    const width = (L.bandH * media.width) / media.height;
+    // Con zócalo de otro medio abajo, el video se dibuja más alto y la franja
+    // corta esa parte (nunca se ve un titular ajeno a medias).
+    const crop = media.type === "video" ? media.cropBottom ?? 0 : 0;
+    const drawH = L.bandH / (1 - crop);
+    const width = (drawH * media.width) / media.height;
     const left = -(width - L.w) * x;
     return (
       <AbsoluteFill style={{ overflow: "hidden" }}>
@@ -114,7 +122,7 @@ export const PhotoShot: React.FC<{ shot: ShotV5; frame?: number; entering?: bool
               top: 0,
               left,
               width,
-              height: L.bandH,
+              height: drawH,
               transform: `scale(${s * hit})`,
               transformOrigin: origin(media),
               filter: GRADE,
@@ -174,7 +182,9 @@ export const MapShot: React.FC<{ shot: ShotV5; frame?: number }> = ({ shot, fram
   if (!place) return <AbsoluteFill style={{ backgroundColor: C5.ink }} />;
   const scale = L.mapW / LA_RIOJA_VIEW.w;
   const mapH = LA_RIOJA_VIEW.h * scale;
-  const left = L.w - L.mapW - 50;
+  // Borde derecho dentro de la zona segura (x ≤ 930): los botones de Reels
+  // tapaban el pin en localidades del este (Ulapes, Chepes, Milagro).
+  const left = L.safeRight - L.mapW;
   const top = L.mapTop;
   const px = left + place.x * scale;
   const py = top + place.y * scale;

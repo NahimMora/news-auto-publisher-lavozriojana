@@ -118,6 +118,14 @@ def _is_running(pid: int) -> bool:
         return False
 
 
+def _psutil_available() -> bool:
+    try:
+        import psutil  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
 def _tail(path: Path, count: int = 30) -> list[str]:
     try:
         with path.open("r", encoding="utf-8", errors="replace") as handle:
@@ -161,6 +169,10 @@ def build_status_snapshot(*, now: float | int | None = None) -> dict:
         supervisor_status = "stale" if heartbeat["present"] or pid else "stopped"
     elif running:
         supervisor_status = "running"
+    elif pid and not _psutil_available():
+        # Sin psutil (Python del sistema en vez del venv) no se puede saber:
+        # antes decía "DOWN" con el supervisor andando.
+        supervisor_status = "unknown"
     elif pid:
         supervisor_status = "down"
     else:
@@ -276,6 +288,8 @@ def cmd_status(args) -> int:
     print(bold("\n=== AutoPublicador La Voz Riojana ==="))
     color = green if supervisor["status"] == "running" else red
     print(f"  Supervisor: {color(supervisor['status'].upper())} (PID {supervisor['pid'] or '-'})")
+    if supervisor["status"] == "unknown":
+        print(yellow("  (falta psutil en este Python: usar venv\\Scripts\\python.exe cli.py status)"))
     print(
         f"  Heartbeat: {snapshot['heartbeat']['status']} "
         f"(edad={snapshot['heartbeat']['age_seconds']}s)"
@@ -423,6 +437,18 @@ def cmd_run_once(args) -> int:
             )
         print(f"Resultado: {aggregate.status.value}")
     return aggregate.exit_code
+
+
+def cmd_ai_usage(args) -> int:
+    """Gasto estimado de IA por etapa y modelo (sólo lectura)."""
+    from utils import ai_usage
+
+    report = ai_usage.summary(days=args.days)
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        print(ai_usage.render_text(report))
+    return 0
 
 
 def cmd_doctor(args) -> int:
@@ -975,6 +1001,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     run_parser.add_argument("--json", action="store_true")
 
+    usage_parser = sub.add_parser("ai-usage", help="Gasto estimado de IA por etapa y modelo")
+    usage_parser.add_argument("--days", type=float, default=7)
+    usage_parser.add_argument("--json", action="store_true")
+
     doctor_parser = sub.add_parser("doctor", help="Valida configuración sin publicar")
     doctor_parser.add_argument("--json", action="store_true")
     doctor_parser.add_argument(
@@ -1161,6 +1191,7 @@ def main(argv: list[str] | None = None) -> int:
         "status": cmd_status,
         "run-once": cmd_run_once,
         "doctor": cmd_doctor,
+        "ai-usage": cmd_ai_usage,
         "preflight": cmd_preflight,
         "canary": cmd_canary,
         "reconcile-facebook": cmd_reconcile_facebook,

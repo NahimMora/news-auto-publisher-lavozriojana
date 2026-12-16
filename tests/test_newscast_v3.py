@@ -81,6 +81,36 @@ class SpokenFormsAndMappingTests(unittest.TestCase):
         out = na._verdict(na.map_words("Fue procesado por robo en la obra".split(), asr, 1500))
         self.assertFalse(out.ok)
 
+    def test_merged_words_from_recognizer_are_split(self):
+        asr = [("El", 0, 200, 1), ("submarino", 200, 700, 1), ("Arasanjuan.", 700, 1700, 0.9)]
+        out = na.map_words("El submarino ARA San Juan.".split(), asr, 1800)
+        self.assertTrue(out.ok, out.errors)
+        self.assertTrue(out.critical_ok)
+        self.assertEqual([t.method for t in out.tokens], ["asr"] * 5)
+        self.assertEqual((out.tokens[2].start_ms, out.tokens[4].end_ms), (700, 1700))
+
+    def test_last_segment_past_the_clip_is_trimmed(self):
+        asr = [("Seguí", 0, 400, 1), ("a", 400, 500, 1), ("La", 500, 600, 1), ("Voz", 600, 900, 1), ("Riojana.", 900, 2000, 1)]
+        out = na.map_words("Seguí a La Voz Riojana.".split(), asr, 1700)
+        self.assertTrue(out.ok, out.errors)
+        self.assertEqual(out.tokens[-1].end_ms, 1700)
+        # whisper redondea el último segmento a un segundo entero, aun después del fin
+        rounded = [("Seguí", 0, 400, 1), ("a", 400, 500, 1), ("La", 500, 600, 1), ("Voz", 1000, 1300, 1), ("Riojana.", 2000, 3000, 1)]
+        out = na.map_words("Seguí a La Voz Riojana.".split(), rounded, 1900)
+        self.assertTrue(out.ok, out.errors)
+        self.assertLessEqual(out.tokens[-1].end_ms, 1900)
+        self.assertEqual([t.start_ms <= u.start_ms for t, u in zip(out.tokens, out.tokens[1:])], [True] * 4)
+        late = [("Seguí", 0, 400, 1), ("Riojana.", 3300, 3800, 1)]
+        self.assertIn("tiempos fuera del clip", na.map_words("Seguí Riojana.".split(), late, 1700).errors)
+
+    def test_misheard_merged_words_are_split(self):
+        asr = [("Seguí", 0, 300, 1), ("a", 300, 350, 1), ("la", 350, 450, 1), ("Bosriojana.", 450, 1200, 0.6)]
+        out = na.map_words("Seguí a La Voz Riojana.".split(), asr, 1300)
+        self.assertTrue(out.critical_ok, out.errors)
+        self.assertEqual([t.method for t in out.tokens], ["asr"] * 5)
+        # una palabra parecida a una sola del guion no se parte
+        self.assertEqual(na._split_merged(["Chilecito"], [("Chilecitos", 0, 500, 1)], 600), [("Chilecitos", 0, 500, 1)])
+
     def test_unanchored_negation_is_critical(self):
         asr = [("El", 0, 200, 1), ("acusado", 200, 700, 1), ("declaró", 1000, 1500, 1)]
         out = na.map_words("El acusado no declaró".split(), asr, 1600)
@@ -95,6 +125,16 @@ class CueTests(unittest.TestCase):
             self.assertNotIn(words[-1].lower(), {"cuatro", "el", "la", "un", "de", "al"})
             self.assertLessEqual(len(cue["text"]), na.CUE_MAX_CHARS + 8)
         self.assertNotEqual(cues[-1]["text"], "local.")
+
+    def test_negation_stays_with_what_it_negates(self):
+        # "No hubo | personas lesionadas" se leía al revés cuando el segundo cue quedaba solo.
+        for text in ("A pesar de la magnitud, no hubo personas lesionadas durante el episodio ocurrido.",
+                     "Los vecinos aseguran que nunca vieron algo así en el barrio de la capital."):
+            for cue in na.build_cues(_tokens(text), max_words=4, max_chars=24, min_ms=0):
+                words = [na.fold(w.strip(".,")) for w in cue["text"].split()]
+                for neg in ("no", "nunca"):
+                    if neg in words:
+                        self.assertGreaterEqual(len(words) - 1 - words.index(neg), 3, cue["text"])
 
     def test_cues_cut_at_sentence_end(self):
         cues = na.build_cues(_tokens("Una mujer fue detenida. La causa sigue abierta."))

@@ -52,7 +52,7 @@ def _morning_brief(instagram: bool, facebook: bool) -> str:
     if brief is None:
         return "failed"
     outcome = sf.publish_morning_brief(brief, instagram=instagram, facebook=facebook)
-    return "success" if "success" in outcome.values() else "failed"
+    return _channels_outcome(outcome)
 
 
 def _weekly_recap(instagram: bool, facebook: bool) -> str:
@@ -74,7 +74,16 @@ def _weekly_recap(instagram: bool, facebook: bool) -> str:
             os.unlink(video)
         except OSError:
             pass
-    return "success" if "success" in outcome.values() else "failed"
+    return _channels_outcome(outcome)
+
+
+def _channels_outcome(outcome: dict) -> str:
+    """success si salió en todos los canales pedidos; partial si en alguno
+    (queda degradado y visible: antes un canal caído pasaba como éxito)."""
+    values = [v for v in (outcome or {}).values() if v not in ("skipped", "disabled", None)]
+    if values and all(v == "success" for v in values):
+        return "success"
+    return "partial" if "success" in values else "failed"
 
 
 def _updates(instagram: bool, facebook: bool) -> tuple[int, int]:
@@ -233,10 +242,10 @@ def main() -> StageResult:
     service_ok, service_failed = _service_posts(instagram, facebook)
     results["service_posts"] = {"published": service_ok, "failed": service_failed}
     attempted = [v for k, v in results.items() if k not in {"updates", "service_posts"} and v != "not_due"]
-    succeeded = sum(1 for v in attempted if v == "success") + updates_ok + service_ok
-    failed = sum(1 for v in attempted if v != "success") + updates_failed + service_failed
+    succeeded = sum(1 for v in attempted if v in ("success", "partial")) + updates_ok + service_ok
+    failed = sum(1 for v in attempted if v not in ("success", "partial")) + updates_failed + service_failed
     extra = updates_ok + updates_failed + service_ok + service_failed
-    return result_from_counts(
+    result = result_from_counts(
         STAGE,
         received=len(attempted) + extra,
         selected=len(attempted) + extra,
@@ -246,6 +255,10 @@ def main() -> StageResult:
         duration_seconds=time.monotonic() - started,
         details=results,
     )
+    if "partial" in attempted and result.status == StageStatus.SUCCESS:
+        result.status = StageStatus.DEGRADED
+        result.error_type = "partial_channels"
+    return result
 
 
 if __name__ == "__main__":

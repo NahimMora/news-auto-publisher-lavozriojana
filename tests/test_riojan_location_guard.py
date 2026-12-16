@@ -26,6 +26,11 @@ class InventedRiojanReferenceTests(unittest.TestCase):
     def test_brand_name_is_not_a_location(self):
         self.assertEqual(invented_riojan_reference("Video viral", "Seguí a La Voz Riojana"), set())
 
+    def test_each_locality_needs_its_own_support_in_the_source(self):
+        # Auditoría 16/12: con Chilecito en la fuente, "Chepes" pasaba sin control.
+        self.assertEqual(invented_riojan_reference("Robo en Chilecito", "Robo en Chepes"), {"chepes"})
+        self.assertEqual(invented_riojan_reference("Robo en Chilecito", "Robo en Chilecito, una ciudad riojana"), set())
+
 
 class CaptionLocationGuardTests(unittest.TestCase):
     NOTICIA = {"titulo": "Un recién nacido se volvió viral por su calma", "parrafos": ["Video viral de un parto."], "seccion": "sociedad"}

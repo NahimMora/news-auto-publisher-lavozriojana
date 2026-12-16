@@ -41,6 +41,9 @@ CYCLE_STEPS = [
     ("meta/run_x_videos.py", "instagram"),
     # Notas de paparazzi con video: sólo Reel, estado propio.
     ("meta/run_paparazzi_videos.py", "instagram"),
+    # Reels propios de Último momento y Datos útiles (después de la web: usan
+    # notas ya publicadas). Estado propio; apagados por defecto.
+    ("meta/run_format_reels.py", "instagram"),
     # Canal y grupo de WhatsApp: lo que salió en Facebook en este ciclo (y los
     # Reels con nota, como link "VIDEO"). Apagado por defecto.
     ("meta/run_whatsapp.py", "facebook"),
@@ -58,11 +61,17 @@ CYCLE_STEPS = [
     ("meta/run_native_stories.py", "instagram"),
     # Historia "Sumate a nuestro WhatsApp" (días fijos a las 20). Apagado por defecto.
     ("meta/run_wa_join_story.py", "instagram"),
+    # Historia "Mandanos tu noticia" (video, enlace a wa.me): sólo después de
+    # la de "Sumate" del mismo día. Apagado por defecto.
+    ("meta/run_wa_aportes_story.py", "instagram"),
     ("meta/run_comment_replies.py", "instagram"),
     ("meta/ig_insights.py", "instagram"),
     # Datos para la web en R2 (lo más visto, servicios, actualizaciones,
     # videos): después de las métricas para tomarlas frescas.
     ("meta/run_web_feed.py", "web"),
+    # Borra copias de trabajo viejas (videos bajados, renders, restos de
+    # Remotion): el 15/11 el disco llegó a 0,5 GB libres. Apagado por defecto.
+    ("pipeline/run_disk_cleanup.py", None),
 ]
 _STEP_TIMEOUTS = {
     "run_all.py": 3600,
@@ -83,6 +92,10 @@ _STEP_TIMEOUTS = {
     "meta/run_social_formats.py": 1500,
     "meta/run_stories.py": 900,
     "meta/run_native_stories.py": 900,
+    # Render de 11 s de video (hasta 10 min) + subida.
+    "meta/run_wa_aportes_story.py": 900,
+    # Hasta un Reel de cada formato por ciclo: guion + voz + render (~1-2 min c/u).
+    "meta/run_format_reels.py": 1500,
 }
 _DEFAULT_STEP_TIMEOUT = 600
 
@@ -208,6 +221,14 @@ def run_cycle(cycle_number: int, *, heartbeat_interval: float = 30.0) -> StageRe
     except Exception:
         # El canal de alertas nunca debe bloquear ni falsear el resultado del pipeline.
         logger.exception("Falló el motor de alertas; el ciclo conserva su resultado")
+    try:
+        # Token de Meta: aviso por correo si venció o vence pronto (cada 6 h).
+        from utils.meta_token_watch import check as check_meta_token
+
+        if plan.channel_enabled("facebook") or plan.channel_enabled("instagram"):
+            check_meta_token()
+    except Exception:
+        logger.exception("Falló la revisión del token de Meta; el ciclo conserva su resultado")
     logger.info(
         "Ciclo #%s status=%s etapas aceptables=%s/%s",
         cycle_number,

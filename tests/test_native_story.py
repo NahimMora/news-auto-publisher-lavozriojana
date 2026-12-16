@@ -549,6 +549,8 @@ class StageTests(_Env):
         client.connect = mock.Mock(side_effect=igc.NativeStoryError(igc.CREDENTIAL, "LoginRequired"))
         result, _, _ = self.run_stage(client)
         self.assertEqual((StageStatus.FAILED, "invalid_credential"), (result.status, result.error_type))
+        # Pausa larga: reintentar el login cada ciclo arriesga un bloqueo de la cuenta.
+        self.assertGreater(result.next_retry_at - time.time(), 5 * 3600)
 
     def test_dry_run_writes_preview_without_connecting(self):
         media_id = self.seed()
@@ -605,6 +607,28 @@ class ClientClassificationTests(unittest.TestCase):
         }), self.assertRaises(igc.NativeStoryError) as ctx:
             igc.NativeStoryClient().connect()
         self.assertEqual((igc.CREDENTIAL, "missing_session"), (ctx.exception.kind, ctx.exception.code))
+
+    def test_internal_library_error_at_login_pauses_as_credential(self):
+        # 12-14/12: instagrapi 3.1.0 tiraba TypeError en login y la etapa
+        # reintentaba el login cada ciclo (26 veces).
+        from meta import instagrapi_client as igc
+        from instagrapi import exceptions as ex
+
+        def connect_with(error):
+            client = mock.Mock()
+            client.login.side_effect = error
+            with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {
+                "INSTAGRAPI_USERNAME": "lavozriojana.ok", "INSTAGRAPI_PASSWORD": "x",
+                "INSTAGRAPI_SESSION_PATH": os.path.join(tmp, "s.json"),
+            }), mock.patch.object(igc.NativeStoryClient, "_new_client", return_value=client), \
+                    self.assertRaises(igc.NativeStoryError) as ctx:
+                igc.NativeStoryClient().connect()
+            return ctx.exception
+
+        err = connect_with(TypeError("'NoneType' object is not subscriptable"))
+        self.assertEqual((igc.CREDENTIAL, "login_TypeError"), (err.kind, err.code))
+        # Un corte de red no es credencial: no pausa horas.
+        self.assertEqual(igc.REJECTED, connect_with(ex.ClientConnectionError()).kind)
 
 
 if __name__ == "__main__":

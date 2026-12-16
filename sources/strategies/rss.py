@@ -30,6 +30,9 @@ def parse_rss(xml_text: str, *, source_id: str, category: str = "", max_items: i
     """Nunca lanza por XML inválido: devuelve lista vacía y loguea (Parte 60)."""
     if not xml_text or not xml_text.strip():
         return []
+    # Muchos WordPress mandan espacios o BOM antes de "<?xml" (plugin o tema
+    # con un salto de línea de más): el feed es válido, sólo sobra eso.
+    xml_text = xml_text.lstrip("\ufeff \t\r\n")
     try:
         root = ET.fromstring(xml_text)
     except ET.ParseError as exc:
