@@ -1,0 +1,100 @@
+"""Catálogo ejecutable de recursos audiovisuales (mandato § 4).
+
+    python -m lab.motion.catalog            # escribe lab/motion/CATALOG.md y catalog.json
+
+Estado de cada recurso: ``implementado`` (código en remotion/src/lab, lo puede
+elegir el planificador), ``pendiente`` o ``descartado`` (con motivo). ``usado en``
+se calcula de los planes generados (``lab/motion/out/*/after_plan.json``): no se
+declara uso que no esté en un plan real.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+# (n, familia, nombre, estado, motor/archivo o motivo)
+CATALOG = [
+    (1, "Hook", "Titular de impacto", "implementado", "DOM · typography.tsx ImpactHeadline (máscara + escala, ajuste a caja)"),
+    (2, "Hook", "Último momento", "implementado", "DOM · graphics.tsx BrandOpen (barrido diagonal + sello vivo)"),
+    (3, "Hook", "Baliza gráfica", "implementado", "PixiJS · pixiScene.ts beacon (1 ciclo/s, sin estrobo; azul sólo con intervención policial)"),
+    (4, "Hook", "Flash de dato", "implementado", "DOM · Counter en el gancho DU cuando el primer tramo trae una cifra"),
+    (5, "Tipografía", "Kinetic word", "implementado", "DOM · Captions stack / stack-xl / anchored / type"),
+    (6, "Tipografía", "Texto en máscara", "implementado", "DOM · Captions mask (foto real dentro de la palabra clave)"),
+    (7, "Tipografía", "Texto en profundidad", "pendiente", "requiere fuente en geometría 3D (Three.js TextGeometry) o capas con cámara"),
+    (8, "Tipografía", "Texto anclado", "implementado", "DOM + Three.js · Chips con línea guía al pin proyectado del mapa 3D"),
+    (9, "Tipografía", "Cita editorial", "implementado", "DOM · Quote (sólo si el tramo de dato no trae cifra)"),
+    (10, "Cartelería", "Cinta diagonal", "implementado", "DOM · Ribbon (entrada por recorte, texto en movimiento)"),
+    (11, "Cartelería", "Sello editorial", "implementado", "DOM · Stamp (golpe con rebote)"),
+    (12, "Cartelería", "Panel transparente", "implementado", "DOM · subtítulo karaoke en vidrio + KeyFact"),
+    (13, "Cartelería", "Bocadillo/llamada", "pendiente", "sin detección de sujeto no hay a qué anclarlo honestamente"),
+    (14, "Medios", "Foto hero", "implementado", "PixiJS · PerspectiveMesh a pantalla completa"),
+    (15, "Medios", "Collage animado", "implementado", "PixiJS · tarjetas con entradas independientes (2–3 fotos reales)"),
+    (16, "Medios", "Split-screen", "implementado", "PixiJS · dos fotos con divisor diagonal móvil"),
+    (17, "Medios", "Paralaje 2.5D", "implementado", "PixiJS · cámara en perspectiva (giro/inclinación) sobre la foto plana; sin separación de planos"),
+    (18, "Medios", "Detalle/zoom", "implementado", "PixiJS · encuadre de detalle hacia el foco calculado"),
+    (19, "Medios", "Contact sheet", "pendiente", "el cierre usa un mosaico; falta el foco que recorre las fotos"),
+    (20, "Medios", "Recorte sujeto", "descartado", "no hay segmentación confiable local; no se simula"),
+    (21, "Clima", "Lluvia", "implementado", "PixiJS · 3 planos + salpicaduras; capa frontal sobre el texto"),
+    (22, "Clima", "Nubes/tormenta", "implementado", "PixiJS · nubes procedurales + rayo ramificado sincronizado con la palabra"),
+    (23, "Clima", "Viento", "pendiente", "sin caso real con viento en esta tanda"),
+    (24, "Clima", "Granizo", "implementado", "PixiJS · partículas con rebote parabólico desde la palabra 'granizo'"),
+    (25, "Clima", "Calor", "implementado", "PixiJS · DisplacementFilter con ruido que sube + gradiente térmico"),
+    (26, "Clima", "Termómetro", "implementado", "SVG · mercurio y cifra exacta (cuenta desde 0)"),
+    (27, "Clima", "Sol/UV", "pendiente", "sin dato de índice UV en los casos"),
+    (28, "Clima", "Protección/consejo", "implementado", "SVG · Tip (ícono que se dibuja según el consejo: repelente, agua, sol)"),
+    (29, "Policiales", "Fuego/humo estilizado", "implementado", "PixiJS · brasas sólo sobre fondos gráficos, nunca sobre la foto del hecho"),
+    (30, "Policiales", "Perímetro", "pendiente", "cinta de precaución: falta regla de cuándo corresponde"),
+    (31, "Geografía", "Mapa local", "implementado", "Three.js · provincia extruida (contorno IGN), pin, alerta, lluvia 3D"),
+    (32, "Geografía", "Ruta/recorrido", "pendiente", "requiere trazados reales de rutas (no están en el nomenclador)"),
+    (33, "Datos", "Contador", "implementado", "DOM · Counter (valor final exacto) + Tally (cantidades ≤ 12 como íconos)"),
+    (34, "Datos", "Comparador", "implementado", "DOM · Bars (dos montos del mismo guion, proporcionales)"),
+    (35, "Datos", "Porcentaje", "implementado", "SVG · Ring"),
+    (36, "Datos", "Serie temporal", "pendiente", "no hay series históricas en el insumo; no se dibujan curvas inventadas"),
+    (37, "Datos", "Moneda/objeto 3D", "implementado", "Three.js · pilas de monedas iluminadas (ilustrativas, no escala del dato)"),
+    (38, "Datos", "Variación", "implementado", "SVG · Trend (alza/baja sin cifras inventadas)"),
+    (39, "Servicios", "Reloj/horario", "implementado", "SVG · Clock (hora) y HourRange (franja de 24 h)"),
+    (40, "Servicios", "Calendario", "implementado", "DOM · Calendar (hoja que cae)"),
+    (41, "Servicios", "Pasos/proceso", "implementado", "DOM · Steps (nodos conectados al ritmo de la voz)"),
+    (42, "Servicios", "Electricidad/estado", "pendiente", "sin caso real de cortes en esta tanda"),
+    (43, "Política", "Documento", "pendiente", "sin documento real atribuible en los casos"),
+    (44, "Política", "Votación/presupuesto", "pendiente", "sin totales verificados en los casos"),
+    (45, "Deportes", "Marcador", "pendiente", "deportes está excluido del flujo de noticias locales"),
+    (46, "Deportes", "Cronómetro", "pendiente", "ídem"),
+    (47, "Deportes", "Campo/esquema", "pendiente", "ídem"),
+    (48, "CTA", "Compartir", "implementado", "DOM/SVG · gesto con trayectoria (sólo información útil)"),
+    (49, "CTA", "Guardar/comentar", "implementado", "DOM/SVG · marcador o burbuja según el tipo de nota"),
+    (50, "CTA", "Firma dinámica", "implementado", "DOM · mosaico de las fotos reales + logo + cuenta"),
+]
+
+
+def usage() -> dict[int, list[str]]:
+    out: dict[int, list[str]] = {}
+    for plan in sorted((HERE / "out").glob("*/after_plan.json")):
+        meta = json.loads(plan.read_text(encoding="utf-8")).get("meta") or {}
+        for c in meta.get("components") or []:
+            out.setdefault(int(c["n"]), []).append(plan.parent.name)
+    return out
+
+
+def main() -> int:
+    used = usage()
+    rows = [{"n": n, "familia": fam, "recurso": name, "estado": st, "detalle": det, "usado_en": used.get(n, [])} for n, fam, name, st, det in CATALOG]
+    (HERE / "catalog.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    impl = sum(r["estado"] == "implementado" for r in rows)
+    in_use = sum(bool(r["usado_en"]) for r in rows)
+    lines = ["# Catálogo de recursos del laboratorio audiovisual", "",
+             f"Implementados: **{impl} de {len(rows)}** · usados en los videos generados: **{in_use}** · "
+             f"pendientes: {sum(r['estado'] == 'pendiente' for r in rows)} · descartados: {sum(r['estado'] == 'descartado' for r in rows)}.", "",
+             "Generado por `python -m lab.motion.catalog` a partir de los planes reales (`lab/motion/out/*/after_plan.json`).", "",
+             "| Nº | Familia | Recurso | Estado | Motor / motivo | Usado en |", "|---:|---|---|---|---|---|"]
+    for r in rows:
+        lines.append(f"| {r['n']} | {r['familia']} | {r['recurso']} | {r['estado']} | {r['detalle']} | {', '.join(r['usado_en']) or '—'} |")
+    (HERE / "CATALOG.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"{impl} implementados, {in_use} usados")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

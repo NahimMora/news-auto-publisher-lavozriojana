@@ -1,0 +1,85 @@
+"""Laboratorio audiovisual: el planificador es determinista y no depende de la noticia por ID."""
+import copy
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from lab.motion import planner  # noqa: E402
+
+
+def _input(case="du-x", url="https://lavozriojana.com/noticias/x"):
+    words = lambda text, s0: [{"t": w, "s": s0 + i * 300, "e": s0 + i * 300 + 250} for i, w in enumerate(text.split())]  # noqa: E731
+    beats = [
+        {"from": 0, "to": 60, "layout": "hook", "card": "", "words": words("¿Cuánto cuesta la canasta?", 0), "keys": [], "items": [], "value": ""},
+        {"from": 60, "to": 160, "layout": "card", "card": "monto", "words": words("Una familia necesitó $1.658.000 este mes.", 2000),
+         "keys": ["$1.658.000"], "items": [{"text": "$1.658.000", "at": 90, "icon": ""}], "value": "$1.658.000", "label": "Para no ser pobre"},
+        {"from": 160, "to": 260, "layout": "card", "card": "monto", "words": words("Para la indigencia hicieron falta $737.000 mensuales.", 5400),
+         "keys": ["$737.000"], "items": [{"text": "$737.000", "at": 200, "icon": ""}], "value": "$737.000", "label": "Para no ser indigente"},
+        {"from": 260, "to": 330, "layout": "card", "card": "texto", "words": words("Atienden todos los días de 8 a 18 horas.", 8700),
+         "keys": [], "items": [{"text": "8 a 18", "at": 290, "icon": ""}], "value": "8 a 18", "label": "Horario"},
+        {"from": 330, "to": 400, "layout": "outro", "card": "", "words": words("Compartilo y guardalo.", 11000), "keys": [], "items": [], "value": ""},
+    ]
+    return {
+        "case": case, "kind": "du", "url": url, "totalFrames": 400, "place": None,
+        "note": {"title": "Canasta básica", "body": "La canasta básica en La Rioja.", "source_name": "Nueva Rioja"},
+        "plan": {"beats": [{"text": " ".join(w["t"] for w in b["words"])} for b in beats]},
+        "media": {"photos": [{"file": "foto.jpg", "width": 900, "height": 600, "origin": "nota"},
+                             {"file": "galeria_1.jpg", "width": 900, "height": 600, "origin": "galeria"}], "video": None},
+        "voice": {"file": "voz.wav"}, "beats": beats,
+    }
+
+
+class MotionLabPlannerTests(unittest.TestCase):
+    def setUp(self):
+        from PIL import Image
+
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        for name in ("foto.jpg", "galeria_1.jpg"):
+            Image.new("RGB", (90, 60), (120, 80, 40)).save(self.dir / name)
+        patcher = mock.patch("utils.newscast_v3.music_gain_db", return_value=-18.0)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.addCleanup(self.tmp.cleanup)
+
+    def test_same_input_same_plan(self):
+        a = planner.build(_input(), case_dir=self.dir, seed=7)
+        b = planner.build(_input(), case_dir=self.dir, seed=7)
+        self.assertEqual(a["meta"]["plan_hash"], b["meta"]["plan_hash"])
+
+    def test_plan_does_not_depend_on_note_id(self):
+        a = planner.build(_input(), case_dir=self.dir, seed=7)
+        b = planner.build(_input(case="du-otro", url="https://lavozriojana.com/noticias/otro"), case_dir=self.dir, seed=7)
+        strip = lambda p: [{k: v for k, v in s.items() if k != "media"} for s in p["scenes"]]  # noqa: E731
+        self.assertEqual(strip(a), strip(b))
+
+    def test_semantics_pick_resources(self):
+        p = planner.build(_input(), case_dir=self.dir, seed=7)
+        types = [[g["type"] for g in s["graphics"]] for s in p["scenes"]]
+        self.assertIn("counter", types[1])        # primer monto: contador
+        self.assertIn("coins3d", types[1])
+        self.assertIn("bars", types[2])           # segundo monto: comparador con los dos valores dichos
+        rows = p["scenes"][2]["graphics"][0]["data"]["rows"]
+        self.assertEqual([r["value"] for r in rows], [1658000.0, 737000.0])
+        self.assertIn("hours", types[3])          # "de 8 a 18" con horario: franja horaria
+        self.assertEqual(p["scenes"][-1]["layout"], "cta")
+
+    def test_consecutive_scenes_do_not_repeat_transition(self):
+        p = planner.build(_input(), case_dir=self.dir, seed=7)
+        tr = [s["transition"] for s in p["scenes"][1:]]
+        self.assertTrue(all(a != b for a, b in zip(tr, tr[1:])))
+
+    def test_parse_number(self):
+        self.assertEqual(planner.parse_number("$1.658.000"), (1658000.0, 0))
+        self.assertEqual(planner.parse_number("27,6"), (27.6, 1))
+        self.assertEqual(planner.parse_number("500 mil"), (500000.0, 0))
+        self.assertIsNone(planner.parse_number("8 a 18"))
+
+
+if __name__ == "__main__":
+    unittest.main()

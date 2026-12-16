@@ -20,6 +20,7 @@ import {
   PAPARAZZI_CLIP_W,
 } from "./PaparazziClip";
 import { V2Compositions } from "./v2/register";
+import { LabCompositions } from "./lab/register";
 
 const calculateMainMetadata: CalculateMetadataFunction<MainProps> = ({
   props,
@@ -152,6 +153,8 @@ export const RemotionRoot: React.FC = () => {
       />
       {/* Visual System V2 — composiciones separadas, no reemplazan a V1 */}
       <V2Compositions />
+      {/* Laboratorio audiovisual (rama claude/visual-motion-lab): no lo usa producción */}
+      <LabCompositions />
     </>
   );
 };

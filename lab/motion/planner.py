@@ -1,0 +1,504 @@
+"""Planificador audiovisual automático del laboratorio (determinista).
+
+Entrada: el insumo normalizado de ``prepare.py`` (guion validado por tramos,
+palabras con tiempo real de la voz, medios elegibles, lugar del nomenclador).
+Salida: el plan ``motion-lab/1`` que renderiza ``MotionLabReel``.
+
+Reglas generales, sin excepciones por noticia: la semántica de cada tramo
+(léxico + tipo de tramo + datos verificados del guion) elige familia de
+recursos; la disponibilidad de medios y la sensibilidad la acotan; una
+rotación con memoria evita repetir layout, subtítulo y transición seguidos;
+las coordenadas salen de zonas de la retícula y del aspecto/foco de cada foto.
+Misma entrada + misma semilla → mismo plan (``plan_hash``).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+FPS = 30
+VERSION = "motion-lab/1"
+ACCENT = {"um": "#D7192A", "du": "#D7192A"}
+BADGE = {"um": "ÚLTIMO MOMENTO", "du": "DATO ÚTIL"}
+ALERT_COLORS = {"amarilla": "#FFC400", "naranja": "#FF7A1A", "roja": "#D7192A"}
+
+LEX = {
+    "storm": r"tormenta|lluvia|precipitac|chaparr|aguacero|temporal",
+    "electric": r"electric|rayo|relampag",
+    "hail": r"granizo|granizad",
+    "wind": r"viento|rafaga|zonda",
+    "heat": r"calor|temperatura|grados|termic|sofoc",
+    "fire": r"incendi|fuego|llama|humo|bombero",
+    "money": r"\$|peso|millon|precio|costo|cuota|canasta|tarifa|salario|sueldo|presupuesto|aument",
+    "percent": r"%|por ciento|porcentaje",
+    "health": r"dengue|mosquit|repelente|vacun|salud|hospital",
+    "water": r"\bagua\b|hidrat",
+    "sun": r"\bsol\b|solar|\buv\b|protector",
+    "school": r"escuela|colegio|alumn|docente|educaci",
+    "police": r"detenid|robo|polic|fiscal|juzgad|causa|delito|homicid|choque|siniestro|herid",
+    "tragic": r"muri|muerte|fallec|victima|femicid|homicid|grave|critico",
+    "waste": r"residuo|escombro|basura|reciclaj",
+    "place_scope": r"provinci|riojan|territorio",
+}
+ICONS = [("electric", "bolt"), ("hail", "hail"), ("storm", "rain"), ("heat", "thermo"), ("health", "bug"), ("water", "drop"),
+         ("sun", "sun"), ("money", "money"), ("school", "school"), ("fire", "flame"), ("waste", "truck"), ("police", "alert")]
+WEEKDAYS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
+MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+# Catálogo de componentes (familia, nombre) que puede emitir este planificador.
+COMPONENT_OF = {
+    "headline": (1, "Titular de impacto"), "brand_open": (2, "Último momento: barrido de marca"), "counter_flash": (4, "Flash de dato"),
+    "cap_stack": (5, "Kinetic word"), "cap_mask": (6, "Texto en máscara"), "chips_anchor": (8, "Texto anclado"),
+    "ribbon": (10, "Cinta diagonal"), "stamp": (11, "Sello editorial"), "cap_karaoke": (12, "Panel transparente"),
+    "hero": (14, "Foto hero"), "collage": (15, "Collage animado"), "split": (16, "Split-screen"), "cam25d": (17, "Paralaje 2.5D"),
+    "detail": (18, "Detalle/zoom"), "rain": (21, "Lluvia"), "clouds_lightning": (22, "Nubes/tormenta"), "hail": (24, "Granizo"),
+    "heat": (25, "Calor"), "thermometer": (26, "Termómetro"), "tip": (28, "Protección/consejo"), "embers": (29, "Fuego/humo estilizado"),
+    "map3d": (31, "Mapa local 3D"), "counter": (33, "Contador"), "ring": (35, "Porcentaje"), "coins3d": (37, "Moneda/objeto 3D"),
+    "clock": (39, "Reloj/horario"), "calendar": (40, "Calendario"), "steps": (41, "Pasos/proceso"), "quote": (9, "Cita editorial"),
+    "cta_share": (48, "CTA compartir"), "cta_save": (49, "CTA guardar/comentar"), "cta_sign": (50, "Firma dinámica"),
+    "cap_type": (5, "Kinetic word"), "cap_anchored": (5, "Kinetic word"), "bars": (34, "Comparador"), "trend": (38, "Variación"),
+    "keyfact": (12, "Panel transparente"), "beacon": (3, "Baliza gráfica"),
+}
+
+
+def fold(text: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", str(text or "")) if unicodedata.category(c) != "Mn").lower()
+
+
+def tags_of(text: str) -> set[str]:
+    t = fold(text)
+    return {k for k, rx in LEX.items() if re.search(rx, t)}
+
+
+def frame(ms: float) -> int:
+    return int(round(ms / 1000 * FPS))
+
+
+def parse_number(raw: str) -> tuple[float, int] | None:
+    """'737.000' → 737000; '27,6' → 27.6; '$ 500 mil' → 500000. ``None`` si no es un número limpio."""
+    t = fold(raw).replace("$", "").replace(" ", "")
+    mult = 1
+    if t.endswith("mil"):
+        t, mult = t[:-3], 1000
+    elif t.endswith("millones") or t.endswith("millon"):
+        t, mult = re.sub(r"millon(es)?$", "", t), 1_000_000
+    if not re.fullmatch(r"\d{1,3}(\.\d{3})*(,\d+)?|\d+(,\d+)?", t):
+        return None
+    decimals = len(t.split(",")[1]) if "," in t else 0
+    value = float(t.replace(".", "").replace(",", ".")) * mult
+    return value, (decimals if mult == 1 else 0)
+
+
+# ── Foco de cada foto (bordes, sin IA; conservador) ───────────────────────
+def photo_focus(path: Path) -> tuple[float, float]:
+    from PIL import Image, ImageFilter
+
+    img = Image.open(path).convert("L").resize((96, 96))
+    edges = img.filter(ImageFilter.FIND_EDGES)
+    px = list(edges.tobytes())  # modo L: un byte por píxel
+    cut = sorted(px)[int(len(px) * 0.9)]
+    sx = sy = n = 0
+    for i, v in enumerate(px):
+        if v >= cut and v > 0:
+            sx += i % 96
+            sy += i // 96
+            n += 1
+    if not n:
+        return 0.5, 0.45
+    clamp = lambda v, lo, hi: max(lo, min(hi, v))  # noqa: E731
+    return round(clamp(sx / n / 96, 0.3, 0.7), 3), round(clamp(sy / n / 96, 0.3, 0.65), 3)
+
+
+class Rotor:
+    """Elección determinista con memoria: evita repetir el valor anterior."""
+
+    def __init__(self, seed: int):
+        self.seed = seed
+        self.last: dict[str, str] = {}
+        self.n = 0
+
+    def pick(self, slot: str, options: list[str]) -> str:
+        opts = [o for o in options if o != self.last.get(slot)] or options
+        self.n += 1
+        h = int(hashlib.sha1(f"{self.seed}|{slot}|{self.n}".encode()).hexdigest(), 16)
+        choice = opts[h % len(opts)]
+        self.last[slot] = choice
+        return choice
+
+
+def _icon(text: str) -> str:
+    tg = tags_of(text)
+    for tag, icon in ICONS:
+        if tag in tg:
+            return icon
+    return "check"
+
+
+def _word_at(words: list[dict], rx: str) -> int | None:
+    for w in words:
+        if re.search(rx, fold(w["t"])):
+            return w["f"]
+    return None
+
+
+def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
+    kind = data["kind"]
+    note = data["note"]
+    beats = data["beats"]
+    full_text = " ".join([note["title"], note["body"][:3000]])
+    note_tags = tags_of(full_text)
+    plan_tags = tags_of(" ".join(b.get("text", "") for b in data["plan"]["beats"]))
+    sensitive = "tragic" in note_tags and "police" in note_tags
+    alert = next((c for k, c in ALERT_COLORS.items() if re.search(rf"alerta {k}", fold(full_text))), None)
+    tone = "storm" if {"storm", "electric", "hail"} & plan_tags else "heat" if "heat" in plan_tags and "fire" not in note_tags \
+        else "fire" if "fire" in note_tags else "neutral"
+    rot = Rotor(seed)
+    used: list[str] = ["brand_open"] if kind == "um" else []
+
+    # Medios: fotos y video del insumo, con foco calculado.
+    rel = f"lab/{data['case']}"
+    media = []
+    for i, p in enumerate(data["media"]["photos"]):
+        fx_, fy_ = photo_focus(case_dir / p["file"])
+        media.append({"id": f"p{i}", "file": f"{rel}/{p['file']}", "kind": "photo", "w": p["width"], "h": p["height"], "focusX": fx_, "focusY": fy_})
+    if data["media"].get("video"):
+        v = data["media"]["video"]
+        media.insert(0, {"id": "v0", "file": f"{rel}/{v['file']}", "kind": "video", "w": v["width"], "h": v["height"], "focusX": 0.5, "focusY": 0.45})
+    photos = [m for m in media if m["kind"] == "photo"]
+    cursor = {"i": 0}
+
+    def next_photo(k: int = 1) -> list[dict]:
+        out = []
+        for _ in range(k):
+            out.append(photos[cursor["i"] % len(photos)])
+            cursor["i"] += 1
+        return out
+
+    # Palabras con cuadros y palabras clave (guion + datos + léxico del clima/dinero).
+    words: list[dict] = []
+    for b in beats:
+        keys = {fold(k) for k in b.get("keys") or []}
+        keyparts = {p for k in keys for p in k.split() if len(p) >= 4}
+        for w in b["words"]:
+            fw = re.sub(r"[^\w$%]", "", fold(w["t"]))
+            is_key = bool(fw) and (fw in keyparts or any(ch.isdigit() for ch in fw) or bool(tags_of(fw) & {"storm", "electric", "hail", "heat", "money", "fire"}))
+            words.append({"t": w["t"], "f": frame(w["s"]), "e": frame(w["e"]), "key": is_key})
+
+    scenes: list[dict] = []
+    sfx: list[dict] = []
+    total = int(data["totalFrames"])
+
+    def add_scene(beat_i: int, f0: int, f1: int, layout: str, mref: list[dict], graphics: list[dict], fx: list[dict],
+                  cap: tuple[str, int, str], role: str, sc_tone: str) -> None:
+        transition = "cut" if not scenes else rot.pick("transition", ["diag", "iris", "zoom", "push", "shutter"])
+        if scenes and transition != "cut":
+            sfx.append({"file": "newscast/whoosh.mp3", "at": max(0, f0 - 4), "gainDb": -16.0})
+        scenes.append({
+            "id": f"s{len(scenes)}", "beat": beat_i, "role": role, "layout": layout, "from": f0, "dur": max(12, f1 - f0),
+            "media": mref, "fx": fx, "graphics": graphics, "captions": {"style": cap[0], "y": cap[1], "align": cap[2]},
+            "transition": transition, "tone": sc_tone,
+        })
+
+    def cut_points(bwords: list[dict], f0: int, f1: int, every: int = 66) -> list[int]:
+        """Cortes internos en el comienzo de una palabra que sigue a una pausa o
+        a un fin de frase, cada ~2,2 s (nunca en la mitad de una palabra)."""
+        cuts, last = [], f0
+        for prev, w in zip(bwords, bwords[1:]):
+            pause = w["f"] - prev["e"] >= 3 or prev["t"].rstrip().endswith((",", ".", ";", ":"))
+            if w["f"] - last >= every and f1 - w["f"] >= 36 and pause:
+                cuts.append(w["f"] - f0)
+                last = w["f"]
+        if not cuts and f1 - f0 > 110 and len(bwords) > 3:  # sin pausas: corte en la palabra más cercana a la mitad
+            mid = min(bwords[1:], key=lambda w: abs(w["f"] - (f0 + f1) / 2))
+            cuts.append(mid["f"] - f0)
+        return cuts
+
+    def shots_for(first: list[dict], cuts: list[int]) -> list[dict]:
+        out = [dict(first[0], **{"from": 0})]
+        for k, c in enumerate(cuts):
+            if len(photos) > 1:
+                p = next_photo()[0]
+                move = rot.pick("move", ["detail", "swing", "drift", "tilt"])
+            else:  # una sola foto: vistas legítimas distintas (detalle, recorrido), nunca "otra foto"
+                p = photos[0]
+                move = "detail" if k % 2 == 0 else rot.pick("move", ["drift", "tilt"])
+            out.append({"id": p["id"], "framing": "detail" if move == "detail" else "wide", "move": move, "from": c})
+        return out
+
+    last_money: dict | None = None
+    for bi, b in enumerate(beats):
+        f0, f1 = int(b["from"]), int(b["to"])
+        if bi == len(beats) - 1:
+            f1 = total
+        btxt = " ".join(w["t"] for w in b["words"])
+        bt = tags_of(btxt + " " + " ".join(i["text"] for i in b.get("items") or []))
+        bwords = [w for w in words if f0 <= w["f"] < f1]
+        local = lambda absf: max(0, absf - f0)  # noqa: E731
+        layout = b["layout"]
+        items = b.get("items") or []
+
+        if bi == 0:  # ── gancho
+            m = data["media"].get("video") and [{"id": "v0", "framing": "wide", "move": "push"}] or \
+                [{"id": p["id"], "framing": "wide", "move": "crash"} for p in next_photo()]
+            fx = []
+            if tone == "storm":
+                fx += [{"type": "clouds", "from": 0, "to": f1 - f0, "intensity": 0.9}, {"type": "rain", "from": 0, "to": f1 - f0, "intensity": 0.9}]
+                used += ["rain", "clouds_lightning"]
+            elif tone == "heat":
+                fx.append({"type": "heat", "from": 0, "to": f1 - f0, "intensity": 0.8})
+                used.append("heat")
+            if kind == "um" and tone in ("fire", "neutral") and ({"fire", "police"} & note_tags):
+                # Último momento policial/incendio: baliza ilustrativa suave (rojo/naranja; azul sólo con intervención policial).
+                fx.append({"type": "beacon", "from": 0, "to": f1 - f0, "intensity": 0.8, "at": 1 if "police" in note_tags and "fire" not in note_tags else 0})
+                used.append("beacon")
+            fx.append({"type": "sweep", "from": 0, "to": 30, "intensity": 0.8, "at": 4})
+            val = parse_number(str(b.get("value") or "")) if b.get("value") else None
+            graphics = [{"type": "headline", "from": 0, "to": f1 - f0, "data": {
+                "text": btxt, "keys": [w["t"].strip("¡!.,") for w in bwords if w["key"]] or [bwords[-1]["t"].strip("¡!.,")] if bwords else [],
+                "y": 1010 if photos and photos[0]["focusY"] < 0.5 else 560, "color": alert or ACCENT[kind]}}]
+            if kind == "du" and val:
+                graphics = [{"type": "counter", "from": 0, "to": f1 - f0, "data": {"value": val[0], "decimals": val[1], "at": 2, "y": 620,
+                                                                                     "label": b.get("label") or "", "prefix": "$" if "money" in bt else "",
+                                                                                     "suffix": "%" if "percent" in bt else ""}}]
+                used.append("counter_flash")
+            else:
+                used.append("headline")
+            used += ["hero", "cam25d"]
+            add_scene(bi, f0, f1, "hero", m, graphics, fx, ("none", 1200, "left"), "hook", tone if tone != "fire" else "neutral")
+            continue
+
+        if layout == "outro":  # ── cierre
+            # Compartir sólo información útil (clima, salud, servicios); guardar datos; seguir en policiales/incendios.
+            mode = "follow" if sensitive or {"police", "fire"} & note_tags else "share" if {"storm", "heat", "health", "waste"} & note_tags \
+                else "save" if "money" in note_tags else "comment"
+            line = {"share": "Compartilo con quien lo necesite", "save": "Guardá este dato", "comment": "¿Cómo te afecta? Contanos",
+                    "follow": "Seguí las noticias de La Rioja"}[mode]
+            used += ["cta_sign", "cta_share" if mode == "share" else "cta_save" if mode in ("save", "comment") else "cta_sign"]
+            sfx.append({"file": "newscast/sting.mp3", "at": f0 + 2, "gainDb": -14.0})
+            add_scene(bi, f0, f1, "cta", [{"id": photos[0]["id"], "framing": "wide", "move": "pull"}] if photos else [],
+                      [{"type": "cta", "from": 0, "to": f1 - f0, "data": {"mode": mode, "line": line}}], [{"type": "dust", "from": 0, "to": f1 - f0, "intensity": 0.8}],
+                      ("karaoke", 1410, "center"), "close", "soft")
+            continue
+
+        # ── tramos del cuerpo: semántica → familia de recursos
+        graphics: list[dict] = []
+        fx: list[dict] = []
+        sc_tone = tone if tone != "fire" else "neutral"
+        cap_style, cap_y, align = "stack", 980, "center"
+        mref: list[dict] = []
+        place = data.get("place")
+        value = parse_number(str(b.get("value") or "")) if b.get("value") else None
+        date_m = re.search(r"\b(" + "|".join(WEEKDAYS) + r")\b(?:\s+(\d{1,2}))?(?:\s+de\s+(" + "|".join(MONTHS) + r"))?", fold(btxt))
+        time_m = re.search(r"\b(\d{1,2})(?:[:.](\d{2}))?\s*(?:h|hs|horas)\b", fold(btxt))
+
+        card = b.get("card") or ""
+        alltxt = fold(btxt + " " + " ".join(i["text"] for i in items) + " " + str(b.get("label") or "") + " " + str(b.get("head") or ""))
+        hours_m = re.search(r"\bde (\d{1,2})(?:[:.]\d{2})? a (\d{1,2})(?:[:.]\d{2})?\b", alltxt) if re.search(r"horario|\bhs?\b|horas", alltxt) else None
+        trend = "down" if re.search(r"\bbaj[ao]\b|descens|reduc|abarat", alltxt) else "up" if re.search(r"\bsub(a|io|ieron)\b|aument|encarec", alltxt) else None
+
+        def photo_ref(move: str = "push") -> list[dict]:
+            # Escenas de datos: el fondo rota entre foto desenfocada, duotono nítido y retícula de tinta.
+            bg = rot.pick("bg", ["blur", "duo", "ink"]) if len(scenes) > 1 else rot.pick("bg", ["blur", "duo"])
+            return [{"id": p["id"], "framing": bg, "move": move} for p in next_photo()]
+
+        if layout == "mapchips" and (place or "place_scope" in bt or "place_scope" in note_tags):
+            lay = "map"
+            weather = "rain" if tone == "storm" else None
+            graphics.append({"type": "map3d", "from": 0, "to": f1 - f0, "data": {"pin": place, "alert": alert, "weather": weather}})
+            chips = [{"text": i["text"], "at": local(i["at"]), "icon": "pin" if i.get("icon") == "pin" else _icon(i["text"])} for i in items]
+            graphics.append({"type": "chips", "from": 0, "to": f1 - f0, "data": {"items": chips, "top": 380 if place else 940, "anchor": "pin" if place else "none",
+                                                                                 "side": "left"}})
+            if place:
+                sfx.append({"file": "newscast/ping.mp3", "at": f0 + 18, "gainDb": -12.0})
+            used += ["map3d", "chips_anchor"]
+            cap_style = rot.pick("cap", ["karaoke", "type"])
+            cap_y = 1300 if place else 1380  # sin pin, los rótulos van bajo la provincia: el subtítulo baja
+        elif layout == "mapchips":
+            # Lugar sin nomenclador (calle, barrio): nunca mapa; rótulos sobre la foto con cortes.
+            lay = "hero"
+            mref = shots_for(photo_ref(rot.pick("move", ["swing", "drift"])), cut_points(bwords, f0, f1))
+            chips = [{"text": i["text"], "at": local(i["at"]), "icon": "pin" if i.get("icon") == "pin" else _icon(i["text"])} for i in items]
+            graphics.append({"type": "chips", "from": 0, "to": f1 - f0, "data": {"items": chips, "top": 400, "anchor": "none", "side": "left"}})
+            used += ["hero", "cam25d", "chips_anchor"]
+            cap_style = rot.pick("cap_data", ["karaoke", "type", "stack"])
+            cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
+        elif layout == "stamps" and tone == "storm":
+            lay = "storm"
+            mref = photo_ref(rot.pick("move", ["swing", "tilt", "drift"]))
+            fx += [{"type": "clouds", "from": 0, "to": f1 - f0, "intensity": 1.0}, {"type": "rain", "from": 0, "to": f1 - f0, "intensity": 1.0}]
+            at_e = _word_at(bwords, LEX["electric"])
+            if at_e is not None:
+                fx.append({"type": "lightning", "from": 0, "to": f1 - f0, "intensity": 1.0, "at": local(at_e)})
+                sfx.append({"file": "newscast/impact.mp3", "at": at_e, "gainDb": -15.0})
+            at_h = _word_at(bwords, LEX["hail"])
+            if at_h is not None:
+                fx.append({"type": "hail", "from": local(at_h) - 4, "to": f1 - f0, "intensity": 1.0})
+                used.append("hail")
+            for k, it in enumerate(items):
+                graphics.append({"type": "stamp", "from": 0, "to": f1 - f0, "data": {"text": it["text"], "at": local(it["at"]),
+                                                                                     "y": 470 + k * 240, "angle": -8 + 12 * (k % 2),
+                                                                                     "color": alert if (alert and k == 0) else "#FFFFFF"}})
+                sfx.append({"file": "newscast/tick.mp3", "at": it["at"], "gainDb": -12.0})
+            used += ["rain", "clouds_lightning", "stamp", "cam25d"]
+            mref = shots_for(mref, cut_points(bwords, f0, f1))
+            cap_style, cap_y = "karaoke", 1340
+        elif layout in ("stamps", "who"):
+            many = len(photos) >= 2
+            lay = rot.pick("media_layout", ["collage", "split"] if many else ["detail", "hero"])
+            mref = [{"id": p["id"], "framing": "wide", "move": rot.pick("move", ["push", "swing", "drift"])} for p in next_photo(3 if lay == "collage" else 2 if lay == "split" else 1)]
+            if lay == "detail":
+                mref[0]["move"] = "detail"
+            for k, it in enumerate(items):
+                graphics.append({"type": "ribbon", "from": 0, "to": f1 - f0, "data": {"text": it["text"], "at": local(it["at"]), "y": 520 + k * 230,
+                                                                                      "angle": -7 if k % 2 == 0 else 5}})
+            used += [lay, "ribbon"] if items else [lay]
+            cap_style, cap_y = rot.pick("cap", ["anchored", "stack", "mask"]), 1120
+            align = "left"
+        elif value and (layout == "number" or card in ("monto", "cifra")):
+            lay = "datahero"
+            mref = photo_ref()
+            label = b.get("label") or b.get("detail") or ""
+            unit_txt = fold(f"{b.get('unit', '')} {label} {btxt}")
+            money = bool(re.search(r"\$|peso|canasta|precio|costo|cuota|salario", unit_txt + " " + fold(str(b.get("value")))))
+            if re.search(r"grado|temperatura|°", unit_txt):
+                graphics.append({"type": "thermometer", "from": 0, "to": f1 - f0, "data": {"value": value[0], "label": label, "at": 4}})
+                if value[0] >= 30:
+                    fx.append({"type": "heat", "from": 0, "to": f1 - f0, "intensity": 1.0})
+                    sc_tone = "heat"
+                    used.append("heat")
+                used.append("thermometer")
+            elif re.search(r"%|por ciento", unit_txt + fold(str(b.get("value")))) and value[0] <= 100:
+                graphics.append({"type": "ring", "from": 0, "to": f1 - f0, "data": {"value": value[0], "label": label, "at": 4}})
+                used.append("ring")
+            elif money and last_money:
+                # Dos montos del mismo guion: comparación proporcional (valores tal cual los dijo la voz).
+                graphics.append({"type": "bars", "from": 0, "to": f1 - f0, "data": {"rows": [last_money, {"label": label, "value": value[0], "text": str(b["value"])}],
+                                                                                    "at": 4, "note": ""}})
+                used.append("bars")
+            elif not money and value[0] == int(value[0]) and 1 <= value[0] <= 12:
+                graphics.append({"type": "tally", "from": 0, "to": f1 - f0, "data": {"value": int(value[0]), "label": label, "at": 6,
+                                                                                     "icon": _icon(btxt) if _icon(btxt) != "check" else "pin"}})
+                used.append("counter")
+            else:
+                graphics.append({"type": "counter", "from": 0, "to": f1 - f0, "data": {"value": value[0], "decimals": value[1], "label": label, "at": 4,
+                                                                                       "prefix": "$" if money else "", "suffix": "", "y": 520 if money else 640}})
+                if money:
+                    graphics.append({"type": "coins3d", "from": 0, "to": f1 - f0, "data": {}})
+                    used.append("coins3d")
+                used.append("counter")
+            if money:
+                last_money = {"label": label, "value": value[0], "text": str(b["value"])}
+            sfx.append({"file": "newscast/tick.mp3", "at": f0 + 4, "gainDb": -12.0})
+            extra = str(b.get("detail") or b.get("pill") or "").strip()
+            if extra and fold(extra) != fold(label) and not any(g["type"] == "bars" for g in graphics):
+                graphics.append({"type": "ribbon", "from": 0, "to": f1 - f0, "data": {"text": extra.upper(), "at": max(local(int(b.get("detailAt") or f0)), 30),
+                                                                                      "y": 330 if any(g["type"] == "thermometer" for g in graphics) else 1130,
+                                                                                      "angle": -4, "color": alert or ACCENT[kind]}})
+                used.append("ribbon")
+            cap_style = rot.pick("cap_data", ["karaoke", "type", "stack"])
+            cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
+        elif hours_m and int(hours_m.group(1)) < int(hours_m.group(2)) <= 24:
+            lay = "glass"
+            mref = photo_ref()
+            graphics.append({"type": "hours", "from": 0, "to": f1 - f0, "data": {"from": int(hours_m.group(1)), "to": int(hours_m.group(2)), "at": 4,
+                                                                                 "label": str(b.get("detail") or b.get("label") or "").upper()}})
+            used.append("clock")
+            cap_style = rot.pick("cap_data", ["karaoke", "type", "stack"])
+            cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
+        elif time_m:
+            lay = "glass"
+            mref = photo_ref()
+            graphics.append({"type": "clock", "from": 0, "to": f1 - f0, "data": {"hh": int(time_m.group(1)), "mm": int(time_m.group(2) or 0), "at": 4}})
+            used.append("clock")
+            cap_style = rot.pick("cap_data", ["karaoke", "type", "stack"])
+            cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
+        elif card == "fecha" or (date_m and layout not in ("check",)):
+            lay = "glass"
+            mref = photo_ref()
+            wd = date_m.group(1) if date_m else ""
+            graphics.append({"type": "calendar", "from": 0, "to": f1 - f0, "data": {
+                "weekday": wd.upper() if wd else "", "day": date_m.group(2) if date_m and date_m.group(2) else None,
+                "month": (date_m.group(3) or "").upper() if date_m else "", "at": 4}})
+            used.append("calendar")
+            cap_style, cap_y = rot.pick("cap", ["karaoke", "type"]), 1300
+        elif card == "lista" or len(items) >= 3:
+            lay = "steps"
+            mref = photo_ref()
+            graphics.append({"type": "steps", "from": 0, "to": f1 - f0, "data": {
+                "items": [{"text": i["text"], "at": local(i["at"]), "icon": _icon(i["text"])} for i in items], "top": 470}})
+            for i in items:
+                sfx.append({"file": "newscast/tick.mp3", "at": i["at"], "gainDb": -14.0})
+            used.append("steps")
+            cap_style = rot.pick("cap_data", ["karaoke", "type", "stack"])
+            cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
+        elif trend and not value:
+            lay = "glass"
+            mref = photo_ref()
+            graphics.append({"type": "trend", "from": 0, "to": f1 - f0, "data": {"dir": trend, "text": (items[0]["text"] if items else b.get("label") or "").upper(),
+                                                                                 "label": str(b.get("label") or "").upper(), "at": 4}})
+            used.append("trend")
+            cap_style, cap_y = "karaoke", 1350
+        elif card == "texto":
+            lay = "glass"
+            mref = photo_ref()
+            graphics.append({"type": "keyfact", "from": 0, "to": f1 - f0, "data": {
+                "kicker": str(b.get("label") or b.get("head") or "").upper(), "text": (items[0]["text"] if items else str(b.get("value") or "")).upper(),
+                "detail": str(b.get("detail") or ""), "icon": "pin" if re.search(r"ubicac|zona|paraje|barrio|lugar", alltxt) else _icon(btxt) if _icon(btxt) != "check" else "info",
+                "at": 3}})
+            used.append("keyfact")
+            cap_style, cap_y = rot.pick("cap", ["karaoke", "type"]), 1330
+        elif layout == "check":
+            lay = "glass"
+            mref = photo_ref()
+            graphics.append({"type": "tip", "from": 0, "to": f1 - f0, "data": {"icon": _icon(btxt) if _icon(btxt) != "check" else "shield", "title": "", "at": 2}})
+            used.append("tip")
+            cap_style, cap_y = rot.pick("cap", ["mask", "stack-xl"]), 1020
+        else:
+            lay = rot.pick("media_layout", ["hero", "detail"])
+            mref = [{"id": p["id"], "framing": "wide", "move": "detail" if lay == "detail" else rot.pick("move", ["swing", "drift", "tilt"])} for p in next_photo()]
+            used += [lay, "cam25d"]
+            mref = shots_for(mref, cut_points(bwords, f0, f1))
+            cap_style, cap_y = rot.pick("cap", ["anchored", "stack", "mask"]), 1060
+            align = "right" if mref and next((p for p in photos if p["id"] == mref[0]["id"]), {}).get("focusX", 0.5) < 0.5 else "left"
+
+        # Compatibilidad de capas: sobre objetos 3D o con una cinta de detalle, el subtítulo va en panel compacto abajo.
+        if any(g["type"] in ("coins3d", "ribbon") for g in graphics) and lay in ("datahero", "glass"):
+            cap_style, cap_y = "karaoke", 1370
+            for g in graphics:
+                if g["type"] == "ribbon" and g["data"].get("y") == 1130:
+                    g["data"]["y"] = 1150
+        if tone == "fire" and lay in ("glass", "datahero", "steps"):
+            fx.append({"type": "embers", "from": 0, "to": f1 - f0, "intensity": 0.7})  # ilustrativo, nunca sobre la foto del hecho
+            used.append("embers")
+        if not fx and lay in ("glass", "datahero", "steps"):
+            fx.append({"type": "dust", "from": 0, "to": f1 - f0, "intensity": 1.0})
+        if not mref and photos and lay != "map":
+            mref = [{"id": photos[0]["id"], "framing": "wide", "move": "push"}]
+        used.append({"stack": "cap_stack", "stack-xl": "cap_stack", "mask": "cap_mask", "karaoke": "cap_karaoke", "type": "cap_type", "anchored": "cap_anchored"}[cap_style])
+        add_scene(bi, f0, f1, lay, mref, graphics, fx, (cap_style, cap_y, align), "body", sc_tone)
+
+    music = None
+    bed = Path(__file__).resolve().parents[2] / "remotion" / "public" / "newscast" / "bed.mp3"
+    if bed.is_file():
+        from utils import newscast_v3 as v3
+
+        gain = v3.music_gain_db([str(case_dir / data["voice"]["file"])], str(bed), under_db=16.0)
+        if gain is not None:
+            music = {"file": "newscast/bed.mp3", "gainDb": gain}
+
+    components = sorted({COMPONENT_OF[u] for u in used if u in COMPONENT_OF}, key=lambda x: x[0])
+    plan = {
+        "version": VERSION, "fps": FPS, "totalFrames": total, "seed": seed, "kind": kind, "badge": BADGE[kind], "accent": ACCENT[kind],
+        "title": note["title"], "credit": f"FOTOS: {note['source_name'].upper()}" if note.get("source_name") else "",
+        "place": data.get("place"), "voice": f"{rel}/{data['voice']['file']}", "music": music, "sfx": sorted(sfx, key=lambda x: x["at"]),
+        "media": media, "words": words, "scenes": scenes,
+    }
+    digest = hashlib.sha256(json.dumps(plan, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    plan["meta"] = {"plan_hash": digest, "tone": tone, "alert": alert, "sensitive": sensitive,
+                    "components": [{"n": n, "name": name} for n, name in components],
+                    "layouts": sorted({s["layout"] for s in scenes}), "caption_styles": sorted({s["captions"]["style"] for s in scenes}),
+                    "transitions": [s["transition"] for s in scenes], "scene_count": len(scenes)}
+    return plan
