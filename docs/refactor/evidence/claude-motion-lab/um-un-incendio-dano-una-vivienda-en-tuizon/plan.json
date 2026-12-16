@@ -1,0 +1,674 @@
+{
+ "version": "motion-lab/1",
+ "fps": 30,
+ "totalFrames": 480,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ÚLTIMO MOMENTO",
+ "accent": "#D7192A",
+ "title": "Incendio en una vivienda de Tuizón: no hubo heridos",
+ "credit": "FOTOS: TIEMPO POPULAR",
+ "place": null,
+ "voice": "lab/um-un-incendio-dano-una-vivienda-en-tuizon/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -20.6
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 55,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 177,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 300,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 401,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 407,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-un-incendio-dano-una-vivienda-en-tuizon/foto.jpg",
+   "kind": "photo",
+   "w": 700,
+   "h": 393,
+   "focusX": 0.461,
+   "focusY": 0.521
+  },
+  {
+   "id": "p1",
+   "file": "lab/um-un-incendio-dano-una-vivienda-en-tuizon/galeria_1.jpg",
+   "kind": "photo",
+   "w": 640,
+   "h": 360,
+   "focusX": 0.462,
+   "focusY": 0.52
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Incendio",
+   "f": 0,
+   "e": 16,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 16,
+   "e": 20,
+   "key": false
+  },
+  {
+   "t": "una",
+   "f": 20,
+   "e": 26,
+   "key": false
+  },
+  {
+   "t": "vivienda",
+   "f": 26,
+   "e": 42,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 42,
+   "e": 46,
+   "key": false
+  },
+  {
+   "t": "Tuizón!",
+   "f": 46,
+   "e": 62,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 62,
+   "e": 64,
+   "key": false
+  },
+  {
+   "t": "incendio",
+   "f": 64,
+   "e": 79,
+   "key": true
+  },
+  {
+   "t": "ocurrió",
+   "f": 79,
+   "e": 92,
+   "key": false
+  },
+  {
+   "t": "este",
+   "f": 92,
+   "e": 99,
+   "key": false
+  },
+  {
+   "t": "domingo",
+   "f": 99,
+   "e": 112,
+   "key": true
+  },
+  {
+   "t": "por",
+   "f": 112,
+   "e": 120,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 120,
+   "e": 121,
+   "key": false
+  },
+  {
+   "t": "mañana",
+   "f": 121,
+   "e": 137,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 137,
+   "e": 141,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 141,
+   "e": 145,
+   "key": false
+  },
+  {
+   "t": "localidad",
+   "f": 145,
+   "e": 162,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 162,
+   "e": 166,
+   "key": false
+  },
+  {
+   "t": "Tuizón.",
+   "f": 166,
+   "e": 184,
+   "key": true
+  },
+  {
+   "t": "Bomberos",
+   "f": 184,
+   "e": 200,
+   "key": true
+  },
+  {
+   "t": "Voluntarios",
+   "f": 200,
+   "e": 214,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 214,
+   "e": 215,
+   "key": false
+  },
+  {
+   "t": "personal",
+   "f": 215,
+   "e": 228,
+   "key": false
+  },
+  {
+   "t": "policial",
+   "f": 228,
+   "e": 241,
+   "key": false
+  },
+  {
+   "t": "trabajaron",
+   "f": 241,
+   "e": 257,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 257,
+   "e": 262,
+   "key": false
+  },
+  {
+   "t": "controlar",
+   "f": 262,
+   "e": 275,
+   "key": true
+  },
+  {
+   "t": "el",
+   "f": 275,
+   "e": 279,
+   "key": false
+  },
+  {
+   "t": "fuego",
+   "f": 279,
+   "e": 287,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 287,
+   "e": 290,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 290,
+   "e": 294,
+   "key": false
+  },
+  {
+   "t": "lugar.",
+   "f": 294,
+   "e": 307,
+   "key": false
+  },
+  {
+   "t": "No",
+   "f": 307,
+   "e": 310,
+   "key": false
+  },
+  {
+   "t": "se",
+   "f": 310,
+   "e": 314,
+   "key": false
+  },
+  {
+   "t": "registraron",
+   "f": 314,
+   "e": 335,
+   "key": true
+  },
+  {
+   "t": "personas",
+   "f": 335,
+   "e": 350,
+   "key": true
+  },
+  {
+   "t": "lesionadas",
+   "f": 350,
+   "e": 363,
+   "key": true
+  },
+  {
+   "t": "tras",
+   "f": 363,
+   "e": 373,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 373,
+   "e": 378,
+   "key": false
+  },
+  {
+   "t": "incendio.",
+   "f": 378,
+   "e": 408,
+   "key": true
+  },
+  {
+   "t": "Seguí",
+   "f": 408,
+   "e": 418,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 418,
+   "e": 420,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 420,
+   "e": 424,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 424,
+   "e": 430,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 430,
+   "e": 445,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 59,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash"
+    }
+   ],
+   "fx": [
+    {
+     "type": "beacon",
+     "from": 0,
+     "to": 59,
+     "intensity": 0.8,
+     "at": 0
+    },
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 59,
+     "data": {
+      "text": "¡Incendio en una vivienda de Tuizón!",
+      "keys": [
+       "Incendio"
+      ],
+      "y": 560,
+      "color": "#D7192A"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "hero",
+   "from": 59,
+   "dur": 122,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "swing",
+     "from": 0
+    },
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "drift",
+     "from": 61
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "chips",
+     "from": 0,
+     "to": 122,
+     "data": {
+      "items": [
+       {
+        "text": "Incendio en vivienda",
+        "at": 5,
+        "icon": "flame"
+       },
+       {
+        "text": "Domingo",
+        "at": 40,
+        "icon": "check"
+       },
+       {
+        "text": "Tuizón",
+        "at": 107,
+        "icon": "pin"
+       }
+      ],
+      "top": 400,
+      "anchor": "none",
+      "side": "left"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "zoom",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "collage",
+   "from": 181,
+   "dur": 123,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "wide",
+     "move": "push"
+    },
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "swing"
+    },
+    {
+     "id": "p1",
+     "framing": "wide",
+     "move": "drift"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 123,
+     "data": {
+      "text": "Bomberos Voluntarios",
+      "at": 3,
+      "y": 520,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 123,
+     "data": {
+      "text": "Controlar el fuego",
+      "at": 81,
+      "y": 750,
+      "angle": 5
+     }
+    }
+   ],
+   "captions": {
+    "style": "anchored",
+    "y": 1120,
+    "align": "left"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "glass",
+   "from": 304,
+   "dur": 101,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "embers",
+     "from": 0,
+     "to": 101,
+     "intensity": 0.7
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 101,
+     "data": {
+      "icon": "flame",
+      "title": "",
+      "at": 2
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1020,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "close",
+   "layout": "cta",
+   "from": 405,
+   "dur": 75,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 75,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 75,
+     "data": {
+      "mode": "follow",
+      "line": "Seguí las noticias de La Rioja"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "soft"
+  }
+ ],
+ "meta": {
+  "plan_hash": "ba83e0cb5cbcf5626d12c9a773b3bae2f9ecc616cb6b34ef43877448bdf7f5a9",
+  "tone": "fire",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 3,
+    "name": "Baliza gráfica"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 15,
+    "name": "Collage animado"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 29,
+    "name": "Fuego/humo estilizado"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   }
+  ],
+  "layouts": [
+   "collage",
+   "cta",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "mask",
+   "none"
+  ],
+  "transitions": [
+   "cut",
+   "zoom",
+   "diag",
+   "iris",
+   "diag"
+  ],
+  "scene_count": 5
+ }
+}

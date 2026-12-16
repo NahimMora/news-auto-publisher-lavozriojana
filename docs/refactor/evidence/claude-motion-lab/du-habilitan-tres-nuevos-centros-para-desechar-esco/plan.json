@@ -1,0 +1,788 @@
+{
+ "version": "motion-lab/1",
+ "fps": 30,
+ "totalFrames": 663,
+ "seed": 7,
+ "kind": "du",
+ "badge": "DATO ÚTIL",
+ "accent": "#D7192A",
+ "title": "Nuevos centros de transferencia de residuos en la Capital",
+ "credit": "FOTOS: NUEVA RIOJA",
+ "place": null,
+ "voice": "lab/du-habilitan-tres-nuevos-centros-para-desechar-esco/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -17.9
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 73,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 81,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 203,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 323,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 346,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 382,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 410,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 473,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 563,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 569,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/du-habilitan-tres-nuevos-centros-para-desechar-esco/foto.jpg",
+   "kind": "photo",
+   "w": 1000,
+   "h": 664,
+   "focusX": 0.472,
+   "focusY": 0.501
+  },
+  {
+   "id": "p1",
+   "file": "lab/du-habilitan-tres-nuevos-centros-para-desechar-esco/galeria_1.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 600,
+   "focusX": 0.47,
+   "focusY": 0.505
+  }
+ ],
+ "words": [
+  {
+   "t": "¿Tenés",
+   "f": 0,
+   "e": 11,
+   "key": false
+  },
+  {
+   "t": "residuos",
+   "f": 11,
+   "e": 26,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 26,
+   "e": 30,
+   "key": false
+  },
+  {
+   "t": "gran",
+   "f": 30,
+   "e": 36,
+   "key": false
+  },
+  {
+   "t": "tamaño?",
+   "f": 36,
+   "e": 57,
+   "key": false
+  },
+  {
+   "t": "Tomá",
+   "f": 57,
+   "e": 65,
+   "key": false
+  },
+  {
+   "t": "nota.",
+   "f": 65,
+   "e": 80,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 80,
+   "e": 83,
+   "key": false
+  },
+  {
+   "t": "municipio",
+   "f": 83,
+   "e": 100,
+   "key": false
+  },
+  {
+   "t": "inauguró",
+   "f": 100,
+   "e": 120,
+   "key": false
+  },
+  {
+   "t": "tres",
+   "f": 120,
+   "e": 124,
+   "key": true
+  },
+  {
+   "t": "nuevos",
+   "f": 124,
+   "e": 138,
+   "key": true
+  },
+  {
+   "t": "centros",
+   "f": 138,
+   "e": 148,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 148,
+   "e": 150,
+   "key": false
+  },
+  {
+   "t": "transferencia",
+   "f": 150,
+   "e": 173,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 173,
+   "e": 179,
+   "key": false
+  },
+  {
+   "t": "residuos",
+   "f": 179,
+   "e": 195,
+   "key": false
+  },
+  {
+   "t": "grandes.",
+   "f": 195,
+   "e": 210,
+   "key": false
+  },
+  {
+   "t": "Podés",
+   "f": 210,
+   "e": 222,
+   "key": false
+  },
+  {
+   "t": "acercarte",
+   "f": 222,
+   "e": 244,
+   "key": false
+  },
+  {
+   "t": "todos",
+   "f": 244,
+   "e": 255,
+   "key": true
+  },
+  {
+   "t": "los",
+   "f": 255,
+   "e": 267,
+   "key": false
+  },
+  {
+   "t": "días",
+   "f": 267,
+   "e": 272,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 272,
+   "e": 278,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 278,
+   "e": 289,
+   "key": false
+  },
+  {
+   "t": "horario",
+   "f": 289,
+   "e": 299,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 299,
+   "e": 303,
+   "key": false
+  },
+  {
+   "t": "8",
+   "f": 303,
+   "e": 311,
+   "key": true
+  },
+  {
+   "t": "a",
+   "f": 311,
+   "e": 313,
+   "key": false
+  },
+  {
+   "t": "18.",
+   "f": 313,
+   "e": 330,
+   "key": true
+  },
+  {
+   "t": "Aceptan",
+   "f": 330,
+   "e": 346,
+   "key": false
+  },
+  {
+   "t": "restos",
+   "f": 346,
+   "e": 360,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 360,
+   "e": 364,
+   "key": false
+  },
+  {
+   "t": "poda,",
+   "f": 364,
+   "e": 382,
+   "key": true
+  },
+  {
+   "t": "escombros,",
+   "f": 382,
+   "e": 410,
+   "key": true
+  },
+  {
+   "t": "muebles",
+   "f": 410,
+   "e": 419,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 419,
+   "e": 423,
+   "key": false
+  },
+  {
+   "t": "desuso",
+   "f": 423,
+   "e": 437,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 437,
+   "e": 440,
+   "key": false
+  },
+  {
+   "t": "también",
+   "f": 440,
+   "e": 456,
+   "key": false
+  },
+  {
+   "t": "cubiertas.",
+   "f": 456,
+   "e": 480,
+   "key": false
+  },
+  {
+   "t": "En",
+   "f": 480,
+   "e": 484,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 484,
+   "e": 488,
+   "key": false
+  },
+  {
+   "t": "zona",
+   "f": 488,
+   "e": 496,
+   "key": true
+  },
+  {
+   "t": "sur",
+   "f": 496,
+   "e": 501,
+   "key": false
+  },
+  {
+   "t": "encontrás",
+   "f": 501,
+   "e": 519,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 519,
+   "e": 523,
+   "key": false
+  },
+  {
+   "t": "predio",
+   "f": 523,
+   "e": 537,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 537,
+   "e": 538,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 538,
+   "e": 542,
+   "key": false
+  },
+  {
+   "t": "Paraje",
+   "f": 542,
+   "e": 558,
+   "key": true
+  },
+  {
+   "t": "La",
+   "f": 558,
+   "e": 560,
+   "key": false
+  },
+  {
+   "t": "Cañada.",
+   "f": 560,
+   "e": 570,
+   "key": true
+  },
+  {
+   "t": "Compartilo",
+   "f": 570,
+   "e": 601,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 601,
+   "e": 604,
+   "key": false
+  },
+  {
+   "t": "guardalo.",
+   "f": 604,
+   "e": 630,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 77,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 77,
+     "data": {
+      "text": "¿Tenés residuos de gran tamaño? Tomá nota.",
+      "keys": [
+       "nota"
+      ],
+      "y": 560,
+      "color": "#D7192A"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "datahero",
+   "from": 77,
+   "dur": 130,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 130,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tally",
+     "from": 0,
+     "to": 130,
+     "data": {
+      "value": 3,
+      "label": "Centros inaugurados",
+      "at": 6,
+      "icon": "truck"
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 130,
+     "data": {
+      "text": "DISTRIBUIDOS EN ZONA NORTE Y SUR",
+      "at": 86,
+      "y": 1150,
+      "angle": -4,
+      "color": "#D7192A"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1370,
+    "align": "center"
+   },
+   "transition": "shutter",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "glass",
+   "from": 207,
+   "dur": 120,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 120,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "hours",
+     "from": 0,
+     "to": 120,
+     "data": {
+      "from": 8,
+      "to": 18,
+      "at": 4,
+      "label": "TODOS LOS DÍAS"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "steps",
+   "from": 327,
+   "dur": 150,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 150,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "steps",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "items": [
+       {
+        "text": "Restos de poda",
+        "at": 19,
+        "icon": "check"
+       },
+       {
+        "text": "Escombros",
+        "at": 55,
+        "icon": "truck"
+       },
+       {
+        "text": "Muebles y cubierta",
+        "at": 83,
+        "icon": "check"
+       }
+      ],
+      "top": 470
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1300,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 477,
+   "dur": 90,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 90,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "keyfact",
+     "from": 0,
+     "to": 90,
+     "data": {
+      "kicker": "UBICACIÓN ZONA SUR",
+      "text": "PARAJE LA CAÑADA",
+      "detail": "Frente a la Escuela 386",
+      "icon": "pin",
+      "at": 3
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "shutter",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 567,
+   "dur": 96,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 96,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 96,
+     "data": {
+      "mode": "share",
+      "line": "Compartilo con quien lo necesite"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "soft"
+  }
+ ],
+ "meta": {
+  "plan_hash": "f219adb0dccbe8a7d809c477946913d0c0b3f227c34fb21f6c84269de8d7e121",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 39,
+    "name": "Reloj/horario"
+   },
+   {
+    "n": 41,
+    "name": "Pasos/proceso"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero",
+   "steps"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "shutter",
+   "diag",
+   "push",
+   "shutter",
+   "diag"
+  ],
+  "scene_count": 6
+ }
+}

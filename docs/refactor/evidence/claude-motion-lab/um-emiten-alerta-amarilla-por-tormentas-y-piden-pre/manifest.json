@@ -1,0 +1,191 @@
+{
+ "case": "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/emiten-alerta-amarilla-por-tormentas-y-piden-precaucion-ante-la-presencia-de-mosquitos",
+ "holdout": false,
+ "note": {
+  "title": "Alerta amarilla por tormentas y mosquitos: recomendaciones del SMN",
+  "published_at": 1797069419.0,
+  "section": "sociedad",
+  "source_name": "Nueva Rioja"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "f7a5444434108056b48ff9afb5d59aceb6e36893",
+  "planner": "motion-lab/1",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/emiten-alerta-amarilla-por-tormentas-y-piden-precaucion-ante-la-presencia-de-mosquitos --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/emiten-alerta-amarilla-por-tormentas-y-piden-precaucion-ante-la-presencia-de-mosquitos --plan-only"
+ },
+ "input_sha256": "78e2d3e27ea585ef6ff73012957c7b5b370c22828a8585aeed66751376f4a1c1",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "c328ca85b047456f0ea2757bd969d18c999f75481a5fb16382110b40c65bc846",
+   "size": "900x600"
+  },
+  {
+   "file": "galeria_1.jpg",
+   "origin": "galeria",
+   "sha256": "cd7d92e7133a3d61b47da7aab946192e3315704e40d01981aebb71a3e7bd51d8",
+   "size": "900x600"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 21.653708,
+  "sha256": "0fb9ba6389058a538de8cf57ba1ae70a329536a1a2ba9cda1ca46b7f4d4f23f7"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "1585533fa61d5dafaf8b84dc8c04b3f02c7dd1027357af82786c84e650dc48a1",
+ "plan_meta": {
+  "tone": "storm",
+  "alert": "#FFC400",
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero",
+   "map",
+   "storm"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "push",
+   "shutter",
+   "diag"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 11,
+    "name": "Sello editorial"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 21,
+    "name": "Lluvia"
+   },
+   {
+    "n": 22,
+    "name": "Nubes/tormenta"
+   },
+   {
+    "n": 24,
+    "name": "Granizo"
+   },
+   {
+    "n": 25,
+    "name": "Calor"
+   },
+   {
+    "n": 26,
+    "name": "Termómetro"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 31,
+    "name": "Mapa local 3D"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 22.72,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 9975395,
+  "sha256": "a0a770e432cdebe216475ce4309e2addb65f06bac26dd7d0b3925287de8bebbc"
+ },
+ "after": {
+  "seconds": 22.8,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 32257592,
+  "sha256": "174b8958078859937c065e7205e76fb17ffde0d49742d31911ab47ba3f741ab8"
+ },
+ "after_render": {
+  "seconds": 44.1,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-emiten-alerta-amarilla-por-tormentas-y-piden-pre\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=18",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-emiten-alerta-amarilla-por-tormentas-y-piden-pre\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

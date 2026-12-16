@@ -1,0 +1,384 @@
+{
+ "limit_usd": 0.5,
+ "safe_limit_usd": 0.45,
+ "calls": [
+  {
+   "at": "2026-12-16T16:26:07",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1183,
+   "tokens_out": 26,
+   "usd": 0.000335,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:26:11",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1183,
+   "tokens_out": 26,
+   "usd": 0.000335,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:26:13",
+   "stage": "format_reels_script",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1087,
+   "tokens_out": 471,
+   "usd": 0.000978,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:26:15",
+   "stage": "format_reels_script",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1117,
+   "tokens_out": 324,
+   "usd": 0.000765,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:26:23",
+   "stage": "tts",
+   "model": "gemini-3.8-flash-tts",
+   "tokens_in": 98,
+   "tokens_out": 538,
+   "usd": 0.004891,
+   "success": true,
+   "price_usd_per_m": [
+    0.5,
+    9.0
+   ]
+  },
+  {
+   "at": "2026-12-16T16:44:40",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1195,
+   "tokens_out": 26,
+   "usd": 0.000338,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:44:43",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1183,
+   "tokens_out": 26,
+   "usd": 0.000335,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:44:46",
+   "stage": "format_reels_script",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1147,
+   "tokens_out": 628,
+   "usd": 0.001229,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:44:48",
+   "stage": "format_reels_script",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1302,
+   "tokens_out": 631,
+   "usd": 0.001272,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:44:56",
+   "stage": "tts",
+   "model": "gemini-3.8-flash-tts",
+   "tokens_in": 117,
+   "tokens_out": 620,
+   "usd": 0.005639,
+   "success": true,
+   "price_usd_per_m": [
+    0.5,
+    9.0
+   ]
+  },
+  {
+   "at": "2026-12-16T16:46:14",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1203,
+   "tokens_out": 26,
+   "usd": 0.00034,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:46:17",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1183,
+   "tokens_out": 26,
+   "usd": 0.000335,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:46:19",
+   "stage": "format_reels_script",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 971,
+   "tokens_out": 223,
+   "usd": 0.000577,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:46:25",
+   "stage": "tts",
+   "model": "gemini-3.8-flash-tts",
+   "tokens_in": 78,
+   "tokens_out": 361,
+   "usd": 0.003288,
+   "success": true,
+   "price_usd_per_m": [
+    0.5,
+    9.0
+   ]
+  },
+  {
+   "at": "2026-12-16T16:47:11",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1210,
+   "tokens_out": 26,
+   "usd": 0.000342,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:47:14",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1183,
+   "tokens_out": 26,
+   "usd": 0.000335,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:47:16",
+   "stage": "format_reels_script",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1239,
+   "tokens_out": 634,
+   "usd": 0.001261,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T16:47:23",
+   "stage": "tts",
+   "model": "gemini-3.8-flash-tts",
+   "tokens_in": 100,
+   "tokens_out": 524,
+   "usd": 0.004766,
+   "success": true,
+   "price_usd_per_m": [
+    0.5,
+    9.0
+   ]
+  },
+  {
+   "at": "2026-12-16T17:06:44",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1203,
+   "tokens_out": 26,
+   "usd": 0.00034,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T17:06:50",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1203,
+   "tokens_out": 26,
+   "usd": 0.00034,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T17:06:52",
+   "stage": "format_reels_script",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 985,
+   "tokens_out": 379,
+   "usd": 0.000815,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T17:06:53",
+   "stage": "format_reels_script",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1017,
+   "tokens_out": 233,
+   "usd": 0.000604,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T17:06:59",
+   "stage": "tts",
+   "model": "gemini-3.8-flash-tts",
+   "tokens_in": 78,
+   "tokens_out": 372,
+   "usd": 0.003387,
+   "success": true,
+   "price_usd_per_m": [
+    0.5,
+    9.0
+   ]
+  },
+  {
+   "at": "2026-12-16T17:08:33",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1203,
+   "tokens_out": 26,
+   "usd": 0.00034,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T17:08:39",
+   "stage": "vision:check_photo",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1203,
+   "tokens_out": 26,
+   "usd": 0.00034,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T17:08:41",
+   "stage": "format_reels_script",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1259,
+   "tokens_out": 700,
+   "usd": 0.001365,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T17:08:44",
+   "stage": "format_reels_script",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1310,
+   "tokens_out": 700,
+   "usd": 0.001377,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T17:08:47",
+   "stage": "format_reels_script",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 1354,
+   "tokens_out": 699,
+   "usd": 0.001387,
+   "success": true,
+   "price_usd_per_m": [
+    0.25,
+    1.5
+   ]
+  },
+  {
+   "at": "2026-12-16T17:08:54",
+   "stage": "tts",
+   "model": "gemini-3.8-flash-tts",
+   "tokens_in": 106,
+   "tokens_out": 536,
+   "usd": 0.004877,
+   "success": true,
+   "price_usd_per_m": [
+    0.5,
+    9.0
+   ]
+  }
+ ],
+ "spent_usd": 0.042533
+}

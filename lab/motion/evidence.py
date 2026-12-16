@@ -70,7 +70,7 @@ def main() -> int:
         flags = f"--kind {inp['kind']} --url {inp['url']}"
         manifest = {
             "case": case, "kind": inp["kind"], "url": inp["url"], "holdout": case in held,
-            "note": {k: inp["note"].get(k) for k in ("title", "date", "source_name", "category") if k in inp["note"]},
+            "note": {k: inp["note"].get(k) for k in ("title", "published_at", "section", "source_name") if k in inp["note"]},
             "seed": plan.get("seed"), "versions": ver,
             "commands": {"prepare+before+after": f"python -m lab.motion.run {flags} --before --after",
                          "plan_only": f"python -m lab.motion.run {flags} --plan-only"},

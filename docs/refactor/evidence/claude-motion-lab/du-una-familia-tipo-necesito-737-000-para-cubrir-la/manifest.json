@@ -1,0 +1,156 @@
+{
+ "case": "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+ "kind": "du",
+ "url": "https://lavozriojana.com/noticias/una-familia-tipo-necesito-737-000-para-cubrir-la-canasta-basica-alimentaria",
+ "holdout": false,
+ "note": {
+  "title": "Canasta básica: una familia necesitó $1.658.000 para no ser pobre",
+  "published_at": 1797009899.0,
+  "section": "economia",
+  "source_name": "Nueva Rioja"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "f7a5444434108056b48ff9afb5d59aceb6e36893",
+  "planner": "motion-lab/1",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind du --url https://lavozriojana.com/noticias/una-familia-tipo-necesito-737-000-para-cubrir-la-canasta-basica-alimentaria --before --after",
+  "plan_only": "python -m lab.motion.run --kind du --url https://lavozriojana.com/noticias/una-familia-tipo-necesito-737-000-para-cubrir-la-canasta-basica-alimentaria --plan-only"
+ },
+ "input_sha256": "9c03354806e1766f3917fd57f8ee19574d012da5b7a9f0a79c2eec53f6050358",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "bba2aed5070312ddb7b9231e4fa3681c094e92a7e93c7270adeee530cf9c7929",
+   "size": "700x513"
+  },
+  {
+   "file": "galeria_1.jpg",
+   "origin": "galeria",
+   "sha256": "cc54456275b0c69094bf875fd7d8e051ec1cc4d8753c028b4f96aeb979393e13",
+   "size": "900x600"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 24.957625,
+  "sha256": "bfca0bef461ebf646cf5c2bcd729ed3163f9709db1836d8e47b14769def285e5"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "120f1cd2c6d20d03deac03f965f3ed0b902baba45fc55944f5ea07e94c640221",
+ "plan_meta": {
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "shutter",
+   "diag",
+   "push",
+   "diag",
+   "shutter"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 34,
+    "name": "Comparador"
+   },
+   {
+    "n": 37,
+    "name": "Moneda/objeto 3D"
+   },
+   {
+    "n": 38,
+    "name": "Variación"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 26.03,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 10334304,
+  "sha256": "7aa3f334fa451b2a868bc6f512708e44d9eb1a87d1ed9cefce21a88c4f51941a"
+ },
+ "after": {
+  "seconds": 26.1,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 27197752,
+  "sha256": "7d8fa3d9890f1cf50c84ab987f01e56fb1afaa1e9b2bdc540f6835ad0ab1892a"
+ },
+ "after_render": {
+  "seconds": 53.8,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\du-una-familia-tipo-necesito-737-000-para-cubrir-la\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=18",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\du-una-familia-tipo-necesito-737-000-para-cubrir-la\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

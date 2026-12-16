@@ -1,0 +1,849 @@
+{
+ "version": "motion-lab/1",
+ "fps": 30,
+ "totalFrames": 677,
+ "seed": 7,
+ "kind": "du",
+ "badge": "DATO ÚTIL",
+ "accent": "#D7192A",
+ "title": "Cuotas de colegios privados llegan a 500 mil pesos en La Rioja",
+ "credit": "FOTOS: TIEMPO POPULAR",
+ "place": null,
+ "voice": "lab/du-cuotas-de-colegios-privados-alcanzan-los-500-mil/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -20.2
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 81,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 89,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 215,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 223,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 324,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 479,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 535,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 555,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 581,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 598,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 604,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/du-cuotas-de-colegios-privados-alcanzan-los-500-mil/foto.jpg",
+   "kind": "photo",
+   "w": 1400,
+   "h": 784,
+   "focusX": 0.468,
+   "focusY": 0.602
+  },
+  {
+   "id": "p1",
+   "file": "lab/du-cuotas-de-colegios-privados-alcanzan-los-500-mil/galeria_1.jpg",
+   "kind": "photo",
+   "w": 1024,
+   "h": 574,
+   "focusX": 0.467,
+   "focusY": 0.601
+  }
+ ],
+ "words": [
+  {
+   "t": "¿Vas",
+   "f": 0,
+   "e": 5,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 5,
+   "e": 7,
+   "key": false
+  },
+  {
+   "t": "pagar",
+   "f": 7,
+   "e": 16,
+   "key": false
+  },
+  {
+   "t": "colegios",
+   "f": 16,
+   "e": 30,
+   "key": false
+  },
+  {
+   "t": "privados?",
+   "f": 30,
+   "e": 52,
+   "key": false
+  },
+  {
+   "t": "Mirá",
+   "f": 52,
+   "e": 61,
+   "key": false
+  },
+  {
+   "t": "estos",
+   "f": 61,
+   "e": 71,
+   "key": false
+  },
+  {
+   "t": "datos.",
+   "f": 71,
+   "e": 88,
+   "key": false
+  },
+  {
+   "t": "Las",
+   "f": 88,
+   "e": 93,
+   "key": false
+  },
+  {
+   "t": "cuotas",
+   "f": 93,
+   "e": 100,
+   "key": true
+  },
+  {
+   "t": "escolares",
+   "f": 100,
+   "e": 113,
+   "key": true
+  },
+  {
+   "t": "llegan",
+   "f": 113,
+   "e": 121,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 121,
+   "e": 125,
+   "key": false
+  },
+  {
+   "t": "picos",
+   "f": 125,
+   "e": 134,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 134,
+   "e": 137,
+   "key": false
+  },
+  {
+   "t": "500",
+   "f": 137,
+   "e": 169,
+   "key": true
+  },
+  {
+   "t": "mil",
+   "f": 137,
+   "e": 169,
+   "key": false
+  },
+  {
+   "t": "pesos",
+   "f": 169,
+   "e": 178,
+   "key": true
+  },
+  {
+   "t": "mensuales",
+   "f": 178,
+   "e": 190,
+   "key": false
+  },
+  {
+   "t": "actualmente.",
+   "f": 190,
+   "e": 222,
+   "key": false
+  },
+  {
+   "t": "Los",
+   "f": 222,
+   "e": 225,
+   "key": false
+  },
+  {
+   "t": "establecimientos",
+   "f": 225,
+   "e": 243,
+   "key": true
+  },
+  {
+   "t": "educativos",
+   "f": 243,
+   "e": 259,
+   "key": false
+  },
+  {
+   "t": "privados",
+   "f": 259,
+   "e": 270,
+   "key": true
+  },
+  {
+   "t": "superan",
+   "f": 270,
+   "e": 285,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 285,
+   "e": 288,
+   "key": false
+  },
+  {
+   "t": "100",
+   "f": 288,
+   "e": 311,
+   "key": true
+  },
+  {
+   "t": "mil",
+   "f": 288,
+   "e": 311,
+   "key": false
+  },
+  {
+   "t": "pesos",
+   "f": 311,
+   "e": 318,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 318,
+   "e": 319,
+   "key": false
+  },
+  {
+   "t": "sus",
+   "f": 319,
+   "e": 323,
+   "key": false
+  },
+  {
+   "t": "cuotas.",
+   "f": 323,
+   "e": 331,
+   "key": true
+  },
+  {
+   "t": "Algunos",
+   "f": 331,
+   "e": 348,
+   "key": false
+  },
+  {
+   "t": "establecimientos",
+   "f": 348,
+   "e": 376,
+   "key": false
+  },
+  {
+   "t": "habilitaron",
+   "f": 376,
+   "e": 398,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 398,
+   "e": 402,
+   "key": false
+  },
+  {
+   "t": "pago",
+   "f": 402,
+   "e": 409,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 409,
+   "e": 414,
+   "key": false
+  },
+  {
+   "t": "matrículas",
+   "f": 414,
+   "e": 433,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 433,
+   "e": 436,
+   "key": false
+  },
+  {
+   "t": "cuotas",
+   "f": 436,
+   "e": 450,
+   "key": true
+  },
+  {
+   "t": "desde",
+   "f": 450,
+   "e": 460,
+   "key": false
+  },
+  {
+   "t": "septiembre",
+   "f": 460,
+   "e": 471,
+   "key": true
+  },
+  {
+   "t": "pasado.",
+   "f": 471,
+   "e": 486,
+   "key": false
+  },
+  {
+   "t": "En",
+   "f": 486,
+   "e": 494,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 494,
+   "e": 496,
+   "key": false
+  },
+  {
+   "t": "Capital",
+   "f": 496,
+   "e": 512,
+   "key": true
+  },
+  {
+   "t": "destacan",
+   "f": 512,
+   "e": 527,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 531,
+   "e": 535,
+   "key": false
+  },
+  {
+   "t": "Pío",
+   "f": 535,
+   "e": 541,
+   "key": false
+  },
+  {
+   "t": "XII,",
+   "f": 541,
+   "e": 552,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 552,
+   "e": 555,
+   "key": false
+  },
+  {
+   "t": "Sagrado",
+   "f": 555,
+   "e": 566,
+   "key": true
+  },
+  {
+   "t": "Corazón",
+   "f": 566,
+   "e": 577,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 577,
+   "e": 578,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 578,
+   "e": 581,
+   "key": false
+  },
+  {
+   "t": "San",
+   "f": 581,
+   "e": 585,
+   "key": false
+  },
+  {
+   "t": "Francisco.",
+   "f": 585,
+   "e": 605,
+   "key": true
+  },
+  {
+   "t": "Compartilo",
+   "f": 605,
+   "e": 624,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 624,
+   "e": 625,
+   "key": false
+  },
+  {
+   "t": "guardalo.",
+   "f": 625,
+   "e": 642,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 85,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 85,
+     "data": {
+      "text": "¿Vas a pagar colegios privados? Mirá estos datos.",
+      "keys": [
+       "datos"
+      ],
+      "y": 560,
+      "color": "#D7192A"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "datahero",
+   "from": 85,
+   "dur": 134,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 134,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 134,
+     "data": {
+      "value": 500000.0,
+      "decimals": 0,
+      "label": "Valor de cuotas mensuales",
+      "at": 4,
+      "prefix": "$",
+      "suffix": "",
+      "y": 520
+     }
+    },
+    {
+     "type": "coins3d",
+     "from": 0,
+     "to": 134,
+     "data": {}
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 134,
+     "data": {
+      "text": "SEGÚN INFORMÓ SADOP",
+      "at": 89,
+      "y": 1150,
+      "angle": -4,
+      "color": "#D7192A"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1370,
+    "align": "center"
+   },
+   "transition": "shutter",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "datahero",
+   "from": 219,
+   "dur": 109,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 109,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "bars",
+     "from": 0,
+     "to": 109,
+     "data": {
+      "rows": [
+       {
+        "label": "Valor de cuotas mensuales",
+        "value": 500000.0,
+        "text": "500 mil"
+       },
+       {
+        "label": "Valor base de cuotas",
+        "value": 100000.0,
+        "text": "100 mil"
+       }
+      ],
+      "at": 4,
+      "note": ""
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "glass",
+   "from": 328,
+   "dur": 155,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 155,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "calendar",
+     "from": 0,
+     "to": 155,
+     "data": {
+      "weekday": "",
+      "day": null,
+      "month": "",
+      "at": 4
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1300,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "steps",
+   "from": 483,
+   "dur": 119,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 119,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "steps",
+     "from": 0,
+     "to": 119,
+     "data": {
+      "items": [
+       {
+        "text": "Pío XII",
+        "at": 52,
+        "icon": "check"
+       },
+       {
+        "text": "Sagrado Corazón",
+        "at": 72,
+        "icon": "check"
+       },
+       {
+        "text": "San Francisco",
+        "at": 98,
+        "icon": "check"
+       }
+      ],
+      "top": 470
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1300,
+    "align": "center"
+   },
+   "transition": "shutter",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 602,
+   "dur": 75,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 75,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 75,
+     "data": {
+      "mode": "save",
+      "line": "Guardá este dato"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "soft"
+  }
+ ],
+ "meta": {
+  "plan_hash": "0d1aca9c2919acd8a65b732a6a7869a7286f0f5dbe4abc1409a0a38dde7f0db7",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 34,
+    "name": "Comparador"
+   },
+   {
+    "n": 37,
+    "name": "Moneda/objeto 3D"
+   },
+   {
+    "n": 40,
+    "name": "Calendario"
+   },
+   {
+    "n": 41,
+    "name": "Pasos/proceso"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero",
+   "steps"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "shutter",
+   "diag",
+   "push",
+   "shutter",
+   "diag"
+  ],
+  "scene_count": 6
+ }
+}

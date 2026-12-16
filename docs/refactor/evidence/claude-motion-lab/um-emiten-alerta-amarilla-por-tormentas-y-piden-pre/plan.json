@@ -1,0 +1,875 @@
+{
+ "version": "motion-lab/1",
+ "fps": 30,
+ "totalFrames": 680,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ÚLTIMO MOMENTO",
+ "accent": "#D7192A",
+ "title": "Alerta amarilla por tormentas y mosquitos: recomendaciones del SMN",
+ "credit": "FOTOS: NUEVA RIOJA",
+ "place": null,
+ "voice": "lab/um-emiten-alerta-amarilla-por-tormentas-y-piden-pre/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -17.8
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 77,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 203,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 300,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/impact.mp3",
+   "at": 314,
+   "gainDb": -15.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 328,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 353,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 361,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 503,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 593,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 599,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-emiten-alerta-amarilla-por-tormentas-y-piden-pre/foto.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 600,
+   "focusX": 0.451,
+   "focusY": 0.516
+  },
+  {
+   "id": "p1",
+   "file": "lab/um-emiten-alerta-amarilla-por-tormentas-y-piden-pre/galeria_1.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 600,
+   "focusX": 0.45,
+   "focusY": 0.517
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Alerta",
+   "f": 0,
+   "e": 14,
+   "key": false
+  },
+  {
+   "t": "amarilla",
+   "f": 14,
+   "e": 36,
+   "key": false
+  },
+  {
+   "t": "por",
+   "f": 36,
+   "e": 43,
+   "key": false
+  },
+  {
+   "t": "fuertes",
+   "f": 43,
+   "e": 58,
+   "key": false
+  },
+  {
+   "t": "tormentas!",
+   "f": 58,
+   "e": 84,
+   "key": true
+  },
+  {
+   "t": "El",
+   "f": 84,
+   "e": 86,
+   "key": false
+  },
+  {
+   "t": "Servicio",
+   "f": 86,
+   "e": 100,
+   "key": false
+  },
+  {
+   "t": "Meteorológico",
+   "f": 100,
+   "e": 122,
+   "key": false
+  },
+  {
+   "t": "Nacional",
+   "f": 122,
+   "e": 138,
+   "key": false
+  },
+  {
+   "t": "emitió",
+   "f": 138,
+   "e": 146,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 146,
+   "e": 152,
+   "key": false
+  },
+  {
+   "t": "alerta",
+   "f": 152,
+   "e": 162,
+   "key": true
+  },
+  {
+   "t": "por",
+   "f": 162,
+   "e": 168,
+   "key": false
+  },
+  {
+   "t": "tormentas",
+   "f": 168,
+   "e": 181,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 181,
+   "e": 184,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 184,
+   "e": 187,
+   "key": false
+  },
+  {
+   "t": "sur",
+   "f": 187,
+   "e": 191,
+   "key": false
+  },
+  {
+   "t": "provincial.",
+   "f": 191,
+   "e": 210,
+   "key": true
+  },
+  {
+   "t": "Se",
+   "f": 210,
+   "e": 214,
+   "key": false
+  },
+  {
+   "t": "esperan",
+   "f": 214,
+   "e": 228,
+   "key": false
+  },
+  {
+   "t": "precipitaciones",
+   "f": 228,
+   "e": 257,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 257,
+   "e": 261,
+   "key": false
+  },
+  {
+   "t": "variada",
+   "f": 261,
+   "e": 281,
+   "key": false
+  },
+  {
+   "t": "intensidad,",
+   "f": 281,
+   "e": 300,
+   "key": false
+  },
+  {
+   "t": "actividad",
+   "f": 300,
+   "e": 314,
+   "key": true
+  },
+  {
+   "t": "eléctrica",
+   "f": 314,
+   "e": 328,
+   "key": true
+  },
+  {
+   "t": "y",
+   "f": 328,
+   "e": 329,
+   "key": false
+  },
+  {
+   "t": "granizo",
+   "f": 328,
+   "e": 339,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 339,
+   "e": 342,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 342,
+   "e": 345,
+   "key": false
+  },
+  {
+   "t": "provincia.",
+   "f": 345,
+   "e": 360,
+   "key": false
+  },
+  {
+   "t": "Para",
+   "f": 360,
+   "e": 368,
+   "key": false
+  },
+  {
+   "t": "este",
+   "f": 368,
+   "e": 376,
+   "key": false
+  },
+  {
+   "t": "sábado",
+   "f": 376,
+   "e": 389,
+   "key": false
+  },
+  {
+   "t": "se",
+   "f": 389,
+   "e": 392,
+   "key": false
+  },
+  {
+   "t": "prevé",
+   "f": 392,
+   "e": 403,
+   "key": false
+  },
+  {
+   "t": "una",
+   "f": 403,
+   "e": 408,
+   "key": false
+  },
+  {
+   "t": "temperatura",
+   "f": 408,
+   "e": 431,
+   "key": true
+  },
+  {
+   "t": "máxima",
+   "f": 431,
+   "e": 444,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 444,
+   "e": 446,
+   "key": false
+  },
+  {
+   "t": "33",
+   "f": 446,
+   "e": 458,
+   "key": true
+  },
+  {
+   "t": "grados",
+   "f": 458,
+   "e": 470,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 470,
+   "e": 473,
+   "key": false
+  },
+  {
+   "t": "territorio",
+   "f": 473,
+   "e": 494,
+   "key": false
+  },
+  {
+   "t": "riojano.",
+   "f": 494,
+   "e": 510,
+   "key": false
+  },
+  {
+   "t": "Recomiendan",
+   "f": 510,
+   "e": 530,
+   "key": false
+  },
+  {
+   "t": "usar",
+   "f": 530,
+   "e": 539,
+   "key": false
+  },
+  {
+   "t": "repelente",
+   "f": 539,
+   "e": 557,
+   "key": true
+  },
+  {
+   "t": "para",
+   "f": 557,
+   "e": 563,
+   "key": false
+  },
+  {
+   "t": "prevenir",
+   "f": 563,
+   "e": 578,
+   "key": true
+  },
+  {
+   "t": "el",
+   "f": 578,
+   "e": 581,
+   "key": false
+  },
+  {
+   "t": "dengue.",
+   "f": 581,
+   "e": 600,
+   "key": true
+  },
+  {
+   "t": "Seguí",
+   "f": 600,
+   "e": 607,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 607,
+   "e": 608,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 608,
+   "e": 610,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 610,
+   "e": 614,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 614,
+   "e": 630,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 81,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash"
+    }
+   ],
+   "fx": [
+    {
+     "type": "clouds",
+     "from": 0,
+     "to": 81,
+     "intensity": 0.9
+    },
+    {
+     "type": "rain",
+     "from": 0,
+     "to": 81,
+     "intensity": 0.9
+    },
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 81,
+     "data": {
+      "text": "¡Alerta amarilla por fuertes tormentas!",
+      "keys": [
+       "tormentas"
+      ],
+      "y": 560,
+      "color": "#FFC400"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "storm"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "map",
+   "from": 81,
+   "dur": 126,
+   "media": [],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "map3d",
+     "from": 0,
+     "to": 126,
+     "data": {
+      "pin": null,
+      "alert": "#FFC400",
+      "weather": "rain"
+     }
+    },
+    {
+     "type": "chips",
+     "from": 0,
+     "to": 126,
+     "data": {
+      "items": [
+       {
+        "text": "Alerta por tormentas",
+        "at": 71,
+        "icon": "rain"
+       },
+       {
+        "text": "Sábado",
+        "at": 63,
+        "icon": "check"
+       },
+       {
+        "text": "Sur provincial",
+        "at": 106,
+        "icon": "pin"
+       }
+      ],
+      "top": 940,
+      "anchor": "none",
+      "side": "left"
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1380,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "storm"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "storm",
+   "from": 207,
+   "dur": 150,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "blur",
+     "move": "tilt",
+     "from": 0
+    },
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "drift",
+     "from": 93
+    }
+   ],
+   "fx": [
+    {
+     "type": "clouds",
+     "from": 0,
+     "to": 150,
+     "intensity": 1.0
+    },
+    {
+     "type": "rain",
+     "from": 0,
+     "to": 150,
+     "intensity": 1.0
+    },
+    {
+     "type": "lightning",
+     "from": 0,
+     "to": 150,
+     "intensity": 1.0,
+     "at": 107
+    },
+    {
+     "type": "hail",
+     "from": 117,
+     "to": 150,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "stamp",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "text": "Actividad eléctrica",
+      "at": 93,
+      "y": 470,
+      "angle": -8,
+      "color": "#FFC400"
+     }
+    },
+    {
+     "type": "stamp",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "text": "Granizo",
+      "at": 121,
+      "y": 710,
+      "angle": 4,
+      "color": "#FFFFFF"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1340,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "storm"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "datahero",
+   "from": 357,
+   "dur": 150,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "heat",
+     "from": 0,
+     "to": 150,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "thermometer",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "value": 33.0,
+      "label": "grados de temperatura máxima",
+      "at": 4
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "text": "ALERTA VIGENTE",
+      "at": 100,
+      "y": 330,
+      "angle": -4,
+      "color": "#FFC400"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1370,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "heat"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 507,
+   "dur": 90,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 90,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 90,
+     "data": {
+      "icon": "bug",
+      "title": "",
+      "at": 2
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1020,
+    "align": "center"
+   },
+   "transition": "shutter",
+   "tone": "storm"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 597,
+   "dur": 83,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 83,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 83,
+     "data": {
+      "mode": "share",
+      "line": "Compartilo con quien lo necesite"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "soft"
+  }
+ ],
+ "meta": {
+  "plan_hash": "1585533fa61d5dafaf8b84dc8c04b3f02c7dd1027357af82786c84e650dc48a1",
+  "tone": "storm",
+  "alert": "#FFC400",
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 11,
+    "name": "Sello editorial"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 21,
+    "name": "Lluvia"
+   },
+   {
+    "n": 22,
+    "name": "Nubes/tormenta"
+   },
+   {
+    "n": 24,
+    "name": "Granizo"
+   },
+   {
+    "n": 25,
+    "name": "Calor"
+   },
+   {
+    "n": 26,
+    "name": "Termómetro"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 31,
+    "name": "Mapa local 3D"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero",
+   "map",
+   "storm"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "push",
+   "shutter",
+   "diag"
+  ],
+  "scene_count": 6
+ }
+}

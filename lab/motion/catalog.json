@@ -6,10 +6,12 @@
   "estado": "implementado",
   "detalle": "DOM · typography.tsx ImpactHeadline (máscara + escala, ajuste a caja)",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -20,7 +22,8 @@
   "detalle": "DOM · graphics.tsx BrandOpen (barrido diagonal + sello vivo)",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -30,7 +33,8 @@
   "estado": "implementado",
   "detalle": "PixiJS · pixiScene.ts beacon (1 ciclo/s, sin estrobo; azul sólo con intervención policial)",
   "usado_en": [
-   "um-controlan-un-incendio-en-un-complejo-de-departam"
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -48,10 +52,12 @@
   "estado": "implementado",
   "detalle": "DOM · Captions stack / stack-xl / anchored / type",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -62,7 +68,8 @@
   "detalle": "DOM · Captions mask (foto real dentro de la palabra clave)",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -81,7 +88,8 @@
   "detalle": "DOM + Three.js · Chips con línea guía al pin proyectado del mapa 3D",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -99,9 +107,11 @@
   "estado": "implementado",
   "detalle": "DOM · Ribbon (entrada por recorte, texto en movimiento)",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -121,10 +131,12 @@
   "estado": "implementado",
   "detalle": "DOM · subtítulo karaoke en vidrio + KeyFact",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -142,10 +154,12 @@
   "estado": "implementado",
   "detalle": "PixiJS · PerspectiveMesh a pantalla completa",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -155,7 +169,8 @@
   "estado": "implementado",
   "detalle": "PixiJS · tarjetas con entradas independientes (2–3 fotos reales)",
   "usado_en": [
-   "um-controlan-un-incendio-en-un-complejo-de-departam"
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -173,10 +188,12 @@
   "estado": "implementado",
   "detalle": "PixiJS · cámara en perspectiva (giro/inclinación) sobre la foto plana; sin separación de planos",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -277,7 +294,8 @@
   "detalle": "SVG · Tip (ícono que se dibuja según el consejo: repelente, agua, sol)",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -287,7 +305,8 @@
   "estado": "implementado",
   "detalle": "PixiJS · brasas sólo sobre fondos gráficos, nunca sobre la foto del hecho",
   "usado_en": [
-   "um-controlan-un-incendio-en-un-complejo-de-departam"
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
  {
@@ -323,6 +342,7 @@
   "estado": "implementado",
   "detalle": "DOM · Counter (valor final exacto) + Tally (cantidades ≤ 12 como íconos)",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
   ]
@@ -334,6 +354,7 @@
   "estado": "implementado",
   "detalle": "DOM · Bars (dos montos del mismo guion, proporcionales)",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
   ]
  },
@@ -360,6 +381,7 @@
   "estado": "implementado",
   "detalle": "Three.js · pilas de monedas iluminadas (ilustrativas, no escala del dato)",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
   ]
  },
@@ -389,7 +411,9 @@
   "recurso": "Calendario",
   "estado": "implementado",
   "detalle": "DOM · Calendar (hoja que cae)",
-  "usado_en": []
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil"
+  ]
  },
  {
   "n": 41,
@@ -398,6 +422,7 @@
   "estado": "implementado",
   "detalle": "DOM · Steps (nodos conectados al ritmo de la voz)",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco"
   ]
  },
@@ -467,6 +492,7 @@
   "estado": "implementado",
   "detalle": "DOM/SVG · marcador o burbuja según el tipo de nota",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
   ]
  },
@@ -477,10 +503,12 @@
   "estado": "implementado",
   "detalle": "DOM · mosaico de las fotos reales + logo + cuenta",
   "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  }
 ]

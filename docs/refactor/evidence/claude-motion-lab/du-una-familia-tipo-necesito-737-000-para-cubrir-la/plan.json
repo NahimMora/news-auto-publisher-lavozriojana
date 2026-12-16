@@ -1,0 +1,830 @@
+{
+ "version": "motion-lab/1",
+ "fps": 30,
+ "totalFrames": 779,
+ "seed": 7,
+ "kind": "du",
+ "badge": "DATO ÚTIL",
+ "accent": "#D7192A",
+ "title": "Canasta básica: una familia necesitó $1.658.000 para no ser pobre",
+ "credit": "FOTOS: NUEVA RIOJA",
+ "place": null,
+ "voice": "lab/du-una-familia-tipo-necesito-737-000-para-cubrir-la/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -17.8
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 102,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 110,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 293,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 301,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 465,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 588,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 703,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 709,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/du-una-familia-tipo-necesito-737-000-para-cubrir-la/foto.jpg",
+   "kind": "photo",
+   "w": 700,
+   "h": 513,
+   "focusX": 0.484,
+   "focusY": 0.475
+  },
+  {
+   "id": "p1",
+   "file": "lab/du-una-familia-tipo-necesito-737-000-para-cubrir-la/galeria_1.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 600,
+   "focusX": 0.475,
+   "focusY": 0.471
+  }
+ ],
+ "words": [
+  {
+   "t": "¿Sabés",
+   "f": 0,
+   "e": 13,
+   "key": false
+  },
+  {
+   "t": "cuánto",
+   "f": 13,
+   "e": 20,
+   "key": false
+  },
+  {
+   "t": "cuesta",
+   "f": 20,
+   "e": 31,
+   "key": false
+  },
+  {
+   "t": "vivir",
+   "f": 31,
+   "e": 38,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 38,
+   "e": 41,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 41,
+   "e": 45,
+   "key": false
+  },
+  {
+   "t": "Rioja?",
+   "f": 45,
+   "e": 73,
+   "key": false
+  },
+  {
+   "t": "Tomá",
+   "f": 73,
+   "e": 84,
+   "key": false
+  },
+  {
+   "t": "nota.",
+   "f": 84,
+   "e": 109,
+   "key": false
+  },
+  {
+   "t": "Una",
+   "f": 109,
+   "e": 115,
+   "key": false
+  },
+  {
+   "t": "familia",
+   "f": 115,
+   "e": 132,
+   "key": true
+  },
+  {
+   "t": "tipo",
+   "f": 132,
+   "e": 139,
+   "key": true
+  },
+  {
+   "t": "necesitó",
+   "f": 139,
+   "e": 156,
+   "key": false
+  },
+  {
+   "t": "$1.658.000",
+   "f": 156,
+   "e": 229,
+   "key": true
+  },
+  {
+   "t": "para",
+   "f": 229,
+   "e": 236,
+   "key": false
+  },
+  {
+   "t": "no",
+   "f": 236,
+   "e": 238,
+   "key": false
+  },
+  {
+   "t": "ser",
+   "f": 238,
+   "e": 242,
+   "key": false
+  },
+  {
+   "t": "considerada",
+   "f": 242,
+   "e": 268,
+   "key": false
+  },
+  {
+   "t": "pobre",
+   "f": 268,
+   "e": 280,
+   "key": true
+  },
+  {
+   "t": "este",
+   "f": 280,
+   "e": 289,
+   "key": false
+  },
+  {
+   "t": "mes.",
+   "f": 289,
+   "e": 300,
+   "key": false
+  },
+  {
+   "t": "Para",
+   "f": 300,
+   "e": 307,
+   "key": false
+  },
+  {
+   "t": "no",
+   "f": 307,
+   "e": 313,
+   "key": false
+  },
+  {
+   "t": "caer",
+   "f": 313,
+   "e": 320,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 320,
+   "e": 324,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 324,
+   "e": 325,
+   "key": false
+  },
+  {
+   "t": "indigencia",
+   "f": 325,
+   "e": 348,
+   "key": true
+  },
+  {
+   "t": "se",
+   "f": 348,
+   "e": 350,
+   "key": false
+  },
+  {
+   "t": "necesitaron",
+   "f": 350,
+   "e": 373,
+   "key": false
+  },
+  {
+   "t": "$737.000",
+   "f": 373,
+   "e": 417,
+   "key": true
+  },
+  {
+   "t": "mensuales",
+   "f": 417,
+   "e": 437,
+   "key": false
+  },
+  {
+   "t": "según",
+   "f": 437,
+   "e": 446,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 446,
+   "e": 450,
+   "key": false
+  },
+  {
+   "t": "informe.",
+   "f": 450,
+   "e": 472,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 472,
+   "e": 475,
+   "key": false
+  },
+  {
+   "t": "informe",
+   "f": 475,
+   "e": 487,
+   "key": false
+  },
+  {
+   "t": "fue",
+   "f": 487,
+   "e": 492,
+   "key": false
+  },
+  {
+   "t": "difundido",
+   "f": 492,
+   "e": 507,
+   "key": false
+  },
+  {
+   "t": "por",
+   "f": 507,
+   "e": 512,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 512,
+   "e": 516,
+   "key": false
+  },
+  {
+   "t": "referente",
+   "f": 516,
+   "e": 535,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 535,
+   "e": 536,
+   "key": false
+  },
+  {
+   "t": "Libres",
+   "f": 535,
+   "e": 545,
+   "key": true
+  },
+  {
+   "t": "del",
+   "f": 545,
+   "e": 550,
+   "key": false
+  },
+  {
+   "t": "Sur",
+   "f": 550,
+   "e": 557,
+   "key": false
+  },
+  {
+   "t": "Lucas",
+   "f": 557,
+   "e": 568,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 568,
+   "e": 570,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 570,
+   "e": 574,
+   "key": false
+  },
+  {
+   "t": "Fuente.",
+   "f": 574,
+   "e": 595,
+   "key": true
+  },
+  {
+   "t": "Hubo",
+   "f": 595,
+   "e": 603,
+   "key": false
+  },
+  {
+   "t": "una",
+   "f": 603,
+   "e": 608,
+   "key": false
+  },
+  {
+   "t": "leve",
+   "f": 608,
+   "e": 616,
+   "key": false
+  },
+  {
+   "t": "baja",
+   "f": 616,
+   "e": 626,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 626,
+   "e": 627,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 627,
+   "e": 631,
+   "key": false
+  },
+  {
+   "t": "precio",
+   "f": 631,
+   "e": 643,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 643,
+   "e": 646,
+   "key": false
+  },
+  {
+   "t": "las",
+   "f": 646,
+   "e": 651,
+   "key": false
+  },
+  {
+   "t": "verduras",
+   "f": 651,
+   "e": 668,
+   "key": true
+  },
+  {
+   "t": "que",
+   "f": 668,
+   "e": 672,
+   "key": false
+  },
+  {
+   "t": "brindó",
+   "f": 672,
+   "e": 687,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 687,
+   "e": 691,
+   "key": false
+  },
+  {
+   "t": "respiro.",
+   "f": 691,
+   "e": 710,
+   "key": false
+  },
+  {
+   "t": "Compartilo",
+   "f": 710,
+   "e": 725,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 725,
+   "e": 727,
+   "key": false
+  },
+  {
+   "t": "guardalo.",
+   "f": 727,
+   "e": 742,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 106,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 106,
+     "data": {
+      "text": "¿Sabés cuánto cuesta vivir en La Rioja? Tomá nota.",
+      "keys": [
+       "nota"
+      ],
+      "y": 1010,
+      "color": "#D7192A"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "datahero",
+   "from": 106,
+   "dur": 191,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 191,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 191,
+     "data": {
+      "value": 1658000.0,
+      "decimals": 0,
+      "label": "Para no ser pobre",
+      "at": 4,
+      "prefix": "$",
+      "suffix": "",
+      "y": 520
+     }
+    },
+    {
+     "type": "coins3d",
+     "from": 0,
+     "to": 191,
+     "data": {}
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1370,
+    "align": "center"
+   },
+   "transition": "shutter",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "datahero",
+   "from": 297,
+   "dur": 172,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 172,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "bars",
+     "from": 0,
+     "to": 172,
+     "data": {
+      "rows": [
+       {
+        "label": "Para no ser pobre",
+        "value": 1658000.0,
+        "text": "$1.658.000"
+       },
+       {
+        "label": "Para no ser indigente",
+        "value": 737000.0,
+        "text": "$737.000"
+       }
+      ],
+      "at": 4,
+      "note": ""
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "glass",
+   "from": 469,
+   "dur": 123,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 123,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "keyfact",
+     "from": 0,
+     "to": 123,
+     "data": {
+      "kicker": "FUENTE DEL INFORME",
+      "text": "LIBRES DEL SUR",
+      "detail": "Referente Lucas de la Fuente",
+      "icon": "info",
+      "at": 3
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 592,
+   "dur": 115,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 115,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "trend",
+     "from": 0,
+     "to": 115,
+     "data": {
+      "dir": "down",
+      "text": "BAJA EN VERDURAS",
+      "label": "VARIACIÓN DE PRECIOS",
+      "at": 4
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1350,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 707,
+   "dur": 72,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 72,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 72,
+     "data": {
+      "mode": "save",
+      "line": "Guardá este dato"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "shutter",
+   "tone": "soft"
+  }
+ ],
+ "meta": {
+  "plan_hash": "120f1cd2c6d20d03deac03f965f3ed0b902baba45fc55944f5ea07e94c640221",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 34,
+    "name": "Comparador"
+   },
+   {
+    "n": 37,
+    "name": "Moneda/objeto 3D"
+   },
+   {
+    "n": 38,
+    "name": "Variación"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "shutter",
+   "diag",
+   "push",
+   "diag",
+   "shutter"
+  ],
+  "scene_count": 6
+ }
+}

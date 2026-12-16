@@ -1,0 +1,674 @@
+{
+ "version": "motion-lab/1",
+ "fps": 30,
+ "totalFrames": 468,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ÚLTIMO MOMENTO",
+ "accent": "#D7192A",
+ "title": "Controlan incendio en complejo de departamentos",
+ "credit": "FOTOS: NUEVA RIOJA",
+ "place": null,
+ "voice": "lab/um-controlan-un-incendio-en-un-complejo-de-departam/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -20.5
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 57,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 172,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 310,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 387,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 393,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-controlan-un-incendio-en-un-complejo-de-departam/foto.jpg",
+   "kind": "photo",
+   "w": 1400,
+   "h": 787,
+   "focusX": 0.5,
+   "focusY": 0.516
+  },
+  {
+   "id": "p1",
+   "file": "lab/um-controlan-un-incendio-en-un-complejo-de-departam/galeria_1.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 600,
+   "focusX": 0.497,
+   "focusY": 0.52
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Incendio",
+   "f": 0,
+   "e": 14,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 14,
+   "e": 18,
+   "key": false
+  },
+  {
+   "t": "complejo",
+   "f": 18,
+   "e": 33,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 33,
+   "e": 36,
+   "key": false
+  },
+  {
+   "t": "departamentos!",
+   "f": 36,
+   "e": 64,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 64,
+   "e": 68,
+   "key": false
+  },
+  {
+   "t": "fuego",
+   "f": 68,
+   "e": 77,
+   "key": true
+  },
+  {
+   "t": "ocurrió",
+   "f": 77,
+   "e": 86,
+   "key": false
+  },
+  {
+   "t": "este",
+   "f": 86,
+   "e": 92,
+   "key": false
+  },
+  {
+   "t": "sábado",
+   "f": 92,
+   "e": 101,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 101,
+   "e": 104,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 104,
+   "e": 107,
+   "key": false
+  },
+  {
+   "t": "intersección",
+   "f": 107,
+   "e": 122,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 122,
+   "e": 125,
+   "key": false
+  },
+  {
+   "t": "calle",
+   "f": 125,
+   "e": 139,
+   "key": false
+  },
+  {
+   "t": "Apóstol",
+   "f": 139,
+   "e": 146,
+   "key": true
+  },
+  {
+   "t": "Simón",
+   "f": 149,
+   "e": 157,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 157,
+   "e": 158,
+   "key": false
+  },
+  {
+   "t": "Las",
+   "f": 158,
+   "e": 162,
+   "key": false
+  },
+  {
+   "t": "Virreinas.",
+   "f": 162,
+   "e": 179,
+   "key": false
+  },
+  {
+   "t": "Bomberos",
+   "f": 179,
+   "e": 190,
+   "key": true
+  },
+  {
+   "t": "y",
+   "f": 190,
+   "e": 192,
+   "key": false
+  },
+  {
+   "t": "vecinos",
+   "f": 192,
+   "e": 203,
+   "key": true
+  },
+  {
+   "t": "evacuados",
+   "f": 203,
+   "e": 218,
+   "key": false
+  },
+  {
+   "t": "trabajaron",
+   "f": 218,
+   "e": 241,
+   "key": false
+  },
+  {
+   "t": "intensamente",
+   "f": 241,
+   "e": 256,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 256,
+   "e": 261,
+   "key": false
+  },
+  {
+   "t": "evitar",
+   "f": 261,
+   "e": 271,
+   "key": false
+  },
+  {
+   "t": "una",
+   "f": 271,
+   "e": 275,
+   "key": false
+  },
+  {
+   "t": "tragedia",
+   "f": 275,
+   "e": 289,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 289,
+   "e": 292,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 292,
+   "e": 296,
+   "key": false
+  },
+  {
+   "t": "edificio.",
+   "f": 296,
+   "e": 317,
+   "key": false
+  },
+  {
+   "t": "No",
+   "f": 317,
+   "e": 321,
+   "key": false
+  },
+  {
+   "t": "hubo",
+   "f": 321,
+   "e": 328,
+   "key": false
+  },
+  {
+   "t": "personas",
+   "f": 328,
+   "e": 344,
+   "key": true
+  },
+  {
+   "t": "afectadas,",
+   "f": 344,
+   "e": 362,
+   "key": true
+  },
+  {
+   "t": "solo",
+   "f": 362,
+   "e": 367,
+   "key": false
+  },
+  {
+   "t": "daños",
+   "f": 367,
+   "e": 379,
+   "key": true
+  },
+  {
+   "t": "materiales.",
+   "f": 379,
+   "e": 394,
+   "key": true
+  },
+  {
+   "t": "Seguí",
+   "f": 394,
+   "e": 403,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 403,
+   "e": 405,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 405,
+   "e": 409,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 409,
+   "e": 416,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 416,
+   "e": 432,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 61,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash"
+    }
+   ],
+   "fx": [
+    {
+     "type": "beacon",
+     "from": 0,
+     "to": 61,
+     "intensity": 0.8,
+     "at": 0
+    },
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 61,
+     "data": {
+      "text": "¡Incendio en complejo de departamentos!",
+      "keys": [
+       "Incendio"
+      ],
+      "y": 560,
+      "color": "#D7192A"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "hero",
+   "from": 61,
+   "dur": 115,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "swing",
+     "from": 0
+    },
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "drift",
+     "from": 61
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "chips",
+     "from": 0,
+     "to": 115,
+     "data": {
+      "items": [
+       {
+        "text": "Incendio",
+        "at": 28,
+        "icon": "flame"
+       },
+       {
+        "text": "Sábado",
+        "at": 31,
+        "icon": "check"
+       },
+       {
+        "text": "Apóstol Simón",
+        "at": 78,
+        "icon": "pin"
+       }
+      ],
+      "top": 400,
+      "anchor": "none",
+      "side": "left"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "zoom",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "collage",
+   "from": 176,
+   "dur": 138,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "wide",
+     "move": "push"
+    },
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "swing"
+    },
+    {
+     "id": "p1",
+     "framing": "wide",
+     "move": "drift"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 138,
+     "data": {
+      "text": "Bomberos",
+      "at": 3,
+      "y": 520,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 138,
+     "data": {
+      "text": "Vecinos evacuados",
+      "at": 16,
+      "y": 750,
+      "angle": 5
+     }
+    }
+   ],
+   "captions": {
+    "style": "anchored",
+    "y": 1120,
+    "align": "left"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "glass",
+   "from": 314,
+   "dur": 77,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "embers",
+     "from": 0,
+     "to": 77,
+     "intensity": 0.7
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 77,
+     "data": {
+      "icon": "shield",
+      "title": "",
+      "at": 2
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1020,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "close",
+   "layout": "cta",
+   "from": 391,
+   "dur": 77,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 77,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 77,
+     "data": {
+      "mode": "follow",
+      "line": "Seguí las noticias de La Rioja"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "soft"
+  }
+ ],
+ "meta": {
+  "plan_hash": "c11ca37d69ee3d3e29f93d2e30f06a0923f40fe47fc4b3586d83d33cffb58a7b",
+  "tone": "fire",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 3,
+    "name": "Baliza gráfica"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 15,
+    "name": "Collage animado"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 29,
+    "name": "Fuego/humo estilizado"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   }
+  ],
+  "layouts": [
+   "collage",
+   "cta",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "mask",
+   "none"
+  ],
+  "transitions": [
+   "cut",
+   "zoom",
+   "diag",
+   "iris",
+   "diag"
+  ],
+  "scene_count": 5
+ }
+}

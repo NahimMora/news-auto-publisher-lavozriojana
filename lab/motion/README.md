@@ -1,0 +1,89 @@
+# Visual Motion Lab
+
+Laboratorio aislado para comparar el Reel de una nota (formatos **UM** "Último
+momento" y **DU** "Dato útil") renderizado con el motor vigente (ANTES) y con un
+motor nuevo PixiJS + Three.js + Remotion (DESPUÉS), sobre **noticias reales ya
+scrapeadas**, con el mismo guion y la misma voz.
+
+No toca producción: no publica, no cambia tareas, colas, flags ni el render
+de producción. La composición `MotionLabReel` se registra aparte en `Root.tsx`.
+
+Estado: **pendiente de aprobación visual del responsable**.
+
+## Requisitos
+
+- Python del proyecto (`venv`) con `requirements.txt`; `ffmpeg`/`ffprobe` en el PATH.
+- `remotion/`: `npm ci` (incluye `pixi.js` 8 y `three`). Render con `--gl=angle`.
+- whisper.cpp para alinear la voz (`NIGHTLY_NEWSCAST_ALIGNER_DIR`).
+- Para el paso de preparación: clave de Gemini en el `.env` (sólo guion, voz y
+  control de fotos). Con el insumo ya preparado no hay ninguna llamada de IA.
+- Lectura (sólo lectura) del estado de producción para ubicar la nota
+  (`--prod-data`, por defecto `C:\LVR\data`; el SQLite se abre con `mode=ro`).
+
+## Comandos
+
+```powershell
+# Prepara insumo + ANTES (FormatReel de producción) + DESPUÉS (motor nuevo)
+python -m lab.motion.run --kind um --url <url-de-la-nota> --before --after
+
+# Sólo el plan determinista (sin render, sin IA si el insumo existe)
+python -m lab.motion.run --kind du --url <url> --plan-only
+
+# Catálogo de recursos (estado + uso real en los planes)
+python -m lab.motion.catalog
+
+# Manifiestos técnicos (hashes, versiones, comandos) en docs/refactor/evidence/claude-motion-lab/
+python -m lab.motion.evidence
+
+# Pruebas del planificador
+python -m unittest tests.test_motion_lab_planner -v
+```
+
+El proceso se aísla solo: `LVR_DATA_DIR`, `LVR_LOGS_DIR`, `LVR_OUTPUT_DIR` y
+`LVR_FOTOS_DIR` apuntan a `lab/motion/out/state`, y se quitan del entorno las
+credenciales de publicación (FB, IG, Meta, R2, web, WhatsApp, TikTok).
+
+## Salidas
+
+| Ruta | Contenido | ¿En git? |
+|---|---|---|
+| `remotion/public/lab/<caso>/input.json` | insumo: nota, fotos, guion, voz, alineación, tramos | no (medios de terceros) |
+| `lab/motion/out/<caso>/before.mp4` | ANTES: `FormatReel` de producción, mismo guion y voz | no |
+| `lab/motion/out/<caso>/after.mp4` | DESPUÉS: `MotionLabReel`, loudnorm −14 LUFS | no |
+| `lab/motion/out/<caso>/after_plan.json` | plan del motor (escenas, recursos, semilla, hash) | copia en `docs/refactor/evidence` |
+| `lab/motion/out/budget.json` | libro de gasto de IA | copia en `docs/refactor/evidence` |
+| `docs/refactor/evidence/claude-motion-lab/<caso>/manifest.json` | hashes de insumo, medios, voz, plan y MP4; versiones; comandos | sí |
+
+Los MP4 y las fotos no se suben al repositorio público: se ven en el artefacto
+privado de comparación.
+
+## Cómo decide el motor
+
+`planner.py` es determinista (misma entrada + semilla ⇒ mismo `plan_hash`) y no
+tiene reglas por ID ni por título. Lee la semántica de cada tramo del guion
+validado y elige una familia de recursos:
+
+| Señal del tramo | Recurso |
+|---|---|
+| localidad del nomenclador o alcance provincial | mapa 3D (Three.js) + rótulos anclados al pin |
+| lugar sin nomenclador (calle, barrio) | foto con cortes + rótulos; **nunca mapa** |
+| tormenta | lluvia en 3 planos, nubes, rayo en la palabra "eléctrica", granizo con rebote (PixiJS) |
+| temperatura | termómetro con la cifra exacta + calor por desplazamiento |
+| porcentaje | anillo |
+| monto (primero) | contador + monedas 3D; (segundo) comparador proporcional |
+| cantidad chica (≤ 12) | íconos que caen uno por uno |
+| "de 8 a 18" con horario | franja horaria de 24 h |
+| hora / fecha | reloj / calendario |
+| lista o 3+ ítems | pasos conectados |
+| "baja"/"sube" sin cifra | indicador de variación, sin números inventados |
+| tarjeta de texto | ficha destacada |
+| UM policial o incendio | baliza gráfica suave (sin estrobo) en el gancho; brasas sólo sobre fondos gráficos |
+
+Rotaciones con semilla evitan repetir transición, estilo de subtítulo o fondo
+en escenas seguidas. Ver `CATALOG.md` para los 50 recursos y su estado.
+
+## Costos de IA
+
+Tope duro USD 0,50; límite operativo USD 0,45 (`MOTION_LAB_SAFE_LIMIT_USD`).
+Cada llamada se bloquea antes de hacerse si el gasto acumulado más el peor caso
+estimado supera el límite, y luego se registra con los tokens reales.

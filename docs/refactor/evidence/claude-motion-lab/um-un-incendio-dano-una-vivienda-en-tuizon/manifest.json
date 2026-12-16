@@ -1,0 +1,168 @@
+{
+ "case": "um-un-incendio-dano-una-vivienda-en-tuizon",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/un-incendio-dano-una-vivienda-en-tuizon",
+ "holdout": true,
+ "note": {
+  "title": "Incendio en una vivienda de Tuizón: no hubo heridos",
+  "published_at": 1797214508.0,
+  "section": "policiales",
+  "source_name": "Tiempo Popular"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "f7a5444434108056b48ff9afb5d59aceb6e36893",
+  "planner": "motion-lab/1",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/un-incendio-dano-una-vivienda-en-tuizon --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/un-incendio-dano-una-vivienda-en-tuizon --plan-only"
+ },
+ "input_sha256": "70ca56233ce3bc19e816243b571c51f7bba4e75e7bc030b160cfd1d55d64659d",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "81b4998958cb1043ad1fe5d76f80f387fa79e5f36a02cd6a7db81cd9d06865da",
+   "size": "700x393"
+  },
+  {
+   "file": "galeria_1.jpg",
+   "origin": "galeria",
+   "sha256": "47dd0c2acac57e376b6d7eb56b8cb06482ae4822533da86b9371ba2958d0c9a4",
+   "size": "640x360"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 15.016625,
+  "sha256": "afc170d95f5b99a4cadfdb0e94106e9a53af1fb1c359de809de229d6be4f7afd"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "ba83e0cb5cbcf5626d12c9a773b3bae2f9ecc616cb6b34ef43877448bdf7f5a9",
+ "plan_meta": {
+  "tone": "fire",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "collage",
+   "cta",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "mask",
+   "none"
+  ],
+  "transitions": [
+   "cut",
+   "zoom",
+   "diag",
+   "iris",
+   "diag"
+  ],
+  "scene_count": 5,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 3,
+    "name": "Baliza gráfica"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 15,
+    "name": "Collage animado"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 29,
+    "name": "Fuego/humo estilizado"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 16.04,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 6349364,
+  "sha256": "4bd9219802206292be110acc3b3f1fc9d125392cb9357b8e45cb8aef5fab68ad"
+ },
+ "after": {
+  "seconds": 16.1,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 15040255,
+  "sha256": "c94261726e5e9fca02209c42a97993dfb8e0de5a301c7894482a3b86dd7c14a6"
+ },
+ "after_render": {
+  "seconds": 41.3,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-un-incendio-dano-una-vivienda-en-tuizon\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=18",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-un-incendio-dano-una-vivienda-en-tuizon\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

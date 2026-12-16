@@ -1,0 +1,168 @@
+{
+ "case": "um-controlan-un-incendio-en-un-complejo-de-departam",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/controlan-un-incendio-en-un-complejo-de-departamentos",
+ "holdout": false,
+ "note": {
+  "title": "Controlan incendio en complejo de departamentos",
+  "published_at": 1797123101.0,
+  "section": "policiales",
+  "source_name": "Nueva Rioja"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "f7a5444434108056b48ff9afb5d59aceb6e36893",
+  "planner": "motion-lab/1",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/controlan-un-incendio-en-un-complejo-de-departamentos --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/controlan-un-incendio-en-un-complejo-de-departamentos --plan-only"
+ },
+ "input_sha256": "01b73005ddc7ea6674b3f1ac9d52c9963638239a522fd208fd87b8afb2335c4b",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "cff9a6de5cb97a9edf576708df68db4c3966d36217514de0f8f4a6c749b98627",
+   "size": "1400x787"
+  },
+  {
+   "file": "galeria_1.jpg",
+   "origin": "galeria",
+   "sha256": "a27e387d3356b862efdff4c3dcb6f7445d4b78f311a979e60a885d12d4bf8e89",
+   "size": "900x600"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 14.585417,
+  "sha256": "fc1abfbf0869e9821effc048a0d452e884e61b8c5d81d0afeebc76da040c2293"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "c11ca37d69ee3d3e29f93d2e30f06a0923f40fe47fc4b3586d83d33cffb58a7b",
+ "plan_meta": {
+  "tone": "fire",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "collage",
+   "cta",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "mask",
+   "none"
+  ],
+  "transitions": [
+   "cut",
+   "zoom",
+   "diag",
+   "iris",
+   "diag"
+  ],
+  "scene_count": 5,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 3,
+    "name": "Baliza gráfica"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 15,
+    "name": "Collage animado"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 29,
+    "name": "Fuego/humo estilizado"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 15.66,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 7215615,
+  "sha256": "4fe98b517450af52c2cec6c2fbfa59afd626a748f3d3ef679bd0698222bb9753"
+ },
+ "after": {
+  "seconds": 15.7,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 21148703,
+  "sha256": "3104d9ebbdbbc38ce0fed57702e8990c27af8a08ce9bcd800d958c5b331cc786"
+ },
+ "after_render": {
+  "seconds": 32.1,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-controlan-un-incendio-en-un-complejo-de-departam\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=18",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-controlan-un-incendio-en-un-complejo-de-departam\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

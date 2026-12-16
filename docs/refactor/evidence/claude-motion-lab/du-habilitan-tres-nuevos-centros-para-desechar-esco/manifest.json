@@ -1,0 +1,157 @@
+{
+ "case": "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+ "kind": "du",
+ "url": "https://lavozriojana.com/noticias/habilitan-tres-nuevos-centros-para-desechar-escombros-y-residuos-voluminosos",
+ "holdout": false,
+ "note": {
+  "title": "Nuevos centros de transferencia de residuos en la Capital",
+  "published_at": 1797004648.0,
+  "section": "sociedad",
+  "source_name": "Nueva Rioja"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "f7a5444434108056b48ff9afb5d59aceb6e36893",
+  "planner": "motion-lab/1",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind du --url https://lavozriojana.com/noticias/habilitan-tres-nuevos-centros-para-desechar-escombros-y-residuos-voluminosos --before --after",
+  "plan_only": "python -m lab.motion.run --kind du --url https://lavozriojana.com/noticias/habilitan-tres-nuevos-centros-para-desechar-escombros-y-residuos-voluminosos --plan-only"
+ },
+ "input_sha256": "1e6b83712f3d7ec1b17202b983133dbf2500e72e6e8e7ccad0cf12a4f95024ed",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "e3bd4f10aa45fc1e458e609a3c1d29351c1a26d88ec4ece71026fd0ecc72cd15",
+   "size": "1000x664"
+  },
+  {
+   "file": "galeria_1.jpg",
+   "origin": "galeria",
+   "sha256": "e8545d037de5a42ff8cbbe94b741564a40b6431b08b94b41f0e92fddb8693279",
+   "size": "900x600"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 21.107958,
+  "sha256": "3ddcb21ac27f32d660a0b87cd1f75529fac512454e438b2cf532aa398cf9b070"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "f219adb0dccbe8a7d809c477946913d0c0b3f227c34fb21f6c84269de8d7e121",
+ "plan_meta": {
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero",
+   "steps"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "shutter",
+   "diag",
+   "push",
+   "shutter",
+   "diag"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 39,
+    "name": "Reloj/horario"
+   },
+   {
+    "n": 41,
+    "name": "Pasos/proceso"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 22.14,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 7550275,
+  "sha256": "74aa9bb3d2bd23b600f6e35ef94b7ba88453fe9ae6caa0dc86fcadc8f57e0ea7"
+ },
+ "after": {
+  "seconds": 22.2,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 13682885,
+  "sha256": "32dfa85b9c07de9187d1f9529864a976579f7c7730deb310961ef114448b4664"
+ },
+ "after_render": {
+  "seconds": 39.7,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\du-habilitan-tres-nuevos-centros-para-desechar-esco\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=18",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\du-habilitan-tres-nuevos-centros-para-desechar-esco\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

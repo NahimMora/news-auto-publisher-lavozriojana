@@ -1,0 +1,54 @@
+{
+ "versions": {
+  "commit": "f7a5444434108056b48ff9afb5d59aceb6e36893",
+  "planner": "motion-lab/1",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "cases": [
+  {
+   "case": "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "holdout": true,
+   "plan_hash": "0d1aca9c2919acd8a65b732a6a7869a7286f0f5dbe4abc1409a0a38dde7f0db7",
+   "after_sha256": "c819a696d2246e5bf633f1869e022346cb51e4855746920cdb4b7661dc825484",
+   "before_sha256": "f529fbce042deeb5c2f5eca08366002ddf61b547718ae95964f82f9c7851a4a9"
+  },
+  {
+   "case": "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "holdout": false,
+   "plan_hash": "f219adb0dccbe8a7d809c477946913d0c0b3f227c34fb21f6c84269de8d7e121",
+   "after_sha256": "32dfa85b9c07de9187d1f9529864a976579f7c7730deb310961ef114448b4664",
+   "before_sha256": "74aa9bb3d2bd23b600f6e35ef94b7ba88453fe9ae6caa0dc86fcadc8f57e0ea7"
+  },
+  {
+   "case": "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "holdout": false,
+   "plan_hash": "120f1cd2c6d20d03deac03f965f3ed0b902baba45fc55944f5ea07e94c640221",
+   "after_sha256": "7d8fa3d9890f1cf50c84ab987f01e56fb1afaa1e9b2bdc540f6835ad0ab1892a",
+   "before_sha256": "7aa3f334fa451b2a868bc6f512708e44d9eb1a87d1ed9cefce21a88c4f51941a"
+  },
+  {
+   "case": "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "holdout": false,
+   "plan_hash": "c11ca37d69ee3d3e29f93d2e30f06a0923f40fe47fc4b3586d83d33cffb58a7b",
+   "after_sha256": "3104d9ebbdbbc38ce0fed57702e8990c27af8a08ce9bcd800d958c5b331cc786",
+   "before_sha256": "4fe98b517450af52c2cec6c2fbfa59afd626a748f3d3ef679bd0698222bb9753"
+  },
+  {
+   "case": "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "holdout": false,
+   "plan_hash": "1585533fa61d5dafaf8b84dc8c04b3f02c7dd1027357af82786c84e650dc48a1",
+   "after_sha256": "174b8958078859937c065e7205e76fb17ffde0d49742d31911ab47ba3f741ab8",
+   "before_sha256": "a0a770e432cdebe216475ce4309e2addb65f06bac26dd7d0b3925287de8bebbc"
+  },
+  {
+   "case": "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "holdout": true,
+   "plan_hash": "ba83e0cb5cbcf5626d12c9a773b3bae2f9ecc616cb6b34ef43877448bdf7f5a9",
+   "after_sha256": "c94261726e5e9fca02209c42a97993dfb8e0de5a301c7894482a3b86dd7c14a6",
+   "before_sha256": "4bd9219802206292be110acc3b3f1fc9d125392cb9357b8e45cb8aef5fab68ad"
+  }
+ ]
+}
