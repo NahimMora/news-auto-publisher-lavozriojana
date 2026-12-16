@@ -1660,3 +1660,27 @@
   decisión del responsable). Tiempo Popular y Medios Rioja no se revisaron por
   bajadas omitidas. El caption de Instagram usa otro generador y no tiene el
   control temporal.
+
+
+## 114. Token de Meta vencido sin aviso; etapas que insisten — CORREGIDO 2026-12-16 (renovar token: acción del responsable)
+
+- Observado: desde el 14/12 20:51 todo Facebook/Instagram falla con `[190] Session
+  has expired`; 1499 errores en `fb_client.log` en dos días (respuestas a comentarios
+  pedían el token una vez por publicación), 19 Reels de paparazzi en dead-letter por
+  `invalid_credential` después de renderizarse (~11 min por ciclo), historias nativas
+  reintentando un login roto (TypeError de instagrapi 3.1.0) 26 veces.
+- Corrección: aviso por correo (`utils/meta_token_watch.py`), renovación guiada
+  (`scripts/renew_meta_token.py`), rechazo recordado en proceso, paparazzi sin gastar
+  intentos y con chequeo previo, pausa de 6 h para login roto.
+- Pendiente: el responsable debe generar el token de usuario y correr el script; las
+  historias nativas necesitan `python cli.py native-stories login` interactivo.
+  `ALERT_WEBHOOK_URL` no está configurado: las alertas del motor no salen de la outbox.
+
+## 115. Noticiero con hechos repetidos y una sola foto por nota — CORREGIDO 2026-12-16
+
+- Observado (15/12): "Cuatro heridos… San Martín" y "Auto chocó contra una vivienda en
+  San Martín" con la misma foto; una foto en 4-7 tomas seguidas; zócalo de TV cortado
+  ("…O VIAL DE GRAVEDAD"); pin del mapa bajo los botones de Instagram.
+- Corrección y evidencia: `tests/test_newscast_media_variety.py`, render comparado
+  antes/después del 15/12 (92,6 s → 82,7 s, sin duplicado ni zócalos).
+- Pendiente: notas con una sola foto en origen siguen con pocas tomas distintas.

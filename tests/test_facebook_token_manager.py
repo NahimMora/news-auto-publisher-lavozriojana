@@ -55,6 +55,25 @@ class PageTokenTests(unittest.TestCase):
         self.assertEqual(manager._fingerprint("page-token"), saved["source_fingerprint"])
         self.assertNotIn("page-token", saved["source_fingerprint"])
 
+    def test_expired_token_is_asked_once_per_process(self):
+        calls = []
+        expired = {"error": {"code": 190, "message": "Error validating access token: Session has expired"}}
+        manager._CREDENTIAL_REJECTION.clear()
+        self.addCleanup(manager._CREDENTIAL_REJECTION.clear)
+        with patch.object(manager, "USER_TOKEN", "old-token"), patch.object(
+            manager.requests, "get", side_effect=self._get({"/me": expired}, calls)
+        ):
+            for _ in range(5):
+                with self.assertRaises(ValueError) as ctx:
+                    manager.get_page_token()
+                self.assertIn("[190]", str(ctx.exception))
+        self.assertEqual(1, len(calls))
+        # Un token nuevo en el .env se consulta enseguida.
+        with patch.object(manager, "USER_TOKEN", "new-token"), patch.object(
+            manager.requests, "get", side_effect=self._get({"/me": {"id": "page-1", "name": "P"}}, calls)
+        ):
+            self.assertEqual("new-token", manager.get_page_token())
+
     def test_user_token_is_exchanged_via_me_accounts(self):
         calls = []
         routes = {

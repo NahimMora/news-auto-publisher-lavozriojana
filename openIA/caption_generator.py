@@ -219,13 +219,19 @@ def generate_caption(noticia: dict) -> dict:
             )
             if invented:
                 logger.warning(
-                    "Caption intento %s/%s ubicó en La Rioja un hecho sin vínculo riojano (%s); se reintenta",
+                    "Caption intento %s/%s nombró lugares riojanos que el original no menciona (%s); se reintenta",
                     attempt, retry_count, ", ".join(sorted(invented)),
                 )
-                correction = (
-                    "\n\nCORRECCIÓN: el texto original no menciona La Rioja ni ninguna localidad riojana. "
-                    "No ubiques el hecho en La Rioja, no uses \"riojano/a\" y no hables de impacto para los riojanos."
-                )
+                if _riojan_terms(source_text):
+                    correction = (
+                        "\n\nCORRECCIÓN: el texto original no menciona " + ", ".join(sorted(invented))
+                        + ". Nombrá sólo los lugares que aparecen en el original."
+                    )
+                else:
+                    correction = (
+                        "\n\nCORRECCIÓN: el texto original no menciona La Rioja ni ninguna localidad riojana. "
+                        "No ubiques el hecho en La Rioja, no uses \"riojano/a\" y no hables de impacto para los riojanos."
+                    )
                 continue
             logger.info(f"Caption OK: {result['titulo_instagram'][:60]}")
             return result
@@ -258,14 +264,21 @@ def _riojan_terms(text: str) -> set[str]:
     return {term for term in RIOJAN_LOCALITY_TERMS if f" {_ascii_lower(term)} " in folded}
 
 
+_PROVINCE_TERMS = {"la rioja", "rioja", "riojano", "riojana", "riojanos", "riojanas"}
+
+
 def invented_riojan_reference(source: str, output: str) -> set[str]:
     """Términos riojanos de ``output`` sin respaldo en ``source``.
 
-    Si la fuente ya tiene un vínculo riojano no se marca nada: el control
-    sólo evita ubicar en La Rioja hechos cuya fuente no la menciona."""
-    if _riojan_terms(source):
-        return set()
-    return _riojan_terms(output)
+    Sin vínculo riojano en la fuente, cualquier mención riojana es inventada.
+    Con vínculo, la provincia ("La Rioja", "riojano") está respaldada, pero
+    cada localidad se controla por separado: una nota de Chilecito no puede
+    salir con "Chepes" (antes pasaba cualquier localidad)."""
+    source_terms = _riojan_terms(source)
+    output_terms = _riojan_terms(output)
+    if not source_terms:
+        return output_terms
+    return {t for t in output_terms - source_terms if t not in _PROVINCE_TERMS}
 
 
 # ── Localidad + bajada para piezas de una sola imagen ──────────

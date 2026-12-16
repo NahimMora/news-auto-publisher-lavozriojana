@@ -221,6 +221,14 @@ def run_cycle(cycle_number: int, *, heartbeat_interval: float = 30.0) -> StageRe
     except Exception:
         # El canal de alertas nunca debe bloquear ni falsear el resultado del pipeline.
         logger.exception("Falló el motor de alertas; el ciclo conserva su resultado")
+    try:
+        # Token de Meta: aviso por correo si venció o vence pronto (cada 6 h).
+        from utils.meta_token_watch import check as check_meta_token
+
+        if plan.channel_enabled("facebook") or plan.channel_enabled("instagram"):
+            check_meta_token()
+    except Exception:
+        logger.exception("Falló la revisión del token de Meta; el ciclo conserva su resultado")
     logger.info(
         "Ciclo #%s status=%s etapas aceptables=%s/%s",
         cycle_number,

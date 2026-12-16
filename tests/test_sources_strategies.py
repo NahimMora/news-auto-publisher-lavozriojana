@@ -21,6 +21,11 @@ class ParseRssTests(unittest.TestCase):
         self.assertIn("2026", items[0].published_at)
         self.assertNotIn("<p>", items[0].excerpt)
 
+    def test_tolerates_whitespace_before_the_xml_declaration(self):
+        # CRILAR (WordPress) manda "   \n\n    <?xml ...": antes se descartaba el feed entero.
+        items = parse_rss("﻿   \n\n    " + _read_fixture("sample_rss.xml"), source_id="crilar")
+        self.assertEqual(len(items), 2)
+
     def test_parses_atom_feed_when_no_rss_items(self):
         items = parse_rss(_read_fixture("sample_atom.xml"), source_id="ejemplo")
         self.assertEqual(len(items), 1)

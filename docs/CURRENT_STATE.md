@@ -1,7 +1,31 @@
 # Estado actual
 
-Última actualización: 2026-11-15 (Reel "Un día como hoy"; el resto del
+Última actualización: 2026-12-16 (auditoría integral; el resto del
 documento describe el estado previo y sigue vigente).
+
+## Auditoría integral (2026-12-16, rama fix/auditoria-integral-2026-12)
+
+- **Token de Meta**: el token de página compartido (FB/IG) venció el 14/12/2026
+  20:51 AR y Facebook/Instagram dejaron de publicar. `utils/meta_token_watch.py`
+  lo revisa cada 6 h desde el supervisor (sólo con FB o IG habilitados) y avisa
+  por correo una vez por día; `scripts/renew_meta_token.py` canjea un token de
+  usuario del Graph API Explorer por un token de página que no vence, con copia
+  de `.env`. `facebook_token_manager` recuerda el rechazo (código 190) 10 min
+  dentro del proceso.
+- **Paparazzi**: `invalid_credential` devuelve el Reel a `pending` sin gastar
+  intento y la etapa verifica el token antes de renderizar.
+- **Noticiero V5**: notas del mismo hecho con la misma foto (dHash ≤ 6) se fusionan;
+  hasta 3 fotos extra de la nota original (`NIGHTLY_NEWSCAST_GALLERY`); una foto no
+  se repite hasta mostrar las demás; zócalos de TV recortados (`cropBottom`);
+  mapa dentro de la zona segura (x ≤ 930).
+- **Historias nativas/WhatsApp**: un error interno de instagrapi en el login pausa
+  6 h (`NATIVE_STORIES_CREDENTIAL_PAUSE_HOURS`) en vez de reintentar cada ciclo.
+- **Captions**: cada localidad riojana del caption necesita respaldo en la fuente.
+- **Formatos sociales**: un canal caído deja la etapa `degraded` (`partial_channels`).
+- **RSS**: se toleran espacios/BOM antes de `<?xml` (CRILAR).
+- **Carrusel de la mañana**: `MORNING_BRIEF_ENABLED=false` en el perfil productivo.
+- `cli.py status` informa `UNKNOWN` (no `DOWN`) si el Python usado no tiene psutil.
+- La rama de Codex `base/refactor-editorial-2026-12-m0` **no se integró** (ver DECISIONS).
 
 ## Limpieza automática de disco (2026-11-15)
 

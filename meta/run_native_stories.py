@@ -274,7 +274,9 @@ def _run(dry: bool, started: float) -> StageResult:
             return _result(all_candidates, selected, succeeded, failed + 1, skipped, outcomes, started, dry,
                            error_type="instagram_blocked", next_retry_at=until)
         if err.kind == igc.CREDENTIAL:
-            until = ns.set_blocked(err.code, hours=1)
+            until = ns.set_blocked(err.code, hours=float(os.getenv("NATIVE_STORIES_CREDENTIAL_PAUSE_HOURS", "6")))
+            logger.error("Sesión de Instagram (app) inválida (%s): historias nativas en pausa hasta %s; volver a iniciar sesión "
+                         "con 'python cli.py native-stories login'", err.code, time.strftime("%Y-%m-%d %H:%M", time.localtime(until)))
             return StageResult(STAGE, StageStatus.FAILED, error_type="invalid_credential", error_code=err.code,
                                next_retry_at=until, details={"outcomes": outcomes})
         return StageResult(STAGE, StageStatus.FAILED, error_type="missing_configuration", error_code=err.code,

@@ -218,11 +218,87 @@ def derive_hook(blocks: list[dict], assets: dict, limit: int = 3) -> list[dict]:
 
 
 def _payload(candidates: list[nn.Candidate]) -> str:
-    return json.dumps(
-        [{"id": c.id, "seccion": c.section, "titulo": c.title, "lugares": c.localities, "sensible": bool(getattr(c, "sensitive", False)),
-          "texto": c.body[:1400]} for c in candidates],
-        ensure_ascii=False,
-    )
+    hints = possible_same_event(candidates)
+    rows = []
+    for c in candidates:
+        row = {"id": c.id, "seccion": c.section, "titulo": c.title, "lugares": c.localities, "sensible": bool(getattr(c, "sensitive", False)),
+               "texto": c.body[:1400]}
+        if hints.get(c.id):
+            # Pista determinista: dos medios suelen contar el mismo choque con
+            # títulos distintos. El guion decide; nunca se cuenta dos veces.
+            row["posible_mismo_hecho_que"] = hints[c.id]
+        rows.append(row)
+    return json.dumps(rows, ensure_ascii=False)
+
+
+def possible_same_event(candidates: list[nn.Candidate]) -> dict[str, list[str]]:
+    """Pares de notas que podrían ser el mismo hecho: comparten al menos dos
+    palabras significativas del título y, si ambas tienen localidades, alguna
+    localidad. Es una pista para el guion, no una fusión."""
+    out: dict[str, list[str]] = {}
+    for i, a in enumerate(candidates):
+        for b in candidates[i + 1:]:
+            if len(_stems(a.title) & _stems(b.title)) < 2:
+                continue
+            la, lb = {nn._fold(x) for x in a.localities}, {nn._fold(x) for x in b.localities}
+            if la and lb and not la & lb:
+                continue
+            out.setdefault(a.id, []).append(b.id)
+            out.setdefault(b.id, []).append(a.id)
+    return out
+
+
+def image_dhash(path: str, size: int = 8) -> str:
+    """Huella perceptual (dHash de 64 bits, hex): la misma foto subida dos
+    veces con otra compresión o tamaño da la misma huella (o casi)."""
+    from PIL import Image
+
+    try:
+        with Image.open(path) as im:
+            gray = im.convert("L").resize((size + 1, size), Image.Resampling.LANCZOS)
+            px = list(gray.tobytes())
+    except OSError:
+        return ""
+    if max(px) - min(px) < 24:
+        # Imagen lisa o casi (placa de color, cuadro negro): su huella no
+        # identifica nada y juntaría hechos distintos.
+        return ""
+    bits = 0
+    for row in range(size):
+        for col in range(size):
+            if px[row * (size + 1) + col] > px[row * (size + 1) + col + 1]:
+                bits |= 1 << (row * size + col)
+    return f"{bits:016x}"
+
+
+def dhash_distance(a: str, b: str) -> int:
+    if not a or not b:
+        return 64
+    return bin(int(a, 16) ^ int(b, 16)).count("1")
+
+
+TWIN_MAX_DISTANCE = 6
+
+
+def merge_twins(candidates: list[nn.Candidate]) -> tuple[list[nn.Candidate], list[dict]]:
+    """La misma foto en dos notas = el mismo hecho contado por dos medios (el
+    15/12 salió dos veces el choque de barrio San Martín). Queda la nota más
+    completa (con video, después la de más texto); de la otra se conserva el
+    video si la elegida no tiene."""
+    kept: list[nn.Candidate] = []
+    merged: list[dict] = []
+    for c in candidates:
+        twin = next((k for k in kept if dhash_distance(k.photo_dhash, c.photo_dhash) <= TWIN_MAX_DISTANCE), None)
+        if twin is None:
+            kept.append(c)
+            continue
+        better, worse = (c, twin) if (bool(c.video_url), len(c.body)) > (bool(twin.video_url), len(twin.body)) else (twin, c)
+        if not better.video_url and worse.video_url:
+            better.video_url = worse.video_url
+        if better is c:
+            kept[kept.index(twin)] = c
+        merged.append({"kept": better.id, "dropped": worse.id, "titulo": worse.title, "motivo": "misma foto que otra nota (mismo hecho)"})
+    return kept, merged
 
 
 def _clean_text(value) -> str:
@@ -550,6 +626,7 @@ def collect_candidates_v3(*, now: float | None = None, hours: int | None = None,
             photo_url=(entry.get("photo") or {}).get("url", ""), video_url=entry.get("video_url", ""),
             localities=list(entry.get("localities") or []), sensitive=nn.is_sensitive(f"{entry['title']} {entry['body'][:600]}"),
             photo_path=(entry.get("photo") or {}).get("path", ""), library_key=entry.get("key", ""),
+            source_url=entry.get("source_url", ""),
         ))
     if stale:
         logger.info("Noticiero: %d notas fuera por hecho de otro día: %s", len(stale), [s["titulo"][:60] for s in stale])
@@ -1594,9 +1671,12 @@ def _load_library() -> dict:
         return {}
 
 
-def gather_assets(c: nn.Candidate, work: str, library: dict, providers: dict, *, video_budget: list[int], photo: bool = True, video: bool = True) -> list[Asset]:
+def gather_assets(c: nn.Candidate, work: str, library: dict, providers: dict, *, video_budget: list[int], photo: bool = True, video: bool = True,
+                  gallery: bool = False) -> list[Asset]:
     """Foto procesada y video de una nota, con procedencia. ``video_budget``
-    es un contador compartido ([n]) de videos que todavía se pueden sumar."""
+    es un contador compartido ([n]) de videos que todavía se pueden sumar.
+    Con ``gallery`` suma las otras fotos de la nota original (sin repetir la
+    principal): una sola foto por hecho obligaba a repetirla con zooms."""
     from utils import newscast_library as lib
 
     prepare_photo = providers.get("photo") or nn.prepare_photo
@@ -1616,6 +1696,9 @@ def gather_assets(c: nn.Candidate, work: str, library: dict, providers: dict, *,
             size = prepare_photo(c.photo_url, dest)
         if size:
             items.append(Asset(c.id, "image", dest, c.photo_url, size[0], size[1], sha=file_sha(dest)))
+            c.photo_dhash = c.photo_dhash or image_dhash(dest)
+    if photo and gallery:
+        items += gallery_assets(c, work, entry, providers, known=[image_dhash(a.file) for a in items])
     if video and c.video_url and video_budget[0] > 0:
         dest = os.path.join(work, f"{c.id}.mp4")
         stored = entry.get("video") or {}
@@ -1633,6 +1716,56 @@ def gather_assets(c: nn.Candidate, work: str, library: dict, providers: dict, *,
             items.append(Asset(c.id, "video", dest, c.video_url, vsize[0], vsize[1], duration_ms=int(nn.media_duration(dest) * 1000), sha=file_sha(dest)))
             video_budget[0] -= 1
     return items
+
+
+GALLERY_MIN_SIDE = 640
+
+
+def gallery_assets(c: nn.Candidate, work: str, entry: dict, providers: dict, *, known: list[str]) -> list[Asset]:
+    """Otras fotos del cuerpo de la nota original (``NIGHTLY_NEWSCAST_GALLERY``,
+    3 por defecto; 0 apaga). Se guardan en la biblioteca para no volver a
+    bajarlas; se descartan las chicas y las que repiten una foto ya usada."""
+    from utils import newscast_library as lib
+
+    limit = nn._env_int("NIGHTLY_NEWSCAST_GALLERY", 3)
+    if limit <= 0 or not c.source_url:
+        return []
+    stored = entry.get("gallery")
+    if stored is None:
+        lister = providers.get("gallery")
+        if lister is None:
+            from utils.format_reels import source_gallery as lister
+        try:
+            urls = [u for u in lister(c.source_url, limit=limit + 2) if u != c.photo_url]
+        except Exception as exc:  # noqa: BLE001 — sin galería se sigue con la foto principal
+            logger.info("Galería de %s no disponible: %s", c.id, type(exc).__name__)
+            urls = []
+        folder = work if providers.get("no_library") or not c.library_key else os.path.join(lib.media_root(), c.library_key)
+        stored = []
+        store = providers.get("store_photo") or lib.store_photo
+        for k, url in enumerate(urls):
+            dest = os.path.join(folder, f"gallery{k}.jpg")
+            size = store(url, dest)
+            if size:
+                stored.append({"path": dest, "url": url, "width": size[0], "height": size[1]})
+        if c.library_key and not providers.get("no_library"):
+            lib.remember(c.library_key, gallery=stored)
+    out: list[Asset] = []
+    hashes = [h for h in known if h]
+    for item in stored:
+        path = item.get("path") or ""
+        if not os.path.isfile(path) or min(int(item.get("width") or 0), int(item.get("height") or 0)) < GALLERY_MIN_SIDE:
+            continue
+        digest = image_dhash(path)
+        if any(dhash_distance(digest, h) <= TWIN_MAX_DISTANCE for h in hashes):
+            continue
+        hashes.append(digest)
+        dest = os.path.join(work, f"{c.id}_g{len(out)}.jpg")
+        shutil.copyfile(path, dest)
+        out.append(Asset(c.id, "image", dest, item.get("url", ""), int(item["width"]), int(item["height"]), sha=file_sha(dest)))
+        if len(out) >= limit:
+            break
+    return out
 
 
 def check_assets(c: nn.Candidate, items: list[Asset], library: dict, providers: dict, calls: dict, *, policial: bool, sensitive: bool,
@@ -1708,6 +1841,9 @@ def prescreen_media(candidates: list[nn.Candidate], *, providers: dict | None = 
                 report["excluded"].append({"id": c.id, "titulo": c.title, "motivo": "; ".join(reasons) or "sin foto ni video"})
     finally:
         shutil.rmtree(work, ignore_errors=True)
+    kept, report["twins"] = merge_twins(kept)
+    if report["twins"]:
+        logger.info("Mismo hecho en dos notas (misma foto): %s", [(t["kept"], t["dropped"]) for t in report["twins"]])
     report["kept"] = len(kept)
     report["vision_calls"] = calls["vision"]
     logger.info("Prefiltro de imágenes: %d de %d notas con imagen propia elegible", len(kept), len(candidates))

@@ -24,6 +24,18 @@ PAGE_ID    = os.getenv("FB_PAGE_ID", "")
 USER_TOKEN = os.getenv("FB_PAGE_ACCESS_TOKEN", "")  # puede ser user o page token
 
 
+# Rechazo de credencial recordado dentro del proceso: con el token vencido,
+# una etapa que recorre 50 publicaciones consultaba /me 50 veces (1499 errores
+# en dos días, 14-16/12). Se repite el mismo error sin volver a preguntar.
+_CREDENTIAL_REJECTION: dict[str, tuple[float, str]] = {}
+CREDENTIAL_REJECTION_TTL = 600.0
+
+
+def _remember_rejection(fingerprint: str, message: str) -> None:
+    if "[190]" in message or "[102]" in message:
+        _CREDENTIAL_REJECTION[fingerprint] = (time.monotonic() + CREDENTIAL_REJECTION_TTL, message)
+
+
 def get_page_token() -> str:
     """
     Retorna el Page Access Token para PAGE_ID.
@@ -37,6 +49,9 @@ def get_page_token() -> str:
         raise ValueError("FB_PAGE_ID no configurado en .env")
 
     source_fingerprint = _fingerprint(USER_TOKEN)
+    rejected = _CREDENTIAL_REJECTION.get(source_fingerprint)
+    if rejected and rejected[0] > time.monotonic():
+        raise ValueError(rejected[1])
 
     # 1. Intentar cache (sólo si se derivó del token configurado hoy en .env)
     cache = load_json(TOKEN_CACHE, {})
@@ -93,7 +108,8 @@ def get_page_token() -> str:
             f"Páginas disponibles: {[p.get('id') for p in pages]}"
         )
 
-    except ValueError:
+    except ValueError as exc:
+        _remember_rejection(source_fingerprint, str(exc))
         raise
     except Exception as e:
         if str(os.getenv("FB_ALLOW_DIRECT_TOKEN_FALLBACK", "false")).lower() in {

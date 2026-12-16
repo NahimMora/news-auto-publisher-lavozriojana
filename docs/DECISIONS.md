@@ -3305,3 +3305,19 @@ partes iguales por hora de la franja y lo no usado se acumula
 `paparazzi_pacing` (distinto de `paparazzi_daily_cap`). Sin la variable no hay reparto.
 **Evidencia**: `tests/test_cost_controls.py`.
 **Rollback**: `PAPARAZZI_DAILY_MAX=10` y quitar `PAPARAZZI_PACING_HOURS` del script de arranque.
+
+
+## 2026-12-16 — Auditoría de lo hecho por Codex: no se integra su rama
+
+**Contexto**: el responsable pidió auditar el trabajo de Codex (prompts
+`01/02/03-CODEX-*.md` y ramas `docs/refactor-editorial-2026-12`,
+`base/refactor-editorial-2026-12-m0`, 65 commits, 80 archivos).
+**Decisión**: no mergear. `publisher.py` de esa rama quita reintentos ante 5xx/red
+(contradice "No retirar backoff/retries"), convierte 409 en fallo y exige un
+"contrato v2" que la web no tiene; sus videos de evidencia son ilustraciones sobre
+fondos vacíos. Se tomaron sólo hallazgos verificados en el código vigente (geografía
+del caption, éxito parcial de formatos, RSS de CRILAR, mismo hecho en el noticiero).
+Del mandato de la conversación con ChatGPT se aplicó apagar el carrusel de la mañana.
+**Rollback**: `MORNING_BRIEF_ENABLED="true"` en `scripts/start_24x7_production.ps1`;
+`META_TOKEN_WATCH_ENABLED=false`; `NIGHTLY_NEWSCAST_GALLERY=0` para volver a una foto
+por nota.

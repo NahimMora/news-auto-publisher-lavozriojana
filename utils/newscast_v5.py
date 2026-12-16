@@ -78,6 +78,7 @@ BAND_H = 1150
 BAND_MAX_UPSCALE = 1.75
 CARD_W = 940
 DETAIL_MAX_UPSCALE = 2.35
+VIDEO_LOWER_THIRD = 0.18   # alto típico del zócalo de un canal (fracción del cuadro)
 
 TRANSITIONS_V5 = ("slash", "slide", "lift")
 OPENING_STYLES = ("headline", "rundown", "map")
@@ -337,7 +338,17 @@ def base_mode(asset: v3.Asset) -> str:
     zone = str(check.get("zona_texto") or "ninguna")
     cover_up = max(1080 / asset.width, 1920 / asset.height)
     if asset.type == "video":
+        if zone == "abajo":
+            # Zócalo de un canal: la pantalla completa se amplía un poco más
+            # para dejarlo afuera; si eso pasa el límite de ampliación, franja
+            # (que también lo recorta).
+            return "full" if cover_up / (1 - VIDEO_LOWER_THIRD) <= FULL_MAX_UPSCALE else "band"
         return "full" if cover_up <= FULL_MAX_UPSCALE else "band"
+    # Placa, captura o foto con texto arriba/abajo (titular de otro medio):
+    # entera y enmarcada; la franja y la pantalla completa cortaban el texto
+    # a la mitad ("…O VIAL DE GRAVEDAD").
+    if str(check.get("tipo") or "") in ("placa_o_flyer", "captura_de_redes") or zone in ("arriba", "abajo"):
+        return "card"
     if cover_up <= FULL_MAX_UPSCALE and zone in ("", "ninguna") and not check.get("sujetos_en_bordes"):
         return "full"
     aspect = asset.width / asset.height
@@ -401,10 +412,12 @@ def shot_move(asset: v3.Asset, mode: str, framing: str, variant: int) -> dict:
 
 def _media(asset: v3.Asset, source_in_ms: int = 0) -> dict:
     check = asset.check or {}
+    # Video de un canal con zócalo abajo: la franja lo deja afuera.
+    crop = VIDEO_LOWER_THIRD if asset.type == "video" and str(check.get("zona_texto") or "") == "abajo" else 0.0
     return {
         "id": asset.id, "note": asset.note_id, "type": asset.type, "file": asset.file, "width": asset.width, "height": asset.height,
         "focusX": v3._f(check.get("foco_x"), 0.5), "focusY": v3._f(check.get("foco_y"), 0.45), "label": asset.label,
-        "sourceInFrames": v3.ms_to_frame(source_in_ms), "durationMs": asset.duration_ms,
+        "sourceInFrames": v3.ms_to_frame(source_in_ms), "durationMs": asset.duration_ms, "cropBottom": crop,
     }
 
 
@@ -491,34 +504,54 @@ def plan_story_v5(story: v3.StoryInput, story_ms: int, voice_at: int, ledger: di
         spans = [(a, b, "photo") for a, b in _segments(0, story_ms, strong, weak)]
     shots: list[dict] = []
     shown: set[str] = set()
+    detailed: set[str] = set()
     photo_k = 0
+
+    def choose(need: int, previous: str | None):
+        """Material nuevo primero (video sin usar o foto no mostrada), sin
+        repetir la toma anterior si hay otra opción; después el detalle de una
+        foto ya vista (una sola vez). ``None``: no queda nada que aporte."""
+        fresh = []
+        for x in pool:
+            if x.type == "video":
+                start = v3._video_in(x, need, ledger)
+                if start >= 0:
+                    fresh.append((x, "wide", start))
+            elif x.id not in shown:
+                fresh.append((x, "wide", 0))
+        details = [(x, "detail", 0) for x in pool if x.type == "image" and x.id in shown and x.id not in detailed
+                   and detail_zoom(x, base_mode(x))]
+        for options in (fresh, details):
+            pick = next((o for o in options if o[0].id != previous), None) or (options[0] if options else None)
+            if pick:
+                return pick
+        return None
+
     for a, b, kind in spans:
         if not pool:
             shots.append({"startMs": a, "endMs": b, "kind": "type", "mode": "type", "framing": "wide", "media": None,
                           "move": {"s0": 1, "s1": 1, "x0": 0, "x1": 0, "y0": 0, "y1": 0, "r0": 0, "r1": 0}})
             continue
-        asset = pool[photo_k % len(pool)] if len(pool) > 1 and photo_k % 2 == 1 else pool[0]
-        mode = base_mode(asset)
         if kind == "map":
-            shots.append({"startMs": a, "endMs": b, "kind": "map", "mode": "map", "framing": "wide", "media": _media(asset),
+            shots.append({"startMs": a, "endMs": b, "kind": "map", "mode": "map", "framing": "wide", "media": _media(pool[0]),
                           "place": map_slot["place"], "move": {"s0": 1.0, "s1": 1.16, "x0": 0, "x1": 0, "y0": 0, "y1": 0, "r0": 0, "r1": 0}})
             continue
-        source_in = 0
-        if asset.type == "video":
-            source_in = v3._video_in(asset, b - a, ledger)
-            if source_in < 0:
-                asset = next((x for x in pool if x.type == "image"), pool[0])
-                mode, source_in = base_mode(asset), 0
-        # Patrón: general → detalle → contraplano → detalle… (el detalle sólo
-        # si la resolución lo soporta y la foto ya se presentó en general; el
-        # video conserva su propio movimiento).
-        if asset.type == "video" or asset.id not in shown:
-            framing = "wide"
-        elif photo_k % 2 == 1 and detail_zoom(asset, mode):
-            framing = "detail"
-        else:
-            framing = "wide"
-        shown.add(asset.id)
+        previous = shots[-1]["media"]["id"] if shots and shots[-1].get("media") and shots[-1]["kind"] != "map" else None
+        pick = choose(b - a, previous)
+        if pick is None and shots and shots[-1]["kind"] == "image":
+            # Nada nuevo que mostrar: la toma anterior sigue (un corte que no
+            # cambia la información es ruido, no ritmo).
+            last = shots[-1]
+            last["endMs"] = b
+            if last["kind"] == "image":
+                last["move"] = shot_move(next(x for x in pool if x.id == last["media"]["id"]), last["mode"], last["framing"], photo_k)
+            notes.append("sin material nuevo: se sostiene la toma anterior")
+            continue
+        asset, framing, source_in = pick or (next((x for x in pool if x.type == "image"), pool[0]), "wide", 0)
+        if asset.type == "video" and source_in < 0:
+            source_in = 0
+        mode = base_mode(asset)
+        (detailed if framing == "detail" else shown).add(asset.id)
         variant = photo_k // 2 + index
         shots.append({"startMs": a, "endMs": b, "kind": asset.type, "mode": mode, "framing": framing,
                       "media": _media(asset, max(0, source_in)), "move": shot_move(asset, mode, framing, variant)})
@@ -853,7 +886,7 @@ def build_edition_v5(day: date, candidates: list[nn.Candidate], script: v3.Scrip
         video_budget = [_env_int("NIGHTLY_NEWSCAST_MAX_VIDEOS", 6)]
         assets: dict[str, list[v3.Asset]] = {}
         for note in [x for b in script.blocks for x in b["ids"]]:
-            assets[note] = v3.gather_assets(by_id[note], work, library, providers, video_budget=video_budget)
+            assets[note] = v3.gather_assets(by_id[note], work, library, providers, video_budget=video_budget, gallery=True)
         lap("descarga")
         frames_dir = os.path.join(work, "proxies")
         os.makedirs(frames_dir, exist_ok=True)

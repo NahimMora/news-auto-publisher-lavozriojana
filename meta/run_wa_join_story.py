@@ -84,6 +84,9 @@ def main() -> StageResult:
         if exc.kind == igc.BLOCKED:
             # Mismo freno que las historias nativas: la cuenta es la misma.
             ns.set_blocked(exc.code)
+        elif exc.kind == igc.CREDENTIAL:
+            # Misma sesión que las historias nativas: misma pausa larga.
+            ns.set_blocked(exc.code, hours=float(os.getenv("NATIVE_STORIES_CREDENTIAL_PAUSE_HOURS", "6")))
         logger.error("Historia de WhatsApp %s: %s/%s", status, exc.kind, exc.code)
         return StageResult(STAGE, StageStatus.FAILED if exc.kind == igc.CREDENTIAL else StageStatus.DEGRADED,
                            failed=1, error_type=exc.code, duration_seconds=time.monotonic() - started)

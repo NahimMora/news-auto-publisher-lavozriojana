@@ -317,6 +317,39 @@ class LocalVideoReelStageTests(unittest.TestCase):
         job = json.loads(self.jobs_path.read_text(encoding="utf-8"))["jobs"]["reel:1"]
         self.assertEqual(("expired", "source_excluded"), (job["status"], job["reason"]))
 
+    def test_invalid_credential_returns_the_reel_to_the_queue_without_spending_an_attempt(self):
+        from utils.operation_result import OperationResult
+        from utils.stage_result import StageStatus
+
+        denied = OperationResult(StageStatus.FAILED, error_type="invalid_credential")
+        for _ in range(4):  # antes, al tercer ciclo con el token vencido quedaba en dead_letter
+            with mock.patch.object(self.stage, "render_reel_item", return_value=({"video_url": "u"}, "k")), mock.patch.object(
+                self.stage, "post_reel_video_to_instagram", return_value=denied
+            ), mock.patch.object(self.stage, "delete_reel_upload"):
+                job = json.loads(self.jobs_path.read_text(encoding="utf-8"))["jobs"]["reel:1"]
+                outcome = self.stage._process("reel:1", job, instagram=True, facebook=False)
+            self.assertEqual("blocked", outcome)
+        job = json.loads(self.jobs_path.read_text(encoding="utf-8"))["jobs"]["reel:1"]
+        self.assertEqual(("pending", 0), (job["status"], int(job.get("attempts") or 0)))
+
+    def test_stage_does_not_render_when_the_meta_token_is_invalid(self):
+        from utils.stage_result import StageStatus
+
+        plan = mock.Mock()
+        plan.channel_enabled.return_value = True
+        with mock.patch.object(self.stage, "video_reels_enabled", return_value=True), mock.patch.object(
+            self.stage, "deployment_plan", return_value=plan
+        ), mock.patch.object(self.stage, "meta_credentials_ok", return_value=False), mock.patch.object(
+            self.stage.pv, "ingest", return_value={}
+        ), mock.patch.object(self.stage.pv, "expire_stale", return_value=0), mock.patch.object(
+            self.stage.pv, "pending_jobs", return_value=[("reel:1", self.job)]
+        ), mock.patch.object(self.stage, "render_reel_item") as render:
+            result = self.stage.main()
+        render.assert_not_called()
+        self.assertEqual((StageStatus.FAILED, "invalid_credential", 1), (result.status, result.error_type, result.deferred))
+        job = json.loads(self.jobs_path.read_text(encoding="utf-8"))["jobs"]["reel:1"]
+        self.assertEqual("pending", job["status"])
+
     def test_skipped_without_instagram(self):
         with mock.patch.object(self.stage, "render_reel_item") as render:
             outcome = self.stage._process("reel:1", self.job, instagram=False, facebook=True)

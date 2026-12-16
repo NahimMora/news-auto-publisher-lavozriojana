@@ -156,6 +156,8 @@ class Candidate:
     sensitive: bool = False
     photo_path: str = ""      # foto ya procesada (biblioteca), si existe
     library_key: str = ""
+    source_url: str = ""      # nota original del medio (galería de fotos)
+    photo_dhash: str = ""     # huella perceptual de la foto (mismo hecho)
 
     @property
     def source_name(self) -> str:

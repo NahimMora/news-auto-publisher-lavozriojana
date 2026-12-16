@@ -132,13 +132,34 @@ def _process(job_id: str, job: dict, *, instagram: bool, facebook: bool) -> str:
         if outcome == "unknown":
             pv.transition(job_id, status="dead_letter", reason="ambiguous_publication_outcome")
             return "failed"
-        if ig_result.retryable or ig_result.error_type == "invalid_credential":
+        if ig_result.error_type == "invalid_credential":
+            # El token no es culpa del Reel: vuelve a la cola sin gastar un
+            # intento (antes, tres ciclos con el token vencido lo mandaban a
+            # dead_letter para siempre).
+            pv.transition(job_id, status="pending", reason="invalid_credential")
+            return "blocked"
+        if ig_result.retryable:
             _retry_or_dead(job_id, job, ig_result.error_type or "retryable")
             return "failed"
         pv.transition(job_id, status="dead_letter", reason=ig_result.error_type or "external_failure")
         return "failed"
     _retry_or_dead(job_id, job, "facebook_reel_failed")
     return "failed"
+
+
+def meta_credentials_ok() -> bool:
+    """Token de Meta válido (``debug_token``, sólo lectura). Ante un error de
+    red se asume válido: nunca se frena la etapa por no poder preguntar."""
+    from utils.meta_token_watch import inspect_token
+
+    token = (os.getenv("IG_ACCESS_TOKEN") or os.getenv("FB_PAGE_ACCESS_TOKEN") or "").strip()
+    if not token or token == "PENDIENTE":
+        return True
+    try:
+        return bool(inspect_token(token)["valid"])
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("No se pudo verificar el token de Meta antes de renderizar: %s", type(exc).__name__)
+        return True
 
 
 def main() -> StageResult:
@@ -177,8 +198,16 @@ def main() -> StageResult:
             duration_seconds=time.monotonic() - started,
         )
 
+    if not meta_credentials_ok():
+        # Sin token válido no se renderiza nada (eran ~11 min de CPU por ciclo
+        # para Reels que después no se podían publicar).
+        logger.error("Token de Meta inválido: no se renderizan Reels (%d quedan en cola)", len(selected))
+        return StageResult(STAGE, StageStatus.FAILED, received=len(selected), deferred=len(selected), error_type="invalid_credential",
+                           details=details, duration_seconds=time.monotonic() - started)
+
     succeeded = failed = deferred = processed = left_for_next_cycle = 0
     next_retry_at = None
+    blocked = False
     budget = _time_budget_seconds()
     for index, (job_id, job) in enumerate(selected):
         if processed and time.monotonic() - started >= budget:
@@ -196,6 +225,10 @@ def main() -> StageResult:
         if outcome == "skipped":
             deferred += 1
             continue
+        if outcome == "blocked":
+            blocked = True
+            deferred += len(selected) - index
+            break
         processed += 1
         if outcome == "completed":
             succeeded += 1
@@ -222,6 +255,9 @@ def main() -> StageResult:
     )
     if deferred and result.status == StageStatus.SUCCESS:
         result.status = StageStatus.DEGRADED
+    if blocked:
+        result.status = StageStatus.FAILED
+        result.error_type = "invalid_credential"
     return result
 
 

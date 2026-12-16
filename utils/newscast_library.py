@@ -160,6 +160,7 @@ def refresh(*, now: float | None = None, hours: int | None = None, fetch=None, d
                 photo = {"path": dest, "url": article["photo_url"], "width": size[0], "height": size[1]}
         additions[key] = {
             "key": key, "kind": kind, "reason": reason, "web_url": url, "title": article["title"], "body": article["body"],
+            "source_url": str(r.get("url") or r.get("canonical_url") or ""),
             "section": meta.get("category", ""), "source": str(r.get("source") or ""), "published_at": float(r.get("published_at_ts") or 0),
             "localities": meta.get("localities", []), "photo": photo, "video_url": video, "video": {}, "checks": {}, "stored_at": now,
         }
@@ -191,8 +192,10 @@ def entries(kind: str, *, now: float | None = None, hours: int = 24) -> list[dic
     return sorted(out, key=lambda e: -float(e.get("published_at") or 0))
 
 
-def remember(key: str, *, check: tuple[str, dict] | None = None, video: dict | None = None) -> None:
-    """Guarda un control visual (por hash de imagen) o el video preparado."""
+def remember(key: str, *, check: tuple[str, dict] | None = None, video: dict | None = None,
+             gallery: list[dict] | None = None) -> None:
+    """Guarda un control visual (por hash de imagen), el video preparado o
+    las fotos de la galería de la nota original."""
 
     def mutate(state):
         entry = state.get(key)
@@ -202,6 +205,8 @@ def remember(key: str, *, check: tuple[str, dict] | None = None, video: dict | N
             entry.setdefault("checks", {})[check[0]] = check[1]
         if video:
             entry["video"] = video
+        if gallery is not None:
+            entry["gallery"] = gallery
         return state
 
     update_json(library_path(), mutate, {}, expected_type=dict)

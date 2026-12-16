@@ -116,8 +116,9 @@ class DeploymentModeTests(unittest.TestCase):
                 run_24x7,
                 "monitor_operational_state",
                 return_value=StageResult("alerts", StageStatus.NO_WORK),
-            ):
+            ), mock.patch("utils.meta_token_watch.check") as token_check:
                 result = run_24x7.run_cycle(1, heartbeat_interval=1)
+        token_check.assert_not_called()  # en observe no se consulta Meta ni se manda correo
 
         # run_all.py, editorial_context/refresh_context.py y la limpieza de
         # disco (pipeline/run_disk_cleanup.py) no tienen canal (no están sujetos
