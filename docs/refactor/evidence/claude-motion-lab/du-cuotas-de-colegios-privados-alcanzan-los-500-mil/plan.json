@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/1",
+ "version": "motion-lab/2",
  "fps": 30,
  "totalFrames": 677,
  "seed": 7,
@@ -471,7 +471,8 @@
     {
      "id": "p0",
      "framing": "wide",
-     "move": "crash"
+     "move": "crash",
+     "from": 0
     }
    ],
    "fx": [
@@ -765,8 +766,161 @@
    "tone": "soft"
   }
  ],
+ "kinetic": [
+  {
+   "type": "speed",
+   "at": 3,
+   "dur": 22
+  },
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.8
+  },
+  {
+   "type": "leak",
+   "at": 85,
+   "intensity": 0.8
+  },
+  {
+   "type": "punch",
+   "at": 93,
+   "intensity": 1.0
+  },
+  {
+   "type": "burst",
+   "at": 119,
+   "x": 540,
+   "y": 610
+  },
+  {
+   "type": "shake",
+   "at": 119,
+   "intensity": 0.6
+  },
+  {
+   "type": "shock",
+   "at": 119,
+   "x": 540,
+   "y": 610
+  },
+  {
+   "type": "punch",
+   "at": 137,
+   "intensity": 1.0
+  },
+  {
+   "type": "punch",
+   "at": 169,
+   "intensity": 1.0
+  },
+  {
+   "type": "slabs",
+   "at": 219,
+   "intensity": 0.8
+  },
+  {
+   "type": "punch",
+   "at": 225,
+   "intensity": 1.0
+  },
+  {
+   "type": "burst",
+   "at": 249,
+   "x": 540,
+   "y": 660
+  },
+  {
+   "type": "shake",
+   "at": 249,
+   "intensity": 0.6
+  },
+  {
+   "type": "shock",
+   "at": 249,
+   "x": 540,
+   "y": 660
+  },
+  {
+   "type": "punch",
+   "at": 259,
+   "intensity": 1.0
+  },
+  {
+   "type": "punch",
+   "at": 288,
+   "intensity": 1.0
+  },
+  {
+   "type": "leak",
+   "at": 328,
+   "intensity": 0.8
+  },
+  {
+   "type": "burst",
+   "at": 346,
+   "x": 540,
+   "y": 640
+  },
+  {
+   "type": "shake",
+   "at": 346,
+   "intensity": 0.6
+  },
+  {
+   "type": "shock",
+   "at": 346,
+   "x": 540,
+   "y": 640
+  },
+  {
+   "type": "punch",
+   "at": 402,
+   "intensity": 1.0
+  },
+  {
+   "type": "punch",
+   "at": 436,
+   "intensity": 1.0
+  },
+  {
+   "type": "punch",
+   "at": 460,
+   "intensity": 1.0
+  },
+  {
+   "type": "streaks",
+   "at": 483,
+   "intensity": 0.8
+  },
+  {
+   "type": "punch",
+   "at": 496,
+   "intensity": 1.0
+  },
+  {
+   "type": "scan",
+   "at": 497,
+   "dur": 30
+  },
+  {
+   "type": "punch",
+   "at": 555,
+   "intensity": 1.0
+  },
+  {
+   "type": "punch",
+   "at": 585,
+   "intensity": 1.0
+  },
+  {
+   "type": "flash",
+   "at": 602,
+   "intensity": 0.8
+  }
+ ],
  "meta": {
-  "plan_hash": "0d1aca9c2919acd8a65b732a6a7869a7286f0f5dbe4abc1409a0a38dde7f0db7",
+  "plan_hash": "ad7fd0fd1b752d21cecfec24a565607ef2a24f45ffb3d58c9452106ad8a6ea73",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,
@@ -822,6 +976,70 @@
    {
     "n": 50,
     "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 53,
+    "name": "Destello de corte"
+   },
+   {
+    "n": 54,
+    "name": "Líneas de velocidad"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 60,
+    "name": "Sacudida de impacto"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
    }
   ],
   "layouts": [

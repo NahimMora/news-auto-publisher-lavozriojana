@@ -66,6 +66,24 @@ CATALOG = [
     (48, "CTA", "Compartir", "implementado", "DOM/SVG · gesto con trayectoria (sólo información útil)"),
     (49, "CTA", "Guardar/comentar", "implementado", "DOM/SVG · marcador o burbuja según el tipo de nota"),
     (50, "CTA", "Firma dinámica", "implementado", "DOM · mosaico de las fotos reales + logo + cuenta"),
+    # Kit de movimiento PixiJS (motion-lab/2): energía visual sobre todo el Reel.
+    (51, "Kit PixiJS", "Placas diagonales", "implementado", "PixiJS · motionKit.ts slabs (barrido de marca en el corte)"),
+    (52, "Kit PixiJS", "Fuga de luz", "implementado", "PixiJS · motionKit.ts leak (dos luces aditivas cruzadas)"),
+    (53, "Kit PixiJS", "Destello de corte", "implementado", "PixiJS · motionKit.ts flash (decae en 6 cuadros, sin estrobo)"),
+    (54, "Kit PixiJS", "Líneas de velocidad", "implementado", "PixiJS · motionKit.ts speed (radiales en el gancho)"),
+    (55, "Kit PixiJS", "Onda de choque", "implementado", "PixiJS · motionKit.ts shock (cuando cae un dato)"),
+    (56, "Kit PixiJS", "Estallido de chispas", "implementado", "PixiJS · motionKit.ts burst (partículas con gravedad)"),
+    (57, "Kit PixiJS", "Haz de escaneo", "implementado", "PixiJS · motionKit.ts scan (mapa y pasos)"),
+    (58, "Kit PixiJS", "Estelas de velocidad", "implementado", "PixiJS · motionKit.ts streaks (BlurFilter horizontal)"),
+    (59, "Kit PixiJS", "Golpe de cámara", "implementado", "cameraKick: zoom y giro breve en cada palabra clave"),
+    (60, "Kit PixiJS", "Sacudida de impacto", "implementado", "cameraKick: rayo y revelación de datos"),
+    (61, "Kit PixiJS", "Separación RGB", "implementado", "PixiJS · pixiScene.ts mallas fantasma rojo/cian en cada toma"),
+    (62, "Kit PixiJS", "Latigazo con desenfoque", "implementado", "PixiJS · BlurFilter horizontal en la entrada de escena"),
+    (63, "Kit PixiJS", "Bokeh", "implementado", "PixiJS · discos luminosos en 3 profundidades"),
+    (64, "Kit PixiJS", "Anillos de energía", "implementado", "PixiJS · arcos segmentados que giran detrás del dato"),
+    (65, "Kit PixiJS", "Formas flotantes", "implementado", "PixiJS · triángulos, cruces y círculos que giran"),
+    (66, "Kit PixiJS", "Piso en perspectiva", "implementado", "PixiJS · retícula que avanza hacia cámara (fondo sin foto)"),
+    (67, "Kit PixiJS", "Semitono", "implementado", "PixiJS · trama de puntos sobre el duotono"),
 ]
 
 
@@ -84,7 +102,7 @@ def main() -> int:
     (HERE / "catalog.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     impl = sum(r["estado"] == "implementado" for r in rows)
     in_use = sum(bool(r["usado_en"]) for r in rows)
-    lines = ["# Catálogo de recursos del laboratorio audiovisual", "",
+    lines = ["# Catálogo de recursos del laboratorio audiovisual (50 del mandato + kit PixiJS)", "",
              f"Implementados: **{impl} de {len(rows)}** · usados en los videos generados: **{in_use}** · "
              f"pendientes: {sum(r['estado'] == 'pendiente' for r in rows)} · descartados: {sum(r['estado'] == 'descartado' for r in rows)}.", "",
              "Generado por `python -m lab.motion.catalog` a partir de los planes reales (`lab/motion/out/*/after_plan.json`).", "",

@@ -25,6 +25,7 @@ const EMPTY: MotionLabProps = {
   media: [],
   words: [],
   scenes: [],
+  kinetic: [],
 };
 
 export const LabCompositions: React.FC = () => (

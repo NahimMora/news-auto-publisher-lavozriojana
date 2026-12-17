@@ -354,6 +354,113 @@ function beacon(ctx: Ctx, fx: FxT, layer: Container): PixiUpdate {
   };
 }
 
+
+// ── Ornamentos de fondo para escenas de datos (PixiJS, nunca CSS) ─────────
+// Bokeh: discos luminosos en tres profundidades que derivan y respiran.
+function bokeh(ctx: Ctx, layer: Container, accent: number): PixiUpdate {
+  const tex = glowTexture(128, "255,255,255");
+  const n = 26;
+  const ps = Array.from({ length: n }, (_, i) => {
+    const s = new Sprite(tex);
+    s.anchor.set(0.5);
+    s.blendMode = "add";
+    s.tint = i % 3 === 0 ? accent : i % 3 === 1 ? 0xffd9a0 : 0x8fb4ff;
+    layer.addChild(s);
+    return s;
+  });
+  return (f) => {
+    ps.forEach((s, i) => {
+      const depth = 0.4 + hash(i + 2, ctx.seed + 61);
+      s.x = (hash(i, ctx.seed + 61) * ctx.W + f * 1.4 * depth + Math.sin(f / 37 + i) * 40) % (ctx.W + 200) - 100;
+      s.y = hash(i + 1, ctx.seed + 61) * ctx.H - f * 0.9 * depth + Math.cos(f / 29 + i) * 30;
+      s.y = ((s.y % ctx.H) + ctx.H) % ctx.H;
+      s.scale.set(1.2 + 2.6 * depth);
+      s.alpha = (0.05 + 0.1 * depth) * (0.7 + 0.3 * Math.sin(f / 13 + i * 2));
+    });
+  };
+}
+
+// Anillos de energía segmentados que giran detrás del dato.
+function energyRings(ctx: Ctx, layer: Container, accent: number, cy: number): PixiUpdate {
+  const g = new Graphics();
+  g.blendMode = "add";
+  layer.addChild(g);
+  return (f) => {
+    g.clear();
+    const k = ease(prog(f, 0, 20));
+    const cx = ctx.W / 2;
+    [[330, 14, 0.012, accent, 0.7], [400, 4, -0.02, 0xffffff, 0.35], [470, 22, 0.007, accent, 0.25]].forEach(([r, segs, sp, col, a], j) => {
+      const n = segs as number;
+      for (let i = 0; i < n; i++) {
+        const a0 = (i / n) * Math.PI * 2 + f * (sp as number) + j;
+        const a1 = a0 + (Math.PI * 2) / n * 0.62;
+        g.arc(cx, cy, (r as number) * (0.6 + 0.4 * k), a0, a1).stroke({ width: j === 1 ? 3 : 10, color: col as number, alpha: (a as number) * k });
+        g.moveTo(cx + Math.cos(a1 + 0.2) * (r as number), cy + Math.sin(a1 + 0.2) * (r as number));
+      }
+    });
+  };
+}
+
+// Formas geométricas que flotan y giran (triángulos, cruces, círculos).
+function shapes(ctx: Ctx, layer: Container, accent: number): PixiUpdate {
+  const items = Array.from({ length: 12 }, (_, i) => {
+    const g = new Graphics();
+    const kind = i % 3;
+    const col = i % 2 ? accent : 0xffffff;
+    if (kind === 0) g.poly([0, -34, 30, 18, -30, 18]).stroke({ width: 5, color: col });
+    else if (kind === 1) g.rect(-26, -5, 52, 10).rect(-5, -26, 10, 52).fill(col);
+    else g.circle(0, 0, 24).stroke({ width: 5, color: col });
+    layer.addChild(g);
+    return g;
+  });
+  return (f) => {
+    items.forEach((g, i) => {
+      const k = ease(prog(f, 3 + i * 2, 14));
+      g.x = hash(i, ctx.seed + 71) * ctx.W;
+      g.y = (hash(i + 1, ctx.seed + 71) * ctx.H - f * (0.6 + hash(i + 2, ctx.seed + 71)) + ctx.H) % ctx.H;
+      g.rotation = f * 0.03 * (i % 2 ? 1 : -1) + i;
+      g.scale.set(k * (0.7 + hash(i + 3, ctx.seed + 71)));
+      g.alpha = 0.32 * k;
+    });
+  };
+}
+
+// Piso en perspectiva que avanza hacia la cámara.
+function floor(ctx: Ctx, layer: Container, accent: number): PixiUpdate {
+  const g = new Graphics();
+  layer.addChild(g);
+  const hz = ctx.H * 0.58;
+  return (f) => {
+    g.clear();
+    const cx = ctx.W / 2;
+    for (let i = -14; i <= 14; i++) g.moveTo(cx + i * 40, hz).lineTo(cx + i * 520, ctx.H + 40);
+    g.stroke({ width: 2, color: accent, alpha: 0.35 });
+    for (let j = 0; j < 14; j++) {
+      const z = ((j + (f * 0.06) % 1) / 14);
+      const y = hz + (ctx.H - hz) * z * z;
+      g.moveTo(0, y).lineTo(ctx.W, y);
+    }
+    g.stroke({ width: 2, color: 0xffffff, alpha: 0.18 });
+    g.rect(0, hz - 2, ctx.W, 4).fill({ color: accent, alpha: 0.8 });
+  };
+}
+
+// Trama de semitono que se desplaza (textura de impresión sobre el duotono).
+function halftone(ctx: Ctx, layer: Container): PixiUpdate {
+  const g = new Graphics();
+  layer.addChild(g);
+  const step = 26;
+  for (let y = 0; y < ctx.H + step; y += step)
+    for (let x = 0; x < ctx.W + step; x += step) {
+      const r = 2 + 5 * (y / ctx.H);
+      g.circle(x + ((y / step) % 2) * (step / 2), y, r);
+    }
+  g.fill({ color: 0x000000, alpha: 0.35 });
+  return (f) => {
+    g.y = -((f * 0.8) % (step * 2));
+  };
+}
+
 // ── Composición de la escena ─────────────────────────────────────────────
 export function buildPixiScene(opts: {
   scene: SceneT;
@@ -432,6 +539,17 @@ export function buildPixiScene(opts: {
           glowB.alpha = 0.25;
         });
       }
+      // Ornamentos PixiJS por encima del fondo y debajo de los gráficos.
+      const orn = new Container();
+      fxBack.addChild(orn);
+      updates.push(bokeh(ctx, orn, accent));
+      if (scene.layout === "datahero" || scene.layout === "glass") {
+        const cy = scene.layout === "datahero" ? 640 : 700;
+        updates.push(energyRings(ctx, orn, accent, cy));
+      }
+      if (scene.layout === "steps" || scene.layout === "glass") updates.push(shapes(ctx, orn, accent));
+      if (bgKind === "ink") updates.push(floor(ctx, mediaLayer, accent));
+      if (bgKind === "duo") updates.push(halftone(ctx, mediaLayer));
     } else if (photos.length && scene.layout === "split") {
       const boxes: Box[] = [
         { x: 0, y: 0, w: W, h: H * 0.56 },
@@ -509,15 +627,35 @@ export function buildPixiScene(opts: {
       shots.forEach(({ ref, start, end }, k) => {
         const m = byId[ref.id];
         const mesh = new PerspectiveMesh({ texture: tex[m.id], verticesX: 16, verticesY: 16 });
-        mediaLayer.addChild(mesh);
+        // Separación RGB en la entrada de cada toma (glitch de corte, 6 cuadros).
+        const ghosts = [0xff2020, 0x20e0ff].map((tint) => {
+          const gm = new PerspectiveMesh({ texture: tex[m.id], verticesX: 8, verticesY: 8 });
+          gm.tint = tint;
+          gm.blendMode = "add";
+          return gm;
+        });
+        mediaLayer.addChild(mesh, ...ghosts);
         updates.push((f) => {
-          mesh.visible = f >= start && f < end + (k < shots.length - 1 ? 0 : 1);
-          if (!mesh.visible) return;
+          const vis = f >= start && f < end + (k < shots.length - 1 ? 0 : 1);
+          mesh.visible = vis;
+          if (!vis) {
+            ghosts.forEach((g) => (g.visible = false));
+            return;
+          }
           const lf = f - start;
           const cam = cameraFor(ref.move, lf / Math.max(1, end - start), lf, m, ctx.seed + k);
-          if (k > 0) cam.zoom *= 1 + 0.12 * Math.exp(-lf / 3); // golpe de entrada
-          const c = corners(m, { x: 0, y: 0, w: W, h: H }, cam);
-          mesh.setCorners(...(c as [number, number, number, number, number, number, number, number]));
+          cam.zoom *= 1 + 0.14 * Math.exp(-lf / 3); // golpe de entrada en toda toma
+          const c = corners(m, { x: 0, y: 0, w: W, h: H }, cam) as [number, number, number, number, number, number, number, number];
+          mesh.setCorners(...c);
+          const gk = lf < 7 ? Math.exp(-lf / 2.2) : 0;
+          ghosts.forEach((g, j) => {
+            g.visible = gk > 0.02;
+            if (!g.visible) return;
+            const dx = (j ? -1 : 1) * 34 * gk;
+            const dy = (j ? 1 : -1) * 8 * gk * Math.sin(lf * 3);
+            g.setCorners(c[0] + dx, c[1] + dy, c[2] + dx, c[3] + dy, c[4] + dx, c[5] + dy, c[6] + dx, c[7] + dy);
+            g.alpha = 0.45 * gk;
+          });
         });
       });
     }
@@ -563,6 +701,20 @@ export function buildPixiScene(opts: {
         else if (x.type === "sweep") updates.push(sweep(ctx, x, fxBack, accent));
         else if (x.type === "beacon") updates.push(beacon(ctx, x, fxBack));
       });
+
+    // Entrada con latigazo: la escena llega desde un costado con desenfoque de movimiento.
+    if (!["map", "cta"].includes(scene.layout) && scene.beat > 0) {
+      const whip = new BlurFilter({ strengthX: 0, strengthY: 0, quality: 3 });
+      mediaLayer.filters = [...(mediaLayer.filters as never[]), whip];
+      const dir = hash(scene.beat, ctx.seed) > 0.5 ? 1 : -1;
+      updates.push((f) => {
+        const k = f < 9 ? 1 - ease(f / 9) : 0;
+        whip.enabled = k > 0.01;
+        whip.strengthX = 70 * k;
+        mediaLayer.pivot.set(0, 0);
+        mediaLayer.x = dir * W * 0.22 * k;
+      });
+    }
 
     return (f) => updates.forEach((u) => u(f));
   };

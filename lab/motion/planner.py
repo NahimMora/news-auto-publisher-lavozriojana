@@ -20,7 +20,7 @@ import unicodedata
 from pathlib import Path
 
 FPS = 30
-VERSION = "motion-lab/1"
+VERSION = "motion-lab/2"
 ACCENT = {"um": "#D7192A", "du": "#D7192A"}
 BADGE = {"um": "ÚLTIMO MOMENTO", "du": "DATO ÚTIL"}
 ALERT_COLORS = {"amarilla": "#FFC400", "naranja": "#FF7A1A", "roja": "#D7192A"}
@@ -61,6 +61,12 @@ COMPONENT_OF = {
     "cta_share": (48, "CTA compartir"), "cta_save": (49, "CTA guardar/comentar"), "cta_sign": (50, "Firma dinámica"),
     "cap_type": (5, "Kinetic word"), "cap_anchored": (5, "Kinetic word"), "bars": (34, "Comparador"), "trend": (38, "Variación"),
     "keyfact": (12, "Panel transparente"), "beacon": (3, "Baliza gráfica"),
+    "kit_slabs": (51, "Placas diagonales"), "kit_leak": (52, "Fuga de luz"), "kit_flash": (53, "Destello de corte"),
+    "kit_speed": (54, "Líneas de velocidad"), "kit_shock": (55, "Onda de choque"), "kit_burst": (56, "Estallido de chispas"),
+    "kit_scan": (57, "Haz de escaneo"), "kit_streaks": (58, "Estelas de velocidad"), "kit_punch": (59, "Golpe de cámara"),
+    "kit_shake": (60, "Sacudida de impacto"), "kit_glitch": (61, "Separación RGB"), "kit_whip": (62, "Latigazo con desenfoque"),
+    "kit_bokeh": (63, "Bokeh"), "kit_rings": (64, "Anillos de energía"), "kit_shapes": (65, "Formas flotantes"),
+    "kit_floor": (66, "Piso en perspectiva"), "kit_halftone": (67, "Semitono"),
 }
 
 
@@ -202,13 +208,13 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             "transition": transition, "tone": sc_tone,
         })
 
-    def cut_points(bwords: list[dict], f0: int, f1: int, every: int = 66) -> list[int]:
+    def cut_points(bwords: list[dict], f0: int, f1: int, every: int = 40) -> list[int]:
         """Cortes internos en el comienzo de una palabra que sigue a una pausa o
-        a un fin de frase, cada ~2,2 s (nunca en la mitad de una palabra)."""
+        a un fin de frase, cada ~1,3 s (nunca en la mitad de una palabra)."""
         cuts, last = [], f0
         for prev, w in zip(bwords, bwords[1:]):
             pause = w["f"] - prev["e"] >= 3 or prev["t"].rstrip().endswith((",", ".", ";", ":"))
-            if w["f"] - last >= every and f1 - w["f"] >= 36 and pause:
+            if w["f"] - last >= every and f1 - w["f"] >= 26 and (pause or w["f"] - last >= every * 1.6):
                 cuts.append(w["f"] - f0)
                 last = w["f"]
         if not cuts and f1 - f0 > 110 and len(bwords) > 3:  # sin pausas: corte en la palabra más cercana a la mitad
@@ -266,6 +272,8 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
                 used.append("counter_flash")
             else:
                 used.append("headline")
+            if not data["media"].get("video"):
+                m = shots_for(m, cut_points(bwords, f0, f1, every=34))  # el gancho también corta: nunca 3 s quietos
             used += ["hero", "cam25d"]
             add_scene(bi, f0, f1, "hero", m, graphics, fx, ("none", 1200, "left"), "hook", tone if tone != "fire" else "neutral")
             continue
@@ -489,12 +497,28 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
         if gain is not None:
             music = {"file": "newscast/bed.mp3", "gainDb": gain}
 
+    kinetic = kinetic_events(scenes, words, sensitive, rot, fps=FPS)
+    used += sorted({"kit_" + e["type"] for e in kinetic})
+    # Ornamentos y cortes que dibuja la escena PixiJS según su layout.
+    for sc in scenes:
+        if sc["layout"] in ("glass", "datahero", "map", "cta", "steps"):
+            used.append("kit_bokeh")
+            bg = (sc["media"][0]["framing"] if sc["media"] else "ink")
+            used += ["kit_floor"] if bg == "ink" else ["kit_halftone"] if bg == "duo" else []
+        if sc["layout"] in ("datahero", "glass"):
+            used.append("kit_rings")
+        if sc["layout"] in ("steps", "glass"):
+            used.append("kit_shapes")
+        if sc["layout"] in ("hero", "detail", "storm"):
+            used.append("kit_glitch")
+        if sc["beat"] > 0 and sc["layout"] not in ("map", "cta"):
+            used.append("kit_whip")
     components = sorted({COMPONENT_OF[u] for u in used if u in COMPONENT_OF}, key=lambda x: x[0])
     plan = {
         "version": VERSION, "fps": FPS, "totalFrames": total, "seed": seed, "kind": kind, "badge": BADGE[kind], "accent": ACCENT[kind],
         "title": note["title"], "credit": f"FOTOS: {note['source_name'].upper()}" if note.get("source_name") else "",
         "place": data.get("place"), "voice": f"{rel}/{data['voice']['file']}", "music": music, "sfx": sorted(sfx, key=lambda x: x["at"]),
-        "media": media, "words": words, "scenes": scenes,
+        "media": media, "words": words, "scenes": scenes, "kinetic": kinetic,
     }
     digest = hashlib.sha256(json.dumps(plan, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     plan["meta"] = {"plan_hash": digest, "tone": tone, "alert": alert, "sensitive": sensitive,
@@ -502,3 +526,54 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
                     "layouts": sorted({s["layout"] for s in scenes}), "caption_styles": sorted({s["captions"]["style"] for s in scenes}),
                     "transitions": [s["transition"] for s in scenes], "scene_count": len(scenes)}
     return plan
+
+
+# ── Kit de movimiento (capa PixiJS global) ───────────────────────────────
+# Dónde "cae" cada dato en pantalla (centro aproximado del gráfico, en px).
+REVEAL_AT = {"counter": (540, None, 30), "tally": (540, 560, 18), "bars": (540, 660, 26), "ring": (540, 660, 30),
+             "thermometer": (420, 760, 34), "hours": (540, 660, 22), "keyfact": (540, 700, 10), "trend": (540, 560, 16),
+             "calendar": (540, 640, 14), "clock": (540, 640, 16), "tip": (540, 600, 10)}
+
+
+def kinetic_events(scenes: list[dict], words: list[dict], sensitive: bool, rot, fps: int = 30) -> list[dict]:
+    """Eventos de energía visual derivados del plan: cortes, palabras clave,
+    revelación de datos e impactos. En notas sensibles baja la energía
+    (sin destellos, estallidos ni sacudidas)."""
+    ev: list[dict] = []
+    if not scenes:
+        return ev
+    ev.append({"type": "speed", "at": 3, "dur": 22})
+    ev.append({"type": "leak", "at": 12, "intensity": 0.8})
+    for sc in scenes[1:]:
+        kind = "streaks" if sensitive else rot.pick("kin_cut", ["slabs", "leak", "streaks", "slabs", "flash"])
+        ev.append({"type": kind, "at": sc["from"], "intensity": 0.8})
+    for sc in scenes:
+        for g in sc["graphics"]:
+            if g["type"] not in REVEAL_AT:
+                continue
+            x, y, lag = REVEAL_AT[g["type"]]
+            y = y if y is not None else int(g["data"].get("y", 600)) + 90
+            at = sc["from"] + int(g["data"].get("at", 0)) + lag
+            if at >= sc["from"] + sc["dur"] - 4:
+                continue
+            ev.append({"type": "shock", "at": at, "x": x, "y": y})
+            if not sensitive:
+                ev.append({"type": "burst", "at": at, "x": x, "y": y})
+                ev.append({"type": "shake", "at": at, "intensity": 0.6})
+        if sc["layout"] in ("steps", "map"):
+            ev.append({"type": "scan", "at": sc["from"] + 14, "dur": 30})
+        for fx in sc["fx"]:
+            if fx["type"] == "lightning" and fx.get("at") is not None:
+                ev.append({"type": "shake", "at": sc["from"] + int(fx["at"]), "intensity": 1.0})
+    last = -99
+    per_scene: dict[int, int] = {}
+    for w in words:
+        if not w.get("key") or w["f"] - last < 18:
+            continue
+        sc = next((s for s in scenes if s["from"] <= w["f"] < s["from"] + s["dur"]), None)
+        if sc is None or sc["layout"] == "cta" or per_scene.get(sc["beat"], 0) >= 3:
+            continue
+        per_scene[sc["beat"]] = per_scene.get(sc["beat"], 0) + 1
+        ev.append({"type": "punch", "at": w["f"], "intensity": 0.6 if sensitive else 1.0})
+        last = w["f"]
+    return sorted(ev, key=lambda e: (e["at"], e["type"]))

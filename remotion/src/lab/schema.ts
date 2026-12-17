@@ -58,6 +58,20 @@ export const MotionLabSchema = z.object({
   media: z.array(Media),
   words: z.array(Word),
   scenes: z.array(Scene),
+  // Eventos del kit de movimiento PixiJS (cortes, palabras clave, revelación de datos).
+  kinetic: z
+    .array(
+      z.object({
+        type: z.string(),
+        at: z.number(),
+        dur: z.number().optional(),
+        x: z.number().optional(),
+        y: z.number().optional(),
+        color: z.string().optional(),
+        intensity: z.number().optional(),
+      }),
+    )
+    .default([]),
 });
 
 export type MotionLabProps = z.infer<typeof MotionLabSchema>;

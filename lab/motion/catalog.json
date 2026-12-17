@@ -510,5 +510,251 @@
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
+ },
+ {
+  "n": 51,
+  "familia": "Kit PixiJS",
+  "recurso": "Placas diagonales",
+  "estado": "implementado",
+  "detalle": "PixiJS · motionKit.ts slabs (barrido de marca en el corte)",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 52,
+  "familia": "Kit PixiJS",
+  "recurso": "Fuga de luz",
+  "estado": "implementado",
+  "detalle": "PixiJS · motionKit.ts leak (dos luces aditivas cruzadas)",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 53,
+  "familia": "Kit PixiJS",
+  "recurso": "Destello de corte",
+  "estado": "implementado",
+  "detalle": "PixiJS · motionKit.ts flash (decae en 6 cuadros, sin estrobo)",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 54,
+  "familia": "Kit PixiJS",
+  "recurso": "Líneas de velocidad",
+  "estado": "implementado",
+  "detalle": "PixiJS · motionKit.ts speed (radiales en el gancho)",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 55,
+  "familia": "Kit PixiJS",
+  "recurso": "Onda de choque",
+  "estado": "implementado",
+  "detalle": "PixiJS · motionKit.ts shock (cuando cae un dato)",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 56,
+  "familia": "Kit PixiJS",
+  "recurso": "Estallido de chispas",
+  "estado": "implementado",
+  "detalle": "PixiJS · motionKit.ts burst (partículas con gravedad)",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 57,
+  "familia": "Kit PixiJS",
+  "recurso": "Haz de escaneo",
+  "estado": "implementado",
+  "detalle": "PixiJS · motionKit.ts scan (mapa y pasos)",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+  ]
+ },
+ {
+  "n": 58,
+  "familia": "Kit PixiJS",
+  "recurso": "Estelas de velocidad",
+  "estado": "implementado",
+  "detalle": "PixiJS · motionKit.ts streaks (BlurFilter horizontal)",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+  ]
+ },
+ {
+  "n": 59,
+  "familia": "Kit PixiJS",
+  "recurso": "Golpe de cámara",
+  "estado": "implementado",
+  "detalle": "cameraKick: zoom y giro breve en cada palabra clave",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 60,
+  "familia": "Kit PixiJS",
+  "recurso": "Sacudida de impacto",
+  "estado": "implementado",
+  "detalle": "cameraKick: rayo y revelación de datos",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 61,
+  "familia": "Kit PixiJS",
+  "recurso": "Separación RGB",
+  "estado": "implementado",
+  "detalle": "PixiJS · pixiScene.ts mallas fantasma rojo/cian en cada toma",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 62,
+  "familia": "Kit PixiJS",
+  "recurso": "Latigazo con desenfoque",
+  "estado": "implementado",
+  "detalle": "PixiJS · BlurFilter horizontal en la entrada de escena",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 63,
+  "familia": "Kit PixiJS",
+  "recurso": "Bokeh",
+  "estado": "implementado",
+  "detalle": "PixiJS · discos luminosos en 3 profundidades",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 64,
+  "familia": "Kit PixiJS",
+  "recurso": "Anillos de energía",
+  "estado": "implementado",
+  "detalle": "PixiJS · arcos segmentados que giran detrás del dato",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 65,
+  "familia": "Kit PixiJS",
+  "recurso": "Formas flotantes",
+  "estado": "implementado",
+  "detalle": "PixiJS · triángulos, cruces y círculos que giran",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 66,
+  "familia": "Kit PixiJS",
+  "recurso": "Piso en perspectiva",
+  "estado": "implementado",
+  "detalle": "PixiJS · retícula que avanza hacia cámara (fondo sin foto)",
+  "usado_en": [
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 67,
+  "familia": "Kit PixiJS",
+  "recurso": "Semitono",
+  "estado": "implementado",
+  "detalle": "PixiJS · trama de puntos sobre el duotono",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+  ]
  }
 ]

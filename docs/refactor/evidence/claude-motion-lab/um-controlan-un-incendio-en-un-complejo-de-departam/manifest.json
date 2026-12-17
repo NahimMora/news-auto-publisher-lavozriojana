@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "f7a5444434108056b48ff9afb5d59aceb6e36893",
-  "planner": "motion-lab/1",
+  "commit": "5c1711951703c6b1539555706407efac046c6c3e",
+  "planner": "motion-lab/2",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "fc1abfbf0869e9821effc048a0d452e884e61b8c5d81d0afeebc76da040c2293"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "c11ca37d69ee3d3e29f93d2e30f06a0923f40fe47fc4b3586d83d33cffb58a7b",
+ "plan_hash": "742ac8cadadf5c0a5f229c361a96fa487c76917bb48d6163aaa4d3dde22de6c4",
  "plan_meta": {
   "tone": "fire",
   "alert": null,
@@ -126,6 +126,62 @@
    {
     "n": 50,
     "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 53,
+    "name": "Destello de corte"
+   },
+   {
+    "n": 54,
+    "name": "Líneas de velocidad"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 60,
+    "name": "Sacudida de impacto"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
    }
   ]
  },
@@ -146,11 +202,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 21148703,
-  "sha256": "3104d9ebbdbbc38ce0fed57702e8990c27af8a08ce9bcd800d958c5b331cc786"
+  "bytes": 25447731,
+  "sha256": "5238b3ec6c188651eaf5054edff8226531c5f4f61837670ed7ad1d4cf41ac9b5"
  },
  "after_render": {
-  "seconds": 32.1,
+  "seconds": 36.8,
   "command": [
    "remotion",
    "render",

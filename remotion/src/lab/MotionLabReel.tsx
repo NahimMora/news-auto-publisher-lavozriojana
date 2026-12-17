@@ -12,6 +12,7 @@ import { useV2FontsReady } from "../v2/fonts";
 import { PixiStage } from "./engine/PixiStage";
 import { ThreeStage } from "./engine/ThreeStage";
 import { buildFrontFx, buildPixiScene } from "./engine/pixiScene";
+import { buildKinetic, cameraKick } from "./engine/motionKit";
 import { buildCoins, buildMap, projectViewPoint } from "./engine/threeScenes";
 import { BrandOpen, Graphic } from "./graphics";
 import { Captions, ImpactHeadline } from "./typography";
@@ -157,14 +158,18 @@ export const MotionLabReel: React.FC<MotionLabProps> = (props) => {
   const f = useCurrentFrame();
   if (!ready) return null;
   const music = props.music;
+  const kick = cameraKick(props.kinetic, f);
   const dbToGain = (db: number) => Math.pow(10, db / 20);
   return (
     <AbsoluteFill style={{ backgroundColor: K.ink }}>
-      {props.scenes.map((s, i) => (
-        <Sequence key={s.id} from={s.from} durationInFrames={s.dur + (i < props.scenes.length - 1 ? TR : 0)} layout="none">
-          <SceneView s={s} props={props} last={i === props.scenes.length - 1} />
-        </Sequence>
-      ))}
+      <AbsoluteFill style={{ transform: `translate(${kick.x}px, ${kick.y}px) scale(${kick.scale}) rotate(${kick.rot}rad)` }}>
+        {props.scenes.map((s, i) => (
+          <Sequence key={s.id} from={s.from} durationInFrames={s.dur + (i < props.scenes.length - 1 ? TR : 0)} layout="none">
+            <SceneView s={s} props={props} last={i === props.scenes.length - 1} />
+          </Sequence>
+        ))}
+      </AbsoluteFill>
+      <PixiStage label="kit de movimiento" build={buildKinetic({ events: props.kinetic, seed: props.seed, accent: props.accent })} />
       <Grain />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
       <Hud props={props} />

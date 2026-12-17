@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "f7a5444434108056b48ff9afb5d59aceb6e36893",
-  "planner": "motion-lab/1",
+  "commit": "5c1711951703c6b1539555706407efac046c6c3e",
+  "planner": "motion-lab/2",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "0a844e151f11508a04b11443cccb6f2d9ed70d889909d33cbf6ad9ed111f74b2"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "0d1aca9c2919acd8a65b732a6a7869a7286f0f5dbe4abc1409a0a38dde7f0db7",
+ "plan_hash": "ad7fd0fd1b752d21cecfec24a565607ef2a24f45ffb3d58c9452106ad8a6ea73",
  "plan_meta": {
   "tone": "neutral",
   "alert": null,
@@ -123,6 +123,70 @@
    {
     "n": 50,
     "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 53,
+    "name": "Destello de corte"
+   },
+   {
+    "n": 54,
+    "name": "Líneas de velocidad"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 60,
+    "name": "Sacudida de impacto"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
    }
   ]
  },
@@ -143,11 +207,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 21248192,
-  "sha256": "c819a696d2246e5bf633f1869e022346cb51e4855746920cdb4b7661dc825484"
+  "bytes": 33500650,
+  "sha256": "bbc0c6aa9d1d00969ad37f09f807bd1af4c9755aa268dd96146595630ed1e46f"
  },
  "after_render": {
-  "seconds": 54.6,
+  "seconds": 53.5,
   "command": [
    "remotion",
    "render",

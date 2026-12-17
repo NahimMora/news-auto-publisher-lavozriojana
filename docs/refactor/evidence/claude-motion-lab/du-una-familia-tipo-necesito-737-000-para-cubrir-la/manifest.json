@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "f7a5444434108056b48ff9afb5d59aceb6e36893",
-  "planner": "motion-lab/1",
+  "commit": "5c1711951703c6b1539555706407efac046c6c3e",
+  "planner": "motion-lab/2",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "bfca0bef461ebf646cf5c2bcd729ed3163f9709db1836d8e47b14769def285e5"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "120f1cd2c6d20d03deac03f965f3ed0b902baba45fc55944f5ea07e94c640221",
+ "plan_hash": "8ba2c8e475dc658c6754c607fb12be39f68f95103166ce6977e5b93efa7fe8c4",
  "plan_meta": {
   "tone": "neutral",
   "alert": null,
@@ -59,15 +59,16 @@
   "caption_styles": [
    "karaoke",
    "none",
+   "stack",
    "type"
   ],
   "transitions": [
    "cut",
+   "zoom",
    "shutter",
    "diag",
-   "push",
-   "diag",
-   "shutter"
+   "shutter",
+   "diag"
   ],
   "scene_count": 6,
   "components": [
@@ -114,6 +115,70 @@
    {
     "n": 50,
     "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 53,
+    "name": "Destello de corte"
+   },
+   {
+    "n": 54,
+    "name": "Líneas de velocidad"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 60,
+    "name": "Sacudida de impacto"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
    }
   ]
  },
@@ -134,11 +199,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 27197752,
-  "sha256": "7d8fa3d9890f1cf50c84ab987f01e56fb1afaa1e9b2bdc540f6835ad0ab1892a"
+  "bytes": 43206396,
+  "sha256": "b14970c6181c4ead079b918863c3ad0d88df015692716515e3cb3c82d7546a95"
  },
  "after_render": {
-  "seconds": 53.8,
+  "seconds": 55.4,
   "command": [
    "remotion",
    "render",
