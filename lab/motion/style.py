@@ -35,14 +35,36 @@ THEMES: dict[str, dict] = {
 CLIMA = {"accent": "#FFC400", "second": "#8FB4FF", "base": "#0B1626", "pattern": "sky", "energy": 0.7, "glitch": False}
 
 
-def theme_for(section: str, tone: str, alert: str | None, sensitive: bool) -> dict:
+def _shade(hex_: str, k: float) -> str:
+    c = hex_.lstrip("#")
+    return "#" + "".join(f"{round(int(c[i:i + 2], 16) * k):02X}" for i in (0, 2, 4))
+
+
+def theme_for(section: str, tone: str, alert: str | None, sensitive: bool, urgent: bool = True) -> dict:
+    """Identidad de la pieza. ``urgent`` (policiales, incendios, alertas, clima, luto) conserva
+    la tinta oscura y la energía; una nota informativa no puede parecer un parte policial:
+    fondo del color de la sección (no casi negro), energía media y sin glitch."""
     t = dict(CLIMA if tone in ("storm", "heat") else THEMES.get(fold(section), THEMES["sociedad"]))
+    t["register"] = "urgente" if urgent else "informativo"
+    if not urgent:
+        t.update(base=_shade(t["accent"], 0.42), energy=min(float(t["energy"]), 0.5), glitch=False)
     if alert:
         t["accent"] = alert
     if sensitive:  # luto: sobrio, sin energía
         t.update(energy=0.15, glitch=False, pattern="plain", accent="#C9CCD2")
     t["section"] = fold(section) or "sociedad"
     return t
+
+
+# Tema → paleta, por encima de la sección en notas informativas ("agua potable" en Interior es azul).
+TOPIC_THEMES: list[tuple[str, dict]] = [
+    (r"\bagua\b|hidric|cloaca|acueduct|\briego\b", {"accent": "#1E7FD8", "second": "#8FD3FF", "base": "#0D3560", "pattern": "dots"}),
+]
+
+
+def topic_theme(text: str) -> dict | None:
+    f = fold(text)
+    return next((dict(t) for rx, t in TOPIC_THEMES if re.search(rx, f)), None)
 
 
 # Palabra (regex sin acentos) → emoji. Orden = prioridad. Archivo: assets de @lobehub/fluent-emoji-3d.
@@ -99,7 +121,8 @@ CLOSERS = [  # remates de gancho que pasan a gráfico (no a texto)
     (r"\bte contamos\b\.?", "talk", "TE CONTAMOS"),
     (r"\benterate\b\.?", "talk", "ENTERATE"),
 ]
-CLOSER_EMOJI = {"note": ["1f4dd", "270d-fe0f"], "look": ["1f50d"], "talk": ["1f4e3"]}
+CLOSER_EMOJI = {"note": ["1f4dd"],  # la libreta ya trae lápiz: sin mano escribiendo
+                "look": ["1f50d"], "talk": ["1f4e3"]}
 
 
 def stickers_in(words: list[dict], limit: int = 2, seen: set[str] | None = None) -> list[dict]:

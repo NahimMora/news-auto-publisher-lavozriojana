@@ -36,7 +36,8 @@ const Scene = z.object({
   media: z.array(z.object({ id: z.string(), framing: z.string(), move: z.string(), from: z.number().optional() })),
   fx: z.array(Fx),
   graphics: z.array(Graphic),
-  captions: z.object({ style: z.string(), y: z.number(), align: z.string() }),
+  // until: frame local desde el que el subtítulo calla porque un gráfico ya escribe el dato.
+  captions: z.object({ style: z.string(), y: z.number(), align: z.string(), until: z.number().optional() }),
   transition: z.string(),
   tone: z.string(),
 });
@@ -60,8 +61,8 @@ export const MotionLabSchema = z.object({
   scenes: z.array(Scene),
   // Identidad de la sección (paleta, fondo, energía).
   theme: z
-    .object({ accent: z.string(), second: z.string(), base: z.string(), pattern: z.string(), energy: z.number(), glitch: z.boolean(), section: z.string() })
-    .default({ accent: "#D7192A", second: "#FFFFFF", base: "#0B0D12", pattern: "plain", energy: 0.8, glitch: true, section: "sociedad" }),
+    .object({ accent: z.string(), second: z.string(), base: z.string(), pattern: z.string(), energy: z.number(), glitch: z.boolean(), section: z.string(), register: z.string().default("urgente") })
+    .default({ accent: "#D7192A", second: "#FFFFFF", base: "#0B0D12", pattern: "plain", energy: 0.8, glitch: true, section: "sociedad", register: "urgente" }),
   // Eventos del kit de movimiento PixiJS (cortes, palabras clave, revelación de datos).
   kinetic: z
     .array(

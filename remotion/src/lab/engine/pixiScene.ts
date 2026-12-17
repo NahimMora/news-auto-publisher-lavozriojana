@@ -589,6 +589,8 @@ export function buildPixiScene(opts: {
           g.scale.set(6);
           g.blendMode = "add";
         });
+        // La retícula de "monitor" es del registro urgente; lo informativo queda en color liso con luz.
+        grid.visible = opts.theme.register !== "informativo";
         mediaLayer.addChild(base, glowA, glowB, grid);
         updates.push((f) => {
           grid.clear();
@@ -613,7 +615,7 @@ export function buildPixiScene(opts: {
         updates.push(energyRings(ctx, orn, accent, cy));
       }
       if (energy >= 0.6 && (scene.layout === "steps" || scene.layout === "glass")) updates.push(shapes(ctx, orn, accent));
-      if (bgKind === "ink") updates.push(floor(ctx, mediaLayer, accent));
+      if (bgKind === "ink" && opts.theme.register !== "informativo") updates.push(floor(ctx, mediaLayer, accent));
       if (bgKind === "duo") updates.push(halftone(ctx, mediaLayer));
     } else if (photos.length && scene.layout === "split") {
       const boxes: Box[] = [

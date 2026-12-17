@@ -38,6 +38,8 @@ export const IgCardLabSchema = z.object({
   sensitive: z.boolean().default(false),
   theme: z.object({ accent: z.string(), second: z.string(), base: z.string(), pattern: z.string() }),
   tag: z.string().default(""),
+  split: z.object({ pre: z.string(), post: z.string() }).nullable().default(null),
+  showLocality: z.boolean().default(true),
   variant: z.number().default(0),
 });
 export type IgCardLabProps = z.infer<typeof IgCardLabSchema>;
@@ -70,10 +72,10 @@ function fitTitle(text: string, width: number, room: number, max: number): Fitte
 const fitDeck = (text: string, width: number, lines: number, size = 34): Fitted | null =>
   text ? fit({ text, maxWidth: width, maxHeight: lines * size * 1.25, min: 30, max: size, weight: 500, lh: 1.25, family: V2_FONT_SERIF, italic: true, maxLines: lines }) : null;
 
-const Title: React.FC<{ p: IgCardLabProps; fitted: Fitted; color: string; accent: string; hiText?: string }> = ({ p, fitted, color, accent, hiText = WHITE }) => (
+const Title: React.FC<{ p: IgCardLabProps; fitted: Fitted; color: string; accent: string; hiText?: string; text?: string }> = ({ p, fitted, color, accent, hiText = WHITE, text }) => (
   <Headline
     fitted={fitted}
-    tokens={tokenize(p.titulo, p.highlightTerms, 1)}
+    tokens={tokenize(text ?? p.titulo, p.highlightTerms, 1)}
     color={color}
     accent={accent}
     weight={800}
@@ -182,31 +184,6 @@ const Locator: React.FC<{ place: NonNullable<IgCardLabProps["place"]>; accent: s
   );
 };
 
-// Cifra protagonista. Fecha = hoja de calendario; el resto = bloque de color con la unidad.
-const Figure: React.FC<{ f: NonNullable<IgCardLabProps["figure"]>; accent: string; x: number; y: number; maxW: number }> = ({ f, accent, x, y, maxW }) => {
-  if (f.type === "date") {
-    return (
-      <div style={{ position: "absolute", left: x, top: y, width: 300, borderRadius: 18, overflow: "hidden", backgroundColor: WHITE, boxShadow: "0 24px 50px rgba(0,0,0,0.35)" }}>
-        <div style={{ height: 78, backgroundColor: accent, display: "flex", alignItems: "center", justifyContent: "center", ...caps(36), color: WHITE }}>{f.unit}</div>
-        <div style={{ height: 210, display: "flex", alignItems: "center", justifyContent: "center", ...sans(190), color: INK }}>{f.value}</div>
-      </div>
-    );
-  }
-  const valueFit = fit({ text: f.value, maxWidth: maxW - 80, maxHeight: 220, min: 90, max: 210, weight: 900, lh: 0.9, stretch: "condensed", maxLines: 1 });
-  const unit = f.type === "percent" ? f.unit : f.unit;
-  const unitFit = unit ? fit({ text: unit.toLocaleUpperCase("es-AR"), maxWidth: maxW - 80, maxHeight: 50, min: 28, max: 44, weight: 800, lh: 1, stretch: "semi-condensed", maxLines: 1 }) : null;
-  const arrow = f.trend === "down" ? "▼" : f.trend === "up" ? "▲" : "";
-  return (
-    <div style={{ position: "absolute", left: x, top: y, padding: "26px 40px 30px", backgroundColor: accent, borderRadius: 18, boxShadow: "0 24px 50px rgba(0,0,0,0.35)", color: WHITE }}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
-        {arrow ? <span style={{ ...sans(valueFit.fontSize * 0.45) }}>{arrow}</span> : null}
-        <span style={{ ...sans(valueFit.fontSize), lineHeight: 0.9, letterSpacing: "-0.02em" }}>{f.value}</span>
-      </div>
-      {unitFit ? <div style={{ ...caps(unitFit.fontSize), marginTop: 12, letterSpacing: "0.06em" }}>{unit}</div> : null}
-    </div>
-  );
-};
-
 const Photo: React.FC<{ p: IgCardLabProps; style?: React.CSSProperties; filter?: string }> = ({ p, style, filter }) =>
   p.assetFile ? (
     <Img src={staticFile(p.assetFile)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `50% ${p.assetFocusY}%`, filter, ...style }} />
@@ -235,7 +212,7 @@ const Duro: React.FC<{ p: IgCardLabProps; label: string }> = ({ p, label }) => {
       {/* Cinta de sección cruzando el borde de la foto: el único color fuerte */}
       <div style={{ position: "absolute", left: 0, top: photoH - 86, display: "flex", alignItems: "stretch", height: 72 }}>
         <div style={{ display: "flex", alignItems: "center", padding: `0 26px 0 ${M}px`, backgroundColor: accent, ...caps(32), color: onAccent }}>{label}</div>
-        {p.locality ? <div style={{ display: "flex", alignItems: "center", padding: "0 24px", backgroundColor: WHITE, ...caps(30), color: INK }}>{p.locality}</div> : null}
+        {p.showLocality && p.locality ? <div style={{ display: "flex", alignItems: "center", padding: "0 24px", backgroundColor: WHITE, ...caps(30), color: INK }}>{p.locality}</div> : null}
         {p.figure ? <div style={{ display: "flex", alignItems: "center", padding: "0 24px", backgroundColor: INK, border: `3px solid ${WHITE}`, ...caps(30), color: WHITE }}>{`${p.figure.value} ${p.figure.unit}`}</div> : null}
       </div>
       <div style={{ position: "absolute", left: M, top: textTop, width: INNER }}>
@@ -254,29 +231,41 @@ const Duro: React.FC<{ p: IgCardLabProps; label: string }> = ({ p, label }) => {
 // ── dato ─────────────────────────────────────────────────────────────────
 const Dato: React.FC<{ p: IgCardLabProps; label: string }> = ({ p, label }) => {
   const { accent, base, pattern, second } = p.theme;
-  const photoH = 700;
-  const figTop = photoH - 200;
-  const textTop = photoH + 170;
-  const deck = fitDeck(p.deck, INNER, 1, 32);
-  const room = H - 84 - 30 - textTop - (deck ? deck.height + 18 : 0);
-  const title = fitTitle(p.titulo, INNER, room, 84);
+  const photoH = 560;
+  const sp = p.split ?? { pre: p.titulo, post: "" };
+  // El titular se lee de corrido: antes / CIFRA GIGANTE / después. La cifra no se repite.
+  const part = (t: string, maxLines: number) =>
+    t ? fit({ text: t, maxWidth: INNER, maxHeight: maxLines * 80, min: 52, max: 76, weight: 800, lh: 0.98, stretch: TYPE.cardHeadline.stretch, tracking: -0.012, maxLines }) : null;
+  const pre = part(sp.pre, 2);
+  const post = part(sp.post, 2);
+  const f = p.figure;
+  const figText = f ? (f.type === "date" ? `${f.value} de ${f.unit}` : f.value) : "";
+  const figFit = fit({ text: figText, maxWidth: INNER - 60, maxHeight: 230, min: 110, max: 230, weight: 900, lh: 0.9, stretch: "condensed", maxLines: 1 });
+  const deck = fitDeck(p.deck, INNER, 2, 30);
+  const blockH = (pre ? pre.height + 18 : 0) + figFit.fontSize * 0.92 + 56 + (post ? post.height + 18 : 0) + (deck ? deck.height + 22 : 0);
+  const top = Math.max(photoH - 150, H - 84 - 40 - blockH);
+  const arrow = f?.trend === "down" ? "▼ " : f?.trend === "up" ? "▲ " : "";
   return (
     <AbsoluteFill style={{ backgroundColor: base }}>
-      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: photoH, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: photoH + 120, overflow: "hidden" }}>
         <Photo p={p} />
       </div>
-      <div style={{ position: "absolute", left: 0, top: photoH - 320, width: W, height: 322, background: `linear-gradient(180deg, ${rgba(base, 0)}, ${base})` }} />
-      <Pattern kind={pattern} color={rgba(second, 0.1)} top={photoH} height={H - photoH} />
+      <div style={{ position: "absolute", left: 0, top: top - 260, width: W, height: 380, background: `linear-gradient(180deg, ${rgba(base, 0)}, ${base} 68%)` }} />
+      <div style={{ position: "absolute", left: 0, top: top + 120, width: W, bottom: 0, backgroundColor: base }} />
+      <Pattern kind={pattern} color={rgba(second, 0.1)} top={top} height={H - top} />
       <Brand />
       <SectionChip label={label} color={accent} />
-      <PlaceChip text={p.locality} x={M - 16} y={140} accent={accent} right />
-      {p.figure ? <Figure f={p.figure} accent={accent} x={M} y={figTop} maxW={720} /> : null}
-      {p.emoji ? <Sticker file={p.emoji.file} size={230} x={W - M - 250} y={figTop - 20} rot={8} /> : null}
-      {p.place && !p.emoji ? <Locator place={p.place} accent={accent} x={W - M - 190} y={figTop - 40} w={190} /> : null}
-      <div style={{ position: "absolute", left: M, top: textTop, width: INNER }}>
-        <Title p={p} fitted={title} color={WHITE} accent={accent} />
+      <PlaceChip text={p.showLocality ? p.locality : ""} x={M - 16} y={140} accent={accent} right />
+      {p.emoji ? <Sticker file={p.emoji.file} size={210} x={W - M - 210} y={top - 190} rot={8} /> : null}
+      <div style={{ position: "absolute", left: M, top, width: INNER, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 18 }}>
+        {pre ? <Title p={p} text={sp.pre} fitted={pre} color={WHITE} accent={accent} /> : null}
+        <div style={{ padding: "22px 34px 16px", backgroundColor: accent, borderRadius: 16, boxShadow: "0 24px 50px rgba(0,0,0,0.35)", transform: "rotate(-1.5deg)", color: WHITE, ...sans(figFit.fontSize), lineHeight: 0.92, letterSpacing: "-0.02em" }}>
+          {arrow}
+          {figText}
+        </div>
+        {post ? <Title p={p} text={sp.post} fitted={post} color={WHITE} accent={accent} /> : null}
         {deck ? (
-          <div style={{ marginTop: 18 }}>
+          <div style={{ marginTop: 4 }}>
             <Deck fitted={deck} color={rgba(WHITE, 0.8)} />
           </div>
         ) : null}
@@ -318,7 +307,7 @@ const Servicio: React.FC<{ p: IgCardLabProps; label: string }> = ({ p, label }) 
         <div style={{ position: "absolute", left: M - 16, right: M - 16, top: photoTop, height: photoBottom - photoTop, borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 50px rgba(20,23,28,0.25)" }}>
           <Photo p={p} />
         </div>
-        <PlaceChip text={p.locality} x={M + 8} y={photoTop + 24} accent={accent} />
+        <PlaceChip text={p.showLocality ? p.locality : ""} x={M + 8} y={photoTop + 24} accent={accent} />
         {p.emoji ? <Sticker file={p.emoji.file} size={230} x={W - M - 220} y={photoTop - 120} rot={9} /> : null}
         {deck ? (
           <div style={{ position: "absolute", left: M, top: photoBottom + 22, width: INNER }}>
@@ -345,7 +334,7 @@ const Servicio: React.FC<{ p: IgCardLabProps; label: string }> = ({ p, label }) 
           <Photo p={p} />
         </div>
       </div>
-      <PlaceChip text={p.locality} x={M + 20} y={cardTop + 40} accent={accent} />
+      <PlaceChip text={p.showLocality ? p.locality : ""} x={M + 20} y={cardTop + 40} accent={accent} />
       {p.tag ? (
         <div style={{ position: "absolute", left: M, top: cardTop + cardH - 30, display: "flex", alignItems: "center", gap: 14, padding: "14px 26px 12px", backgroundColor: INK, color: WHITE, borderRadius: 40, transform: "rotate(-2.2deg)", ...caps(32) }}>
           <span style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: accent }} />
@@ -386,7 +375,7 @@ const Portada: React.FC<{ p: IgCardLabProps; label: string }> = ({ p, label }) =
         <div style={{ display: "flex", alignItems: "center", padding: `0 30px 0 ${M}px`, backgroundColor: accent, ...caps(44), color: WHITE }}>{label}</div>
         <div style={{ width: 18, backgroundColor: second }} />
       </div>
-      <PlaceChip text={p.locality} x={M} y={150 + 84 + 18} accent={accent} />
+      <PlaceChip text={p.showLocality ? p.locality : ""} x={M} y={150 + 84 + 18} accent={accent} />
       {p.place ? <Locator place={p.place} accent={accent} x={W - M - 200} y={150} w={200} /> : null}
       {p.emoji ? <Sticker file={p.emoji.file} size={200} x={W - M - 200} y={textTop - 200} rot={-10} /> : null}
       <div style={{ position: "absolute", left: M, top: textTop, width: INNER }}>

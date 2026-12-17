@@ -27,7 +27,7 @@ const EMPTY: MotionLabProps = {
   words: [],
   scenes: [],
   kinetic: [],
-  theme: { accent: "#D7192A", second: "#FFFFFF", base: "#0B0D12", pattern: "plain", energy: 0.8, glitch: true, section: "sociedad" },
+  theme: { accent: "#D7192A", second: "#FFFFFF", base: "#0B0D12", pattern: "plain", energy: 0.8, glitch: true, section: "sociedad", register: "urgente" },
 };
 
 export const LabCompositions: React.FC = () => (
@@ -52,7 +52,7 @@ export const LabCompositions: React.FC = () => (
     defaultProps={{
       version: "ig-lab/1", kind: "portada" as const, titulo: "Titular de prueba", seccion: "Sociedad", assetFile: "", assetFocusY: 50,
       highlightTerms: [], deck: "", locality: "", figure: null, emoji: null, place: null, sensitive: false,
-      theme: { accent: "#00A6A6", second: "#FFC83D", base: "#062A2E", pattern: "blueprint" }, tag: "", variant: 0,
+      theme: { accent: "#00A6A6", second: "#FFC83D", base: "#062A2E", pattern: "blueprint" }, tag: "", variant: 0, split: null, showLocality: true,
     }}
   />
   </>

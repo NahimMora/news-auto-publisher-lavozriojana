@@ -51,16 +51,16 @@ def figure_in(title: str) -> dict | None:
     t = str(title or "")
     m = re.search(r"\$\s?(\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?(\s?(?:mil|millones?))?", t, re.I)
     if m:
-        return {"type": "money", "value": "$" + m.group(1) + (m.group(2) or ""), "unit": _words_after(t, m.end(), 4)}
+        return {"type": "money", "value": "$" + m.group(1) + (m.group(2) or ""), "unit": _words_after(t, m.end(), 4), "span": [m.start(), m.end()]}
     m = re.search(r"(\d+(?:,\d+)?)\s?%", t)
     if m:
         before = t[:m.start()].split()
         verb = before[-1] if before and re.search(r"(?:o|aron|ó)$", before[-1]) else ""
         return {"type": "percent", "value": m.group(1) + "%", "unit": verb.lower(), "trend": "down" if re.search(r"cay|baj|redu", fold(verb)) else
-                "up" if re.search(r"sub|aument|crec", fold(verb)) else None}
+                "up" if re.search(r"sub|aument|crec", fold(verb)) else None, "span": [m.start(), m.end()]}
     m = re.search(r"\b(\d{1,2}) de (" + MONTHS + r")\b", t, re.I)
     if m:
-        return {"type": "date", "value": m.group(1), "unit": m.group(2).lower()}
+        return {"type": "date", "value": m.group(1), "unit": m.group(2).lower(), "span": [m.start(), m.end()]}
     count_rx = (r"\b(\d{1,3}(?:\.\d{3})*|" + "|".join(NUM_WORDS) + r")\s+(mil\s+)?((?:nuev[oa]s\s+|grandes\s+)?[A-Za-zÁÉÍÓÚáéíóúñÑ]{4,})"
                 r"(\s+(?:(?:resultaron|quedaron|fueron|resultan)\s+)?[a-záéíóúñ]+(?:ad[oa]s|id[oa]s))?")
     for m in re.finditer(count_rx, t, re.I):
@@ -72,9 +72,9 @@ def figure_in(title: str) -> dict | None:
             continue
         value = str(NUM_WORDS.get(fold(raw), raw)) + (" mil" if m.group(2) else "")
         if re.fullmatch(r"pesos|dolares", fold(noun)):  # "500 mil pesos" es un monto
-            return {"type": "money", "value": "$" + value, "unit": ""}
+            return {"type": "money", "value": "$" + value, "unit": "", "span": [m.start(), m.end(3)]}
         participle = (m.group(4) or "").split()[-1] if m.group(4) else ""
-        return {"type": "count", "value": value, "unit": (noun + (" " + participle if participle else "")).lower()}
+        return {"type": "count", "value": value, "unit": (noun + (" " + participle if participle else "")).lower(), "span": [m.start(), m.end()]}
     return None
 
 
@@ -100,7 +100,10 @@ def build(article: dict, before: dict) -> dict:
     body = " ".join(article.get("parrafos") or [])
     note_tags = tags_of(title + " " + body[:3000])
     sensitive = "tragic" in note_tags and "police" in note_tags
-    theme = style.theme_for(section, "neutral", None, sensitive)
+    urgent = sensitive or bool({"police", "fire"} & tags_of(title)) or fold(section) == "policiales"
+    theme = style.theme_for(section, "neutral", None, sensitive, urgent)
+    if not urgent:
+        theme.update(style.topic_theme(title) or {})  # el tema manda sobre la sección (agua = azul)
     figure = figure_in(title)
     if section == "policiales" or sensitive:
         kind = "duro"
@@ -126,7 +129,12 @@ def build(article: dict, before: dict) -> dict:
         "highlightTerms": list(before.get("highlightTerms") or []), "locality": locality,
         # La bajada de producción a veces llega cortada a mitad de palabra ("y el Poli"): misma reparación que los rótulos del video.
         "deck": complete_word(str(before.get("deck") or ""), body),
-        "figure": figure if kind in ("dato", "duro") else None, "emoji": emoji, "place": place, "sensitive": sensitive,
+        # La cifra sale del titular: en "duro" no se repite en una cinta; en "dato" el titular se parte
+        # alrededor de ella (antes / CIFRA / después), así se lee una sola vez y en grande.
+        "figure": figure if kind == "dato" else None,
+        "split": {"pre": title[:figure["span"][0]].strip(" :,"), "post": title[figure["span"][1]:].strip(" :,")} if kind == "dato" else None,
+        # La localidad no se repite en un chip si el titular ya la nombra.
+        "showLocality": bool(locality) and not all(fold(p.strip()) in fold(title) for p in locality.split("·") if p.strip()), "emoji": emoji, "place": place, "sensitive": sensitive,
         "theme": {k: theme[k] for k in ("accent", "second", "base", "pattern")},
         "tag": ("Agenda" if figure and figure["type"] == "date" else "Tomá nota") if kind == "servicio" else "",
         # Variante estable por nota (como la rotación T02): evita que todas las de servicio sean iguales.

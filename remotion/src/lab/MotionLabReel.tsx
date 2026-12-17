@@ -73,7 +73,9 @@ const SceneView: React.FC<{ s: SceneT; props: MotionLabProps; last: boolean }> =
     if (md?.kind === "photo") textures[m.id] = staticFile(md.file);
   });
   const video = first?.kind === "video" ? first : undefined;
+  const capEnd = s.from + (s.captions.until ?? s.dur);
   const words = props.words.filter((w) => w.f >= s.from && w.f < s.from + s.dur);
+  const capWords = words.filter((w) => w.f < capEnd);
   const map = s.graphics.find((g) => g.type === "map3d");
   const coins = s.graphics.find((g) => g.type === "coins3d");
   const pin = (map?.data.pin as { x: number; y: number; label: string } | null) ?? null;
@@ -124,7 +126,7 @@ const SceneView: React.FC<{ s: SceneT; props: MotionLabProps; last: boolean }> =
           accent={(head.data.color as string) ?? props.accent}
         />
       ) : null}
-      <Captions words={words} frame={abs} style={s.captions.style} y={s.captions.y} align={s.captions.align} accent={props.accent} photo={first?.kind === "photo" ? first.file : undefined} />
+      {abs < capEnd + 6 ? <Captions words={capWords} frame={abs} style={s.captions.style} y={s.captions.y} align={s.captions.align} accent={props.accent} photo={first?.kind === "photo" ? first.file : undefined} /> : null}
       {hasFront ? <PixiStage label={`frente ${s.id}`} build={buildFrontFx({ scene: s, seed: props.seed })} /> : null}
     </AbsoluteFill>
   );
