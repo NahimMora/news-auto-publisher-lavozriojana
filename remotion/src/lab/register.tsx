@@ -1,6 +1,7 @@
 // Composiciones del laboratorio audiovisual (no las usa producción).
 import React from "react";
-import { CalculateMetadataFunction, Composition } from "remotion";
+import { CalculateMetadataFunction, Composition, Still } from "remotion";
+import { IgCardLab, IgCardLabSchema } from "./IgCardLab";
 import { MotionLabProps, MotionLabReel, MotionLabSchema } from "./MotionLabReel";
 
 const calc: CalculateMetadataFunction<MotionLabProps> = ({ props }) => ({
@@ -30,6 +31,7 @@ const EMPTY: MotionLabProps = {
 };
 
 export const LabCompositions: React.FC = () => (
+  <>
   <Composition
     id="MotionLabReel"
     component={MotionLabReel}
@@ -41,4 +43,17 @@ export const LabCompositions: React.FC = () => (
     fps={30}
     durationInFrames={60}
   />
+  <Still
+    id="IgCardLab"
+    component={IgCardLab}
+    schema={IgCardLabSchema}
+    width={1080}
+    height={1350}
+    defaultProps={{
+      version: "ig-lab/1", kind: "portada" as const, titulo: "Titular de prueba", seccion: "Sociedad", assetFile: "", assetFocusY: 50,
+      highlightTerms: [], deck: "", locality: "", figure: null, emoji: null, place: null, sensitive: false,
+      theme: { accent: "#00A6A6", second: "#FFC83D", base: "#062A2E", pattern: "blueprint" }, tag: "", variant: 0,
+    }}
+  />
+  </>
 );

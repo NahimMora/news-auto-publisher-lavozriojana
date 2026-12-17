@@ -1,0 +1,130 @@
+[
+ {
+  "case": "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+  "before_layout": "auto",
+  "after_kind": "servicio",
+  "title": "Colonias de verano: horarios y costos en la ciudad",
+  "deck": "Omar Ceballos confirmó el inicio de la temporada en el Parque de la Ciudad y el Poli",
+  "locality": ""
+ },
+ {
+  "case": "du-coordinan-acciones-preventivas-contra-el-dengue-",
+  "before_layout": "bloque",
+  "after_kind": "servicio",
+  "title": "Coordinan acciones preventivas contra el dengue ante la llegada del verano",
+  "deck": "El Gobierno provincial y los municipios intensifican la vigilancia epidemiológica",
+  "locality": ""
+ },
+ {
+  "case": "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+  "before_layout": "auto",
+  "after_kind": "dato",
+  "title": "Cuotas de colegios privados llegan a 500 mil pesos en La Rioja",
+  "deck": "Fernanda Huser de SADOP advirtió sobre la migración de alumnos a centros más económicos",
+  "locality": ""
+ },
+ {
+  "case": "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+  "before_layout": "auto",
+  "after_kind": "servicio",
+  "title": "Calendario escolar 2027: inicio de clases y fechas clave",
+  "deck": "El Ministerio de Educación oficializó el cronograma para el próximo ciclo lectivo",
+  "locality": ""
+ },
+ {
+  "case": "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
+  "before_layout": "auto",
+  "after_kind": "servicio",
+  "title": "El Parque Acuático suma el kamikaze y prepara su cuarta temporada",
+  "deck": "El predio abrirá sus puertas a fines de diciembre con mejoras en infraestructura",
+  "locality": ""
+ },
+ {
+  "case": "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+  "before_layout": "localidad",
+  "after_kind": "servicio",
+  "title": "Nuevos centros de transferencia de residuos",
+  "deck": "La iniciativa busca evitar la acumulación de basura en espacios públicos de la ciudad",
+  "locality": "Capital"
+ },
+ {
+  "case": "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+  "before_layout": "auto",
+  "after_kind": "dato",
+  "title": "Canasta básica: una familia necesitó $1.658.000 para no ser pobre",
+  "deck": "El informe de Libres del Sur detalla el impacto de la inflación en los hogares",
+  "locality": "La Rioja"
+ },
+ {
+  "case": "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+  "before_layout": "auto",
+  "after_kind": "portada",
+  "title": "Claudio Saúl fue reelecto presidente del Tribunal Superior de Justicia",
+  "deck": "El magistrado continuará al frente de la Función Judicial tras el Acuerdo Administrativo",
+  "locality": ""
+ },
+ {
+  "case": "um-controlan-un-incendio-en-un-complejo-de-departam",
+  "before_layout": "auto",
+  "after_kind": "duro",
+  "title": "Controlan incendio en complejo de departamentos",
+  "deck": "El siniestro ocurrió este sábado en un edificio de calle Apóstol Simón y Las Virreinas",
+  "locality": ""
+ },
+ {
+  "case": "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+  "before_layout": "bloque",
+  "after_kind": "duro",
+  "title": "Detuvieron a un joven que intentó romper la ventana de un colectivo por el calor",
+  "deck": "El pasajero de la línea 5 fue aprehendido por personal de la Comisaría Séptima",
+  "locality": ""
+ },
+ {
+  "case": "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+  "before_layout": "localidad",
+  "after_kind": "servicio",
+  "title": "Alerta amarilla por tormentas y mosquitos: recomendaciones del SMN",
+  "deck": "El titular del SMN en La Rioja Sergio Morán brindó detalles sobre el fenómeno climático",
+  "locality": "Capital"
+ },
+ {
+  "case": "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+  "before_layout": "localidad",
+  "after_kind": "portada",
+  "title": "Ulapes cuenta con un nuevo campamento vial",
+  "deck": "La obra se inauguró durante los festejos por el aniversario del departamento San Martín",
+  "locality": "Ulapes"
+ },
+ {
+  "case": "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+  "before_layout": "bloque",
+  "after_kind": "portada",
+  "title": "Reconstruyen el esqueleto del \"abuelo de los dinosaurios\"",
+  "deck": "Investigadores del CONICET completaron la estructura ósea de un reptil ancestral",
+  "locality": "Talampaya"
+ },
+ {
+  "case": "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+  "before_layout": "localidad",
+  "after_kind": "portada",
+  "title": "Reparan sistemas de agua potable en el interior tras las tormentas",
+  "deck": "El Ministerio de Agua y Energía trabaja en la recuperación de la infraestructura hídrica",
+  "locality": "Juan Facundo Quiroga"
+ },
+ {
+  "case": "um-tres-personas-resultaron-heridas-tras-un-choque-",
+  "before_layout": "bloque",
+  "after_kind": "duro",
+  "title": "Choque en Ruta 5: tres heridos tras impacto entre camioneta y moto",
+  "deck": "El siniestro ocurrió este miércoles y requirió la intervención de servicios de emergencia",
+  "locality": ""
+ },
+ {
+  "case": "um-un-incendio-dano-una-vivienda-en-tuizon",
+  "before_layout": "auto",
+  "after_kind": "duro",
+  "title": "Incendio en una vivienda de Tuizón: no hubo heridos",
+  "deck": "El siniestro ocurrió este domingo por la mañana y no dejó personas lesionadas",
+  "locality": "Tuizón"
+ }
+]

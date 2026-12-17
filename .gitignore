@@ -23,3 +23,4 @@ tools/whisper/
 # Laboratorio audiovisual: medios de terceros y renders fuera del repo público
 lab/motion/out/
 remotion/public/lab/
+lab/ig/out/

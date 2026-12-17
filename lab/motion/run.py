@@ -129,7 +129,7 @@ def stage_emoji(plan: dict) -> None:
             for x in v:
                 walk(x)
 
-    walk([sc["graphics"] for sc in plan["scenes"]])
+    walk([sc["graphics"] for sc in plan["scenes"]] if "scenes" in plan else plan)
     for name in files:
         if not (src / name).is_file():
             raise SystemExit(f"Falta el emoji {name} en @lobehub/fluent-emoji-3d (npm ci en remotion/)")
