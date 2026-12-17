@@ -13,7 +13,7 @@ import {
   Sprite,
   Texture,
 } from "pixi.js";
-import type { FxT, MediaT, SceneT } from "../schema";
+import type { FxT, MediaT, SceneT, ThemeT } from "../schema";
 import { clamp01, ease, easeInOut, hash, prog, rr } from "../rand";
 import { cloudTexture, glowTexture, gradientTexture, noiseTexture } from "./textures";
 import type { PixiUpdate } from "./PixiStage";
@@ -461,12 +461,71 @@ function halftone(ctx: Ctx, layer: Container): PixiUpdate {
   };
 }
 
+// Patrón de fondo por sección (identidad): no todas las notas tienen el mismo fondo.
+function pattern(ctx: Ctx, layer: Container, kind: string, accent: number, second: number): PixiUpdate {
+  const g = new Graphics();
+  layer.addChild(g);
+  const { W, H } = ctx;
+  return (f) => {
+    g.clear();
+    if (kind === "hazard") {
+      const off = (f * 2) % 160;
+      for (let x = -H; x < W + H; x += 160) g.poly([x + off, 0, x + off + 60, 0, x + off + 60 - H * 0.5, H, x + off - H * 0.5, H]).fill({ color: accent, alpha: 0.06 });
+    } else if (kind === "blueprint") {
+      const off = (f * 0.6) % 120;
+      for (let x = -120; x <= W + 120; x += 30) g.moveTo(x + off, 0).lineTo(x + off, H);
+      for (let y = -120; y <= H + 120; y += 30) g.moveTo(0, y + off).lineTo(W, y + off);
+      g.stroke({ width: 1, color: second, alpha: 0.06 });
+      for (let x = -120; x <= W + 120; x += 120) g.moveTo(x + off, 0).lineTo(x + off, H);
+      for (let y = -120; y <= H + 120; y += 120) g.moveTo(0, y + off).lineTo(W, y + off);
+      g.stroke({ width: 2, color: accent, alpha: 0.14 });
+    } else if (kind === "receipt") {
+      const off = (f * 1.2) % 70;
+      for (let y = -70; y < H + 70; y += 70) for (let x = 40; x < W; x += 28) g.rect(x, y + off, 14, 3);
+      g.fill({ color: second, alpha: 0.12 });
+      for (let y = -70; y < H + 70; y += 210) g.rect(0, y + off + 30, W, 2).fill({ color: accent, alpha: 0.25 });
+    } else if (kind === "plus") {
+      const off = (f * 0.8) % 110;
+      for (let y = -110; y < H + 110; y += 110)
+        for (let x = 0; x < W + 110; x += 110) {
+          const px = x + ((y / 110) % 2 ? 55 : 0);
+          const py = y + off;
+          const s = 12 + 4 * Math.sin(f / 15 + x + y);
+          g.rect(px - s, py - 4, 2 * s, 8).rect(px - 4, py - s, 8, 2 * s);
+        }
+      g.fill({ color: second, alpha: 0.1 });
+    } else if (kind === "notebook") {
+      const off = (f * 0.7) % 56;
+      for (let y = -56; y < H + 56; y += 56) g.moveTo(0, y + off).lineTo(W, y + off);
+      g.stroke({ width: 2, color: second, alpha: 0.12 });
+      g.rect(120, 0, 4, H).fill({ color: accent, alpha: 0.4 });
+    } else if (kind === "topo") {
+      for (let r = 1; r < 14; r++) {
+        g.moveTo(W * 0.7 + r * 90, H * 0.4);
+        for (let a = 0; a <= 64; a++) {
+          const th = (a / 64) * Math.PI * 2;
+          const rr2 = r * 90 * (1 + 0.08 * Math.sin(th * 3 + r + f / 40));
+          g.lineTo(W * 0.7 + Math.cos(th) * rr2, H * 0.4 + Math.sin(th) * rr2);
+        }
+      }
+      g.stroke({ width: 2, color: accent, alpha: 0.14 });
+    } else if (kind === "dots") {
+      for (let y = 0; y < H; y += 70)
+        for (let x = 0; x < W; x += 70) g.circle(x + ((y / 70) % 2 ? 35 : 0), y, 4 + 4 * (0.5 + 0.5 * Math.sin(f / 10 + x * 0.01 + y * 0.013)));
+      g.fill({ color: second, alpha: 0.12 });
+    } else if (kind === "sky") {
+      g.rect(0, 0, W, H * 0.6).fill({ color: second, alpha: 0.08 });
+    }
+  };
+}
+
 // ── Composición de la escena ─────────────────────────────────────────────
 export function buildPixiScene(opts: {
   scene: SceneT;
   media: MediaT[];
   seed: number;
   accent: string;
+  theme: ThemeT;
 }): (app: Application, tex: Record<string, Texture>) => PixiUpdate {
   return (app, tex) => {
     const W = app.screen.width;
@@ -474,6 +533,9 @@ export function buildPixiScene(opts: {
     const { scene, media } = opts;
     const ctx: Ctx = { app, W, H, seed: opts.seed + scene.beat * 101, dur: scene.dur };
     const accent = parseInt(opts.accent.replace("#", ""), 16);
+    const second = parseInt(opts.theme.second.replace("#", ""), 16);
+    const baseCol = parseInt(opts.theme.base.replace("#", ""), 16);
+    const energy = opts.theme.energy;
     const byId = Object.fromEntries(media.map((m) => [m.id, m]));
     const updates: PixiUpdate[] = [];
 
@@ -498,14 +560,14 @@ export function buildPixiScene(opts: {
           const duo = new ColorMatrixFilter();
           duo.desaturate();
           duo.contrast(0.35, true);
-          duo.tint(0xb8404a, true);
+          duo.tint(accent, true);
           mesh.filters = [duo];
         }
         mediaLayer.addChild(mesh);
         const dim = new Sprite(Texture.WHITE);
         dim.width = W;
         dim.height = H;
-        dim.tint = 0x070a10;
+        dim.tint = baseCol;
         dim.alpha = bgKind === "blur" ? 0.5 : 0.62;
         mediaLayer.addChild(dim);
         updates.push((f) => {
@@ -516,10 +578,12 @@ export function buildPixiScene(opts: {
         const base = new Sprite(Texture.WHITE);
         base.width = W;
         base.height = H;
-        base.tint = 0x0a0e14;
+        base.tint = baseCol;
         const grid = new Graphics();
-        const glowA = new Sprite(glowTexture(256, "215,25,42"));
-        const glowB = new Sprite(glowTexture(256, "70,110,200"));
+        const glowA = new Sprite(glowTexture(256, "255,255,255"));
+        const glowB = new Sprite(glowTexture(256, "255,255,255"));
+        glowA.tint = accent;
+        glowB.tint = second;
         [glowA, glowB].forEach((g) => {
           g.anchor.set(0.5);
           g.scale.set(6);
@@ -543,11 +607,12 @@ export function buildPixiScene(opts: {
       const orn = new Container();
       fxBack.addChild(orn);
       updates.push(bokeh(ctx, orn, accent));
-      if (scene.layout === "datahero" || scene.layout === "glass") {
+      updates.push(pattern(ctx, orn, opts.theme.pattern, accent, second));
+      if (energy >= 0.6 && (scene.layout === "datahero" || scene.layout === "glass")) {
         const cy = scene.layout === "datahero" ? 640 : 700;
         updates.push(energyRings(ctx, orn, accent, cy));
       }
-      if (scene.layout === "steps" || scene.layout === "glass") updates.push(shapes(ctx, orn, accent));
+      if (energy >= 0.6 && (scene.layout === "steps" || scene.layout === "glass")) updates.push(shapes(ctx, orn, accent));
       if (bgKind === "ink") updates.push(floor(ctx, mediaLayer, accent));
       if (bgKind === "duo") updates.push(halftone(ctx, mediaLayer));
     } else if (photos.length && scene.layout === "split") {
@@ -644,12 +709,12 @@ export function buildPixiScene(opts: {
           }
           const lf = f - start;
           const cam = cameraFor(ref.move, lf / Math.max(1, end - start), lf, m, ctx.seed + k);
-          cam.zoom *= 1 + 0.14 * Math.exp(-lf / 3); // golpe de entrada en toda toma
+          cam.zoom *= 1 + 0.14 * energy * Math.exp(-lf / 3); // golpe de entrada (según la energía de la sección)
           const c = corners(m, { x: 0, y: 0, w: W, h: H }, cam) as [number, number, number, number, number, number, number, number];
           mesh.setCorners(...c);
           const gk = lf < 7 ? Math.exp(-lf / 2.2) : 0;
           ghosts.forEach((g, j) => {
-            g.visible = gk > 0.02;
+            g.visible = opts.theme.glitch && gk > 0.02;
             if (!g.visible) return;
             const dx = (j ? -1 : 1) * 34 * gk;
             const dy = (j ? 1 : -1) * 8 * gk * Math.sin(lf * 3);
@@ -710,9 +775,9 @@ export function buildPixiScene(opts: {
       updates.push((f) => {
         const k = f < 9 ? 1 - ease(f / 9) : 0;
         whip.enabled = k > 0.01;
-        whip.strengthX = 70 * k;
+        whip.strengthX = 70 * energy * k;
         mediaLayer.pivot.set(0, 0);
-        mediaLayer.x = dir * W * 0.22 * k;
+        mediaLayer.x = dir * W * 0.22 * energy * k;
       });
     }
 

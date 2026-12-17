@@ -1,11 +1,20 @@
 {
- "version": "motion-lab/2",
+ "version": "motion-lab/3",
  "fps": 30,
  "totalFrames": 680,
  "seed": 7,
  "kind": "um",
  "badge": "ÚLTIMO MOMENTO",
- "accent": "#D7192A",
+ "accent": "#FFC400",
+ "theme": {
+  "accent": "#FFC400",
+  "second": "#8FB4FF",
+  "base": "#0B1626",
+  "pattern": "sky",
+  "energy": 0.7,
+  "glitch": false,
+  "section": "sociedad"
+ },
  "title": "Alerta amarilla por tormentas y mosquitos: recomendaciones del SMN",
  "credit": "FOTOS: NUEVA RIOJA",
  "place": null,
@@ -480,6 +489,17 @@
       "y": 560,
       "color": "#FFC400"
      }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 81,
+     "data": {
+      "file": "lab/_emoji/26c8-fe0f.webp",
+      "name": "tormenta",
+      "at": 58,
+      "slot": "top-right"
+     }
     }
    ],
    "captions": {
@@ -618,6 +638,30 @@
       "angle": 4,
       "color": "#FFFFFF"
      }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "file": "lab/_emoji/1f327-fe0f.webp",
+      "name": "lluvia",
+      "at": 21,
+      "slot": "low-right",
+      "k": 0
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "file": "lab/_emoji/26a1.webp",
+      "name": "rayo",
+      "at": 107,
+      "slot": "low-left",
+      "k": 1
+     }
     }
    ],
    "captions": {
@@ -672,6 +716,18 @@
       "angle": -4,
       "color": "#FFC400"
      }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "file": "lab/_emoji/1f4c5.webp",
+      "name": "calendario",
+      "at": 19,
+      "slot": "low-right",
+      "k": 0
+     }
     }
    ],
    "captions": {
@@ -713,6 +769,18 @@
       "icon": "bug",
       "title": "",
       "at": 2
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 90,
+     "data": {
+      "file": "lab/_emoji/1f9f4.webp",
+      "name": "repelente",
+      "at": 32,
+      "slot": "side-right",
+      "k": 0
      }
     }
    ],
@@ -775,17 +843,17 @@
   {
    "type": "leak",
    "at": 12,
-   "intensity": 0.8
+   "intensity": 0.78
   },
   {
    "type": "punch",
    "at": 58,
-   "intensity": 1.0
+   "intensity": 0.85
   },
   {
-   "type": "leak",
+   "type": "streaks",
    "at": 81,
-   "intensity": 0.8
+   "intensity": 0.78
   },
   {
    "type": "scan",
@@ -795,27 +863,27 @@
   {
    "type": "punch",
    "at": 152,
-   "intensity": 1.0
+   "intensity": 0.85
   },
   {
    "type": "punch",
    "at": 191,
-   "intensity": 1.0
+   "intensity": 0.85
   },
   {
-   "type": "slabs",
+   "type": "leak",
    "at": 207,
-   "intensity": 0.8
+   "intensity": 0.78
   },
   {
    "type": "punch",
    "at": 228,
-   "intensity": 1.0
+   "intensity": 0.85
   },
   {
    "type": "punch",
    "at": 300,
-   "intensity": 1.0
+   "intensity": 0.85
   },
   {
    "type": "shake",
@@ -823,25 +891,15 @@
    "intensity": 1.0
   },
   {
-   "type": "punch",
-   "at": 328,
-   "intensity": 1.0
-  },
-  {
-   "type": "leak",
+   "type": "slabs",
    "at": 357,
-   "intensity": 0.8
+   "intensity": 0.78
   },
   {
    "type": "burst",
    "at": 395,
    "x": 420,
    "y": 760
-  },
-  {
-   "type": "shake",
-   "at": 395,
-   "intensity": 0.6
   },
   {
    "type": "shock",
@@ -852,33 +910,23 @@
   {
    "type": "punch",
    "at": 408,
-   "intensity": 1.0
+   "intensity": 0.85
   },
   {
    "type": "punch",
    "at": 431,
-   "intensity": 1.0
-  },
-  {
-   "type": "punch",
-   "at": 458,
-   "intensity": 1.0
+   "intensity": 0.85
   },
   {
    "type": "streaks",
    "at": 507,
-   "intensity": 0.8
+   "intensity": 0.78
   },
   {
    "type": "burst",
    "at": 519,
    "x": 540,
    "y": 600
-  },
-  {
-   "type": "shake",
-   "at": 519,
-   "intensity": 0.6
   },
   {
    "type": "shock",
@@ -889,26 +937,21 @@
   {
    "type": "punch",
    "at": 539,
-   "intensity": 1.0
+   "intensity": 0.85
   },
   {
    "type": "punch",
    "at": 563,
-   "intensity": 1.0
+   "intensity": 0.85
   },
   {
-   "type": "punch",
-   "at": 581,
-   "intensity": 1.0
-  },
-  {
-   "type": "flash",
+   "type": "slabs",
    "at": 597,
-   "intensity": 0.8
+   "intensity": 0.78
   }
  ],
  "meta": {
-  "plan_hash": "2863feb7315ea43a1f38976acb99d2897dcee92804f6bfe5df04d7376bd3d02e",
+  "plan_hash": "da7dbf1295cefdcf8003f0cd1e57d005bd90bc06372484b5eb6199176bde0854",
   "tone": "storm",
   "alert": "#FFC400",
   "sensitive": false,
@@ -998,10 +1041,6 @@
     "name": "Fuga de luz"
    },
    {
-    "n": 53,
-    "name": "Destello de corte"
-   },
-   {
     "n": 54,
     "name": "Líneas de velocidad"
    },
@@ -1056,6 +1095,18 @@
    {
     "n": 67,
     "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
    }
   ],
   "layouts": [

@@ -63,11 +63,27 @@ class MotionLabPlannerTests(unittest.TestCase):
         types = [[g["type"] for g in s["graphics"]] for s in p["scenes"]]
         self.assertIn("counter", types[1])        # primer monto: contador
         self.assertIn("coins3d", types[1])
-        self.assertIn("bars", types[2])           # segundo monto: comparador con los dos valores dichos
+        self.assertIn("tags", types[2])           # dos montos de cosas distintas: etiquetas, no barras
         rows = p["scenes"][2]["graphics"][0]["data"]["rows"]
         self.assertEqual([r["value"] for r in rows], [1658000.0, 737000.0])
-        self.assertIn("hours", types[3])          # "de 8 a 18" con horario: franja horaria
+        self.assertIn("clockrange", types[3])     # "de 8 a 18" con horario: reloj de franja
         self.assertEqual(p["scenes"][-1]["layout"], "cta")
+
+    def test_temporal_amounts_use_bars(self):
+        data = _input()
+        data["beats"][2]["words"] = [{"t": w, "s": 5400 + i * 300, "e": 5650 + i * 300} for i, w in enumerate("Antes costaba $737.000 mensuales.".split())]
+        p = planner.build(data, case_dir=self.dir, seed=7)
+        self.assertIn("bars", [g["type"] for g in p["scenes"][2]["graphics"]])
+
+    def test_section_identity_and_energy(self):
+        sec = _input()
+        sec["note"]["section"] = "policiales"
+        hot = planner.build(sec, case_dir=self.dir, seed=7)
+        calm = planner.build(_input(), case_dir=self.dir, seed=7)  # sin sección: sociedad
+        self.assertNotEqual(hot["accent"], calm["accent"])
+        self.assertGreater(hot["theme"]["energy"], calm["theme"]["energy"])
+        punches = lambda p: sum(e["type"] == "punch" for e in p["kinetic"])  # noqa: E731
+        self.assertGreaterEqual(punches(hot), punches(calm))
 
     def test_consecutive_scenes_do_not_repeat_transition(self):
         p = planner.build(_input(), case_dir=self.dir, seed=7)

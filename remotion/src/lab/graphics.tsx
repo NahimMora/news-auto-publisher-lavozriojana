@@ -505,7 +505,7 @@ const KeyFact: React.FC<GP> = ({ g, f, accent }) => {
   const at = (g.data.at as number) ?? 0;
   const k = ease(prog(f, at, 12));
   const text = String(g.data.text ?? "");
-  const size = Math.min(190, Math.floor(2100 / Math.max(6, text.length)));
+  const size = Math.min(170, Math.floor((SAFE.right - SAFE.left) / (Math.max(5, text.length) * 0.66))); // entra en una línea
   return (
     <div style={{ position: "absolute", left: SAFE.left, top: 600, width: SAFE.right - SAFE.left }}>
       <div style={{ display: "flex", alignItems: "center", gap: 18, opacity: k }}>

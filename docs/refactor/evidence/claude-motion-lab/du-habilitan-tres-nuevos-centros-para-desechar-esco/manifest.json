@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "5c1711951703c6b1539555706407efac046c6c3e",
-  "planner": "motion-lab/2",
+  "commit": "25305b6c838af2a76fec70f90bc2acc6c7c76b4a",
+  "planner": "motion-lab/3",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "3ddcb21ac27f32d660a0b87cd1f75529fac512454e438b2cf532aa398cf9b070"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "6f937718556d6e957200992a3b9e3f824895c9728f7b9d5e0f843239c3d4973d",
+ "plan_hash": "db7ca70ed5a8a35c806277f1c01079996434a7f2352d6371acd9527368d57296",
  "plan_meta": {
   "tone": "neutral",
   "alert": null,
@@ -64,11 +64,11 @@
   ],
   "transitions": [
    "cut",
-   "shutter",
-   "diag",
+   "iris",
    "push",
-   "shutter",
-   "diag"
+   "diag",
+   "iris",
+   "push"
   ],
   "scene_count": 6,
   "components": [
@@ -117,28 +117,12 @@
     "name": "Firma dinámica"
    },
    {
-    "n": 51,
-    "name": "Placas diagonales"
-   },
-   {
     "n": 52,
     "name": "Fuga de luz"
    },
    {
-    "n": 53,
-    "name": "Destello de corte"
-   },
-   {
-    "n": 54,
-    "name": "Líneas de velocidad"
-   },
-   {
     "n": 55,
     "name": "Onda de choque"
-   },
-   {
-    "n": 56,
-    "name": "Estallido de chispas"
    },
    {
     "n": 57,
@@ -151,10 +135,6 @@
    {
     "n": 59,
     "name": "Golpe de cámara"
-   },
-   {
-    "n": 60,
-    "name": "Sacudida de impacto"
    },
    {
     "n": 61,
@@ -179,6 +159,22 @@
    {
     "n": 67,
     "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 71,
+    "name": "Libreta 'Tomá nota'"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
    }
   ]
  },
@@ -199,11 +195,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 26347346,
-  "sha256": "f11554b8a5bd41e6a33e98b101008217e97e0f32e6a0cf2f4def52f267545660"
+  "bytes": 42140054,
+  "sha256": "6eed07eb0d8ee2d9e847e06ad3d237aa8cfd3a906a53bd2bc92939f4527c65b3"
  },
  "after_render": {
-  "seconds": 47.4,
+  "seconds": 49.1,
   "command": [
    "remotion",
    "render",

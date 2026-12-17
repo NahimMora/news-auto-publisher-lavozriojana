@@ -1,0 +1,412 @@
+{
+ "notas_analizadas": 12731,
+ "categorias": {
+  "espectaculos": 2275,
+  "policiales": 2106,
+  "sociedad": 1441,
+  "politica": 1323,
+  "economia": 759,
+  "Policiales": 668,
+  "deportes": 654,
+  "interior": 548,
+  "Espectaculos": 412,
+  "salud": 385,
+  "Politica": 362,
+  "Deportes": 343,
+  "educacion": 314,
+  "cultura": 307,
+  "Sociedad": 296,
+  "Economia": 201,
+  "Salud": 103,
+  "Interior": 85,
+  "Educacion": 82,
+  "Cultura": 67
+ },
+ "patrones": [
+  {
+   "patron": "dia_semana",
+   "componente": "Calendario / día",
+   "notas": 995,
+   "pct": 7.8,
+   "top_categorias": [
+    "sociedad",
+    "policiales",
+    "deportes"
+   ]
+  },
+  {
+   "patron": "edad",
+   "componente": "Edad (regla editorial: no destacar)",
+   "notas": 941,
+   "pct": 7.4,
+   "top_categorias": [
+    "policiales",
+    "espectaculos",
+    "sociedad"
+   ]
+  },
+  {
+   "patron": "fallecidos",
+   "componente": "Sobrio: luto (sin emoji)",
+   "notas": 719,
+   "pct": 5.6,
+   "top_categorias": [
+    "policiales",
+    "espectaculos",
+    "sociedad"
+   ]
+  },
+  {
+   "patron": "moto",
+   "componente": "Moto",
+   "notas": 581,
+   "pct": 4.6,
+   "top_categorias": [
+    "policiales",
+    "Policiales",
+    "interior"
+   ]
+  },
+  {
+   "patron": "choque",
+   "componente": "Choque / siniestro vial",
+   "notas": 521,
+   "pct": 4.1,
+   "top_categorias": [
+    "policiales",
+    "Policiales",
+    "espectaculos"
+   ]
+  },
+  {
+   "patron": "salud",
+   "componente": "Salud (cruz, jeringa, mosquito)",
+   "notas": 489,
+   "pct": 3.8,
+   "top_categorias": [
+    "policiales",
+    "salud",
+    "Policiales"
+   ]
+  },
+  {
+   "patron": "robo",
+   "componente": "Robo",
+   "notas": 481,
+   "pct": 3.8,
+   "top_categorias": [
+    "policiales",
+    "Policiales",
+    "espectaculos"
+   ]
+  },
+  {
+   "patron": "fecha_dia_mes",
+   "componente": "Calendario con fecha",
+   "notas": 480,
+   "pct": 3.8,
+   "top_categorias": [
+    "sociedad",
+    "policiales",
+    "politica"
+   ]
+  },
+  {
+   "patron": "baja",
+   "componente": "Flecha de variación (baja)",
+   "notas": 460,
+   "pct": 3.6,
+   "top_categorias": [
+    "economia",
+    "policiales",
+    "espectaculos"
+   ]
+  },
+  {
+   "patron": "educacion",
+   "componente": "Escuela",
+   "notas": 451,
+   "pct": 3.5,
+   "top_categorias": [
+    "educacion",
+    "sociedad",
+    "interior"
+   ]
+  },
+  {
+   "patron": "detenido",
+   "componente": "Esposas (detención)",
+   "notas": 329,
+   "pct": 2.6,
+   "top_categorias": [
+    "policiales",
+    "Policiales",
+    "sociedad"
+   ]
+  },
+  {
+   "patron": "porcentaje",
+   "componente": "Anillo de porcentaje",
+   "notas": 324,
+   "pct": 2.5,
+   "top_categorias": [
+    "economia",
+    "Economia",
+    "politica"
+   ]
+  },
+  {
+   "patron": "allanamiento",
+   "componente": "Allanamiento / secuestro de elementos",
+   "notas": 287,
+   "pct": 2.3,
+   "top_categorias": [
+    "policiales",
+    "Policiales",
+    "sociedad"
+   ]
+  },
+  {
+   "patron": "aumento",
+   "componente": "Flecha de variación (sube)",
+   "notas": 275,
+   "pct": 2.2,
+   "top_categorias": [
+    "economia",
+    "sociedad",
+    "politica"
+   ]
+  },
+  {
+   "patron": "monto_pesos",
+   "componente": "Etiqueta de precio / monto",
+   "notas": 251,
+   "pct": 2.0,
+   "top_categorias": [
+    "economia",
+    "policiales",
+    "politica"
+   ]
+  },
+  {
+   "patron": "ruta",
+   "componente": "Cartel de ruta",
+   "notas": 249,
+   "pct": 2.0,
+   "top_categorias": [
+    "policiales",
+    "Policiales",
+    "sociedad"
+   ]
+  },
+  {
+   "patron": "cantidad_personas",
+   "componente": "Contador de personas",
+   "notas": 249,
+   "pct": 2.0,
+   "top_categorias": [
+    "policiales",
+    "sociedad",
+    "educacion"
+   ]
+  },
+  {
+   "patron": "obra_publica",
+   "componente": "Obra pública",
+   "notas": 224,
+   "pct": 1.8,
+   "top_categorias": [
+    "interior",
+    "politica",
+    "sociedad"
+   ]
+  },
+  {
+   "patron": "incendio",
+   "componente": "Bomberos / incendio",
+   "notas": 222,
+   "pct": 1.7,
+   "top_categorias": [
+    "policiales",
+    "sociedad",
+    "Policiales"
+   ]
+  },
+  {
+   "patron": "pago_beneficio",
+   "componente": "Cronograma de pagos",
+   "notas": 222,
+   "pct": 1.7,
+   "top_categorias": [
+    "economia",
+    "politica",
+    "policiales"
+   ]
+  },
+  {
+   "patron": "alerta_clima",
+   "componente": "Nube/alerta animada",
+   "notas": 153,
+   "pct": 1.2,
+   "top_categorias": [
+    "sociedad",
+    "interior",
+    "Sociedad"
+   ]
+  },
+  {
+   "patron": "tramite",
+   "componente": "Pasos / checklist de trámite",
+   "notas": 147,
+   "pct": 1.2,
+   "top_categorias": [
+    "economia",
+    "policiales",
+    "politica"
+   ]
+  },
+  {
+   "patron": "evento_cultural",
+   "componente": "Entrada / afiche de evento",
+   "notas": 146,
+   "pct": 1.1,
+   "top_categorias": [
+    "espectaculos",
+    "cultura",
+    "politica"
+   ]
+  },
+  {
+   "patron": "lluvia",
+   "componente": "Nube con lluvia",
+   "notas": 139,
+   "pct": 1.1,
+   "top_categorias": [
+    "sociedad",
+    "interior",
+    "Sociedad"
+   ]
+  },
+  {
+   "patron": "temperatura",
+   "componente": "Termómetro",
+   "notas": 122,
+   "pct": 1.0,
+   "top_categorias": [
+    "sociedad",
+    "politica",
+    "Sociedad"
+   ]
+  },
+  {
+   "patron": "llamado_telefono",
+   "componente": "Teléfono / contacto",
+   "notas": 89,
+   "pct": 0.7,
+   "top_categorias": [
+    "policiales",
+    "sociedad",
+    "politica"
+   ]
+  },
+  {
+   "patron": "hora_puntual",
+   "componente": "Reloj con hora",
+   "notas": 72,
+   "pct": 0.6,
+   "top_categorias": [
+    "deportes",
+    "sociedad",
+    "policiales"
+   ]
+  },
+  {
+   "patron": "heridos",
+   "componente": "Contador de personas (heridos)",
+   "notas": 70,
+   "pct": 0.5,
+   "top_categorias": [
+    "policiales",
+    "Policiales",
+    "sociedad"
+   ]
+  },
+  {
+   "patron": "demorado",
+   "componente": "Demora (distinto de detención)",
+   "notas": 50,
+   "pct": 0.4,
+   "top_categorias": [
+    "policiales",
+    "sociedad",
+    "Policiales"
+   ]
+  },
+  {
+   "patron": "cantidad_chica",
+   "componente": "Íconos que caen (cantidad)",
+   "notas": 37,
+   "pct": 0.3,
+   "top_categorias": [
+    "deportes",
+    "sociedad",
+    "policiales"
+   ]
+  },
+  {
+   "patron": "corte_servicio",
+   "componente": "Servicio cortado (luz/agua)",
+   "notas": 35,
+   "pct": 0.3,
+   "top_categorias": [
+    "sociedad",
+    "interior",
+    "Interior"
+   ]
+  },
+  {
+   "patron": "calor",
+   "componente": "Sol / calor",
+   "notas": 33,
+   "pct": 0.3,
+   "top_categorias": [
+    "sociedad",
+    "salud",
+    "Sociedad"
+   ]
+  },
+  {
+   "patron": "franja_horaria",
+   "componente": "Reloj con franja (de X a Y)",
+   "notas": 11,
+   "pct": 0.1,
+   "top_categorias": [
+    "sociedad",
+    "deportes",
+    "economia"
+   ]
+  }
+ ],
+ "franjas_horarias_mas_comunes": [
+  [
+   "18-24",
+   2
+  ],
+  [
+   "9-13",
+   2
+  ],
+  [
+   "16-21",
+   2
+  ],
+  [
+   "8-18",
+   2
+  ],
+  [
+   "8-12",
+   2
+  ]
+ ]
+}

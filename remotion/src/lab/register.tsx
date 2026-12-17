@@ -26,6 +26,7 @@ const EMPTY: MotionLabProps = {
   words: [],
   scenes: [],
   kinetic: [],
+  theme: { accent: "#D7192A", second: "#FFFFFF", base: "#0B0D12", pattern: "plain", energy: 0.8, glitch: true, section: "sociedad" },
 };
 
 export const LabCompositions: React.FC = () => (

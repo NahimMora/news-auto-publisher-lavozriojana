@@ -112,6 +112,23 @@ def render_before(manifest: Path) -> Path:
     return out / "before.mp4"
 
 
+def stage_emoji(plan: dict) -> None:
+    """Copia a public/lab/_emoji los stickers que usa el plan (Fluent Emoji 3D, MIT)."""
+    src = ROOT / "remotion" / "node_modules" / "@lobehub" / "fluent-emoji-3d" / "assets"
+    dst = ROOT / "remotion" / "public" / "lab" / "_emoji"
+    dst.mkdir(parents=True, exist_ok=True)
+    files: set[str] = set()
+    for sc in plan["scenes"]:
+        for g in sc["graphics"]:
+            for f in [g["data"].get("file")] + list(g["data"].get("files") or []):
+                if isinstance(f, str) and f.startswith("lab/_emoji/"):
+                    files.add(f.rsplit("/", 1)[1])
+    for name in files:
+        if not (src / name).is_file():
+            raise SystemExit(f"Falta el emoji {name} en @lobehub/fluent-emoji-3d (npm ci en remotion/)")
+        shutil.copyfile(src / name, dst / name)
+
+
 def render_after(manifest: Path, *, seed: int = 7) -> Path:
     from lab.motion import planner
 
@@ -119,6 +136,7 @@ def render_after(manifest: Path, *, seed: int = 7) -> Path:
     plan = planner.build(data, case_dir=manifest.parent, seed=seed)
     out = OUT / data["case"]
     out.mkdir(parents=True, exist_ok=True)
+    stage_emoji(plan)
     props = manifest.parent / "after_props.json"
     props.write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
     (out / "after_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")

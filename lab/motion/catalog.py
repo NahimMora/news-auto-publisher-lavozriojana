@@ -84,6 +84,13 @@ CATALOG = [
     (65, "Kit PixiJS", "Formas flotantes", "implementado", "PixiJS · triángulos, cruces y círculos que giran"),
     (66, "Kit PixiJS", "Piso en perspectiva", "implementado", "PixiJS · retícula que avanza hacia cámara (fondo sin foto)"),
     (67, "Kit PixiJS", "Semitono", "implementado", "PixiJS · trama de puntos sobre el duotono"),
+    # motion-lab/3: componentes salidos de la minería de 12.700 notas (corpus_patterns.md).
+    (68, "Narrativa", "Sticker 3D (Fluent Emoji)", "implementado", "PixiJS · emoji 3D MIT con borde blanco, sombra, rebote; aparece al decir la palabra"),
+    (69, "Narrativa", "Cartel narrativo", "implementado", "PixiJS · caja con canto: 'SIN HERIDOS', '3 CENTROS' (sólo lo que dice el guion)"),
+    (70, "Narrativa", "Etiquetas de precio", "implementado", "PixiJS · dos montos distintos colgando con su rótulo (barras sólo si es antes/ahora)"),
+    (71, "Narrativa", "Libreta 'Tomá nota'", "implementado", "PixiJS · 📝 + ✍️ escribiendo renglones; el remate deja de ser texto"),
+    (72, "Identidad", "Paleta y fondo por sección", "implementado", "policiales, sociedad, economía, salud, educación, interior, política, cultura, clima"),
+    (73, "Identidad", "Energía por sección", "implementado", "golpes, sacudidas, glitch y cortes según la sección; luto sin efectos"),
 ]
 
 

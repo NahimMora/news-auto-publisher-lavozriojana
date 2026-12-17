@@ -1,11 +1,20 @@
 {
- "version": "motion-lab/2",
+ "version": "motion-lab/3",
  "fps": 30,
  "totalFrames": 677,
  "seed": 7,
  "kind": "du",
  "badge": "DATO ÚTIL",
- "accent": "#D7192A",
+ "accent": "#2D6CDF",
+ "theme": {
+  "accent": "#2D6CDF",
+  "second": "#FFD23F",
+  "base": "#0A1C45",
+  "pattern": "notebook",
+  "energy": 0.5,
+  "glitch": false,
+  "section": "educacion"
+ },
  "title": "Cuotas de colegios privados llegan a 500 mil pesos en La Rioja",
  "credit": "FOTOS: TIEMPO POPULAR",
  "place": null,
@@ -490,12 +499,40 @@
      "from": 0,
      "to": 85,
      "data": {
-      "text": "¿Vas a pagar colegios privados? Mirá estos datos.",
+      "text": "¿Vas a pagar colegios privados?",
       "keys": [
        "datos"
       ],
       "y": 560,
-      "color": "#D7192A"
+      "color": "#2D6CDF"
+     }
+    },
+    {
+     "type": "closer",
+     "from": 0,
+     "to": 85,
+     "data": {
+      "kind": "look",
+      "label": "MIRÁ",
+      "emoji": [
+       "1f50d"
+      ],
+      "at": 52,
+      "y": 1180,
+      "files": [
+       "lab/_emoji/1f50d.webp"
+      ]
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 85,
+     "data": {
+      "file": "lab/_emoji/1f3eb.webp",
+      "name": "escuela",
+      "at": 16,
+      "slot": "top-right"
      }
     }
    ],
@@ -559,7 +596,7 @@
       "at": 89,
       "y": 1150,
       "angle": -4,
-      "color": "#D7192A"
+      "color": "#2D6CDF"
      }
     }
    ],
@@ -568,7 +605,7 @@
     "y": 1370,
     "align": "center"
    },
-   "transition": "shutter",
+   "transition": "iris",
    "tone": "neutral"
   },
   {
@@ -595,7 +632,7 @@
    ],
    "graphics": [
     {
-     "type": "bars",
+     "type": "tags",
      "from": 0,
      "to": 109,
      "data": {
@@ -612,7 +649,7 @@
        }
       ],
       "at": 4,
-      "note": ""
+      "file": "lab/_emoji/1f3f7-fe0f.webp"
      }
     }
    ],
@@ -621,7 +658,7 @@
     "y": 1330,
     "align": "center"
    },
-   "transition": "diag",
+   "transition": "push",
    "tone": "neutral"
   },
   {
@@ -648,23 +685,36 @@
    ],
    "graphics": [
     {
-     "type": "calendar",
+     "type": "keyfact",
      "from": 0,
      "to": 155,
      "data": {
-      "weekday": "",
-      "day": null,
-      "month": "",
-      "at": 4
+      "kicker": "PAGO DE MATRÍCULAS",
+      "text": "SEPTIEMBRE",
+      "detail": "Pago en cuotas",
+      "icon": "money",
+      "at": 3
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 155,
+     "data": {
+      "file": "lab/_emoji/1f4cb.webp",
+      "name": "planilla",
+      "at": 86,
+      "slot": "side-right",
+      "k": 0
      }
     }
    ],
    "captions": {
     "style": "type",
-    "y": 1300,
+    "y": 1330,
     "align": "center"
    },
-   "transition": "push",
+   "transition": "diag",
    "tone": "neutral"
   },
   {
@@ -721,7 +771,7 @@
     "y": 1300,
     "align": "center"
    },
-   "transition": "shutter",
+   "transition": "iris",
    "tone": "neutral"
   },
   {
@@ -762,41 +812,31 @@
     "y": 1410,
     "align": "center"
    },
-   "transition": "diag",
+   "transition": "push",
    "tone": "soft"
   }
  ],
  "kinetic": [
   {
-   "type": "speed",
-   "at": 3,
-   "dur": 22
-  },
-  {
    "type": "leak",
    "at": 12,
-   "intensity": 0.8
+   "intensity": 0.7
   },
   {
-   "type": "leak",
+   "type": "streaks",
    "at": 85,
-   "intensity": 0.8
+   "intensity": 0.7
   },
   {
    "type": "punch",
    "at": 93,
-   "intensity": 1.0
+   "intensity": 0.75
   },
   {
    "type": "burst",
    "at": 119,
    "x": 540,
    "y": 610
-  },
-  {
-   "type": "shake",
-   "at": 119,
-   "intensity": 0.6
   },
   {
    "type": "shock",
@@ -807,96 +847,71 @@
   {
    "type": "punch",
    "at": 137,
-   "intensity": 1.0
+   "intensity": 0.75
   },
   {
-   "type": "punch",
-   "at": 169,
-   "intensity": 1.0
-  },
-  {
-   "type": "slabs",
+   "type": "leak",
    "at": 219,
-   "intensity": 0.8
+   "intensity": 0.7
   },
   {
    "type": "punch",
    "at": 225,
-   "intensity": 1.0
+   "intensity": 0.75
   },
   {
    "type": "burst",
-   "at": 249,
+   "at": 253,
    "x": 540,
-   "y": 660
-  },
-  {
-   "type": "shake",
-   "at": 249,
-   "intensity": 0.6
+   "y": 760
   },
   {
    "type": "shock",
-   "at": 249,
+   "at": 253,
    "x": 540,
-   "y": 660
+   "y": 760
   },
   {
    "type": "punch",
    "at": 259,
-   "intensity": 1.0
+   "intensity": 0.75
   },
   {
-   "type": "punch",
-   "at": 288,
-   "intensity": 1.0
-  },
-  {
-   "type": "leak",
+   "type": "slabs",
    "at": 328,
-   "intensity": 0.8
+   "intensity": 0.7
   },
   {
    "type": "burst",
-   "at": 346,
+   "at": 341,
    "x": 540,
-   "y": 640
-  },
-  {
-   "type": "shake",
-   "at": 346,
-   "intensity": 0.6
+   "y": 700
   },
   {
    "type": "shock",
-   "at": 346,
+   "at": 341,
    "x": 540,
-   "y": 640
+   "y": 700
   },
   {
    "type": "punch",
    "at": 402,
-   "intensity": 1.0
+   "intensity": 0.75
   },
   {
    "type": "punch",
    "at": 436,
-   "intensity": 1.0
-  },
-  {
-   "type": "punch",
-   "at": 460,
-   "intensity": 1.0
+   "intensity": 0.75
   },
   {
    "type": "streaks",
    "at": 483,
-   "intensity": 0.8
+   "intensity": 0.7
   },
   {
    "type": "punch",
    "at": 496,
-   "intensity": 1.0
+   "intensity": 0.75
   },
   {
    "type": "scan",
@@ -906,21 +921,16 @@
   {
    "type": "punch",
    "at": 555,
-   "intensity": 1.0
+   "intensity": 0.75
   },
   {
-   "type": "punch",
-   "at": 585,
-   "intensity": 1.0
-  },
-  {
-   "type": "flash",
+   "type": "slabs",
    "at": 602,
-   "intensity": 0.8
+   "intensity": 0.7
   }
  ],
  "meta": {
-  "plan_hash": "ad7fd0fd1b752d21cecfec24a565607ef2a24f45ffb3d58c9452106ad8a6ea73",
+  "plan_hash": "800ea0fd8a53f15381c9f9b12c0a310cc816f7b80c38ea8fd02036b52b0387bc",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,
@@ -954,16 +964,8 @@
     "name": "Contador"
    },
    {
-    "n": 34,
-    "name": "Comparador"
-   },
-   {
     "n": 37,
     "name": "Moneda/objeto 3D"
-   },
-   {
-    "n": 40,
-    "name": "Calendario"
    },
    {
     "n": 41,
@@ -986,14 +988,6 @@
     "name": "Fuga de luz"
    },
    {
-    "n": 53,
-    "name": "Destello de corte"
-   },
-   {
-    "n": 54,
-    "name": "Líneas de velocidad"
-   },
-   {
     "n": 55,
     "name": "Onda de choque"
    },
@@ -1012,10 +1006,6 @@
    {
     "n": 59,
     "name": "Golpe de cámara"
-   },
-   {
-    "n": 60,
-    "name": "Sacudida de impacto"
    },
    {
     "n": 61,
@@ -1040,6 +1030,26 @@
    {
     "n": 67,
     "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 70,
+    "name": "Etiquetas de precio"
+   },
+   {
+    "n": 71,
+    "name": "Libreta 'Tomá nota'"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
    }
   ],
   "layouts": [
@@ -1056,11 +1066,11 @@
   ],
   "transitions": [
    "cut",
-   "shutter",
-   "diag",
+   "iris",
    "push",
-   "shutter",
-   "diag"
+   "diag",
+   "iris",
+   "push"
   ],
   "scene_count": 6
  }

@@ -19,8 +19,10 @@ import re
 import unicodedata
 from pathlib import Path
 
+from lab.motion import style
+
 FPS = 30
-VERSION = "motion-lab/2"
+VERSION = "motion-lab/3"
 ACCENT = {"um": "#D7192A", "du": "#D7192A"}
 BADGE = {"um": "ÚLTIMO MOMENTO", "du": "DATO ÚTIL"}
 ALERT_COLORS = {"amarilla": "#FFC400", "naranja": "#FF7A1A", "roja": "#D7192A"}
@@ -61,7 +63,9 @@ COMPONENT_OF = {
     "cta_share": (48, "CTA compartir"), "cta_save": (49, "CTA guardar/comentar"), "cta_sign": (50, "Firma dinámica"),
     "cap_type": (5, "Kinetic word"), "cap_anchored": (5, "Kinetic word"), "bars": (34, "Comparador"), "trend": (38, "Variación"),
     "keyfact": (12, "Panel transparente"), "beacon": (3, "Baliza gráfica"),
-    "kit_slabs": (51, "Placas diagonales"), "kit_leak": (52, "Fuga de luz"), "kit_flash": (53, "Destello de corte"),
+    "sticker": (68, "Sticker 3D (Fluent Emoji)"), "cartel": (69, "Cartel narrativo"), "price_tags": (70, "Etiquetas de precio"),
+    "closer_note": (71, "Libreta 'Tomá nota'"), "closer_look": (71, "Libreta 'Tomá nota'"), "closer_talk": (71, "Libreta 'Tomá nota'"),
+    "clockrange": (39, "Reloj/horario"), "theme": (72, "Paleta y fondo por sección"), "energy": (73, "Energía por sección"), "kit_slabs": (51, "Placas diagonales"), "kit_leak": (52, "Fuga de luz"), "kit_flash": (53, "Destello de corte"),
     "kit_speed": (54, "Líneas de velocidad"), "kit_shock": (55, "Onda de choque"), "kit_burst": (56, "Estallido de chispas"),
     "kit_scan": (57, "Haz de escaneo"), "kit_streaks": (58, "Estelas de velocidad"), "kit_punch": (59, "Golpe de cámara"),
     "kit_shake": (60, "Sacudida de impacto"), "kit_glitch": (61, "Separación RGB"), "kit_whip": (62, "Latigazo con desenfoque"),
@@ -162,6 +166,10 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
     tone = "storm" if {"storm", "electric", "hail"} & plan_tags else "heat" if "heat" in plan_tags and "fire" not in note_tags \
         else "fire" if "fire" in note_tags else "neutral"
     rot = Rotor(seed)
+    theme = style.theme_for(str(note.get("section") or ""), tone, alert, sensitive)
+    ACC = theme["accent"]
+    energy = float(theme["energy"])
+    seen_emoji: set[str] = set()
     used: list[str] = ["brand_open"] if kind == "um" else []
 
     # Medios: fotos y video del insumo, con foco calculado.
@@ -199,7 +207,9 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
 
     def add_scene(beat_i: int, f0: int, f1: int, layout: str, mref: list[dict], graphics: list[dict], fx: list[dict],
                   cap: tuple[str, int, str], role: str, sc_tone: str) -> None:
-        transition = "cut" if not scenes else rot.pick("transition", ["diag", "iris", "zoom", "push", "shutter"])
+        # Secciones calmas: transiciones suaves; las de alta energía usan todo el repertorio.
+        pool = ["diag", "iris", "zoom", "push", "shutter"] if energy >= 0.7 else ["push", "diag", "iris"]
+        transition = "cut" if not scenes else rot.pick("transition", pool)
         if scenes and transition != "cut":
             sfx.append({"file": "newscast/whoosh.mp3", "at": max(0, f0 - 4), "gainDb": -16.0})
         scenes.append({
@@ -262,9 +272,10 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
                 used.append("beacon")
             fx.append({"type": "sweep", "from": 0, "to": 30, "intensity": 0.8, "at": 4})
             val = parse_number(str(b.get("value") or "")) if b.get("value") else None
+            head_txt, closer = style.split_hook(btxt)
             graphics = [{"type": "headline", "from": 0, "to": f1 - f0, "data": {
-                "text": btxt, "keys": [w["t"].strip("¡!.,") for w in bwords if w["key"]] or [bwords[-1]["t"].strip("¡!.,")] if bwords else [],
-                "y": 1010 if photos and photos[0]["focusY"] < 0.5 else 560, "color": alert or ACCENT[kind]}}]
+                "text": head_txt, "keys": [w["t"].strip("¡!.,") for w in bwords if w["key"]] or [bwords[-1]["t"].strip("¡!.,")] if bwords else [],
+                "y": 1010 if photos and photos[0]["focusY"] < 0.5 else 560, "color": alert or ACC}}]
             if kind == "du" and val:
                 graphics = [{"type": "counter", "from": 0, "to": f1 - f0, "data": {"value": val[0], "decimals": val[1], "at": 2, "y": 620,
                                                                                      "label": b.get("label") or "", "prefix": "$" if "money" in bt else "",
@@ -272,6 +283,17 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
                 used.append("counter_flash")
             else:
                 used.append("headline")
+            if closer:  # "Tomá nota" no es texto: es una libreta con la mano anotando
+                at_c = next((w["f"] for w in bwords if fold(w["t"]).strip("¡!.,¿?").startswith(fold(closer["label"].split()[0])[:4])), f0 + (f1 - f0) // 2)
+                head_y = graphics[0]["data"].get("y", 560) if graphics and graphics[0]["type"] == "headline" else 560
+                graphics.append({"type": "closer", "from": 0, "to": f1 - f0, "data": dict(closer, at=local(at_c), y=1180 if head_y < 900 else 470,
+                                 files=[f"lab/_emoji/{c}.webp" for c in closer["emoji"]])})
+                used.append("closer_" + closer["kind"])
+            if not sensitive:
+                for st in style.stickers_in(bwords, 1, seen_emoji):
+                    graphics.append({"type": "sticker", "from": 0, "to": f1 - f0, "data": {"file": f"lab/_emoji/{st['code']}.webp", "name": st["name"],
+                                                                                           "at": local(st["at"]), "slot": "top-right"}})
+                    used.append("sticker")
             if not data["media"].get("video"):
                 m = shots_for(m, cut_points(bwords, f0, f1, every=34))  # el gancho también corta: nunca 3 s quietos
             used += ["hero", "cam25d"]
@@ -381,6 +403,11 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             elif re.search(r"%|por ciento", unit_txt + fold(str(b.get("value")))) and value[0] <= 100:
                 graphics.append({"type": "ring", "from": 0, "to": f1 - f0, "data": {"value": value[0], "label": label, "at": 4}})
                 used.append("ring")
+            elif money and last_money and not style.TEMPORAL.search(fold(btxt)):
+                # Dos montos de cosas distintas (p. ej. pobreza e indigencia): etiquetas de precio, no una barra comparativa.
+                graphics.append({"type": "tags", "from": 0, "to": f1 - f0, "data": {"rows": [last_money, {"label": label, "value": value[0], "text": str(b["value"])}],
+                                                                                    "at": 4, "file": "lab/_emoji/1f3f7-fe0f.webp"}})
+                used.append("price_tags")
             elif money and last_money:
                 # Dos montos del mismo guion: comparación proporcional (valores tal cual los dijo la voz).
                 graphics.append({"type": "bars", "from": 0, "to": f1 - f0, "data": {"rows": [last_money, {"label": label, "value": value[0], "text": str(b["value"])}],
@@ -401,17 +428,17 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
                 last_money = {"label": label, "value": value[0], "text": str(b["value"])}
             sfx.append({"file": "newscast/tick.mp3", "at": f0 + 4, "gainDb": -12.0})
             extra = str(b.get("detail") or b.get("pill") or "").strip()
-            if extra and fold(extra) != fold(label) and not any(g["type"] == "bars" for g in graphics):
+            if extra and fold(extra) != fold(label) and not any(g["type"] in ("bars", "tags") for g in graphics):
                 graphics.append({"type": "ribbon", "from": 0, "to": f1 - f0, "data": {"text": extra.upper(), "at": max(local(int(b.get("detailAt") or f0)), 30),
                                                                                       "y": 330 if any(g["type"] == "thermometer" for g in graphics) else 1130,
-                                                                                      "angle": -4, "color": alert or ACCENT[kind]}})
+                                                                                      "angle": -4, "color": alert or ACC}})
                 used.append("ribbon")
             cap_style = rot.pick("cap_data", ["karaoke", "type", "stack"])
             cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
         elif hours_m and int(hours_m.group(1)) < int(hours_m.group(2)) <= 24:
             lay = "glass"
             mref = photo_ref()
-            graphics.append({"type": "hours", "from": 0, "to": f1 - f0, "data": {"from": int(hours_m.group(1)), "to": int(hours_m.group(2)), "at": 4,
+            graphics.append({"type": "clockrange", "from": 0, "to": f1 - f0, "data": {"from": int(hours_m.group(1)), "to": int(hours_m.group(2)), "at": 4,
                                                                                  "label": str(b.get("detail") or b.get("label") or "").upper()}})
             used.append("clock")
             cap_style = rot.pick("cap_data", ["karaoke", "type", "stack"])
@@ -423,7 +450,7 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             used.append("clock")
             cap_style = rot.pick("cap_data", ["karaoke", "type", "stack"])
             cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
-        elif card == "fecha" or (date_m and layout not in ("check",)):
+        elif (card == "fecha" or date_m) and layout != "check" and date_m and (date_m.group(1) or date_m.group(2)):
             lay = "glass"
             mref = photo_ref()
             wd = date_m.group(1) if date_m else ""
@@ -449,7 +476,7 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
                                                                                  "label": str(b.get("label") or "").upper(), "at": 4}})
             used.append("trend")
             cap_style, cap_y = "karaoke", 1350
-        elif card == "texto":
+        elif card in ("texto", "fecha"):  # fecha sin día concreto: ficha, nunca un calendario vacío
             lay = "glass"
             mref = photo_ref()
             graphics.append({"type": "keyfact", "from": 0, "to": f1 - f0, "data": {
@@ -472,6 +499,29 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             cap_style, cap_y = rot.pick("cap", ["anchored", "stack", "mask"]), 1060
             align = "right" if mref and next((p for p in photos if p["id"] == mref[0]["id"]), {}).get("focusX", 0.5) < 0.5 else "left"
 
+        # Stickers 3D al decir la palabra (nunca en notas sensibles) y cartel narrativo.
+        busy = any(g["type"] in ("coins3d", "map3d", "tags", "bars") for g in graphics)
+        if not sensitive and not busy:
+            photo_lay = lay in ("hero", "detail", "storm", "collage", "split")
+            # Con sellos o cintas arriba, el sticker baja al costado inferior (nunca encima del texto).
+            top_busy = any(g["type"] in ("stamp", "ribbon", "chips") for g in graphics)
+            slot_pool = (["low-right", "low-left"] if top_busy else ["top-right", "top-left"]) if photo_lay else (["low-right"] if top_busy else ["side-right"])
+            if lay == "collage":  # el collage ocupa el centro y abajo: un solo sticker, arriba a la derecha
+                slot_pool = ["top-right"]
+            for k, st in enumerate(style.stickers_in(bwords, 2 if (energy >= 0.5 and photo_lay and lay != "collage") else 1, seen_emoji)):
+                graphics.append({"type": "sticker", "from": 0, "to": f1 - f0, "data": {"file": f"lab/_emoji/{st['code']}.webp", "name": st["name"],
+                                                                                       "at": local(st["at"]), "slot": slot_pool[k % len(slot_pool)], "k": k}})
+                used.append("sticker")
+        neg = style.negation_cartel(btxt)
+        if neg:
+            graphics = [g for g in graphics if g["type"] != "tip"]  # el cartel dice lo mismo con sentido narrativo
+            graphics.append({"type": "cartel", "from": 0, "to": f1 - f0, "data": dict(neg, at=local(bwords[0]["f"]) + 6 if bwords else 6, y=700)})
+            cap_style, cap_y = "karaoke", 1380
+            used.append("cartel")
+        elif lay in ("hero", "detail", "storm") and (b.get("value") or items) and not any(g["type"] in ("stamp", "chips") for g in graphics):
+            c = style.cartel_for(b, btxt) or {"kicker": "", "value": items[0]["text"].upper()}
+            graphics.append({"type": "cartel", "from": 0, "to": f1 - f0, "data": dict(c, at=local(items[0]["at"]) if items else 10, y=1010)})
+            used.append("cartel")
         # Compatibilidad de capas: sobre objetos 3D o con una cinta de detalle, el subtítulo va en panel compacto abajo.
         if any(g["type"] in ("coins3d", "ribbon") for g in graphics) and lay in ("datahero", "glass"):
             cap_style, cap_y = "karaoke", 1370
@@ -497,7 +547,7 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
         if gain is not None:
             music = {"file": "newscast/bed.mp3", "gainDb": gain}
 
-    kinetic = kinetic_events(scenes, words, sensitive, rot, fps=FPS)
+    kinetic = kinetic_events(scenes, words, sensitive, rot, fps=FPS, energy=energy)
     used += sorted({"kit_" + e["type"] for e in kinetic})
     # Ornamentos y cortes que dibuja la escena PixiJS según su layout.
     for sc in scenes:
@@ -513,9 +563,12 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             used.append("kit_glitch")
         if sc["beat"] > 0 and sc["layout"] not in ("map", "cta"):
             used.append("kit_whip")
+    used.append("theme")
+    if energy < 0.8:
+        used.append("energy")
     components = sorted({COMPONENT_OF[u] for u in used if u in COMPONENT_OF}, key=lambda x: x[0])
     plan = {
-        "version": VERSION, "fps": FPS, "totalFrames": total, "seed": seed, "kind": kind, "badge": BADGE[kind], "accent": ACCENT[kind],
+        "version": VERSION, "fps": FPS, "totalFrames": total, "seed": seed, "kind": kind, "badge": BADGE[kind], "accent": ACC, "theme": theme,
         "title": note["title"], "credit": f"FOTOS: {note['source_name'].upper()}" if note.get("source_name") else "",
         "place": data.get("place"), "voice": f"{rel}/{data['voice']['file']}", "music": music, "sfx": sorted(sfx, key=lambda x: x["at"]),
         "media": media, "words": words, "scenes": scenes, "kinetic": kinetic,
@@ -530,23 +583,26 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
 
 # ── Kit de movimiento (capa PixiJS global) ───────────────────────────────
 # Dónde "cae" cada dato en pantalla (centro aproximado del gráfico, en px).
-REVEAL_AT = {"counter": (540, None, 30), "tally": (540, 560, 18), "bars": (540, 660, 26), "ring": (540, 660, 30),
-             "thermometer": (420, 760, 34), "hours": (540, 660, 22), "keyfact": (540, 700, 10), "trend": (540, 560, 16),
+REVEAL_AT = {"tags": (540, 760, 30), "clockrange": (540, 700, 40), "counter": (540, None, 30), "tally": (540, 560, 18), "bars": (540, 660, 26), "ring": (540, 660, 30),
+             "thermometer": (420, 760, 34), "keyfact": (540, 700, 10), "trend": (540, 560, 16),
              "calendar": (540, 640, 14), "clock": (540, 640, 16), "tip": (540, 600, 10)}
 
 
-def kinetic_events(scenes: list[dict], words: list[dict], sensitive: bool, rot, fps: int = 30) -> list[dict]:
+def kinetic_events(scenes: list[dict], words: list[dict], sensitive: bool, rot, fps: int = 30, energy: float = 1.0) -> list[dict]:
     """Eventos de energía visual derivados del plan: cortes, palabras clave,
     revelación de datos e impactos. En notas sensibles baja la energía
     (sin destellos, estallidos ni sacudidas)."""
     ev: list[dict] = []
     if not scenes:
         return ev
-    ev.append({"type": "speed", "at": 3, "dur": 22})
-    ev.append({"type": "leak", "at": 12, "intensity": 0.8})
+    if energy >= 0.7:
+        ev.append({"type": "speed", "at": 3, "dur": 22})
+    ev.append({"type": "leak", "at": 12, "intensity": 0.5 + 0.4 * energy})
     for sc in scenes[1:]:
-        kind = "streaks" if sensitive else rot.pick("kin_cut", ["slabs", "leak", "streaks", "slabs", "flash"])
-        ev.append({"type": kind, "at": sc["from"], "intensity": 0.8})
+        # La energía de la sección decide el repertorio de cortes: calma = luz y estelas; alta = placas y destellos.
+        pool = ["slabs", "leak", "streaks", "slabs", "flash"] if energy >= 0.8 else ["leak", "slabs", "streaks"] if energy >= 0.5 else ["leak", "streaks"]
+        kind = "streaks" if sensitive else rot.pick("kin_cut", pool)
+        ev.append({"type": kind, "at": sc["from"], "intensity": 0.5 + 0.4 * energy})
     for sc in scenes:
         for g in sc["graphics"]:
             if g["type"] not in REVEAL_AT:
@@ -557,8 +613,9 @@ def kinetic_events(scenes: list[dict], words: list[dict], sensitive: bool, rot, 
             if at >= sc["from"] + sc["dur"] - 4:
                 continue
             ev.append({"type": "shock", "at": at, "x": x, "y": y})
-            if not sensitive:
+            if not sensitive and energy >= 0.5:
                 ev.append({"type": "burst", "at": at, "x": x, "y": y})
+            if not sensitive and energy >= 0.8:
                 ev.append({"type": "shake", "at": at, "intensity": 0.6})
         if sc["layout"] in ("steps", "map"):
             ev.append({"type": "scan", "at": sc["from"] + 14, "dur": 30})
@@ -571,9 +628,9 @@ def kinetic_events(scenes: list[dict], words: list[dict], sensitive: bool, rot, 
         if not w.get("key") or w["f"] - last < 18:
             continue
         sc = next((s for s in scenes if s["from"] <= w["f"] < s["from"] + s["dur"]), None)
-        if sc is None or sc["layout"] == "cta" or per_scene.get(sc["beat"], 0) >= 3:
+        if sc is None or sc["layout"] == "cta" or per_scene.get(sc["beat"], 0) >= max(1, round(3 * energy)) or energy < 0.3:
             continue
         per_scene[sc["beat"]] = per_scene.get(sc["beat"], 0) + 1
-        ev.append({"type": "punch", "at": w["f"], "intensity": 0.6 if sensitive else 1.0})
+        ev.append({"type": "punch", "at": w["f"], "intensity": 0.5 + 0.5 * energy})
         last = w["f"]
     return sorted(ev, key=lambda e: (e["at"], e["type"]))

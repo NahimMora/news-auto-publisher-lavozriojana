@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "5c1711951703c6b1539555706407efac046c6c3e",
-  "planner": "motion-lab/2",
+  "commit": "25305b6c838af2a76fec70f90bc2acc6c7c76b4a",
+  "planner": "motion-lab/3",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "afc170d95f5b99a4cadfdb0e94106e9a53af1fb1c359de809de229d6be4f7afd"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "43e98f1f12200e64c24433a4164c52b4f751a7a87babb3e82c70e5bfdbe5370e",
+ "plan_hash": "b94f00d5f398407eb897b646d9b10ce8a30f796f9ef4c723c469783d58ffe034",
  "plan_meta": {
   "tone": "fire",
   "alert": null,
@@ -59,7 +59,6 @@
   "caption_styles": [
    "anchored",
    "karaoke",
-   "mask",
    "none"
   ],
   "transitions": [
@@ -86,10 +85,6 @@
    {
     "n": 5,
     "name": "Kinetic word"
-   },
-   {
-    "n": 6,
-    "name": "Texto en máscara"
    },
    {
     "n": 8,
@@ -144,20 +139,8 @@
     "name": "Líneas de velocidad"
    },
    {
-    "n": 55,
-    "name": "Onda de choque"
-   },
-   {
-    "n": 56,
-    "name": "Estallido de chispas"
-   },
-   {
     "n": 59,
     "name": "Golpe de cámara"
-   },
-   {
-    "n": 60,
-    "name": "Sacudida de impacto"
    },
    {
     "n": 61,
@@ -182,6 +165,18 @@
    {
     "n": 66,
     "name": "Piso en perspectiva"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 69,
+    "name": "Cartel narrativo"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
    }
   ]
  },
@@ -202,11 +197,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 20111992,
-  "sha256": "7279ede6c54875c73012e96fde1c910978af3228f46121cd8dd717f37c3ca8ce"
+  "bytes": 20607230,
+  "sha256": "1fea19be7e76d522df1088dcdf8cf22ace198673afe4b3e664d5fe46d286dadb"
  },
  "after_render": {
-  "seconds": 40.1,
+  "seconds": 38.8,
   "command": [
    "remotion",
    "render",

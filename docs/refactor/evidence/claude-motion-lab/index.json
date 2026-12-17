@@ -1,7 +1,7 @@
 {
  "versions": {
-  "commit": "5c1711951703c6b1539555706407efac046c6c3e",
-  "planner": "motion-lab/2",
+  "commit": "25305b6c838af2a76fec70f90bc2acc6c7c76b4a",
+  "planner": "motion-lab/3",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -11,43 +11,43 @@
   {
    "case": "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "holdout": true,
-   "plan_hash": "ad7fd0fd1b752d21cecfec24a565607ef2a24f45ffb3d58c9452106ad8a6ea73",
-   "after_sha256": "bbc0c6aa9d1d00969ad37f09f807bd1af4c9755aa268dd96146595630ed1e46f",
+   "plan_hash": "800ea0fd8a53f15381c9f9b12c0a310cc816f7b80c38ea8fd02036b52b0387bc",
+   "after_sha256": "18f09637f09d8e57a62beb886b1c87d0679598946dac150022936607cf7d225a",
    "before_sha256": "f529fbce042deeb5c2f5eca08366002ddf61b547718ae95964f82f9c7851a4a9"
   },
   {
    "case": "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "holdout": false,
-   "plan_hash": "6f937718556d6e957200992a3b9e3f824895c9728f7b9d5e0f843239c3d4973d",
-   "after_sha256": "f11554b8a5bd41e6a33e98b101008217e97e0f32e6a0cf2f4def52f267545660",
+   "plan_hash": "db7ca70ed5a8a35c806277f1c01079996434a7f2352d6371acd9527368d57296",
+   "after_sha256": "6eed07eb0d8ee2d9e847e06ad3d237aa8cfd3a906a53bd2bc92939f4527c65b3",
    "before_sha256": "74aa9bb3d2bd23b600f6e35ef94b7ba88453fe9ae6caa0dc86fcadc8f57e0ea7"
   },
   {
    "case": "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "holdout": false,
-   "plan_hash": "8ba2c8e475dc658c6754c607fb12be39f68f95103166ce6977e5b93efa7fe8c4",
-   "after_sha256": "b14970c6181c4ead079b918863c3ad0d88df015692716515e3cb3c82d7546a95",
+   "plan_hash": "0302d1356a6750957281acad362b1c7545fb7d0d5cc636469f5f9723a07f80d5",
+   "after_sha256": "4f7354fd2c8d22545fccfef00133c97f5d3de4ccd50c89fdb0a922e6d1aa84b7",
    "before_sha256": "7aa3f334fa451b2a868bc6f512708e44d9eb1a87d1ed9cefce21a88c4f51941a"
   },
   {
    "case": "um-controlan-un-incendio-en-un-complejo-de-departam",
    "holdout": false,
-   "plan_hash": "742ac8cadadf5c0a5f229c361a96fa487c76917bb48d6163aaa4d3dde22de6c4",
-   "after_sha256": "5238b3ec6c188651eaf5054edff8226531c5f4f61837670ed7ad1d4cf41ac9b5",
+   "plan_hash": "ff8e9b862c62471cd2b7ff11376650dcefb7e9bdc0033ef8e12485d6d10d7b55",
+   "after_sha256": "fc112291569dd76e0fcc3a21a9e86db4958fd3bfc3ef96bf48b42f8d4c4c8a56",
    "before_sha256": "4fe98b517450af52c2cec6c2fbfa59afd626a748f3d3ef679bd0698222bb9753"
   },
   {
    "case": "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
    "holdout": false,
-   "plan_hash": "2863feb7315ea43a1f38976acb99d2897dcee92804f6bfe5df04d7376bd3d02e",
-   "after_sha256": "4a76eb910fab865edd8778635ec4dd4ee14d917685b8c71061446512938c5def",
+   "plan_hash": "da7dbf1295cefdcf8003f0cd1e57d005bd90bc06372484b5eb6199176bde0854",
+   "after_sha256": "c0419b1de29d8e21adc0d116cdff2d70a4c262e894318af81e7eb18efc67a1fb",
    "before_sha256": "a0a770e432cdebe216475ce4309e2addb65f06bac26dd7d0b3925287de8bebbc"
   },
   {
    "case": "um-un-incendio-dano-una-vivienda-en-tuizon",
    "holdout": true,
-   "plan_hash": "43e98f1f12200e64c24433a4164c52b4f751a7a87babb3e82c70e5bfdbe5370e",
-   "after_sha256": "7279ede6c54875c73012e96fde1c910978af3228f46121cd8dd717f37c3ca8ce",
+   "plan_hash": "b94f00d5f398407eb897b646d9b10ce8a30f796f9ef4c723c469783d58ffe034",
+   "after_sha256": "1fea19be7e76d522df1088dcdf8cf22ace198673afe4b3e664d5fe46d286dadb",
    "before_sha256": "4bd9219802206292be110acc3b3f1fc9d125392cb9357b8e45cb8aef5fab68ad"
   }
  ]

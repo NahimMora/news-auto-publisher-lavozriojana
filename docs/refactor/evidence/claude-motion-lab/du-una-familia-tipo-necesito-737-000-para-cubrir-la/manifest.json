@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "5c1711951703c6b1539555706407efac046c6c3e",
-  "planner": "motion-lab/2",
+  "commit": "25305b6c838af2a76fec70f90bc2acc6c7c76b4a",
+  "planner": "motion-lab/3",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "bfca0bef461ebf646cf5c2bcd729ed3163f9709db1836d8e47b14769def285e5"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "8ba2c8e475dc658c6754c607fb12be39f68f95103166ce6977e5b93efa7fe8c4",
+ "plan_hash": "0302d1356a6750957281acad362b1c7545fb7d0d5cc636469f5f9723a07f80d5",
  "plan_meta": {
   "tone": "neutral",
   "alert": null,
@@ -64,11 +64,11 @@
   ],
   "transitions": [
    "cut",
-   "zoom",
-   "shutter",
-   "diag",
-   "shutter",
-   "diag"
+   "push",
+   "iris",
+   "push",
+   "iris",
+   "push"
   ],
   "scene_count": 6,
   "components": [
@@ -97,10 +97,6 @@
     "name": "Contador"
    },
    {
-    "n": 34,
-    "name": "Comparador"
-   },
-   {
     "n": 37,
     "name": "Moneda/objeto 3D"
    },
@@ -125,14 +121,6 @@
     "name": "Fuga de luz"
    },
    {
-    "n": 53,
-    "name": "Destello de corte"
-   },
-   {
-    "n": 54,
-    "name": "Líneas de velocidad"
-   },
-   {
     "n": 55,
     "name": "Onda de choque"
    },
@@ -147,10 +135,6 @@
    {
     "n": 59,
     "name": "Golpe de cámara"
-   },
-   {
-    "n": 60,
-    "name": "Sacudida de impacto"
    },
    {
     "n": 61,
@@ -179,6 +163,26 @@
    {
     "n": 67,
     "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 70,
+    "name": "Etiquetas de precio"
+   },
+   {
+    "n": 71,
+    "name": "Libreta 'Tomá nota'"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
    }
   ]
  },
@@ -199,11 +203,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 43206396,
-  "sha256": "b14970c6181c4ead079b918863c3ad0d88df015692716515e3cb3c82d7546a95"
+  "bytes": 48941289,
+  "sha256": "4f7354fd2c8d22545fccfef00133c97f5d3de4ccd50c89fdb0a922e6d1aa84b7"
  },
  "after_render": {
-  "seconds": 55.4,
+  "seconds": 54.4,
   "command": [
    "remotion",
    "render",

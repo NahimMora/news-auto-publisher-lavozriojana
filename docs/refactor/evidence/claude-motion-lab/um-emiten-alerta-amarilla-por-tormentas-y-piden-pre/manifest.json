@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "5c1711951703c6b1539555706407efac046c6c3e",
-  "planner": "motion-lab/2",
+  "commit": "25305b6c838af2a76fec70f90bc2acc6c7c76b4a",
+  "planner": "motion-lab/3",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "0fb9ba6389058a538de8cf57ba1ae70a329536a1a2ba9cda1ca46b7f4d4f23f7"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "2863feb7315ea43a1f38976acb99d2897dcee92804f6bfe5df04d7376bd3d02e",
+ "plan_hash": "da7dbf1295cefdcf8003f0cd1e57d005bd90bc06372484b5eb6199176bde0854",
  "plan_meta": {
   "tone": "storm",
   "alert": "#FFC400",
@@ -159,10 +159,6 @@
     "name": "Fuga de luz"
    },
    {
-    "n": 53,
-    "name": "Destello de corte"
-   },
-   {
     "n": 54,
     "name": "Líneas de velocidad"
    },
@@ -217,6 +213,18 @@
    {
     "n": 67,
     "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
    }
   ]
  },
@@ -237,11 +245,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 41328569,
-  "sha256": "4a76eb910fab865edd8778635ec4dd4ee14d917685b8c71061446512938c5def"
+  "bytes": 46481750,
+  "sha256": "c0419b1de29d8e21adc0d116cdff2d70a4c262e894318af81e7eb18efc67a1fb"
  },
  "after_render": {
-  "seconds": 54.2,
+  "seconds": 51.4,
   "command": [
    "remotion",
    "render",

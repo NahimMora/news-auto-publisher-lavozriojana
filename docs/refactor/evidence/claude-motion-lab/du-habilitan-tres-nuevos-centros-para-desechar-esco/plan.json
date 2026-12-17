@@ -1,11 +1,20 @@
 {
- "version": "motion-lab/2",
+ "version": "motion-lab/3",
  "fps": 30,
  "totalFrames": 663,
  "seed": 7,
  "kind": "du",
  "badge": "DATO ÚTIL",
- "accent": "#D7192A",
+ "accent": "#00A6A6",
+ "theme": {
+  "accent": "#00A6A6",
+  "second": "#FFC83D",
+  "base": "#062A2E",
+  "pattern": "blueprint",
+  "energy": 0.45,
+  "glitch": false,
+  "section": "sociedad"
+ },
  "title": "Nuevos centros de transferencia de residuos en la Capital",
  "credit": "FOTOS: NUEVA RIOJA",
  "place": null,
@@ -455,12 +464,42 @@
      "from": 0,
      "to": 77,
      "data": {
-      "text": "¿Tenés residuos de gran tamaño? Tomá nota.",
+      "text": "¿Tenés residuos de gran tamaño?",
       "keys": [
        "nota"
       ],
       "y": 560,
-      "color": "#D7192A"
+      "color": "#00A6A6"
+     }
+    },
+    {
+     "type": "closer",
+     "from": 0,
+     "to": 77,
+     "data": {
+      "kind": "note",
+      "label": "TOMÁ NOTA",
+      "emoji": [
+       "1f4dd",
+       "270d-fe0f"
+      ],
+      "at": 57,
+      "y": 1180,
+      "files": [
+       "lab/_emoji/1f4dd.webp",
+       "lab/_emoji/270d-fe0f.webp"
+      ]
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 77,
+     "data": {
+      "file": "lab/_emoji/1f5d1-fe0f.webp",
+      "name": "tacho",
+      "at": 11,
+      "slot": "top-right"
      }
     }
    ],
@@ -515,7 +554,19 @@
       "at": 86,
       "y": 1150,
       "angle": -4,
-      "color": "#D7192A"
+      "color": "#00A6A6"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 130,
+     "data": {
+      "file": "lab/_emoji/1f69a.webp",
+      "name": "camion",
+      "at": 73,
+      "slot": "low-right",
+      "k": 0
      }
     }
    ],
@@ -524,7 +575,7 @@
     "y": 1370,
     "align": "center"
    },
-   "transition": "shutter",
+   "transition": "iris",
    "tone": "neutral"
   },
   {
@@ -551,7 +602,7 @@
    ],
    "graphics": [
     {
-     "type": "hours",
+     "type": "clockrange",
      "from": 0,
      "to": 120,
      "data": {
@@ -560,6 +611,18 @@
       "at": 4,
       "label": "TODOS LOS DÍAS"
      }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 120,
+     "data": {
+      "file": "lab/_emoji/23f0.webp",
+      "name": "reloj",
+      "at": 82,
+      "slot": "side-right",
+      "k": 0
+     }
     }
    ],
    "captions": {
@@ -567,7 +630,7 @@
     "y": 1330,
     "align": "center"
    },
-   "transition": "diag",
+   "transition": "push",
    "tone": "neutral"
   },
   {
@@ -617,6 +680,18 @@
       ],
       "top": 470
      }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "file": "lab/_emoji/1f333.webp",
+      "name": "arbol",
+      "at": 37,
+      "slot": "side-right",
+      "k": 0
+     }
     }
    ],
    "captions": {
@@ -624,7 +699,7 @@
     "y": 1300,
     "align": "center"
    },
-   "transition": "push",
+   "transition": "diag",
    "tone": "neutral"
   },
   {
@@ -661,6 +736,18 @@
       "icon": "pin",
       "at": 3
      }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 90,
+     "data": {
+      "file": "lab/_emoji/1f4cd.webp",
+      "name": "ubicacion",
+      "at": 11,
+      "slot": "side-right",
+      "k": 0
+     }
     }
    ],
    "captions": {
@@ -668,7 +755,7 @@
     "y": 1330,
     "align": "center"
    },
-   "transition": "shutter",
+   "transition": "iris",
    "tone": "neutral"
   },
   {
@@ -709,36 +796,20 @@
     "y": 1410,
     "align": "center"
    },
-   "transition": "diag",
+   "transition": "push",
    "tone": "soft"
   }
  ],
  "kinetic": [
   {
-   "type": "speed",
-   "at": 3,
-   "dur": 22
-  },
-  {
    "type": "leak",
    "at": 12,
-   "intensity": 0.8
+   "intensity": 0.68
   },
   {
    "type": "leak",
    "at": 77,
-   "intensity": 0.8
-  },
-  {
-   "type": "burst",
-   "at": 101,
-   "x": 540,
-   "y": 560
-  },
-  {
-   "type": "shake",
-   "at": 101,
-   "intensity": 0.6
+   "intensity": 0.68
   },
   {
    "type": "shock",
@@ -749,54 +820,28 @@
   {
    "type": "punch",
    "at": 120,
-   "intensity": 1.0
+   "intensity": 0.725
   },
   {
-   "type": "punch",
-   "at": 138,
-   "intensity": 1.0
-  },
-  {
-   "type": "slabs",
+   "type": "streaks",
    "at": 207,
-   "intensity": 0.8
-  },
-  {
-   "type": "burst",
-   "at": 233,
-   "x": 540,
-   "y": 660
-  },
-  {
-   "type": "shake",
-   "at": 233,
-   "intensity": 0.6
-  },
-  {
-   "type": "shock",
-   "at": 233,
-   "x": 540,
-   "y": 660
+   "intensity": 0.68
   },
   {
    "type": "punch",
    "at": 244,
-   "intensity": 1.0
+   "intensity": 0.725
   },
   {
-   "type": "punch",
-   "at": 267,
-   "intensity": 1.0
-  },
-  {
-   "type": "punch",
-   "at": 303,
-   "intensity": 1.0
+   "type": "shock",
+   "at": 251,
+   "x": 540,
+   "y": 700
   },
   {
    "type": "leak",
    "at": 327,
-   "intensity": 0.8
+   "intensity": 0.68
   },
   {
    "type": "scan",
@@ -806,38 +851,17 @@
   {
    "type": "punch",
    "at": 346,
-   "intensity": 1.0
-  },
-  {
-   "type": "punch",
-   "at": 364,
-   "intensity": 1.0
-  },
-  {
-   "type": "punch",
-   "at": 382,
-   "intensity": 1.0
+   "intensity": 0.725
   },
   {
    "type": "streaks",
    "at": 477,
-   "intensity": 0.8
+   "intensity": 0.68
   },
   {
    "type": "punch",
    "at": 488,
-   "intensity": 1.0
-  },
-  {
-   "type": "burst",
-   "at": 490,
-   "x": 540,
-   "y": 700
-  },
-  {
-   "type": "shake",
-   "at": 490,
-   "intensity": 0.6
+   "intensity": 0.725
   },
   {
    "type": "shock",
@@ -846,23 +870,13 @@
    "y": 700
   },
   {
-   "type": "punch",
-   "at": 542,
-   "intensity": 1.0
-  },
-  {
-   "type": "punch",
-   "at": 560,
-   "intensity": 1.0
-  },
-  {
-   "type": "flash",
+   "type": "leak",
    "at": 567,
-   "intensity": 0.8
+   "intensity": 0.68
   }
  ],
  "meta": {
-  "plan_hash": "6f937718556d6e957200992a3b9e3f824895c9728f7b9d5e0f843239c3d4973d",
+  "plan_hash": "db7ca70ed5a8a35c806277f1c01079996434a7f2352d6371acd9527368d57296",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,
@@ -912,28 +926,12 @@
     "name": "Firma dinámica"
    },
    {
-    "n": 51,
-    "name": "Placas diagonales"
-   },
-   {
     "n": 52,
     "name": "Fuga de luz"
    },
    {
-    "n": 53,
-    "name": "Destello de corte"
-   },
-   {
-    "n": 54,
-    "name": "Líneas de velocidad"
-   },
-   {
     "n": 55,
     "name": "Onda de choque"
-   },
-   {
-    "n": 56,
-    "name": "Estallido de chispas"
    },
    {
     "n": 57,
@@ -946,10 +944,6 @@
    {
     "n": 59,
     "name": "Golpe de cámara"
-   },
-   {
-    "n": 60,
-    "name": "Sacudida de impacto"
    },
    {
     "n": 61,
@@ -974,6 +968,22 @@
    {
     "n": 67,
     "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 71,
+    "name": "Libreta 'Tomá nota'"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
    }
   ],
   "layouts": [
@@ -990,11 +1000,11 @@
   ],
   "transitions": [
    "cut",
-   "shutter",
-   "diag",
+   "iris",
    "push",
-   "shutter",
-   "diag"
+   "diag",
+   "iris",
+   "push"
   ],
   "scene_count": 6
  }

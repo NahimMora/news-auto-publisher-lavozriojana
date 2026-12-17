@@ -58,6 +58,10 @@ export const MotionLabSchema = z.object({
   media: z.array(Media),
   words: z.array(Word),
   scenes: z.array(Scene),
+  // Identidad de la sección (paleta, fondo, energía).
+  theme: z
+    .object({ accent: z.string(), second: z.string(), base: z.string(), pattern: z.string(), energy: z.number(), glitch: z.boolean(), section: z.string() })
+    .default({ accent: "#D7192A", second: "#FFFFFF", base: "#0B0D12", pattern: "plain", energy: 0.8, glitch: true, section: "sociedad" }),
   // Eventos del kit de movimiento PixiJS (cortes, palabras clave, revelación de datos).
   kinetic: z
     .array(
@@ -80,3 +84,4 @@ export type MediaT = MotionLabProps["media"][number];
 export type FxT = SceneT["fx"][number];
 export type GraphicT = SceneT["graphics"][number];
 export type WordT = MotionLabProps["words"][number];
+export type ThemeT = MotionLabProps["theme"];

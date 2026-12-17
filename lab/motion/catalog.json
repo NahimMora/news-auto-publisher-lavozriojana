@@ -67,9 +67,7 @@
   "estado": "implementado",
   "detalle": "DOM · Captions mask (foto real dentro de la palabra clave)",
   "usado_en": [
-   "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
   ]
  },
  {
@@ -353,10 +351,7 @@
   "recurso": "Comparador",
   "estado": "implementado",
   "detalle": "DOM · Bars (dos montos del mismo guion, proporcionales)",
-  "usado_en": [
-   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
-   "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
-  ]
+  "usado_en": []
  },
  {
   "n": 35,
@@ -411,9 +406,7 @@
   "recurso": "Calendario",
   "estado": "implementado",
   "detalle": "DOM · Calendar (hoja que cae)",
-  "usado_en": [
-   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil"
-  ]
+  "usado_en": []
  },
  {
   "n": 41,
@@ -519,7 +512,6 @@
   "detalle": "PixiJS · motionKit.ts slabs (barrido de marca en el corte)",
   "usado_en": [
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
-   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
@@ -548,11 +540,7 @@
   "estado": "implementado",
   "detalle": "PixiJS · motionKit.ts flash (decae en 6 cuadros, sin estrobo)",
   "usado_en": [
-   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
-   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
-   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -563,9 +551,6 @@
   "estado": "implementado",
   "detalle": "PixiJS · motionKit.ts speed (radiales en el gancho)",
   "usado_en": [
-   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
-   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
-   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
@@ -581,9 +566,7 @@
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
-   "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
   ]
  },
  {
@@ -594,11 +577,8 @@
   "detalle": "PixiJS · motionKit.ts burst (partículas con gravedad)",
   "usado_en": [
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
-   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
-   "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
   ]
  },
  {
@@ -648,12 +628,7 @@
   "estado": "implementado",
   "detalle": "cameraKick: rayo y revelación de datos",
   "usado_en": [
-   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
-   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
-   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
-   "um-controlan-un-incendio-en-un-complejo-de-departam",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
   ]
  },
  {
@@ -750,6 +725,83 @@
   "recurso": "Semitono",
   "estado": "implementado",
   "detalle": "PixiJS · trama de puntos sobre el duotono",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+  ]
+ },
+ {
+  "n": 68,
+  "familia": "Narrativa",
+  "recurso": "Sticker 3D (Fluent Emoji)",
+  "estado": "implementado",
+  "detalle": "PixiJS · emoji 3D MIT con borde blanco, sombra, rebote; aparece al decir la palabra",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 69,
+  "familia": "Narrativa",
+  "recurso": "Cartel narrativo",
+  "estado": "implementado",
+  "detalle": "PixiJS · caja con canto: 'SIN HERIDOS', '3 CENTROS' (sólo lo que dice el guion)",
+  "usado_en": [
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 70,
+  "familia": "Narrativa",
+  "recurso": "Etiquetas de precio",
+  "estado": "implementado",
+  "detalle": "PixiJS · dos montos distintos colgando con su rótulo (barras sólo si es antes/ahora)",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
+  ]
+ },
+ {
+  "n": 71,
+  "familia": "Narrativa",
+  "recurso": "Libreta 'Tomá nota'",
+  "estado": "implementado",
+  "detalle": "PixiJS · 📝 + ✍️ escribiendo renglones; el remate deja de ser texto",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
+  ]
+ },
+ {
+  "n": 72,
+  "familia": "Identidad",
+  "recurso": "Paleta y fondo por sección",
+  "estado": "implementado",
+  "detalle": "policiales, sociedad, economía, salud, educación, interior, política, cultura, clima",
+  "usado_en": [
+   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-un-incendio-dano-una-vivienda-en-tuizon"
+  ]
+ },
+ {
+  "n": 73,
+  "familia": "Identidad",
+  "recurso": "Energía por sección",
+  "estado": "implementado",
+  "detalle": "golpes, sacudidas, glitch y cortes según la sección; luto sin efectos",
   "usado_en": [
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",

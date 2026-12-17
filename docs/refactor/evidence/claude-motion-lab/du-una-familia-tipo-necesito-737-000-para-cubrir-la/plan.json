@@ -1,11 +1,20 @@
 {
- "version": "motion-lab/2",
+ "version": "motion-lab/3",
  "fps": 30,
  "totalFrames": 779,
  "seed": 7,
  "kind": "du",
  "badge": "DATO ÚTIL",
- "accent": "#D7192A",
+ "accent": "#1FA35B",
+ "theme": {
+  "accent": "#1FA35B",
+  "second": "#F2C14E",
+  "base": "#07261A",
+  "pattern": "receipt",
+  "energy": 0.55,
+  "glitch": false,
+  "section": "economia"
+ },
  "title": "Canasta básica: una familia necesitó $1.658.000 para no ser pobre",
  "credit": "FOTOS: NUEVA RIOJA",
  "place": null,
@@ -511,12 +520,31 @@
      "from": 0,
      "to": 106,
      "data": {
-      "text": "¿Sabés cuánto cuesta vivir en La Rioja? Tomá nota.",
+      "text": "¿Sabés cuánto cuesta vivir en La Rioja?",
       "keys": [
        "nota"
       ],
       "y": 1010,
-      "color": "#D7192A"
+      "color": "#1FA35B"
+     }
+    },
+    {
+     "type": "closer",
+     "from": 0,
+     "to": 106,
+     "data": {
+      "kind": "note",
+      "label": "TOMÁ NOTA",
+      "emoji": [
+       "1f4dd",
+       "270d-fe0f"
+      ],
+      "at": 73,
+      "y": 470,
+      "files": [
+       "lab/_emoji/1f4dd.webp",
+       "lab/_emoji/270d-fe0f.webp"
+      ]
      }
     }
    ],
@@ -577,7 +605,7 @@
     "y": 1370,
     "align": "center"
    },
-   "transition": "zoom",
+   "transition": "push",
    "tone": "neutral"
   },
   {
@@ -604,7 +632,7 @@
    ],
    "graphics": [
     {
-     "type": "bars",
+     "type": "tags",
      "from": 0,
      "to": 172,
      "data": {
@@ -621,7 +649,7 @@
        }
       ],
       "at": 4,
-      "note": ""
+      "file": "lab/_emoji/1f3f7-fe0f.webp"
      }
     }
    ],
@@ -630,7 +658,7 @@
     "y": 1270,
     "align": "center"
    },
-   "transition": "shutter",
+   "transition": "iris",
    "tone": "neutral"
   },
   {
@@ -667,6 +695,18 @@
       "icon": "info",
       "at": 3
      }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 123,
+     "data": {
+      "file": "lab/_emoji/1f4ca.webp",
+      "name": "grafico",
+      "at": 6,
+      "slot": "side-right",
+      "k": 0
+     }
     }
    ],
    "captions": {
@@ -674,7 +714,7 @@
     "y": 1330,
     "align": "center"
    },
-   "transition": "diag",
+   "transition": "push",
    "tone": "neutral"
   },
   {
@@ -710,6 +750,18 @@
       "label": "VARIACIÓN DE PRECIOS",
       "at": 4
      }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 115,
+     "data": {
+      "file": "lab/_emoji/1f3f7-fe0f.webp",
+      "name": "etiqueta",
+      "at": 39,
+      "slot": "side-right",
+      "k": 0
+     }
     }
    ],
    "captions": {
@@ -717,7 +769,7 @@
     "y": 1350,
     "align": "center"
    },
-   "transition": "shutter",
+   "transition": "iris",
    "tone": "neutral"
   },
   {
@@ -758,41 +810,31 @@
     "y": 1410,
     "align": "center"
    },
-   "transition": "diag",
+   "transition": "push",
    "tone": "soft"
   }
  ],
  "kinetic": [
   {
-   "type": "speed",
-   "at": 3,
-   "dur": 22
-  },
-  {
    "type": "leak",
    "at": 12,
-   "intensity": 0.8
+   "intensity": 0.72
   },
   {
-   "type": "leak",
+   "type": "streaks",
    "at": 106,
-   "intensity": 0.8
+   "intensity": 0.72
   },
   {
    "type": "punch",
    "at": 115,
-   "intensity": 1.0
+   "intensity": 0.775
   },
   {
    "type": "burst",
    "at": 140,
    "x": 540,
    "y": 610
-  },
-  {
-   "type": "shake",
-   "at": 140,
-   "intensity": 0.6
   },
   {
    "type": "shock",
@@ -803,60 +845,45 @@
   {
    "type": "punch",
    "at": 156,
-   "intensity": 1.0
+   "intensity": 0.775
   },
   {
-   "type": "punch",
-   "at": 268,
-   "intensity": 1.0
-  },
-  {
-   "type": "slabs",
+   "type": "leak",
    "at": 297,
-   "intensity": 0.8
+   "intensity": 0.72
   },
   {
    "type": "punch",
    "at": 313,
-   "intensity": 1.0
+   "intensity": 0.775
   },
   {
    "type": "burst",
-   "at": 327,
+   "at": 331,
    "x": 540,
-   "y": 660
-  },
-  {
-   "type": "shake",
-   "at": 327,
-   "intensity": 0.6
+   "y": 760
   },
   {
    "type": "shock",
-   "at": 327,
+   "at": 331,
    "x": 540,
-   "y": 660
+   "y": 760
   },
   {
    "type": "punch",
    "at": 373,
-   "intensity": 1.0
+   "intensity": 0.775
   },
   {
-   "type": "leak",
+   "type": "slabs",
    "at": 469,
-   "intensity": 0.8
+   "intensity": 0.72
   },
   {
    "type": "burst",
    "at": 482,
    "x": 540,
    "y": 700
-  },
-  {
-   "type": "shake",
-   "at": 482,
-   "intensity": 0.6
   },
   {
    "type": "shock",
@@ -867,28 +894,23 @@
   {
    "type": "punch",
    "at": 535,
-   "intensity": 1.0
+   "intensity": 0.775
   },
   {
    "type": "punch",
    "at": 557,
-   "intensity": 1.0
+   "intensity": 0.775
   },
   {
    "type": "streaks",
    "at": 592,
-   "intensity": 0.8
+   "intensity": 0.72
   },
   {
    "type": "burst",
    "at": 612,
    "x": 540,
    "y": 560
-  },
-  {
-   "type": "shake",
-   "at": 612,
-   "intensity": 0.6
   },
   {
    "type": "shock",
@@ -899,21 +921,21 @@
   {
    "type": "punch",
    "at": 616,
-   "intensity": 1.0
+   "intensity": 0.775
   },
   {
    "type": "punch",
    "at": 651,
-   "intensity": 1.0
+   "intensity": 0.775
   },
   {
-   "type": "flash",
+   "type": "slabs",
    "at": 707,
-   "intensity": 0.8
+   "intensity": 0.72
   }
  ],
  "meta": {
-  "plan_hash": "8ba2c8e475dc658c6754c607fb12be39f68f95103166ce6977e5b93efa7fe8c4",
+  "plan_hash": "0302d1356a6750957281acad362b1c7545fb7d0d5cc636469f5f9723a07f80d5",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,
@@ -943,10 +965,6 @@
     "name": "Contador"
    },
    {
-    "n": 34,
-    "name": "Comparador"
-   },
-   {
     "n": 37,
     "name": "Moneda/objeto 3D"
    },
@@ -971,14 +989,6 @@
     "name": "Fuga de luz"
    },
    {
-    "n": 53,
-    "name": "Destello de corte"
-   },
-   {
-    "n": 54,
-    "name": "Líneas de velocidad"
-   },
-   {
     "n": 55,
     "name": "Onda de choque"
    },
@@ -993,10 +1003,6 @@
    {
     "n": 59,
     "name": "Golpe de cámara"
-   },
-   {
-    "n": 60,
-    "name": "Sacudida de impacto"
    },
    {
     "n": 61,
@@ -1025,6 +1031,26 @@
    {
     "n": 67,
     "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 70,
+    "name": "Etiquetas de precio"
+   },
+   {
+    "n": 71,
+    "name": "Libreta 'Tomá nota'"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
    }
   ],
   "layouts": [
@@ -1041,11 +1067,11 @@
   ],
   "transitions": [
    "cut",
-   "zoom",
-   "shutter",
-   "diag",
-   "shutter",
-   "diag"
+   "push",
+   "iris",
+   "push",
+   "iris",
+   "push"
   ],
   "scene_count": 6
  }

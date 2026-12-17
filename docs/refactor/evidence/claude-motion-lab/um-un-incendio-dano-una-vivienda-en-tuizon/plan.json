@@ -1,11 +1,20 @@
 {
- "version": "motion-lab/2",
+ "version": "motion-lab/3",
  "fps": 30,
  "totalFrames": 480,
  "seed": 7,
  "kind": "um",
  "badge": "ÚLTIMO MOMENTO",
  "accent": "#D7192A",
+ "theme": {
+  "accent": "#D7192A",
+  "second": "#FFFFFF",
+  "base": "#0B0D12",
+  "pattern": "hazard",
+  "energy": 0.9,
+  "glitch": true,
+  "section": "policiales"
+ },
  "title": "Incendio en una vivienda de Tuizón: no hubo heridos",
  "credit": "FOTOS: TIEMPO POPULAR",
  "place": null,
@@ -378,6 +387,17 @@
       "y": 560,
       "color": "#D7192A"
      }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 59,
+     "data": {
+      "file": "lab/_emoji/1f525.webp",
+      "name": "fuego",
+      "at": 0,
+      "slot": "top-right"
+     }
     }
    ],
    "captions": {
@@ -437,6 +457,18 @@
       "anchor": "none",
       "side": "left"
      }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 122,
+     "data": {
+      "file": "lab/_emoji/1f4c5.webp",
+      "name": "calendario",
+      "at": 40,
+      "slot": "low-right",
+      "k": 0
+     }
     }
    ],
    "captions": {
@@ -494,6 +526,18 @@
       "y": 750,
       "angle": 5
      }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 123,
+     "data": {
+      "file": "lab/_emoji/1f692.webp",
+      "name": "bomberos",
+      "at": 3,
+      "slot": "top-right",
+      "k": 0
+     }
     }
    ],
    "captions": {
@@ -528,19 +572,24 @@
    ],
    "graphics": [
     {
-     "type": "tip",
+     "type": "cartel",
      "from": 0,
      "to": 101,
      "data": {
-      "icon": "flame",
-      "title": "",
-      "at": 2
+      "kicker": "",
+      "value": "SIN HERIDOS",
+      "lines": [
+       "SIN HERIDOS"
+      ],
+      "file": "lab/_emoji/2705.webp",
+      "at": 9,
+      "y": 700
      }
     }
    ],
    "captions": {
-    "style": "mask",
-    "y": 1020,
+    "style": "karaoke",
+    "y": 1380,
     "align": "center"
    },
    "transition": "iris",
@@ -592,7 +641,7 @@
   {
    "type": "punch",
    "at": 0,
-   "intensity": 1.0
+   "intensity": 0.95
   },
   {
    "type": "speed",
@@ -602,88 +651,71 @@
   {
    "type": "leak",
    "at": 12,
-   "intensity": 0.8
+   "intensity": 0.8600000000000001
   },
   {
    "type": "slabs",
    "at": 59,
-   "intensity": 0.8
+   "intensity": 0.8600000000000001
   },
   {
    "type": "punch",
    "at": 64,
-   "intensity": 1.0
+   "intensity": 0.95
   },
   {
    "type": "punch",
    "at": 99,
-   "intensity": 1.0
+   "intensity": 0.95
   },
   {
    "type": "punch",
    "at": 166,
-   "intensity": 1.0
+   "intensity": 0.95
   },
   {
    "type": "flash",
    "at": 181,
-   "intensity": 0.8
+   "intensity": 0.8600000000000001
   },
   {
    "type": "punch",
    "at": 184,
-   "intensity": 1.0
+   "intensity": 0.95
   },
   {
    "type": "punch",
    "at": 262,
-   "intensity": 1.0
+   "intensity": 0.95
   },
   {
    "type": "slabs",
    "at": 304,
-   "intensity": 0.8
+   "intensity": 0.8600000000000001
   },
   {
    "type": "punch",
    "at": 314,
-   "intensity": 1.0
-  },
-  {
-   "type": "burst",
-   "at": 316,
-   "x": 540,
-   "y": 600
-  },
-  {
-   "type": "shake",
-   "at": 316,
-   "intensity": 0.6
-  },
-  {
-   "type": "shock",
-   "at": 316,
-   "x": 540,
-   "y": 600
+   "intensity": 0.95
   },
   {
    "type": "punch",
    "at": 335,
-   "intensity": 1.0
+   "intensity": 0.95
   },
   {
    "type": "punch",
    "at": 378,
-   "intensity": 1.0
+   "intensity": 0.95
   },
   {
    "type": "leak",
    "at": 405,
-   "intensity": 0.8
+   "intensity": 0.8600000000000001
   }
  ],
  "meta": {
-  "plan_hash": "43e98f1f12200e64c24433a4164c52b4f751a7a87babb3e82c70e5bfdbe5370e",
+  "plan_hash": "b94f00d5f398407eb897b646d9b10ce8a30f796f9ef4c723c469783d58ffe034",
   "tone": "fire",
   "alert": null,
   "sensitive": false,
@@ -703,10 +735,6 @@
    {
     "n": 5,
     "name": "Kinetic word"
-   },
-   {
-    "n": 6,
-    "name": "Texto en máscara"
    },
    {
     "n": 8,
@@ -761,20 +789,8 @@
     "name": "Líneas de velocidad"
    },
    {
-    "n": 55,
-    "name": "Onda de choque"
-   },
-   {
-    "n": 56,
-    "name": "Estallido de chispas"
-   },
-   {
     "n": 59,
     "name": "Golpe de cámara"
-   },
-   {
-    "n": 60,
-    "name": "Sacudida de impacto"
    },
    {
     "n": 61,
@@ -799,6 +815,18 @@
    {
     "n": 66,
     "name": "Piso en perspectiva"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 69,
+    "name": "Cartel narrativo"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
    }
   ],
   "layouts": [
@@ -810,7 +838,6 @@
   "caption_styles": [
    "anchored",
    "karaoke",
-   "mask",
    "none"
   ],
   "transitions": [

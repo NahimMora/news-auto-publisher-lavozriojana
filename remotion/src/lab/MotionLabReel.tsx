@@ -13,6 +13,7 @@ import { PixiStage } from "./engine/PixiStage";
 import { ThreeStage } from "./engine/ThreeStage";
 import { buildFrontFx, buildPixiScene } from "./engine/pixiScene";
 import { buildKinetic, cameraKick } from "./engine/motionKit";
+import { OVERLAY_TYPES, buildOverlay, overlayFiles } from "./engine/overlay";
 import { buildCoins, buildMap, projectViewPoint } from "./engine/threeScenes";
 import { BrandOpen, Graphic } from "./graphics";
 import { Captions, ImpactHeadline } from "./typography";
@@ -81,14 +82,16 @@ const SceneView: React.FC<{ s: SceneT; props: MotionLabProps; last: boolean }> =
   const photos = props.media.filter((m) => m.kind === "photo").map((m) => m.file);
   const head = s.graphics.find((g) => g.type === "headline");
   const exit = last ? 1 - prog(f, s.dur - 12, 12) : 1;
+  const overlay = s.graphics.filter((g) => OVERLAY_TYPES.includes(g.type));
+  const overlayTex = Object.fromEntries(overlayFiles(s).map((x) => [x, staticFile(x)]));
   return (
-    <AbsoluteFill style={{ ...transitionStyle(s.transition, f, first?.focusX ?? 0.5), opacity: exit, backgroundColor: K.ink }}>
+    <AbsoluteFill style={{ ...transitionStyle(s.transition, f, first?.focusX ?? 0.5), opacity: exit, backgroundColor: props.theme.base }}>
       {video ? (
         <AbsoluteFill style={{ transform: `scale(${1.08 + 0.06 * (f / s.dur)})` }}>
           <Video src={staticFile(video.file)} muted objectFit="cover" style={{ width: "100%", height: "100%", maxWidth: "none" }} />
         </AbsoluteFill>
       ) : null}
-      <PixiStage label={`escena ${s.id}`} textures={textures} build={buildPixiScene({ scene: s, media: props.media, seed: props.seed, accent: props.accent })} />
+      <PixiStage label={`escena ${s.id}`} textures={textures} build={buildPixiScene({ scene: s, media: props.media, seed: props.seed, accent: props.accent, theme: props.theme })} />
       <Scrim y={s.captions.y} layout={s.layout} />
       {map ? (
         <ThreeStage
@@ -99,11 +102,18 @@ const SceneView: React.FC<{ s: SceneT; props: MotionLabProps; last: boolean }> =
       {coins ? <ThreeStage label="monedas 3D" build={buildCoins(s.dur, props.seed)} style={{ transform: "translateY(150px)" }} /> : null}
       <AbsoluteFill style={{ transform: ["datahero", "glass", "steps"].includes(s.layout) ? `scale(${1 + 0.035 * (f / s.dur)}) translateY(${-14 * (f / s.dur)}px)` : undefined }}>
         {s.graphics
-          .filter((g) => !["map3d", "coins3d", "headline"].includes(g.type))
+          .filter((g) => !["map3d", "coins3d", "headline", ...OVERLAY_TYPES].includes(g.type))
           .map((g, i) => (
             <Graphic key={i} g={g} f={f} accent={props.accent} anchor={g.type === "chips" && g.data.anchor === "pin" ? anchor : null} photos={photos} />
           ))}
       </AbsoluteFill>
+      {overlay.length ? (
+        <PixiStage
+          label={`componentes ${s.id}`}
+          textures={overlayTex}
+          build={buildOverlay({ scene: s, seed: props.seed, accent: props.accent, second: props.theme.second })}
+        />
+      ) : null}
       {head ? (
         <ImpactHeadline
           text={String(head.data.text)}
