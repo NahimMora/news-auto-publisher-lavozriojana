@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "25305b6c838af2a76fec70f90bc2acc6c7c76b4a",
-  "planner": "motion-lab/3",
+  "commit": "b1d130f395d37c5acf37c649db07301352f8af26",
+  "planner": "motion-lab/4",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "afc170d95f5b99a4cadfdb0e94106e9a53af1fb1c359de809de229d6be4f7afd"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "b94f00d5f398407eb897b646d9b10ce8a30f796f9ef4c723c469783d58ffe034",
+ "plan_hash": "277418357bbcb9a453539e4803a68076764bdeea5b5cdca541f0ad5fb3e9ccf7",
  "plan_meta": {
   "tone": "fire",
   "alert": null,
@@ -187,8 +187,8 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 6349364,
-  "sha256": "4bd9219802206292be110acc3b3f1fc9d125392cb9357b8e45cb8aef5fab68ad"
+  "bytes": 6259773,
+  "sha256": "6c5be9914072d7b9e2c7f021c49d439a38bfc1563acd7b36d0c117cccd2baa03"
  },
  "after": {
   "seconds": 16.1,
@@ -197,11 +197,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 20607230,
-  "sha256": "1fea19be7e76d522df1088dcdf8cf22ace198673afe4b3e664d5fe46d286dadb"
+  "bytes": 17464795,
+  "sha256": "5ac97d0dee24a79564887369adb319f9b9fe94bbd9ff593c2e5faaf65129421b"
  },
  "after_render": {
-  "seconds": 38.8,
+  "seconds": 37.9,
   "command": [
    "remotion",
    "render",
@@ -209,7 +209,7 @@
    "MotionLabReel",
    "C:\\LVR-motion\\lab\\motion\\out\\um-un-incendio-dano-una-vivienda-en-tuizon\\after_raw.mp4",
    "--codec=h264",
-   "--crf=18",
+   "--crf=19",
    "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-un-incendio-dano-una-vivienda-en-tuizon\\after_props.json",
    "--gl=angle",
    "--concurrency=4",

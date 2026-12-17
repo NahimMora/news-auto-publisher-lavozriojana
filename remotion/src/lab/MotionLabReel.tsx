@@ -83,7 +83,8 @@ const SceneView: React.FC<{ s: SceneT; props: MotionLabProps; last: boolean }> =
   const head = s.graphics.find((g) => g.type === "headline");
   const exit = last ? 1 - prog(f, s.dur - 12, 12) : 1;
   const overlay = s.graphics.filter((g) => OVERLAY_TYPES.includes(g.type));
-  const overlayTex = Object.fromEntries(overlayFiles(s).map((x) => [x, staticFile(x)]));
+  const overlayTex = Object.fromEntries(overlayFiles(s, photos).map((x) => [x, staticFile(x)]));
+  const anchorAt = pin ? (lf: number) => projectViewPoint(pin.x, pin.y, Math.min(1, lf / s.dur), 1080, 1920) : null;
   return (
     <AbsoluteFill style={{ ...transitionStyle(s.transition, f, first?.focusX ?? 0.5), opacity: exit, backgroundColor: props.theme.base }}>
       {video ? (
@@ -111,7 +112,7 @@ const SceneView: React.FC<{ s: SceneT; props: MotionLabProps; last: boolean }> =
         <PixiStage
           label={`componentes ${s.id}`}
           textures={overlayTex}
-          build={buildOverlay({ scene: s, seed: props.seed, accent: props.accent, second: props.theme.second })}
+          build={buildOverlay({ scene: s, seed: props.seed, accent: props.accent, second: props.theme.second, photos, anchorAt })}
         />
       ) : null}
       {head ? (

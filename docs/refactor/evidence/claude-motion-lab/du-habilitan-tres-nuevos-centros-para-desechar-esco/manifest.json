@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "25305b6c838af2a76fec70f90bc2acc6c7c76b4a",
-  "planner": "motion-lab/3",
+  "commit": "b1d130f395d37c5acf37c649db07301352f8af26",
+  "planner": "motion-lab/4",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "3ddcb21ac27f32d660a0b87cd1f75529fac512454e438b2cf532aa398cf9b070"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "db7ca70ed5a8a35c806277f1c01079996434a7f2352d6371acd9527368d57296",
+ "plan_hash": "8d1fa27abb8531d9239108cb2e1b10293600f1e9355ab2e7af537d2caeef126c",
  "plan_meta": {
   "tone": "neutral",
   "alert": null,
@@ -185,8 +185,8 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 7550275,
-  "sha256": "74aa9bb3d2bd23b600f6e35ef94b7ba88453fe9ae6caa0dc86fcadc8f57e0ea7"
+  "bytes": 7546639,
+  "sha256": "d0aaeca8fff60cdaba1d0dabf606d032a5d4b25fb696fe9f28e65295a32e3bf2"
  },
  "after": {
   "seconds": 22.2,
@@ -195,11 +195,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 42140054,
-  "sha256": "6eed07eb0d8ee2d9e847e06ad3d237aa8cfd3a906a53bd2bc92939f4527c65b3"
+  "bytes": 35724380,
+  "sha256": "1742967e4f934e8eabef92e0219a5570129684a0b286ba87e3db13456e7fb3f5"
  },
  "after_render": {
-  "seconds": 49.1,
+  "seconds": 48.8,
   "command": [
    "remotion",
    "render",
@@ -207,7 +207,7 @@
    "MotionLabReel",
    "C:\\LVR-motion\\lab\\motion\\out\\du-habilitan-tres-nuevos-centros-para-desechar-esco\\after_raw.mp4",
    "--codec=h264",
-   "--crf=18",
+   "--crf=19",
    "--props=C:\\LVR-motion\\remotion\\public\\lab\\du-habilitan-tres-nuevos-centros-para-desechar-esco\\after_props.json",
    "--gl=angle",
    "--concurrency=4",

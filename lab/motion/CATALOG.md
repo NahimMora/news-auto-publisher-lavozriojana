@@ -1,6 +1,6 @@
 # Catálogo de recursos del laboratorio audiovisual (50 del mandato + kit PixiJS)
 
-Implementados: **58 de 73** · usados en los videos generados: **51** · pendientes: 14 · descartados: 1.
+Implementados: **59 de 74** · usados en los videos generados: **51** · pendientes: 14 · descartados: 1.
 
 Generado por `python -m lab.motion.catalog` a partir de los planes reales (`lab/motion/out/*/after_plan.json`).
 
@@ -9,15 +9,15 @@ Generado por `python -m lab.motion.catalog` a partir de los planes reales (`lab/
 | 1 | Hook | Titular de impacto | implementado | DOM · typography.tsx ImpactHeadline (máscara + escala, ajuste a caja) | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
 | 2 | Hook | Último momento | implementado | DOM · graphics.tsx BrandOpen (barrido diagonal + sello vivo) | um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
 | 3 | Hook | Baliza gráfica | implementado | PixiJS · pixiScene.ts beacon (1 ciclo/s, sin estrobo; azul sólo con intervención policial) | um-controlan-un-incendio-en-un-complejo-de-departam, um-un-incendio-dano-una-vivienda-en-tuizon |
-| 4 | Hook | Flash de dato | implementado | DOM · Counter en el gancho DU cuando el primer tramo trae una cifra | — |
+| 4 | Hook | Flash de dato | implementado | PixiJS · Counter en el gancho DU cuando el primer tramo trae una cifra | — |
 | 5 | Tipografía | Kinetic word | implementado | DOM · Captions stack / stack-xl / anchored / type | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
 | 6 | Tipografía | Texto en máscara | implementado | DOM · Captions mask (foto real dentro de la palabra clave) | um-emiten-alerta-amarilla-por-tormentas-y-piden-pre |
 | 7 | Tipografía | Texto en profundidad | pendiente | requiere fuente en geometría 3D (Three.js TextGeometry) o capas con cámara | — |
-| 8 | Tipografía | Texto anclado | implementado | DOM + Three.js · Chips con línea guía al pin proyectado del mapa 3D | um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
-| 9 | Tipografía | Cita editorial | implementado | DOM · Quote (sólo si el tramo de dato no trae cifra) | — |
-| 10 | Cartelería | Cinta diagonal | implementado | DOM · Ribbon (entrada por recorte, texto en movimiento) | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
-| 11 | Cartelería | Sello editorial | implementado | DOM · Stamp (golpe con rebote) | um-emiten-alerta-amarilla-por-tormentas-y-piden-pre |
-| 12 | Cartelería | Panel transparente | implementado | DOM · subtítulo karaoke en vidrio + KeyFact | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
+| 8 | Tipografía | Texto anclado | implementado | PixiJS + Three.js · Chips con ícono 3D y línea guía punteada al pin proyectado del mapa 3D | um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
+| 9 | Tipografía | Cita editorial | implementado | PixiJS · Quote (comilla gigante, revelado por máscara) | — |
+| 10 | Cartelería | Cinta diagonal | implementado | PixiJS · Ribbon (máscara de entrada, sombra real, texto que corre) | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
+| 11 | Cartelería | Sello editorial | implementado | PixiJS · Stamp (golpe con rebote, doble borde de tinta, sombra) | um-emiten-alerta-amarilla-por-tormentas-y-piden-pre |
+| 12 | Cartelería | Panel transparente | implementado | DOM + PixiJS · subtítulo karaoke en vidrio (DOM) + KeyFact con ícono 3D y revelado (PixiJS) | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
 | 13 | Cartelería | Bocadillo/llamada | pendiente | sin detección de sujeto no hay a qué anclarlo honestamente | — |
 | 14 | Medios | Foto hero | implementado | PixiJS · PerspectiveMesh a pantalla completa | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
 | 15 | Medios | Collage animado | implementado | PixiJS · tarjetas con entradas independientes (2–3 fotos reales) | um-controlan-un-incendio-en-un-complejo-de-departam, um-un-incendio-dano-una-vivienda-en-tuizon |
@@ -31,31 +31,31 @@ Generado por `python -m lab.motion.catalog` a partir de los planes reales (`lab/
 | 23 | Clima | Viento | pendiente | sin caso real con viento en esta tanda | — |
 | 24 | Clima | Granizo | implementado | PixiJS · partículas con rebote parabólico desde la palabra 'granizo' | um-emiten-alerta-amarilla-por-tormentas-y-piden-pre |
 | 25 | Clima | Calor | implementado | PixiJS · DisplacementFilter con ruido que sube + gradiente térmico | um-emiten-alerta-amarilla-por-tormentas-y-piden-pre |
-| 26 | Clima | Termómetro | implementado | SVG · mercurio y cifra exacta (cuenta desde 0) | um-emiten-alerta-amarilla-por-tormentas-y-piden-pre |
+| 26 | Clima | Termómetro | implementado | PixiJS · mercurio con brillo y cifra exacta con resplandor (cuenta desde 0) | um-emiten-alerta-amarilla-por-tormentas-y-piden-pre |
 | 27 | Clima | Sol/UV | pendiente | sin dato de índice UV en los casos | — |
-| 28 | Clima | Protección/consejo | implementado | SVG · Tip (ícono que se dibuja según el consejo: repelente, agua, sol) | um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
+| 28 | Clima | Protección/consejo | implementado | PixiJS · Tip (emoji 3D del consejo dentro de anillos que respiran) | um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
 | 29 | Policiales | Fuego/humo estilizado | implementado | PixiJS · brasas sólo sobre fondos gráficos, nunca sobre la foto del hecho | um-controlan-un-incendio-en-un-complejo-de-departam, um-un-incendio-dano-una-vivienda-en-tuizon |
 | 30 | Policiales | Perímetro | pendiente | cinta de precaución: falta regla de cuándo corresponde | — |
 | 31 | Geografía | Mapa local | implementado | Three.js · provincia extruida (contorno IGN), pin, alerta, lluvia 3D | um-emiten-alerta-amarilla-por-tormentas-y-piden-pre |
 | 32 | Geografía | Ruta/recorrido | pendiente | requiere trazados reales de rutas (no están en el nomenclador) | — |
-| 33 | Datos | Contador | implementado | DOM · Counter (valor final exacto) + Tally (cantidades ≤ 12 como íconos) | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la |
-| 34 | Datos | Comparador | implementado | DOM · Bars (dos montos del mismo guion, proporcionales) | — |
-| 35 | Datos | Porcentaje | implementado | SVG · Ring | — |
+| 33 | Datos | Contador | implementado | PixiJS · Counter con relieve 2.5D y brillo + Tally (pictogramas 3D que caen) | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la |
+| 34 | Datos | Comparador | implementado | PixiJS · Bars (sólo antes/ahora; montos distintos van como etiquetas) | — |
+| 35 | Datos | Porcentaje | implementado | PixiJS · Ring con chispa en la punta del arco | — |
 | 36 | Datos | Serie temporal | pendiente | no hay series históricas en el insumo; no se dibujan curvas inventadas | — |
 | 37 | Datos | Moneda/objeto 3D | implementado | Three.js · pilas de monedas iluminadas (ilustrativas, no escala del dato) | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-una-familia-tipo-necesito-737-000-para-cubrir-la |
-| 38 | Datos | Variación | implementado | SVG · Trend (alza/baja sin cifras inventadas) | du-una-familia-tipo-necesito-737-000-para-cubrir-la |
-| 39 | Servicios | Reloj/horario | implementado | SVG · Clock (hora) y HourRange (franja de 24 h) | du-habilitan-tres-nuevos-centros-para-desechar-esco |
-| 40 | Servicios | Calendario | implementado | DOM · Calendar (hoja que cae) | — |
-| 41 | Servicios | Pasos/proceso | implementado | DOM · Steps (nodos conectados al ritmo de la voz) | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco |
+| 38 | Datos | Variación | implementado | PixiJS · Trend (línea que se traza + emoji 📈/📉) | du-una-familia-tipo-necesito-737-000-para-cubrir-la |
+| 39 | Servicios | Reloj/horario | implementado | PixiJS · Clock (hora) y reloj de franja 08:00 → 18:00 con barra de 24 h | du-habilitan-tres-nuevos-centros-para-desechar-esco |
+| 40 | Servicios | Calendario | implementado | PixiJS · Calendar (hoja con anillas que cae y se da vuelta; sólo con fecha concreta) | — |
+| 41 | Servicios | Pasos/proceso | implementado | PixiJS · Steps (nodos con ícono 3D conectados al ritmo de la voz) | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco |
 | 42 | Servicios | Electricidad/estado | pendiente | sin caso real de cortes en esta tanda | — |
 | 43 | Política | Documento | pendiente | sin documento real atribuible en los casos | — |
 | 44 | Política | Votación/presupuesto | pendiente | sin totales verificados en los casos | — |
 | 45 | Deportes | Marcador | pendiente | deportes está excluido del flujo de noticias locales | — |
 | 46 | Deportes | Cronómetro | pendiente | ídem | — |
 | 47 | Deportes | Campo/esquema | pendiente | ídem | — |
-| 48 | CTA | Compartir | implementado | DOM/SVG · gesto con trayectoria (sólo información útil) | du-habilitan-tres-nuevos-centros-para-desechar-esco, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre |
-| 49 | CTA | Guardar/comentar | implementado | DOM/SVG · marcador o burbuja según el tipo de nota | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-una-familia-tipo-necesito-737-000-para-cubrir-la |
-| 50 | CTA | Firma dinámica | implementado | DOM · mosaico de las fotos reales + logo + cuenta | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
+| 48 | CTA | Compartir | implementado | PixiJS · gesto con trayectoria punteada e ícono 3D (sólo información útil) | du-habilitan-tres-nuevos-centros-para-desechar-esco, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre |
+| 49 | CTA | Guardar/comentar | implementado | PixiJS · marcador o burbuja 3D según el tipo de nota | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-una-familia-tipo-necesito-737-000-para-cubrir-la |
+| 50 | CTA | Firma dinámica | implementado | PixiJS · mosaico de las fotos reales + logo + cuenta | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
 | 51 | Kit PixiJS | Placas diagonales | implementado | PixiJS · motionKit.ts slabs (barrido de marca en el corte) | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-una-familia-tipo-necesito-737-000-para-cubrir-la, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
 | 52 | Kit PixiJS | Fuga de luz | implementado | PixiJS · motionKit.ts leak (dos luces aditivas cruzadas) | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
 | 53 | Kit PixiJS | Destello de corte | implementado | PixiJS · motionKit.ts flash (decae en 6 cuadros, sin estrobo) | um-controlan-un-incendio-en-un-complejo-de-departam, um-un-incendio-dano-una-vivienda-en-tuizon |
@@ -79,3 +79,4 @@ Generado por `python -m lab.motion.catalog` a partir de los planes reales (`lab/
 | 71 | Narrativa | Libreta 'Tomá nota' | implementado | PixiJS · 📝 + ✍️ escribiendo renglones; el remate deja de ser texto | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la |
 | 72 | Identidad | Paleta y fondo por sección | implementado | policiales, sociedad, economía, salud, educación, interior, política, cultura, clima | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la, um-controlan-un-incendio-en-un-complejo-de-departam, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre, um-un-incendio-dano-una-vivienda-en-tuizon |
 | 73 | Identidad | Energía por sección | implementado | golpes, sacudidas, glitch y cortes según la sección; luto sin efectos | du-cuotas-de-colegios-privados-alcanzan-los-500-mil, du-habilitan-tres-nuevos-centros-para-desechar-esco, du-una-familia-tipo-necesito-737-000-para-cubrir-la, um-emiten-alerta-amarilla-por-tormentas-y-piden-pre |
+| 74 | Identidad | Íconos 3D | implementado | PixiJS · todos los íconos de componentes pasan de trazo SVG a Fluent Emoji 3D | — |

@@ -164,3 +164,35 @@ def negation_cartel(text: str) -> dict | None:
     if not hits:
         return None
     return {"kicker": "", "value": hits[0][0], "lines": [h[0] for h in hits[:2]], "file": f"lab/_emoji/{hits[0][1]}.webp"}
+
+
+# ── Íconos 3D de los componentes (motion-lab/4) ─────────────────────────
+# Los nombres de ícono del planificador pasan a emoji 3D (Fluent Emoji, MIT).
+ICON_EMOJI: dict[str, str] = {
+    "alert": "26a0-fe0f", "bolt": "26a1", "rain": "1f327-fe0f", "hail": "1f9ca", "thermo": "1f321-fe0f",
+    "drop": "1f4a7", "sun": "2600-fe0f", "shield": "1f6e1-fe0f", "check": "2705", "pin": "1f4cd",
+    "cal": "1f4c5", "clock": "23f0", "money": "1f4b5", "cart": "1f6d2", "house": "1f3e0", "truck": "1f69a",
+    "flame": "1f525", "info": "1f4a1", "school": "1f3eb", "phone": "1f4f1", "bug": "1f99f",
+    "share": "1f4e4", "save": "1f516", "chat": "1f4ac", "up": "1f4c8", "down": "1f4c9",
+}
+CTA_ICON = {"share": "share", "save": "save", "comment": "chat"}
+
+
+def icon_file(name: str | None) -> str:
+    return f"lab/_emoji/{ICON_EMOJI.get(name or 'info', ICON_EMOJI['info'])}.webp"
+
+
+def attach_icons(scenes: list[dict]) -> None:
+    """Agrega a cada gráfico el archivo 3D de su ícono (no cambia qué se elige)."""
+    for sc in scenes:
+        for g in sc["graphics"]:
+            d = g["data"]
+            if g["type"] == "cta":
+                d["icon_file"] = icon_file(CTA_ICON.get(d.get("mode"), "pin"))
+            elif g["type"] == "trend":
+                d["icon_file"] = icon_file("down" if d.get("dir") == "down" else "up")
+            elif "icon" in d:
+                d["icon_file"] = icon_file(d["icon"])
+            for it in d.get("items") or []:
+                if isinstance(it, dict) and "icon" in it:
+                    it["icon_file"] = icon_file(it["icon"])

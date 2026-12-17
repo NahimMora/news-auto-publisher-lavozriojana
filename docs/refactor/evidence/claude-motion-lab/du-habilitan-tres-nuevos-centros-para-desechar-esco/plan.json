@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/3",
+ "version": "motion-lab/4",
  "fps": 30,
  "totalFrames": 663,
  "seed": 7,
@@ -542,7 +542,8 @@
       "value": 3,
       "label": "Centros inaugurados",
       "at": 6,
-      "icon": "truck"
+      "icon": "truck",
+      "icon_file": "lab/_emoji/1f69a.webp"
      }
     },
     {
@@ -665,17 +666,20 @@
        {
         "text": "Restos de poda",
         "at": 19,
-        "icon": "check"
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
        },
        {
         "text": "Escombros",
         "at": 55,
-        "icon": "truck"
+        "icon": "truck",
+        "icon_file": "lab/_emoji/1f69a.webp"
        },
        {
         "text": "Muebles y cubierta",
         "at": 83,
-        "icon": "check"
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
        }
       ],
       "top": 470
@@ -734,7 +738,8 @@
       "text": "PARAJE LA CAÑADA",
       "detail": "Frente a la Escuela 386",
       "icon": "pin",
-      "at": 3
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4cd.webp"
      }
     },
     {
@@ -787,7 +792,8 @@
      "to": 96,
      "data": {
       "mode": "share",
-      "line": "Compartilo con quien lo necesite"
+      "line": "Compartilo con quien lo necesite",
+      "icon_file": "lab/_emoji/1f4e4.webp"
      }
     }
    ],
@@ -876,7 +882,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "db7ca70ed5a8a35c806277f1c01079996434a7f2352d6371acd9527368d57296",
+  "plan_hash": "8d1fa27abb8531d9239108cb2e1b10293600f1e9355ab2e7af537d2caeef126c",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,

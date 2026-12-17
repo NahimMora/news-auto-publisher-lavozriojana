@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/3",
+ "version": "motion-lab/4",
  "fps": 30,
  "totalFrames": 468,
  "seed": 7,
@@ -440,17 +440,20 @@
        {
         "text": "Incendio",
         "at": 28,
-        "icon": "flame"
+        "icon": "flame",
+        "icon_file": "lab/_emoji/1f525.webp"
        },
        {
         "text": "Sábado",
         "at": 31,
-        "icon": "check"
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
        },
        {
         "text": "Apóstol Simón",
         "at": 78,
-        "icon": "pin"
+        "icon": "pin",
+        "icon_file": "lab/_emoji/1f4cd.webp"
        }
       ],
       "top": 400,
@@ -625,7 +628,8 @@
      "to": 77,
      "data": {
       "mode": "follow",
-      "line": "Seguí las noticias de La Rioja"
+      "line": "Seguí las noticias de La Rioja",
+      "icon_file": "lab/_emoji/1f4cd.webp"
      }
     }
    ],
@@ -706,7 +710,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "ff8e9b862c62471cd2b7ff11376650dcefb7e9bdc0033ef8e12485d6d10d7b55",
+  "plan_hash": "563426ef0af6aa2bba655ab4f6fb9c51f1af13fe2412daef59c444f75fb12d0e",
   "tone": "fire",
   "alert": null,
   "sensitive": false,

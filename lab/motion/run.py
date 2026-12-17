@@ -118,11 +118,18 @@ def stage_emoji(plan: dict) -> None:
     dst = ROOT / "remotion" / "public" / "lab" / "_emoji"
     dst.mkdir(parents=True, exist_ok=True)
     files: set[str] = set()
-    for sc in plan["scenes"]:
-        for g in sc["graphics"]:
-            for f in [g["data"].get("file")] + list(g["data"].get("files") or []):
-                if isinstance(f, str) and f.startswith("lab/_emoji/"):
-                    files.add(f.rsplit("/", 1)[1])
+
+    def walk(v) -> None:
+        if isinstance(v, str) and v.startswith("lab/_emoji/"):
+            files.add(v.rsplit("/", 1)[1])
+        elif isinstance(v, dict):
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+
+    walk([sc["graphics"] for sc in plan["scenes"]])
     for name in files:
         if not (src / name).is_file():
             raise SystemExit(f"Falta el emoji {name} en @lobehub/fluent-emoji-3d (npm ci en remotion/)")
@@ -142,7 +149,7 @@ def render_after(manifest: Path, *, seed: int = 7) -> Path:
     (out / "after_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     raw = out / "after_raw.mp4"
     npx = "npx.cmd" if os.name == "nt" else "npx"
-    cmd = [npx, "remotion", "render", "src/index.ts", "MotionLabReel", str(raw), "--codec=h264", "--crf=18",
+    cmd = [npx, "remotion", "render", "src/index.ts", "MotionLabReel", str(raw), "--codec=h264", "--crf=19",
            f"--props={props}", "--gl=angle", "--concurrency=4", "--timeout=120000"]
     started = time.monotonic()
     result = subprocess.run(cmd, cwd=ROOT / "remotion", capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -150,7 +157,7 @@ def render_after(manifest: Path, *, seed: int = 7) -> Path:
         raise SystemExit(f"Render DESPUÉS falló:\n{(result.stderr or result.stdout)[-3000:]}")
     final = out / "after.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-c:v", "copy", "-af",
-                    "loudnorm=I=-14:TP=-1.5:LRA=9", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(final)],
+                    "loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.7:level=false", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(final)],
                    check=True)
     raw.unlink()
     (out / "after_render.json").write_text(json.dumps({"seconds": round(time.monotonic() - started, 1), "command": cmd[1:]},

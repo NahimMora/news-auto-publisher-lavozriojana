@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/3",
+ "version": "motion-lab/4",
  "fps": 30,
  "totalFrames": 779,
  "seed": 7,
@@ -693,7 +693,8 @@
       "text": "LIBRES DEL SUR",
       "detail": "Referente Lucas de la Fuente",
       "icon": "info",
-      "at": 3
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4a1.webp"
      }
     },
     {
@@ -748,7 +749,8 @@
       "dir": "down",
       "text": "BAJA EN VERDURAS",
       "label": "VARIACIÓN DE PRECIOS",
-      "at": 4
+      "at": 4,
+      "icon_file": "lab/_emoji/1f4c9.webp"
      }
     },
     {
@@ -801,7 +803,8 @@
      "to": 72,
      "data": {
       "mode": "save",
-      "line": "Guardá este dato"
+      "line": "Guardá este dato",
+      "icon_file": "lab/_emoji/1f516.webp"
      }
     }
    ],
@@ -935,7 +938,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "0302d1356a6750957281acad362b1c7545fb7d0d5cc636469f5f9723a07f80d5",
+  "plan_hash": "f0bc93bff489ee85926fda5d9c83a0c2c5399da4a6782753ae08fc462eda3af8",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,

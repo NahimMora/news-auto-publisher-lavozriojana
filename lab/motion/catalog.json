@@ -42,7 +42,7 @@
   "familia": "Hook",
   "recurso": "Flash de dato",
   "estado": "implementado",
-  "detalle": "DOM · Counter en el gancho DU cuando el primer tramo trae una cifra",
+  "detalle": "PixiJS · Counter en el gancho DU cuando el primer tramo trae una cifra",
   "usado_en": []
  },
  {
@@ -83,7 +83,7 @@
   "familia": "Tipografía",
   "recurso": "Texto anclado",
   "estado": "implementado",
-  "detalle": "DOM + Three.js · Chips con línea guía al pin proyectado del mapa 3D",
+  "detalle": "PixiJS + Three.js · Chips con ícono 3D y línea guía punteada al pin proyectado del mapa 3D",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
@@ -95,7 +95,7 @@
   "familia": "Tipografía",
   "recurso": "Cita editorial",
   "estado": "implementado",
-  "detalle": "DOM · Quote (sólo si el tramo de dato no trae cifra)",
+  "detalle": "PixiJS · Quote (comilla gigante, revelado por máscara)",
   "usado_en": []
  },
  {
@@ -103,7 +103,7 @@
   "familia": "Cartelería",
   "recurso": "Cinta diagonal",
   "estado": "implementado",
-  "detalle": "DOM · Ribbon (entrada por recorte, texto en movimiento)",
+  "detalle": "PixiJS · Ribbon (máscara de entrada, sombra real, texto que corre)",
   "usado_en": [
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
@@ -117,7 +117,7 @@
   "familia": "Cartelería",
   "recurso": "Sello editorial",
   "estado": "implementado",
-  "detalle": "DOM · Stamp (golpe con rebote)",
+  "detalle": "PixiJS · Stamp (golpe con rebote, doble borde de tinta, sombra)",
   "usado_en": [
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
   ]
@@ -127,7 +127,7 @@
   "familia": "Cartelería",
   "recurso": "Panel transparente",
   "estado": "implementado",
-  "detalle": "DOM · subtítulo karaoke en vidrio + KeyFact",
+  "detalle": "DOM + PixiJS · subtítulo karaoke en vidrio (DOM) + KeyFact con ícono 3D y revelado (PixiJS)",
   "usado_en": [
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
@@ -271,7 +271,7 @@
   "familia": "Clima",
   "recurso": "Termómetro",
   "estado": "implementado",
-  "detalle": "SVG · mercurio y cifra exacta (cuenta desde 0)",
+  "detalle": "PixiJS · mercurio con brillo y cifra exacta con resplandor (cuenta desde 0)",
   "usado_en": [
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
   ]
@@ -289,7 +289,7 @@
   "familia": "Clima",
   "recurso": "Protección/consejo",
   "estado": "implementado",
-  "detalle": "SVG · Tip (ícono que se dibuja según el consejo: repelente, agua, sol)",
+  "detalle": "PixiJS · Tip (emoji 3D del consejo dentro de anillos que respiran)",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
@@ -338,7 +338,7 @@
   "familia": "Datos",
   "recurso": "Contador",
   "estado": "implementado",
-  "detalle": "DOM · Counter (valor final exacto) + Tally (cantidades ≤ 12 como íconos)",
+  "detalle": "PixiJS · Counter con relieve 2.5D y brillo + Tally (pictogramas 3D que caen)",
   "usado_en": [
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
@@ -350,7 +350,7 @@
   "familia": "Datos",
   "recurso": "Comparador",
   "estado": "implementado",
-  "detalle": "DOM · Bars (dos montos del mismo guion, proporcionales)",
+  "detalle": "PixiJS · Bars (sólo antes/ahora; montos distintos van como etiquetas)",
   "usado_en": []
  },
  {
@@ -358,7 +358,7 @@
   "familia": "Datos",
   "recurso": "Porcentaje",
   "estado": "implementado",
-  "detalle": "SVG · Ring",
+  "detalle": "PixiJS · Ring con chispa en la punta del arco",
   "usado_en": []
  },
  {
@@ -385,7 +385,7 @@
   "familia": "Datos",
   "recurso": "Variación",
   "estado": "implementado",
-  "detalle": "SVG · Trend (alza/baja sin cifras inventadas)",
+  "detalle": "PixiJS · Trend (línea que se traza + emoji 📈/📉)",
   "usado_en": [
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
   ]
@@ -395,7 +395,7 @@
   "familia": "Servicios",
   "recurso": "Reloj/horario",
   "estado": "implementado",
-  "detalle": "SVG · Clock (hora) y HourRange (franja de 24 h)",
+  "detalle": "PixiJS · Clock (hora) y reloj de franja 08:00 → 18:00 con barra de 24 h",
   "usado_en": [
    "du-habilitan-tres-nuevos-centros-para-desechar-esco"
   ]
@@ -405,7 +405,7 @@
   "familia": "Servicios",
   "recurso": "Calendario",
   "estado": "implementado",
-  "detalle": "DOM · Calendar (hoja que cae)",
+  "detalle": "PixiJS · Calendar (hoja con anillas que cae y se da vuelta; sólo con fecha concreta)",
   "usado_en": []
  },
  {
@@ -413,7 +413,7 @@
   "familia": "Servicios",
   "recurso": "Pasos/proceso",
   "estado": "implementado",
-  "detalle": "DOM · Steps (nodos conectados al ritmo de la voz)",
+  "detalle": "PixiJS · Steps (nodos con ícono 3D conectados al ritmo de la voz)",
   "usado_en": [
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco"
@@ -472,7 +472,7 @@
   "familia": "CTA",
   "recurso": "Compartir",
   "estado": "implementado",
-  "detalle": "DOM/SVG · gesto con trayectoria (sólo información útil)",
+  "detalle": "PixiJS · gesto con trayectoria punteada e ícono 3D (sólo información útil)",
   "usado_en": [
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
@@ -483,7 +483,7 @@
   "familia": "CTA",
   "recurso": "Guardar/comentar",
   "estado": "implementado",
-  "detalle": "DOM/SVG · marcador o burbuja según el tipo de nota",
+  "detalle": "PixiJS · marcador o burbuja 3D según el tipo de nota",
   "usado_en": [
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
@@ -494,7 +494,7 @@
   "familia": "CTA",
   "recurso": "Firma dinámica",
   "estado": "implementado",
-  "detalle": "DOM · mosaico de las fotos reales + logo + cuenta",
+  "detalle": "PixiJS · mosaico de las fotos reales + logo + cuenta",
   "usado_en": [
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
@@ -808,5 +808,13 @@
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
   ]
+ },
+ {
+  "n": 74,
+  "familia": "Identidad",
+  "recurso": "Íconos 3D",
+  "estado": "implementado",
+  "detalle": "PixiJS · todos los íconos de componentes pasan de trazo SVG a Fluent Emoji 3D",
+  "usado_en": []
  }
 ]

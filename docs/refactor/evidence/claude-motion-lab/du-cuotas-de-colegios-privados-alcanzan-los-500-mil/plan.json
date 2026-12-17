@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/3",
+ "version": "motion-lab/4",
  "fps": 30,
  "totalFrames": 677,
  "seed": 7,
@@ -693,7 +693,8 @@
       "text": "SEPTIEMBRE",
       "detail": "Pago en cuotas",
       "icon": "money",
-      "at": 3
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4b5.webp"
      }
     },
     {
@@ -749,17 +750,20 @@
        {
         "text": "Pío XII",
         "at": 52,
-        "icon": "check"
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
        },
        {
         "text": "Sagrado Corazón",
         "at": 72,
-        "icon": "check"
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
        },
        {
         "text": "San Francisco",
         "at": 98,
-        "icon": "check"
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
        }
       ],
       "top": 470
@@ -803,7 +807,8 @@
      "to": 75,
      "data": {
       "mode": "save",
-      "line": "Guardá este dato"
+      "line": "Guardá este dato",
+      "icon_file": "lab/_emoji/1f516.webp"
      }
     }
    ],
@@ -930,7 +935,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "800ea0fd8a53f15381c9f9b12c0a310cc816f7b80c38ea8fd02036b52b0387bc",
+  "plan_hash": "48b3cfe9f9dec2630fb6468530a84c778c3920303516f0205afc6770ad35ace1",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,

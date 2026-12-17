@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "25305b6c838af2a76fec70f90bc2acc6c7c76b4a",
-  "planner": "motion-lab/3",
+  "commit": "b1d130f395d37c5acf37c649db07301352f8af26",
+  "planner": "motion-lab/4",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "0a844e151f11508a04b11443cccb6f2d9ed70d889909d33cbf6ad9ed111f74b2"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "800ea0fd8a53f15381c9f9b12c0a310cc816f7b80c38ea8fd02036b52b0387bc",
+ "plan_hash": "48b3cfe9f9dec2630fb6468530a84c778c3920303516f0205afc6770ad35ace1",
  "plan_meta": {
   "tone": "neutral",
   "alert": null,
@@ -197,8 +197,8 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 8314124,
-  "sha256": "f529fbce042deeb5c2f5eca08366002ddf61b547718ae95964f82f9c7851a4a9"
+  "bytes": 8311027,
+  "sha256": "a8db010ec435e2e7442e6edda1e7c7be983d286523d24e9a88ae589a4cab25e7"
  },
  "after": {
   "seconds": 22.7,
@@ -207,11 +207,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 41588813,
-  "sha256": "18f09637f09d8e57a62beb886b1c87d0679598946dac150022936607cf7d225a"
+  "bytes": 34691399,
+  "sha256": "26e02faa170f3dc417166a89d99bd8f721c2bee78ce12d26c843fa7320f1d635"
  },
  "after_render": {
-  "seconds": 51.0,
+  "seconds": 53.3,
   "command": [
    "remotion",
    "render",
@@ -219,7 +219,7 @@
    "MotionLabReel",
    "C:\\LVR-motion\\lab\\motion\\out\\du-cuotas-de-colegios-privados-alcanzan-los-500-mil\\after_raw.mp4",
    "--codec=h264",
-   "--crf=18",
+   "--crf=19",
    "--props=C:\\LVR-motion\\remotion\\public\\lab\\du-cuotas-de-colegios-privados-alcanzan-los-500-mil\\after_props.json",
    "--gl=angle",
    "--concurrency=4",

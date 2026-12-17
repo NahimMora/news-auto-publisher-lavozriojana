@@ -22,7 +22,7 @@ from pathlib import Path
 from lab.motion import style
 
 FPS = 30
-VERSION = "motion-lab/3"
+VERSION = "motion-lab/4"
 ACCENT = {"um": "#D7192A", "du": "#D7192A"}
 BADGE = {"um": "ÚLTIMO MOMENTO", "du": "DATO ÚTIL"}
 ALERT_COLORS = {"amarilla": "#FFC400", "naranja": "#FF7A1A", "roja": "#D7192A"}
@@ -563,6 +563,7 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             used.append("kit_glitch")
         if sc["beat"] > 0 and sc["layout"] not in ("map", "cta"):
             used.append("kit_whip")
+    style.attach_icons(scenes)
     used.append("theme")
     if energy < 0.8:
         used.append("energy")

@@ -35,6 +35,12 @@ python -m lab.motion.catalog
 # Manifiestos técnicos (hashes, versiones, comandos) en docs/refactor/evidence/claude-motion-lab/
 python -m lab.motion.evidence
 
+# Minería de patrones en las notas scrapeadas (sólo conteos, base en sólo lectura)
+python -m lab.motion.corpus
+
+# Tabla de rendimiento ANTES/DESPUÉS (renderiza los casos y mide; --no-render sólo mide)
+python -m lab.motion.bench
+
 # Pruebas del planificador
 python -m unittest tests.test_motion_lab_planner -v
 ```
@@ -70,9 +76,14 @@ validado y elige una familia de recursos:
 | tormenta | lluvia en 3 planos, nubes, rayo en la palabra "eléctrica", granizo con rebote (PixiJS) |
 | temperatura | termómetro con la cifra exacta + calor por desplazamiento |
 | porcentaje | anillo |
-| monto (primero) | contador + monedas 3D; (segundo) comparador proporcional |
+| monto (primero) | contador con relieve + monedas 3D |
+| dos montos de cosas distintas | etiquetas de precio colgantes, cada una con su rótulo |
+| dos montos "antes/ahora" | comparador proporcional |
 | cantidad chica (≤ 12) | íconos que caen uno por uno |
-| "de 8 a 18" con horario | franja horaria de 24 h |
+| "de 8 a 18" con horario | reloj de franja (agujas de 8 a 18, sector pintado, barra de 24 h) |
+| palabra con objeto concreto (tormenta, bomberos, patrullero, escuela…) | sticker 3D al decirla, una vez por video |
+| negación narrativa ("no hubo heridos") | cartel "SIN HERIDOS" |
+| remate "tomá nota" | libreta 3D con mano que escribe |
 | hora / fecha | reloj / calendario |
 | lista o 3+ ítems | pasos conectados |
 | "baja"/"sube" sin cifra | indicador de variación, sin números inventados |
@@ -80,7 +91,19 @@ validado y elige una familia de recursos:
 | UM policial o incendio | baliza gráfica suave (sin estrobo) en el gancho; brasas sólo sobre fondos gráficos |
 
 Rotaciones con semilla evitan repetir transición, estilo de subtítulo o fondo
-en escenas seguidas. Ver `CATALOG.md` para los 50 recursos y su estado.
+en escenas seguidas. Ver `CATALOG.md` para los recursos y su estado.
+
+### Identidad por sección y capa PixiJS (motion-lab/3 y 4)
+
+`style.py` da a cada sección su paleta, patrón de fondo y energía (policiales
+rojo y cinta de peligro con más golpes; sociedad verde agua y plano técnico,
+calmo; economía verde y ticket; educación azul y cuaderno; clima amarillo y
+cielo). En notas sensibles no hay stickers ni efectos.
+
+Todos los gráficos del plan se dibujan en PixiJS (`engine/overlay.ts` y
+`engine/pgraphics.ts`), con íconos Fluent Emoji 3D (MIT, `@lobehub/fluent-emoji-3d`,
+copiados a `public/lab/_emoji` al renderizar). En DOM quedan sólo el titular,
+los subtítulos y la marca: texto que tiene que leerse nítido palabra por palabra.
 
 ## Costos de IA
 

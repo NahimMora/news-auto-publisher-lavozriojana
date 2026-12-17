@@ -7,6 +7,7 @@ import type { GraphicT, SceneT } from "../schema";
 import { clamp01, ease, easeInOut, hash, prog } from "../rand";
 import { SANS } from "../theme";
 import type { PixiUpdate } from "./PixiStage";
+import { PIXI_GRAPHICS, loadCondensed } from "./pgraphics";
 
 const hex = (c: string) => parseInt(c.replace("#", ""), 16);
 
@@ -265,24 +266,70 @@ function closer(o: O, g: GraphicT): PixiUpdate {
 }
 
 const MAKERS: Record<string, (o: O, g: GraphicT) => PixiUpdate> = { sticker, cartel, tags, clockrange, closer };
-export const OVERLAY_TYPES = Object.keys(MAKERS);
+// Todo lo que se dibuja en PixiJS: componentes narrativos + la antigua capa DOM/SVG.
+export const OVERLAY_TYPES = [...Object.keys(MAKERS), ...Object.keys(PIXI_GRAPHICS)];
 
-export function overlayFiles(scene: SceneT): string[] {
+function filesOf(v: unknown, out: Set<string>): void {
+  if (typeof v === "string") {
+    if (v.startsWith("lab/_emoji/")) out.add(v);
+  } else if (Array.isArray(v)) v.forEach((x) => filesOf(x, out));
+  else if (v && typeof v === "object") Object.values(v).forEach((x) => filesOf(x, out));
+}
+
+export function overlayFiles(scene: SceneT, photos: string[] = []): string[] {
   const out = new Set<string>();
   scene.graphics.forEach((g) => {
-    if (!MAKERS[g.type]) return;
-    const d = g.data as { file?: string; files?: string[] };
-    if (d.file) out.add(d.file);
-    (d.files ?? []).forEach((x) => out.add(x));
+    if (!OVERLAY_TYPES.includes(g.type)) return;
+    filesOf(g.data, out);
+    if (g.type === "cta") {
+      photos.slice(0, 3).forEach((p) => out.add(p));
+      out.add("logo.png");
+    }
   });
   return [...out];
 }
 
-export function buildOverlay(opts: { scene: SceneT; seed: number; accent: string; second: string }): (app: Application, tex: Record<string, Texture>) => PixiUpdate {
-  return (app, tex) => {
-    const o: O = { W: app.screen.width, H: app.screen.height, seed: opts.seed, accent: hex(opts.accent), second: hex(opts.second), layer: new Container(), tex };
-    app.stage.addChild(o.layer);
-    const ups = opts.scene.graphics.filter((g) => MAKERS[g.type]).map((g) => MAKERS[g.type](o, g));
-    return (f) => ups.forEach((u) => u(f));
+// Zoom lento de las escenas de datos (antes era un transform CSS sobre la capa DOM).
+const ZOOM_LAYOUTS = ["datahero", "glass", "steps"];
+
+export function buildOverlay(opts: {
+  scene: SceneT;
+  seed: number;
+  accent: string;
+  second: string;
+  photos?: string[];
+  anchorAt?: ((f: number) => { x: number; y: number } | null) | null;
+}): (app: Application, tex: Record<string, Texture>) => Promise<PixiUpdate> {
+  return async (app, tex) => {
+    await loadCondensed();
+    const W = app.screen.width;
+    const H = app.screen.height;
+    const zoom = new Container();
+    const top = new Container();
+    app.stage.addChild(zoom, top);
+    const ups = opts.scene.graphics
+      .filter((g) => OVERLAY_TYPES.includes(g.type))
+      .map((g) => {
+        const layer = new Container();
+        const legacy = !!PIXI_GRAPHICS[g.type];
+        (legacy ? zoom : top).addChild(layer);
+        const up = legacy
+          ? PIXI_GRAPHICS[g.type]({ W, H, accent: hex(opts.accent), second: hex(opts.second), layer, tex, anchorAt: opts.anchorAt ?? null, photos: opts.photos ?? [] }, g)
+          : MAKERS[g.type]({ W, H, seed: opts.seed, accent: hex(opts.accent), second: hex(opts.second), layer, tex }, g);
+        return (f: number) => {
+          layer.visible = f >= g.from - 1 && f <= g.to + 1;
+          if (layer.visible) up(f);
+        };
+      });
+    const dur = opts.scene.dur;
+    return (f) => {
+      if (ZOOM_LAYOUTS.includes(opts.scene.layout)) {
+        const p = Math.min(1, f / dur);
+        zoom.pivot.set(W / 2, H / 2);
+        zoom.position.set(W / 2, H / 2 - 14 * p);
+        zoom.scale.set(1 + 0.035 * p);
+      }
+      ups.forEach((u) => u(f));
+    };
   };
 }

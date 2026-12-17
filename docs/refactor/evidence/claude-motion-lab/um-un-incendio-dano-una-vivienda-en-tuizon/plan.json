@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/3",
+ "version": "motion-lab/4",
  "fps": 30,
  "totalFrames": 480,
  "seed": 7,
@@ -440,17 +440,20 @@
        {
         "text": "Incendio en vivienda",
         "at": 5,
-        "icon": "flame"
+        "icon": "flame",
+        "icon_file": "lab/_emoji/1f525.webp"
        },
        {
         "text": "Domingo",
         "at": 40,
-        "icon": "check"
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
        },
        {
         "text": "Tuizón",
         "at": 107,
-        "icon": "pin"
+        "icon": "pin",
+        "icon_file": "lab/_emoji/1f4cd.webp"
        }
       ],
       "top": 400,
@@ -624,7 +627,8 @@
      "to": 75,
      "data": {
       "mode": "follow",
-      "line": "Seguí las noticias de La Rioja"
+      "line": "Seguí las noticias de La Rioja",
+      "icon_file": "lab/_emoji/1f4cd.webp"
      }
     }
    ],
@@ -715,7 +719,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "b94f00d5f398407eb897b646d9b10ce8a30f796f9ef4c723c469783d58ffe034",
+  "plan_hash": "277418357bbcb9a453539e4803a68076764bdeea5b5cdca541f0ad5fb3e9ccf7",
   "tone": "fire",
   "alert": null,
   "sensitive": false,

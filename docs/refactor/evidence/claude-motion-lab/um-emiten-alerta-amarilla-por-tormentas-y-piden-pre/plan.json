@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/3",
+ "version": "motion-lab/4",
  "fps": 30,
  "totalFrames": 680,
  "seed": 7,
@@ -539,17 +539,20 @@
        {
         "text": "Alerta por tormentas",
         "at": 71,
-        "icon": "rain"
+        "icon": "rain",
+        "icon_file": "lab/_emoji/1f327-fe0f.webp"
        },
        {
         "text": "Sábado",
         "at": 63,
-        "icon": "check"
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
        },
        {
         "text": "Sur provincial",
         "at": 106,
-        "icon": "pin"
+        "icon": "pin",
+        "icon_file": "lab/_emoji/1f4cd.webp"
        }
       ],
       "top": 940,
@@ -768,7 +771,8 @@
      "data": {
       "icon": "bug",
       "title": "",
-      "at": 2
+      "at": 2,
+      "icon_file": "lab/_emoji/1f99f.webp"
      }
     },
     {
@@ -821,7 +825,8 @@
      "to": 83,
      "data": {
       "mode": "share",
-      "line": "Compartilo con quien lo necesite"
+      "line": "Compartilo con quien lo necesite",
+      "icon_file": "lab/_emoji/1f4e4.webp"
      }
     }
    ],
@@ -951,7 +956,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "da7dbf1295cefdcf8003f0cd1e57d005bd90bc06372484b5eb6199176bde0854",
+  "plan_hash": "256aa645bdd10c0d737ceb5e8a234effdd1fe656cbf132ee4efda756c7627584",
   "tone": "storm",
   "alert": "#FFC400",
   "sensitive": false,

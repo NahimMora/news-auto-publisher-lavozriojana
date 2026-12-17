@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "25305b6c838af2a76fec70f90bc2acc6c7c76b4a",
-  "planner": "motion-lab/3",
+  "commit": "b1d130f395d37c5acf37c649db07301352f8af26",
+  "planner": "motion-lab/4",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "fc1abfbf0869e9821effc048a0d452e884e61b8c5d81d0afeebc76da040c2293"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "ff8e9b862c62471cd2b7ff11376650dcefb7e9bdc0033ef8e12485d6d10d7b55",
+ "plan_hash": "563426ef0af6aa2bba655ab4f6fb9c51f1af13fe2412daef59c444f75fb12d0e",
  "plan_meta": {
   "tone": "fire",
   "alert": null,
@@ -187,8 +187,8 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 7215615,
-  "sha256": "4fe98b517450af52c2cec6c2fbfa59afd626a748f3d3ef679bd0698222bb9753"
+  "bytes": 7077886,
+  "sha256": "0e31b66fbc9c612a3474581f65995bdd5b41654e7daa4282c4c43a65223a40c0"
  },
  "after": {
   "seconds": 15.7,
@@ -197,11 +197,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 25519630,
-  "sha256": "fc112291569dd76e0fcc3a21a9e86db4958fd3bfc3ef96bf48b42f8d4c4c8a56"
+  "bytes": 21354395,
+  "sha256": "ffe6a47cd6ef6b36bcf140577c783d2214e4f43b63d03e363bdb52025c04cd14"
  },
  "after_render": {
-  "seconds": 37.6,
+  "seconds": 39.3,
   "command": [
    "remotion",
    "render",
@@ -209,7 +209,7 @@
    "MotionLabReel",
    "C:\\LVR-motion\\lab\\motion\\out\\um-controlan-un-incendio-en-un-complejo-de-departam\\after_raw.mp4",
    "--codec=h264",
-   "--crf=18",
+   "--crf=19",
    "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-controlan-un-incendio-en-un-complejo-de-departam\\after_props.json",
    "--gl=angle",
    "--concurrency=4",
