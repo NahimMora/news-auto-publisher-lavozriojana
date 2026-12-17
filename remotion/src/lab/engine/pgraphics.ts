@@ -23,12 +23,12 @@ export type PO = {
   photos: string[];
 };
 
-const INK = 0x0a0e14;
-const BONE = 0xf3efe6;
-const WHITE = 0xffffff;
+export const INK = 0x0a0e14;
+export const BONE = 0xf3efe6;
+export const WHITE = 0xffffff;
 const RED_DEEP = 0x9e0f1c;
-const AMBER = 0xffc400;
-const SW = SAFE.right - SAFE.left;
+export const AMBER = 0xffc400;
+export const SW = SAFE.right - SAFE.left;
 
 // Archivo con el eje de ancho fijo en 75 %: Pixi no expone font-stretch, así
 // que se registra una cara propia limitada a ese ancho (mismo archivo local).
@@ -45,8 +45,8 @@ export function loadCondensed(): Promise<void> {
   return condReady;
 }
 
-type TK = "display" | "serif" | "mono" | "sans";
-function txt(s: string, size: number, kind: TK, color = WHITE, opts: { wrap?: number; align?: "left" | "center" | "right"; weight?: string; shadow?: boolean } = {}): Text {
+export type TK = "display" | "serif" | "mono" | "sans";
+export function txt(s: string, size: number, kind: TK, color = WHITE, opts: { wrap?: number; align?: "left" | "center" | "right"; weight?: string; shadow?: boolean } = {}): Text {
   const base: Record<TK, Partial<TextStyleOptions>> = {
     display: { fontFamily: COND, fontWeight: "900" as TextStyleFontWeight, lineHeight: size * 0.92, letterSpacing: -size * 0.01 },
     serif: { fontFamily: SERIF, fontWeight: "400", fontStyle: "italic", lineHeight: size * 1.12 },
@@ -68,7 +68,7 @@ function txt(s: string, size: number, kind: TK, color = WHITE, opts: { wrap?: nu
 }
 
 // Emoji 3D con sombra suave; si el archivo no está, un punto del color de acento.
-function emoji(o: PO, file: string | undefined, size: number): Container {
+export function emoji(o: PO, file: string | undefined, size: number): Container {
   const c = new Container();
   const t = file ? o.tex[file] : undefined;
   if (!t) {
@@ -88,14 +88,14 @@ function emoji(o: PO, file: string | undefined, size: number): Container {
   return c;
 }
 
-function spring(t: number): number {
+export function spring(t: number): number {
   if (t <= 0) return 0;
   if (t >= 1) return 1;
   return 1 - Math.exp(-6 * t) * Math.cos(10 * t);
 }
 
 // Recorte rectangular animable (equivalente a clip-path: inset()).
-function clipper(target: Container): (x: number, y: number, w: number, h: number) => void {
+export function clipper(target: Container): (x: number, y: number, w: number, h: number) => void {
   const m = new Graphics();
   target.parent?.addChild(m);
   target.mask = m;
@@ -105,7 +105,7 @@ function clipper(target: Container): (x: number, y: number, w: number, h: number
   };
 }
 
-function glowOf(t: Text, color: number, strength = 26): Text {
+export function glowOf(t: Text, color: number, strength = 26): Text {
   const g = new Text({ text: t.text, style: t.style.clone() });
   g.style.fill = color;
   g.filters = [new BlurFilter({ strength })];
@@ -113,8 +113,8 @@ function glowOf(t: Text, color: number, strength = 26): Text {
   return g;
 }
 
-const fmt = (n: number, dec: number) => n.toLocaleString("es-AR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
-const D = <T>(g: GraphicT) => g.data as unknown as T;
+export const fmt = (n: number, dec: number) => n.toLocaleString("es-AR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+export const D = <T>(g: GraphicT) => g.data as unknown as T;
 
 // ── Contador: cifra con relieve (2.5D) y brillo, valor final exacto ──────
 function counter(o: PO, g: GraphicT): PixiUpdate {
@@ -182,7 +182,7 @@ function ring(o: PO, g: GraphicT): PixiUpdate {
     const a0 = -Math.PI / 2;
     const a1 = a0 + Math.PI * 2 * (v / 100) * k;
     arc.clear().circle(cx, cy, R).stroke({ width: 46, color: WHITE, alpha: 0.16 });
-    if (k > 0.002) arc.arc(cx, cy, R, a0, a1).stroke({ width: 46, color: o.accent, cap: "round" });
+    if (k > 0.002) arc.moveTo(cx + Math.cos(a0) * R, cy + Math.sin(a0) * R).arc(cx, cy, R, a0, a1).stroke({ width: 46, color: o.accent, cap: "round" });
     spark.position.set(cx + Math.cos(a1) * R, cy + Math.sin(a1) * R);
     spark.alpha = k > 0 && k < 1 ? 1 : 0.35;
     const s = `${fmt(k >= 1 ? Number(d.value) : Number(d.value) * k, Number(d.value) % 1 ? 1 : 0)}%`;
@@ -403,7 +403,7 @@ function quote(o: PO, g: GraphicT): PixiUpdate {
   o.layer.addChild(mark, holder);
   holder.addChild(body);
   const clip = clipper(body);
-  const who = txt(`— ${d.who ?? ""}`, 32, "mono", BONE);
+  const who = txt(d.who ? `— ${d.who}` : "", 32, "mono", BONE);
   who.position.set(x, body.y + body.height + 28);
   o.layer.addChild(who);
   return (f) => {

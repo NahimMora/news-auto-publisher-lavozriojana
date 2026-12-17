@@ -1,0 +1,138 @@
+{
+ "notas_analizadas": 15427,
+ "componentes_nuevos": [
+  {
+   "componente": "minmax",
+   "nombre": "Máxima y mínima",
+   "notas": 2,
+   "pct": 0.01,
+   "regla": "Máxima y mínima juntas: escala de temperatura."
+  },
+  {
+   "componente": "raingauge",
+   "nombre": "Pluviómetro",
+   "notas": 9,
+   "pct": 0.06,
+   "regla": "Milímetros de lluvia: pluviómetro que se llena."
+  },
+  {
+   "componente": "gauge",
+   "nombre": "Velocímetro (viento)",
+   "notas": 13,
+   "pct": 0.08,
+   "regla": "Velocidad en km/h (ráfagas, viento): velocímetro."
+  },
+  {
+   "componente": "progress",
+   "nombre": "Avance de obra",
+   "notas": 1,
+   "pct": 0.01,
+   "regla": "\"70 % de avance\": barra de obra (antes, anillo)."
+  },
+  {
+   "componente": "delta",
+   "nombre": "Variación porcentual antes/ahora",
+   "notas": 191,
+   "pct": 1.24,
+   "regla": "\"Subió 25 %\", \"cayó 10,9 %\": barras antes/ahora proporcionales (antes caía en un anillo de porcentaje, que sugiere una parte de un total)."
+  },
+  {
+   "componente": "fraction",
+   "nombre": "Proporción (X de cada Y)",
+   "notas": 12,
+   "pct": 0.08,
+   "regla": "\"3 de cada 10\": pictogramas, se encienden los que cuentan."
+  },
+  {
+   "componente": "score",
+   "nombre": "Marcador deportivo",
+   "notas": 157,
+   "pct": 1.02,
+   "regla": "Resultado deportivo \"2 a 1\" con verbo de partido: marcador; ganador en color."
+  },
+  {
+   "componente": "rank",
+   "nombre": "Podio / puesto",
+   "notas": 100,
+   "pct": 0.65,
+   "regla": "\"Segundo puesto\", \"campeón\": podio con la medalla que corresponde."
+  },
+  {
+   "componente": "weekdays",
+   "nombre": "Días de la semana",
+   "notas": 80,
+   "pct": 0.52,
+   "regla": "Dos o más días de la semana o \"de lunes a viernes\"."
+  },
+  {
+   "componente": "checklist",
+   "nombre": "Requisitos con tildes",
+   "notas": 0,
+   "pct": 0.0,
+   "regla": "Requisitos o qué llevar: tablilla con tildes (no tienen orden; los pasos sí)."
+  },
+  {
+   "componente": "phone",
+   "nombre": "Teléfono útil",
+   "notas": 20,
+   "pct": 0.13,
+   "regla": "\"Llamá al 107\", 0800: número marcado dígito a dígito con su servicio."
+  },
+  {
+   "componente": "web",
+   "nombre": "Sitio web / trámite online",
+   "notas": 1,
+   "pct": 0.01,
+   "regla": "Dirección web o trámite online: navegador que la escribe."
+  },
+  {
+   "componente": "distance",
+   "nombre": "Distancia en ruta",
+   "notas": 3,
+   "pct": 0.02,
+   "regla": "\"A 120 km de Chilecito\": ruta con el auto llegando al destino."
+  },
+  {
+   "componente": "route",
+   "nombre": "Escudo de ruta y mojón",
+   "notas": 340,
+   "pct": 2.2,
+   "regla": "\"Ruta Nacional 38, km 12\": escudo y mojón."
+  },
+  {
+   "componente": "duration",
+   "nombre": "Duración en celdas",
+   "notas": 44,
+   "pct": 0.29,
+   "regla": "\"Durante 48 horas\", \"60 días\": celdas que se llenan."
+  },
+  {
+   "componente": "timeline",
+   "nombre": "Línea de tiempo",
+   "notas": 96,
+   "pct": 0.62,
+   "regla": "Dos o más años en el mismo tramo: línea de tiempo."
+  },
+  {
+   "componente": "receipt",
+   "nombre": "Ticket de precios",
+   "notas": 2,
+   "pct": 0.01,
+   "regla": "Tres o más precios distintos: ticket impreso."
+  },
+  {
+   "componente": "alertlevel",
+   "nombre": "Nivel de alerta",
+   "notas": 20,
+   "pct": 0.13,
+   "regla": "Alerta amarilla/naranja/roja: escala de cuatro niveles."
+  },
+  {
+   "componente": "quote",
+   "nombre": "Cita editorial",
+   "notas": 60,
+   "pct": 0.39,
+   "regla": "Frase entre comillas con verbo de habla (dijo, afirmó): cita."
+  }
+ ]
+}

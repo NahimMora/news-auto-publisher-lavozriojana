@@ -41,8 +41,11 @@ python -m lab.motion.corpus
 # Tabla de rendimiento ANTES/DESPUÉS (renderiza los casos y mide; --no-render sólo mide)
 python -m lab.motion.bench
 
-# Pruebas del planificador
-python -m unittest tests.test_motion_lab_planner -v
+# Galería: un clip por componente con datos reales (escena real de su caso o ejemplo del archivo)
+python -m lab.motion.gallery --render
+
+# Pruebas del planificador y de los detectores
+python -m unittest tests.test_motion_lab_planner tests.test_motion_detect -v
 ```
 
 El proceso se aísla solo: `LVR_DATA_DIR`, `LVR_LOGS_DIR`, `LVR_OUTPUT_DIR` y
@@ -104,6 +107,22 @@ Todos los gráficos del plan se dibujan en PixiJS (`engine/overlay.ts` y
 `engine/pgraphics.ts`), con íconos Fluent Emoji 3D (MIT, `@lobehub/fluent-emoji-3d`,
 copiados a `public/lab/_emoji` al renderizar). En DOM quedan sólo el titular,
 los subtítulos y la marca: texto que tiene que leerse nítido palabra por palabra.
+
+### Casos de dato con forma propia (motion-lab/5)
+
+`detect.py` lee cada tramo del guion y reconoce 19 formas de dato que antes
+caían en un contador, un anillo o una ficha genérica: proporción ("3 de cada
+10"), variación con verbo ("cayó 10,9 %"), avance de obra, resultado deportivo,
+puesto, teléfono útil, requisitos, días de la semana, máxima y mínima, viento en
+km/h, milímetros de lluvia, distancia, ruta y kilómetro, años, duración, varios
+precios, nivel de alerta, sitio web y cita con verbo de habla. Cada detector
+copia el dato tal como está escrito y no dispara si falta una parte (máxima sin
+mínima, comillas sin "dijo", días con mayúscula que son nombre propio). Nunca
+muestra sitios de apuestas.
+
+Los dibuja `engine/pgraphics2.ts`. Cuántas notas reales activan cada uno queda
+en `docs/refactor/evidence/claude-motion-lab/gallery_coverage.json` (sólo
+conteos).
 
 ## Costos de IA
 

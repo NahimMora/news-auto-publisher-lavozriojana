@@ -201,7 +201,11 @@ ICON_EMOJI: dict[str, str] = {
     "cal": "1f4c5", "hospital": "1f3e5", "clock": "23f0", "money": "1f4b5", "cart": "1f6d2", "house": "1f3e0", "truck": "1f69a",
     "flame": "1f525", "info": "1f4a1", "school": "1f3eb", "phone": "1f4f1", "bug": "1f99f",
     "share": "1f4e4", "save": "1f516", "chat": "1f4ac", "up": "1f4c8", "down": "1f4c9",
+    # motion-lab/5
+    "person": "1f9d1", "worker": "1f477", "call": "1f4de", "weekcal": "1f5d3-fe0f", "wind": "1f32c-fe0f", "car": "1f697",
+    "hourglass": "23f3", "receipt": "1f9fe", "globe": "1f310", "warning": "26a0-fe0f", "clipboard": "1f4cb",
 }
+MEDAL = {1: "1f947", 2: "1f948", 3: "1f949"}
 CTA_ICON = {"share": "share", "save": "save", "comment": "chat"}
 
 

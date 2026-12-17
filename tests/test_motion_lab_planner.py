@@ -120,3 +120,39 @@ class MotionLabPlannerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewComponentRulesTest(MotionLabPlannerTests):
+    """motion-lab/5: un dato con forma propia elige su componente, no un contador ni una ficha."""
+
+    def _with_beat(self, text, card="cifra", value="", label="", items=None):
+        data = _input()
+        b = data["beats"][1]
+        words = [{"t": w, "s": 2000 + i * 300, "e": 2000 + i * 300 + 250} for i, w in enumerate(text.split())]
+        b.update(words=words, card=card, value=value, label=label, items=items or [], keys=[])
+        data["plan"]["beats"][1]["text"] = text
+        return planner.build(data, case_dir=self.dir, seed=7)
+
+    def _types(self, plan):
+        return [g["type"] for g in plan["scenes"][1]["graphics"]]
+
+    def test_percent_change_is_delta_not_ring(self):
+        plan = self._with_beat("El consumo de carne cayó 10,9 % en noviembre.", value="10,9 %", label="Consumo")
+        self.assertIn("delta", self._types(plan))
+        self.assertNotIn("ring", self._types(plan))
+
+    def test_phone_and_caption_yields(self):
+        plan = self._with_beat("Ante cualquier emergencia llamar al 107.", card="texto", items=[{"text": "107", "at": 80, "icon": ""}])
+        sc = plan["scenes"][1]
+        self.assertIn("phone", self._types(plan))
+        self.assertIn("until", sc["captions"])  # el número en pantalla no se repite en el subtítulo
+
+    def test_requirements_are_checklist_not_steps(self):
+        items = [{"text": "DNI", "at": 80, "icon": ""}, {"text": "Certificado", "at": 100, "icon": ""}, {"text": "Foto carnet", "at": 120, "icon": ""}]
+        plan = self._with_beat("Los requisitos son DNI certificado y foto carnet.", card="lista", items=items)
+        self.assertIn("checklist", self._types(plan))
+        self.assertNotIn("steps", self._types(plan))
+
+    def test_new_components_listed(self):
+        plan = self._with_beat("Se esperan ráfagas de 80 km/h en la Capital.", card="texto")
+        self.assertIn("Velocímetro (viento)", [c["name"] for c in plan["meta"]["components"]])

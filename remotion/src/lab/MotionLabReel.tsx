@@ -187,7 +187,7 @@ export const MotionLabReel: React.FC<MotionLabProps> = (props) => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)" }} />
       <Hud props={props} />
       <BrandOpen frame={f} badge={props.badge} accent={props.accent} live={props.kind === "um"} />
-      <Audio src={staticFile(props.voice)} />
+      {props.voice ? <Audio src={staticFile(props.voice)} /> : null}
       {music ? (
         <Audio
           src={staticFile(music.file)}

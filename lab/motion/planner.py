@@ -19,17 +19,54 @@ import re
 import unicodedata
 from pathlib import Path
 
-from lab.motion import style
+from lab.motion import detect, style
 
 FPS = 30
-VERSION = "motion-lab/4"
+VERSION = "motion-lab/5"
 ACCENT = {"um": "#D7192A", "du": "#D7192A"}
 BADGE = {"um": "ÚLTIMO MOMENTO", "du": "DATO ÚTIL"}  # "Último momento" sólo en registro urgente
 SECTION_BADGE = {"sociedad": "SOCIEDAD", "economia": "ECONOMÍA", "salud": "SALUD", "educacion": "EDUCACIÓN", "interior": "INTERIOR",
                  "politica": "POLÍTICA", "cultura": "CULTURA", "espectaculos": "ESPECTÁCULOS", "deportes": "DEPORTES"}
 # Gráficos que escriben texto propio: mientras están en pantalla no hace falta subtítulo.
 TEXT_GRAPHICS = {"cta", "counter", "calendar", "cartel", "chips", "clock", "clockrange", "keyfact", "ribbon", "ring", "stamp", "steps",
-                 "tags", "tally", "thermometer", "tip", "trend", "bars"}
+                 "tags", "tally", "thermometer", "tip", "trend", "bars", "quote",
+                 "fraction", "delta", "progress", "score", "rank", "phone", "checklist", "weekdays", "minmax", "gauge", "raingauge",
+                 "distance", "route", "timeline", "duration", "receipt", "alertlevel", "web"}
+# motion-lab/5: casos del corpus que antes caían en un contador o una ficha genérica.
+NEW_COMPONENTS = {
+    "fraction": (75, "Proporción (X de cada Y)"), "delta": (76, "Variación porcentual antes/ahora"), "progress": (77, "Avance de obra"),
+    "score": (78, "Marcador deportivo"), "rank": (79, "Podio / puesto"), "phone": (80, "Teléfono útil"), "checklist": (81, "Requisitos con tildes"),
+    "weekdays": (82, "Días de la semana"), "minmax": (83, "Máxima y mínima"), "gauge": (84, "Velocímetro (viento)"),
+    "raingauge": (85, "Pluviómetro"), "distance": (86, "Distancia en ruta"), "route": (87, "Escudo de ruta y mojón"),
+    "timeline": (88, "Línea de tiempo"), "duration": (89, "Duración en celdas"), "receipt": (90, "Ticket de precios"),
+    "alertlevel": (91, "Nivel de alerta"), "web": (92, "Sitio web / trámite online"), "quote": (9, "Cita editorial"),
+}
+# Ícono 3D de cada componente nuevo (nombre de style.ICON_EMOJI).
+NEW_ICON = {"fraction": "person", "progress": "worker", "phone": "call", "weekdays": "weekcal", "minmax": "thermo", "gauge": "wind",
+            "distance": "pin", "duration": "hourglass", "receipt": "receipt", "alertlevel": "warning", "web": "globe", "checklist": "clipboard"}
+# Palabra de la voz en la que aparece cada dato (el gráfico entra cuando se dice).
+TRIGGER = {"fraction": r"cada", "delta": r"%|ciento|aument|baj|cay|sub", "progress": r"avance|%|ciento", "score": r"^\d+$",
+           "rank": r"lugar|puesto|posici|campe", "phone": r"\d{3}", "weekdays": r"lunes|martes|miercoles|jueves|viernes|sabado|domingo",
+           "minmax": r"maxim|minim", "gauge": r"km|kilometr", "raingauge": r"mm|milimetr", "distance": r"km|kilometr", "route": r"ruta",
+           "timeline": r"^(19|20)\d\d", "duration": r"dias|horas|semanas|meses", "receipt": r"\$", "alertlevel": r"alerta",
+           "web": r"\.|online|linea", "quote": r".", "checklist": r"requisit|llevar|present"}
+
+
+def new_graphic(name: str, d: dict, bwords: list[dict], f0: int, f1: int) -> dict:
+    """Gráfico de un componente detectado: entra en la palabra que dice el dato (nunca antes de 3 cuadros
+    ni tan tarde que no llegue a leerse)."""
+    w = _word_at(bwords, TRIGGER.get(name, r"."))
+    at = max(3, min((w if w is not None else f0) - f0 - 4, f1 - f0 - 45))
+    data = dict(d, at=at)
+    if name in NEW_ICON:
+        data["icon"] = NEW_ICON[name]
+    if name == "distance":
+        data["car_file"] = style.icon_file("car")
+    if name == "rank":
+        data["file"] = f"lab/_emoji/{style.MEDAL.get(int(d['pos']), '1f3c5')}.webp"
+    if name == "checklist" and d.get("items") and isinstance(d["items"][0], str):
+        data["items"] = [{"text": t, "at": at + 10 + i * 14} for i, t in enumerate(d["items"])]
+    return {"type": name, "from": 0, "to": f1 - f0, "data": data}
 ALERT_COLORS = {"amarilla": "#FFC400", "naranja": "#FF7A1A", "roja": "#D7192A"}
 
 LEX = {
@@ -79,6 +116,7 @@ COMPONENT_OF = {
     "kit_bokeh": (63, "Bokeh"), "kit_rings": (64, "Anillos de energía"), "kit_shapes": (65, "Formas flotantes"),
     "kit_floor": (66, "Piso en perspectiva"), "kit_halftone": (67, "Semitono"),
 }
+COMPONENT_OF.update(NEW_COMPONENTS)
 
 
 def fold(text: str) -> str:
@@ -389,6 +427,13 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
         hours_m = re.search(r"\bde (\d{1,2})(?:[:.]\d{2})? a (\d{1,2})(?:[:.]\d{2})?\b", alltxt) if re.search(r"horario|\bhs?\b|horas", alltxt) else None
         trend = "down" if re.search(r"\bbaj[ao]\b|descens|reduc|abarat", alltxt) else "up" if re.search(r"\bsub(a|io|ieron)\b|aument|encarec", alltxt) else None
 
+        # Texto del tramo tal como lo dice la voz (con mayúsculas y acentos) para los detectores.
+        raw_all = " ".join([btxt, *[i["text"] for i in items], str(b.get("label") or ""), str(b.get("detail") or "")])
+        found = dict(detect.detect_all(raw_all)) if layout not in ("mapchips", "stamps", "who", "outro") else {}
+        first_data = next((k for k, _ in detect.DETECTORS if k in found and k in detect.DATA_FIRST), None)
+        first_other = next((k for k, _ in detect.DETECTORS if k in found and k not in detect.DATA_FIRST and k != "checklist"), None)
+        requirements = re.search(r"requisit|documentaci|hay que llevar|deben (?:llevar|presentar)|tienen que (?:llevar|presentar)", alltxt)
+
         def photo_ref(move: str = "push") -> list[dict]:
             # Escenas de datos: el fondo rota entre foto desenfocada, duotono nítido y retícula de tinta.
             bg = rot.pick("bg", ["blur", "duo", "ink"]) if len(scenes) > 1 else rot.pick("bg", ["blur", "duo"])
@@ -447,6 +492,15 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             used += [lay, "ribbon"] if items else [lay]
             cap_style, cap_y = rot.pick("cap", ["anchored", "stack", "mask"]), 1120
             align = "left"
+        elif first_data:
+            # Dato con forma propia (proporción, variación, avance, marcador, viento, lluvia, días): su componente, no un contador.
+            lay = "glass"
+            mref = photo_ref()
+            graphics.append(new_graphic(first_data, found[first_data], bwords, f0, f1))
+            sfx.append({"file": "newscast/tick.mp3", "at": f0 + graphics[-1]["data"]["at"], "gainDb": -12.0})
+            used.append(first_data)
+            cap_style = rot.pick("cap_data", CAP_DATA3)
+            cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
         elif value and (layout == "number" or card in ("monto", "cifra")):
             lay = "datahero"
             mref = photo_ref()
@@ -519,6 +573,16 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
                 "month": (date_m.group(3) or "").upper() if date_m else "", "at": 4}})
             used.append("calendar")
             cap_style, cap_y = rot.pick("cap", CAP_DATA), 1300
+        elif (card == "lista" or len(items) >= 2) and requirements:
+            # Requisitos: no tienen orden; se tildan en una tablilla (los pasos son para procesos).
+            lay = "glass"
+            mref = photo_ref()
+            graphics.append(new_graphic("checklist", {"items": [i["text"] for i in items], "title": "REQUISITOS" if "requisit" in alltxt else "QUÉ LLEVAR"}, bwords, f0, f1))
+            for g_it, i in zip(graphics[-1]["data"]["items"], items):
+                g_it["at"] = local(i["at"])
+            used.append("checklist")
+            cap_style = rot.pick("cap_data", CAP_DATA3)
+            cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
         elif card == "lista" or len(items) >= 3:
             lay = "steps"
             mref = photo_ref()
@@ -536,6 +600,14 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
                                                                                  "label": str(b.get("label") or "").upper(), "at": 4}})
             used.append("trend")
             cap_style, cap_y = "karaoke", 1350
+        elif first_other:
+            # Teléfono, sitio web, ruta, puesto, años, duración, precios, nivel de alerta o cita: componente propio.
+            lay = "glass"
+            mref = photo_ref()
+            graphics.append(new_graphic(first_other, found[first_other], bwords, f0, f1))
+            used.append(first_other)
+            cap_style = rot.pick("cap_data", CAP_DATA3)
+            cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
         elif card in ("texto", "fecha"):  # fecha sin día concreto: ficha, nunca un calendario vacío
             lay = "glass"
             mref = photo_ref()
@@ -647,7 +719,11 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
 # Dónde "cae" cada dato en pantalla (centro aproximado del gráfico, en px).
 REVEAL_AT = {"tags": (540, 760, 30), "clockrange": (540, 700, 40), "counter": (540, None, 30), "tally": (540, 560, 18), "bars": (540, 660, 26), "ring": (540, 660, 30),
              "thermometer": (420, 760, 34), "keyfact": (540, 700, 10), "trend": (540, 560, 16),
-             "calendar": (540, 640, 14), "clock": (540, 640, 16), "tip": (540, 600, 10)}
+             "calendar": (540, 640, 14), "clock": (540, 640, 16), "tip": (540, 600, 10),
+             "fraction": (540, 560, 30), "delta": (540, 480, 30), "progress": (540, 790, 34), "score": (540, 650, 26), "rank": (540, 900, 28),
+             "phone": (540, 600, 8), "weekdays": (540, 735, 26), "minmax": (540, 840, 30), "gauge": (540, 900, 30), "raingauge": (220, 900, 36),
+             "distance": (540, 500, 40), "route": (540, 690, 14), "timeline": (540, 780, 24), "duration": (540, 700, 36), "receipt": (540, 700, 30),
+             "alertlevel": (540, 860, 22), "web": (540, 750, 40)}
 
 
 def kinetic_events(scenes: list[dict], words: list[dict], sensitive: bool, rot, fps: int = 30, energy: float = 1.0, urgent: bool = True) -> list[dict]:

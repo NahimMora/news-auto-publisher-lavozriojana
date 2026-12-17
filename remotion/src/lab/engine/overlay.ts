@@ -7,7 +7,10 @@ import type { GraphicT, SceneT } from "../schema";
 import { clamp01, ease, easeInOut, hash, prog } from "../rand";
 import { SANS } from "../theme";
 import type { PixiUpdate } from "./PixiStage";
-import { PIXI_GRAPHICS, loadCondensed } from "./pgraphics";
+import { PIXI_GRAPHICS as PG1, loadCondensed } from "./pgraphics";
+import { PIXI_GRAPHICS2 } from "./pgraphics2";
+
+const PIXI_GRAPHICS = { ...PG1, ...PIXI_GRAPHICS2 };
 
 const hex = (c: string) => parseInt(c.replace("#", ""), 16);
 

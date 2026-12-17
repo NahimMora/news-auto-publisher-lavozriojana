@@ -135,7 +135,7 @@
   "familia": "Tipografía",
   "recurso": "Cita editorial",
   "estado": "implementado",
-  "detalle": "PixiJS · Quote (comilla gigante, revelado por máscara)",
+  "detalle": "PixiJS · Quote (comilla gigante, revelado por máscara); sólo con verbo de habla pegado",
   "usado_en": []
  },
  {
@@ -693,7 +693,6 @@
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
-   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -744,15 +743,10 @@
   "estado": "implementado",
   "detalle": "PixiJS · motionKit.ts scan (mapa y pasos)",
   "usado_en": [
-   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
-   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
-   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
-   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
-   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-"
   ]
  },
@@ -1029,7 +1023,7 @@
   "familia": "Narrativa",
   "recurso": "Libreta 'Tomá nota'",
   "estado": "implementado",
-  "detalle": "PixiJS · 📝 + ✍️ escribiendo renglones; el remate deja de ser texto",
+  "detalle": "PixiJS · 📝 escribiendo renglones (la libreta ya trae lápiz); el remate deja de ser texto",
   "usado_en": [
    "du-abrieron-las-colonias-de-verano-con-propuestas-p",
    "du-coordinan-acciones-preventivas-contra-el-dengue-",
@@ -1092,6 +1086,150 @@
   "recurso": "Íconos 3D",
   "estado": "implementado",
   "detalle": "PixiJS · todos los íconos de componentes pasan de trazo SVG a Fluent Emoji 3D",
+  "usado_en": []
+ },
+ {
+  "n": 75,
+  "familia": "Datos",
+  "recurso": "Proporción (X de cada Y)",
+  "estado": "implementado",
+  "detalle": "PixiJS · pictogramas 3D (≤ 20) o grilla de 100; se encienden los que cuentan",
+  "usado_en": []
+ },
+ {
+  "n": 76,
+  "familia": "Datos",
+  "recurso": "Variación porcentual antes/ahora",
+  "estado": "implementado",
+  "detalle": "PixiJS · barras proporcionales al % dicho + flecha; reemplaza al anillo cuando hay verbo de cambio",
+  "usado_en": []
+ },
+ {
+  "n": 77,
+  "familia": "Datos",
+  "recurso": "Avance de obra",
+  "estado": "implementado",
+  "detalle": "PixiJS · barra con franjas de obra y 👷 en el frente de avance",
+  "usado_en": []
+ },
+ {
+  "n": 78,
+  "familia": "Deportes",
+  "recurso": "Marcador deportivo",
+  "estado": "implementado",
+  "detalle": "PixiJS · tarjetas que caen; ganador en color; equipos sólo si la frase los nombra",
+  "usado_en": []
+ },
+ {
+  "n": 79,
+  "familia": "Deportes",
+  "recurso": "Podio / puesto",
+  "estado": "implementado",
+  "detalle": "PixiJS · podio 2-1-3 con medalla 3D; insignia con el número desde el 4.º",
+  "usado_en": []
+ },
+ {
+  "n": 80,
+  "familia": "Servicio",
+  "recurso": "Teléfono útil",
+  "estado": "implementado",
+  "detalle": "PixiJS · 📞 que suena y número marcado; servicio según el número (911, 107, 100, 144…)",
+  "usado_en": []
+ },
+ {
+  "n": 81,
+  "familia": "Servicio",
+  "recurso": "Requisitos con tildes",
+  "estado": "implementado",
+  "detalle": "PixiJS · tablilla con casillas; requisitos no tienen orden (los pasos sí)",
+  "usado_en": []
+ },
+ {
+  "n": 82,
+  "familia": "Servicio",
+  "recurso": "Días de la semana",
+  "estado": "implementado",
+  "detalle": "PixiJS · L M M J V S D; rango con barra; nombres propios con mayúscula no cuentan",
+  "usado_en": []
+ },
+ {
+  "n": 83,
+  "familia": "Clima",
+  "recurso": "Máxima y mínima",
+  "estado": "implementado",
+  "detalle": "PixiJS · escala de color con los dos marcadores; exige ambos valores",
+  "usado_en": []
+ },
+ {
+  "n": 84,
+  "familia": "Clima",
+  "recurso": "Velocímetro (viento)",
+  "estado": "implementado",
+  "detalle": "PixiJS · aguja con rebote, zonas ámbar/roja, km/h",
+  "usado_en": []
+ },
+ {
+  "n": 85,
+  "familia": "Clima",
+  "recurso": "Pluviómetro",
+  "estado": "implementado",
+  "detalle": "PixiJS · probeta que se llena hasta los mm dichos, gotas cayendo",
+  "usado_en": []
+ },
+ {
+  "n": 86,
+  "familia": "Lugar",
+  "recurso": "Distancia en ruta",
+  "estado": "implementado",
+  "detalle": "PixiJS · auto 3D recorre la ruta hasta el pin del destino",
+  "usado_en": []
+ },
+ {
+  "n": 87,
+  "familia": "Lugar",
+  "recurso": "Escudo de ruta y mojón",
+  "estado": "implementado",
+  "detalle": "PixiJS · escudo nacional / provincial y mojón con el km",
+  "usado_en": []
+ },
+ {
+  "n": 88,
+  "familia": "Tiempo",
+  "recurso": "Línea de tiempo",
+  "estado": "implementado",
+  "detalle": "PixiJS · años dichos en orden, el último en color",
+  "usado_en": []
+ },
+ {
+  "n": 89,
+  "familia": "Tiempo",
+  "recurso": "Duración en celdas",
+  "estado": "implementado",
+  "detalle": "PixiJS · ⏳ y una celda por día/hora (hasta 60)",
+  "usado_en": []
+ },
+ {
+  "n": 90,
+  "familia": "Economía",
+  "recurso": "Ticket de precios",
+  "estado": "implementado",
+  "detalle": "PixiJS · tres o más precios distintos impresos con su rótulo (sustantivo, nunca verbo)",
+  "usado_en": []
+ },
+ {
+  "n": 91,
+  "familia": "Clima",
+  "recurso": "Nivel de alerta",
+  "estado": "implementado",
+  "detalle": "PixiJS · escala verde/amarilla/naranja/roja con el nivel encendido",
+  "usado_en": []
+ },
+ {
+  "n": 92,
+  "familia": "Servicio",
+  "recurso": "Sitio web / trámite online",
+  "estado": "implementado",
+  "detalle": "PixiJS · navegador que escribe la dirección; nunca sitios de apuestas",
   "usado_en": []
  }
 ]
