@@ -1,0 +1,964 @@
+{
+ "version": "motion-lab/4",
+ "fps": 30,
+ "totalFrames": 569,
+ "seed": 7,
+ "kind": "du",
+ "badge": "DATO ÚTIL",
+ "accent": "#00A6A6",
+ "theme": {
+  "accent": "#00A6A6",
+  "second": "#FFC83D",
+  "base": "#062A2E",
+  "pattern": "blueprint",
+  "energy": 0.45,
+  "glitch": false,
+  "section": "sociedad"
+ },
+ "title": "El Parque Acuático suma el kamikaze y prepara su cuarta temporada",
+ "credit": "FOTOS: NUEVA RIOJA",
+ "place": null,
+ "voice": "lab/du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -18.2
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 88,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 181,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 189,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 289,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 322,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 370,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 405,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 493,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 499,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-/foto.jpg",
+   "kind": "photo",
+   "w": 1400,
+   "h": 788,
+   "focusX": 0.481,
+   "focusY": 0.549
+  },
+  {
+   "id": "p1",
+   "file": "lab/du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-/galeria_1.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 600,
+   "focusX": 0.484,
+   "focusY": 0.565
+  },
+  {
+   "id": "p2",
+   "file": "lab/du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-/galeria_2.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 507,
+   "focusX": 0.497,
+   "focusY": 0.529
+  },
+  {
+   "id": "p3",
+   "file": "lab/du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-/galeria_3.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 507,
+   "focusX": 0.543,
+   "focusY": 0.428
+  }
+ ],
+ "words": [
+  {
+   "t": "¿Vas",
+   "f": 0,
+   "e": 6,
+   "key": false
+  },
+  {
+   "t": "al",
+   "f": 6,
+   "e": 9,
+   "key": false
+  },
+  {
+   "t": "Parque",
+   "f": 9,
+   "e": 20,
+   "key": false
+  },
+  {
+   "t": "Acuático",
+   "f": 20,
+   "e": 34,
+   "key": false
+  },
+  {
+   "t": "este",
+   "f": 34,
+   "e": 42,
+   "key": false
+  },
+  {
+   "t": "verano?",
+   "f": 42,
+   "e": 61,
+   "key": false
+  },
+  {
+   "t": "Tomá",
+   "f": 61,
+   "e": 74,
+   "key": false
+  },
+  {
+   "t": "nota.",
+   "f": 74,
+   "e": 95,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 95,
+   "e": 98,
+   "key": false
+  },
+  {
+   "t": "apertura",
+   "f": 98,
+   "e": 113,
+   "key": true
+  },
+  {
+   "t": "está",
+   "f": 113,
+   "e": 121,
+   "key": false
+  },
+  {
+   "t": "prevista",
+   "f": 121,
+   "e": 134,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 134,
+   "e": 147,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 147,
+   "e": 156,
+   "key": false
+  },
+  {
+   "t": "últimos",
+   "f": 156,
+   "e": 160,
+   "key": true
+  },
+  {
+   "t": "días",
+   "f": 160,
+   "e": 167,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 167,
+   "e": 170,
+   "key": false
+  },
+  {
+   "t": "diciembre.",
+   "f": 170,
+   "e": 188,
+   "key": true
+  },
+  {
+   "t": "El",
+   "f": 188,
+   "e": 192,
+   "key": false
+  },
+  {
+   "t": "predio",
+   "f": 192,
+   "e": 206,
+   "key": false
+  },
+  {
+   "t": "podrá",
+   "f": 206,
+   "e": 217,
+   "key": false
+  },
+  {
+   "t": "recibir",
+   "f": 217,
+   "e": 232,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 232,
+   "e": 246,
+   "key": false
+  },
+  {
+   "t": "cerca",
+   "f": 246,
+   "e": 249,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 249,
+   "e": 250,
+   "key": false
+  },
+  {
+   "t": "1.000",
+   "f": 250,
+   "e": 257,
+   "key": true
+  },
+  {
+   "t": "personas",
+   "f": 257,
+   "e": 275,
+   "key": true
+  },
+  {
+   "t": "por",
+   "f": 275,
+   "e": 283,
+   "key": false
+  },
+  {
+   "t": "día.",
+   "f": 283,
+   "e": 296,
+   "key": false
+  },
+  {
+   "t": "Instalaron",
+   "f": 296,
+   "e": 314,
+   "key": false
+  },
+  {
+   "t": "ocho",
+   "f": 314,
+   "e": 322,
+   "key": false
+  },
+  {
+   "t": "sombrillas",
+   "f": 322,
+   "e": 340,
+   "key": true
+  },
+  {
+   "t": "nuevas",
+   "f": 340,
+   "e": 358,
+   "key": false
+  },
+  {
+   "t": "junto",
+   "f": 358,
+   "e": 363,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 363,
+   "e": 365,
+   "key": false
+  },
+  {
+   "t": "dos",
+   "f": 365,
+   "e": 370,
+   "key": false
+  },
+  {
+   "t": "quinchos",
+   "f": 370,
+   "e": 392,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 392,
+   "e": 393,
+   "key": false
+  },
+  {
+   "t": "total.",
+   "f": 393,
+   "e": 412,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 412,
+   "e": 416,
+   "key": false
+  },
+  {
+   "t": "principal",
+   "f": 416,
+   "e": 430,
+   "key": false
+  },
+  {
+   "t": "atracción",
+   "f": 430,
+   "e": 445,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 445,
+   "e": 448,
+   "key": false
+  },
+  {
+   "t": "este",
+   "f": 448,
+   "e": 455,
+   "key": false
+  },
+  {
+   "t": "año",
+   "f": 455,
+   "e": 466,
+   "key": false
+  },
+  {
+   "t": "será",
+   "f": 466,
+   "e": 467,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 466,
+   "e": 473,
+   "key": false
+  },
+  {
+   "t": "juego",
+   "f": 473,
+   "e": 478,
+   "key": false
+  },
+  {
+   "t": "kamikaze.",
+   "f": 478,
+   "e": 500,
+   "key": true
+  },
+  {
+   "t": "Compartilo",
+   "f": 500,
+   "e": 514,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 514,
+   "e": 516,
+   "key": false
+  },
+  {
+   "t": "guardalo.",
+   "f": 516,
+   "e": 533,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 92,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    },
+    {
+     "id": "p1",
+     "framing": "wide",
+     "move": "drift",
+     "from": 61
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 92,
+     "data": {
+      "text": "¿Vas al Parque Acuático este verano?",
+      "keys": [
+       "nota"
+      ],
+      "y": 560,
+      "color": "#00A6A6"
+     }
+    },
+    {
+     "type": "closer",
+     "from": 0,
+     "to": 92,
+     "data": {
+      "kind": "note",
+      "label": "TOMÁ NOTA",
+      "emoji": [
+       "1f4dd",
+       "270d-fe0f"
+      ],
+      "at": 61,
+      "y": 1180,
+      "files": [
+       "lab/_emoji/1f4dd.webp",
+       "lab/_emoji/270d-fe0f.webp"
+      ]
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "glass",
+   "from": 92,
+   "dur": 93,
+   "media": [
+    {
+     "id": "p2",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 93,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "keyfact",
+     "from": 0,
+     "to": 93,
+     "data": {
+      "kicker": "APERTURA DE TEMPORADA",
+      "text": "ÚLTIMOS DÍAS DE DICIEMBRE",
+      "detail": "",
+      "icon": "cal",
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4c5.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "datahero",
+   "from": 185,
+   "dur": 108,
+   "media": [
+    {
+     "id": "p3",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 108,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 108,
+     "data": {
+      "value": 1000.0,
+      "decimals": 0,
+      "label": "Capacidad diaria",
+      "at": 4,
+      "prefix": "",
+      "suffix": "",
+      "y": 640
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 108,
+     "data": {
+      "text": "ANTE LA ALTA DEMANDA, SE COORDINA TRANSPORTE",
+      "at": 72,
+      "y": 1150,
+      "angle": -4,
+      "color": "#00A6A6"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 108,
+     "data": {
+      "file": "lab/_emoji/1f4cd.webp",
+      "name": "ubicacion",
+      "at": 7,
+      "slot": "low-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1370,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "steps",
+   "from": 293,
+   "dur": 116,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 116,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "steps",
+     "from": 0,
+     "to": 116,
+     "data": {
+      "items": [
+       {
+        "text": "8 sombrillas nuevas",
+        "at": 29,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "2 quinchos",
+        "at": 77,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       }
+      ],
+      "top": 470
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack",
+    "y": 1270,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 409,
+   "dur": 88,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 88,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "keyfact",
+     "from": 0,
+     "to": 88,
+     "data": {
+      "kicker": "NUEVA ATRACCIÓN",
+      "text": "KAMIKAZE",
+      "detail": "Se construyó una base técnica específica.",
+      "icon": "info",
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 497,
+   "dur": 72,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 72,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 72,
+     "data": {
+      "mode": "share",
+      "line": "Compartilo con quien lo necesite",
+      "icon_file": "lab/_emoji/1f4e4.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.68
+  },
+  {
+   "type": "leak",
+   "at": 92,
+   "intensity": 0.68
+  },
+  {
+   "type": "punch",
+   "at": 98,
+   "intensity": 0.725
+  },
+  {
+   "type": "shock",
+   "at": 105,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "streaks",
+   "at": 185,
+   "intensity": 0.68
+  },
+  {
+   "type": "shock",
+   "at": 219,
+   "x": 540,
+   "y": 730
+  },
+  {
+   "type": "punch",
+   "at": 250,
+   "intensity": 0.725
+  },
+  {
+   "type": "leak",
+   "at": 293,
+   "intensity": 0.68
+  },
+  {
+   "type": "scan",
+   "at": 307,
+   "dur": 30
+  },
+  {
+   "type": "punch",
+   "at": 322,
+   "intensity": 0.725
+  },
+  {
+   "type": "streaks",
+   "at": 409,
+   "intensity": 0.68
+  },
+  {
+   "type": "shock",
+   "at": 422,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "punch",
+   "at": 430,
+   "intensity": 0.725
+  },
+  {
+   "type": "leak",
+   "at": 497,
+   "intensity": 0.68
+  }
+ ],
+ "meta": {
+  "plan_hash": "7b4ae6b805f6421e801d5658d5541cdd83069bcc3fa65ab89f3ba4375568955b",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 41,
+    "name": "Pasos/proceso"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 71,
+    "name": "Libreta 'Tomá nota'"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero",
+   "steps"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "stack",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "push",
+   "iris",
+   "push",
+   "diag",
+   "push"
+  ],
+  "scene_count": 6
+ }
+}

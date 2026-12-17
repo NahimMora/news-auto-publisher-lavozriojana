@@ -1,0 +1,208 @@
+{
+ "case": "um-tres-personas-resultaron-heridas-tras-un-choque-",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/tres-personas-resultaron-heridas-tras-un-choque-entre-una-camioneta-y-una-moto-en-ruta-5",
+ "holdout": false,
+ "note": {
+  "title": "Choque en Ruta 5: tres heridos tras impacto entre camioneta y moto",
+  "published_at": 1797478191.0,
+  "section": "policiales",
+  "source_name": "Medios Rioja"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
+  "planner": "motion-lab/4",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/tres-personas-resultaron-heridas-tras-un-choque-entre-una-camioneta-y-una-moto-en-ruta-5 --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/tres-personas-resultaron-heridas-tras-un-choque-entre-una-camioneta-y-una-moto-en-ruta-5 --plan-only"
+ },
+ "input_sha256": "6e92a6889e70bca520574cf657468dbdca293bfcc0e8a931fe3c59bc1f63e650",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "88f4682ea8eab2e6a47130975d0ed375d924164a2f9ad864398654eecb51fb19",
+   "size": "700x700"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 18.342542,
+  "sha256": "d6563097db95f8a2a8e2f258f60fb23176e415b7f6f343713d81be15d7aa62f8"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "060d7cb38451fcecc9d29aeab7e9acced15796123d691592965ec41f7cd2fcb1",
+ "plan_meta": {
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": true,
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "stack-xl",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "push",
+   "iris",
+   "push",
+   "diag",
+   "push"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 3,
+    "name": "Baliza gráfica"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 19.39,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 8445179,
+  "sha256": "f476226fcdc7d292a3c43eadadc5bd5d2ffd6220889d9fafb92592e48c2c1c08"
+ },
+ "after": {
+  "seconds": 19.4,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 19702873,
+  "sha256": "f70e3f9d57647bb4844a46b72580d414836fdf4878aa0747490397e2922ecd6f"
+ },
+ "after_render": {
+  "seconds": 43.2,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-tres-personas-resultaron-heridas-tras-un-choque-\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-tres-personas-resultaron-heridas-tras-un-choque-\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

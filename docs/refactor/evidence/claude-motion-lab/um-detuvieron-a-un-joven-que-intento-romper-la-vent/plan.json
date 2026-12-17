@@ -1,0 +1,1004 @@
+{
+ "version": "motion-lab/4",
+ "fps": 30,
+ "totalFrames": 569,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ÚLTIMO MOMENTO",
+ "accent": "#D7192A",
+ "theme": {
+  "accent": "#D7192A",
+  "second": "#FFFFFF",
+  "base": "#0B0D12",
+  "pattern": "hazard",
+  "energy": 0.9,
+  "glitch": true,
+  "section": "policiales"
+ },
+ "title": "Detuvieron a un joven que intentó romper la ventana de un colectivo por el calor",
+ "credit": "FOTOS: FÉNIX",
+ "place": null,
+ "voice": "lab/um-detuvieron-a-un-joven-que-intento-romper-la-vent/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -16.9
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 73,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 186,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 303,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 311,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 420,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 493,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 499,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-detuvieron-a-un-joven-que-intento-romper-la-vent/foto.jpg",
+   "kind": "photo",
+   "w": 720,
+   "h": 463,
+   "focusX": 0.461,
+   "focusY": 0.437
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Detenido",
+   "f": 0,
+   "e": 21,
+   "key": false
+  },
+  {
+   "t": "por",
+   "f": 21,
+   "e": 30,
+   "key": false
+  },
+  {
+   "t": "romper",
+   "f": 30,
+   "e": 46,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 46,
+   "e": 49,
+   "key": false
+  },
+  {
+   "t": "colectivo!",
+   "f": 49,
+   "e": 80,
+   "key": false
+  },
+  {
+   "t": "Un",
+   "f": 80,
+   "e": 83,
+   "key": false
+  },
+  {
+   "t": "joven",
+   "f": 83,
+   "e": 91,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 91,
+   "e": 94,
+   "key": false
+  },
+  {
+   "t": "25",
+   "f": 94,
+   "e": 103,
+   "key": true
+  },
+  {
+   "t": "años",
+   "f": 103,
+   "e": 110,
+   "key": false
+  },
+  {
+   "t": "fue",
+   "f": 110,
+   "e": 116,
+   "key": false
+  },
+  {
+   "t": "detenido",
+   "f": 116,
+   "e": 127,
+   "key": false
+  },
+  {
+   "t": "este",
+   "f": 127,
+   "e": 135,
+   "key": false
+  },
+  {
+   "t": "miércoles",
+   "f": 135,
+   "e": 149,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 149,
+   "e": 152,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 152,
+   "e": 156,
+   "key": false
+  },
+  {
+   "t": "avenida",
+   "f": 156,
+   "e": 172,
+   "key": true
+  },
+  {
+   "t": "Olsacher.",
+   "f": 172,
+   "e": 193,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 193,
+   "e": 198,
+   "key": false
+  },
+  {
+   "t": "pasajero",
+   "f": 198,
+   "e": 217,
+   "key": false
+  },
+  {
+   "t": "intentó",
+   "f": 217,
+   "e": 221,
+   "key": false
+  },
+  {
+   "t": "romper",
+   "f": 221,
+   "e": 231,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 231,
+   "e": 234,
+   "key": false
+  },
+  {
+   "t": "vidrio",
+   "f": 234,
+   "e": 243,
+   "key": true
+  },
+  {
+   "t": "por",
+   "f": 243,
+   "e": 250,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 250,
+   "e": 255,
+   "key": false
+  },
+  {
+   "t": "calor",
+   "f": 255,
+   "e": 265,
+   "key": true
+  },
+  {
+   "t": "y",
+   "f": 265,
+   "e": 268,
+   "key": false
+  },
+  {
+   "t": "agredió",
+   "f": 268,
+   "e": 278,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 278,
+   "e": 278,
+   "key": false
+  },
+  {
+   "t": "efectivos.",
+   "f": 278,
+   "e": 310,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 310,
+   "e": 314,
+   "key": false
+  },
+  {
+   "t": "sujeto",
+   "f": 314,
+   "e": 325,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 325,
+   "e": 330,
+   "key": false
+  },
+  {
+   "t": "25",
+   "f": 330,
+   "e": 340,
+   "key": true
+  },
+  {
+   "t": "años",
+   "f": 340,
+   "e": 346,
+   "key": true
+  },
+  {
+   "t": "terminó",
+   "f": 346,
+   "e": 359,
+   "key": false
+  },
+  {
+   "t": "trasladado",
+   "f": 359,
+   "e": 377,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 377,
+   "e": 379,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 379,
+   "e": 385,
+   "key": false
+  },
+  {
+   "t": "Alcaidía",
+   "f": 385,
+   "e": 397,
+   "key": false
+  },
+  {
+   "t": "Policial",
+   "f": 397,
+   "e": 411,
+   "key": false
+  },
+  {
+   "t": "local.",
+   "f": 411,
+   "e": 427,
+   "key": false
+  },
+  {
+   "t": "No",
+   "f": 427,
+   "e": 430,
+   "key": false
+  },
+  {
+   "t": "hubo",
+   "f": 430,
+   "e": 437,
+   "key": true
+  },
+  {
+   "t": "heridos",
+   "f": 437,
+   "e": 450,
+   "key": true
+  },
+  {
+   "t": "ni",
+   "f": 450,
+   "e": 454,
+   "key": false
+  },
+  {
+   "t": "daños",
+   "f": 454,
+   "e": 462,
+   "key": true
+  },
+  {
+   "t": "mayores",
+   "f": 462,
+   "e": 475,
+   "key": true
+  },
+  {
+   "t": "registrados.",
+   "f": 475,
+   "e": 500,
+   "key": false
+  },
+  {
+   "t": "Seguí",
+   "f": 500,
+   "e": 509,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 509,
+   "e": 511,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 511,
+   "e": 515,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 515,
+   "e": 517,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 517,
+   "e": 530,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 77,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "beacon",
+     "from": 0,
+     "to": 77,
+     "intensity": 0.8,
+     "at": 0
+    },
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 77,
+     "data": {
+      "text": "¡Detenido por romper un colectivo!",
+      "keys": [
+       "colectivo"
+      ],
+      "y": 1010,
+      "color": "#D7192A"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 77,
+     "data": {
+      "file": "lab/_emoji/1f694.webp",
+      "name": "patrullero",
+      "at": 0,
+      "slot": "top-right"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "hero",
+   "from": 77,
+   "dur": 113,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "swing",
+     "from": 0
+    },
+    {
+     "id": "p0",
+     "framing": "detail",
+     "move": "detail",
+     "from": 72
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "chips",
+     "from": 0,
+     "to": 113,
+     "data": {
+      "items": [
+       {
+        "text": "Joven detenido",
+        "at": 6,
+        "icon": "alert",
+        "icon_file": "lab/_emoji/26a0-fe0f.webp"
+       },
+       {
+        "text": "Miércoles",
+        "at": 58,
+        "icon": "cal",
+        "icon_file": "lab/_emoji/1f4c5.webp"
+       },
+       {
+        "text": "Avenida Olsacher",
+        "at": 79,
+        "icon": "pin",
+        "icon_file": "lab/_emoji/1f4cd.webp"
+       }
+      ],
+      "top": 400,
+      "anchor": "none",
+      "side": "left"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 113,
+     "data": {
+      "file": "lab/_emoji/1f4c5.webp",
+      "name": "calendario",
+      "at": 58,
+      "slot": "low-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1300,
+    "align": "center"
+   },
+   "transition": "zoom",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "hero",
+   "from": 190,
+   "dur": 117,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "drift"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 117,
+     "data": {
+      "text": "Vidrio roto",
+      "at": 44,
+      "y": 470,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 117,
+     "data": {
+      "text": "Agresión",
+      "at": 78,
+      "y": 680,
+      "angle": 5
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 117,
+     "data": {
+      "file": "lab/_emoji/1f321-fe0f.webp",
+      "name": "termometro",
+      "at": 65,
+      "slot": "low-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1120,
+    "align": "left"
+   },
+   "transition": "shutter",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "datahero",
+   "from": 307,
+   "dur": 117,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "embers",
+     "from": 0,
+     "to": 117,
+     "intensity": 0.7
+    }
+   ],
+   "graphics": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 117,
+     "data": {
+      "value": 25.0,
+      "decimals": 0,
+      "label": "años de edad del detenido",
+      "at": 4,
+      "prefix": "",
+      "suffix": "",
+      "y": 640
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 117,
+     "data": {
+      "text": "ALCAIDÍA POLICIAL",
+      "at": 78,
+      "y": 1150,
+      "angle": -4,
+      "color": "#D7192A"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1370,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 424,
+   "dur": 73,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "embers",
+     "from": 0,
+     "to": 73,
+     "intensity": 0.7
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cartel",
+     "from": 0,
+     "to": 73,
+     "data": {
+      "kicker": "",
+      "value": "SIN HERIDOS",
+      "lines": [
+       "SIN HERIDOS"
+      ],
+      "file": "lab/_emoji/2705.webp",
+      "at": 9,
+      "y": 700
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1380,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 497,
+   "dur": 72,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 72,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 72,
+     "data": {
+      "mode": "follow",
+      "line": "Seguí las noticias de La Rioja",
+      "icon_file": "lab/_emoji/1f4cd.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "speed",
+   "at": 3,
+   "dur": 22
+  },
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.8600000000000001
+  },
+  {
+   "type": "slabs",
+   "at": 77,
+   "intensity": 0.8600000000000001
+  },
+  {
+   "type": "punch",
+   "at": 83,
+   "intensity": 0.95
+  },
+  {
+   "type": "punch",
+   "at": 135,
+   "intensity": 0.95
+  },
+  {
+   "type": "punch",
+   "at": 156,
+   "intensity": 0.95
+  },
+  {
+   "type": "flash",
+   "at": 190,
+   "intensity": 0.8600000000000001
+  },
+  {
+   "type": "punch",
+   "at": 234,
+   "intensity": 0.95
+  },
+  {
+   "type": "punch",
+   "at": 255,
+   "intensity": 0.95
+  },
+  {
+   "type": "slabs",
+   "at": 307,
+   "intensity": 0.8600000000000001
+  },
+  {
+   "type": "punch",
+   "at": 330,
+   "intensity": 0.95
+  },
+  {
+   "type": "burst",
+   "at": 341,
+   "x": 540,
+   "y": 730
+  },
+  {
+   "type": "shake",
+   "at": 341,
+   "intensity": 0.6
+  },
+  {
+   "type": "shock",
+   "at": 341,
+   "x": 540,
+   "y": 730
+  },
+  {
+   "type": "leak",
+   "at": 424,
+   "intensity": 0.8600000000000001
+  },
+  {
+   "type": "punch",
+   "at": 430,
+   "intensity": 0.95
+  },
+  {
+   "type": "punch",
+   "at": 454,
+   "intensity": 0.95
+  },
+  {
+   "type": "slabs",
+   "at": 497,
+   "intensity": 0.8600000000000001
+  }
+ ],
+ "meta": {
+  "plan_hash": "32c04bf82c519ff0c052c040fe5a11d2876084d89409c9a0e97c35f030259db8",
+  "tone": "fire",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 3,
+    "name": "Baliza gráfica"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 29,
+    "name": "Fuego/humo estilizado"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 53,
+    "name": "Destello de corte"
+   },
+   {
+    "n": 54,
+    "name": "Líneas de velocidad"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 60,
+    "name": "Sacudida de impacto"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 69,
+    "name": "Cartel narrativo"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "zoom",
+   "shutter",
+   "diag",
+   "iris",
+   "diag"
+  ],
+  "scene_count": 6
+ }
+}

@@ -11,7 +11,7 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "b1d130f395d37c5acf37c649db07301352f8af26",
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
   "planner": "motion-lab/4",
   "python": "3.10.11",
   "remotion": "4.0.501",
@@ -193,21 +193,21 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 10328632,
-  "sha256": "16b5fd4354744aa089337bec17faaf8c09071b2f97f4ad35b4dc87784662bac2"
+  "bytes": 10325683,
+  "sha256": "020d03b85a19aebc954e41471187deb2aa84fc40a3eb836b98367bb5c01caf9e"
  },
  "after": {
-  "seconds": 26.1,
+  "seconds": 26.17,
   "video": "h264",
   "size": "1080x1920",
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 41591481,
-  "sha256": "ff1cc44f5a149644a715ab27a92ac58cca95d682e88c9c0bdb17c58b4ff34fd6"
+  "bytes": 41595995,
+  "sha256": "fef72edc036a28c704265e030674d9c143a255a547c5070ae1dc03b1aa2d554e"
  },
  "after_render": {
-  "seconds": 54.7,
+  "seconds": 55.4,
   "command": [
    "remotion",
    "render",

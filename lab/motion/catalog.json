@@ -6,11 +6,21 @@
   "estado": "implementado",
   "detalle": "DOM · typography.tsx ImpactHeadline (máscara + escala, ajuste a caja)",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -21,8 +31,14 @@
   "estado": "implementado",
   "detalle": "DOM · graphics.tsx BrandOpen (barrido diagonal + sello vivo)",
   "usado_en": [
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -34,6 +50,8 @@
   "detalle": "PixiJS · pixiScene.ts beacon (1 ciclo/s, sin estrobo; azul sólo con intervención policial)",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -52,11 +70,21 @@
   "estado": "implementado",
   "detalle": "DOM · Captions stack / stack-xl / anchored / type",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -67,7 +95,13 @@
   "estado": "implementado",
   "detalle": "DOM · Captions mask (foto real dentro de la palabra clave)",
   "usado_en": [
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-"
   ]
  },
  {
@@ -85,8 +119,14 @@
   "estado": "implementado",
   "detalle": "PixiJS + Three.js · Chips con ícono 3D y línea guía punteada al pin proyectado del mapa 3D",
   "usado_en": [
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -105,10 +145,18 @@
   "estado": "implementado",
   "detalle": "PixiJS · Ribbon (máscara de entrada, sombra real, texto que corre)",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -129,11 +177,20 @@
   "estado": "implementado",
   "detalle": "DOM + PixiJS · subtítulo karaoke en vidrio (DOM) + KeyFact con ícono 3D y revelado (PixiJS)",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -152,11 +209,21 @@
   "estado": "implementado",
   "detalle": "PixiJS · PerspectiveMesh a pantalla completa",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -168,6 +235,8 @@
   "detalle": "PixiJS · tarjetas con entradas independientes (2–3 fotos reales)",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -186,11 +255,21 @@
   "estado": "implementado",
   "detalle": "PixiJS · cámara en perspectiva (giro/inclinación) sobre la foto plana; sin separación de planos",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -200,7 +279,10 @@
   "recurso": "Detalle/zoom",
   "estado": "implementado",
   "detalle": "PixiJS · encuadre de detalle hacia el foco calculado",
-  "usado_en": []
+  "usado_en": [
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino"
+  ]
  },
  {
   "n": 19,
@@ -291,8 +373,14 @@
   "estado": "implementado",
   "detalle": "PixiJS · Tip (emoji 3D del consejo dentro de anillos que respiran)",
   "usado_en": [
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -304,6 +392,7 @@
   "detalle": "PixiJS · brasas sólo sobre fondos gráficos, nunca sobre la foto del hecho",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -322,7 +411,11 @@
   "estado": "implementado",
   "detalle": "Three.js · provincia extruida (contorno IGN), pin, alerta, lluvia 3D",
   "usado_en": [
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-"
   ]
  },
  {
@@ -340,9 +433,15 @@
   "estado": "implementado",
   "detalle": "PixiJS · Counter con relieve 2.5D y brillo + Tally (pictogramas 3D que caen)",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
-   "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-"
   ]
  },
  {
@@ -376,6 +475,7 @@
   "estado": "implementado",
   "detalle": "Three.js · pilas de monedas iluminadas (ilustrativas, no escala del dato)",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
   ]
@@ -406,7 +506,9 @@
   "recurso": "Calendario",
   "estado": "implementado",
   "detalle": "PixiJS · Calendar (hoja con anillas que cae y se da vuelta; sólo con fecha concreta)",
-  "usado_en": []
+  "usado_en": [
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo"
+  ]
  },
  {
   "n": 41,
@@ -415,7 +517,10 @@
   "estado": "implementado",
   "detalle": "PixiJS · Steps (nodos con ícono 3D conectados al ritmo de la voz)",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco"
   ]
  },
@@ -474,8 +579,11 @@
   "estado": "implementado",
   "detalle": "PixiJS · gesto con trayectoria punteada e ícono 3D (sólo información útil)",
   "usado_en": [
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-"
   ]
  },
  {
@@ -485,8 +593,13 @@
   "estado": "implementado",
   "detalle": "PixiJS · marcador o burbuja 3D según el tipo de nota",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
-   "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino"
   ]
  },
  {
@@ -496,11 +609,21 @@
   "estado": "implementado",
   "detalle": "PixiJS · mosaico de las fotos reales + logo + cuenta",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -512,9 +635,14 @@
   "detalle": "PixiJS · motionKit.ts slabs (barrido de marca en el corte)",
   "usado_en": [
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -525,11 +653,21 @@
   "estado": "implementado",
   "detalle": "PixiJS · motionKit.ts leak (dos luces aditivas cruzadas)",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -541,6 +679,7 @@
   "detalle": "PixiJS · motionKit.ts flash (decae en 6 cuadros, sin estrobo)",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -552,7 +691,9 @@
   "detalle": "PixiJS · motionKit.ts speed (radiales en el gancho)",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -563,10 +704,20 @@
   "estado": "implementado",
   "detalle": "PixiJS · motionKit.ts shock (cuando cae un dato)",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-"
   ]
  },
  {
@@ -577,8 +728,13 @@
   "detalle": "PixiJS · motionKit.ts burst (partículas con gravedad)",
   "usado_en": [
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-"
   ]
  },
  {
@@ -588,9 +744,16 @@
   "estado": "implementado",
   "detalle": "PixiJS · motionKit.ts scan (mapa y pasos)",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-"
   ]
  },
  {
@@ -600,10 +763,18 @@
   "estado": "implementado",
   "detalle": "PixiJS · motionKit.ts streaks (BlurFilter horizontal)",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-"
   ]
  },
  {
@@ -613,11 +784,20 @@
   "estado": "implementado",
   "detalle": "cameraKick: zoom y giro breve en cada palabra clave",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -628,7 +808,7 @@
   "estado": "implementado",
   "detalle": "cameraKick: rayo y revelación de datos",
   "usado_en": [
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent"
   ]
  },
  {
@@ -638,11 +818,21 @@
   "estado": "implementado",
   "detalle": "PixiJS · pixiScene.ts mallas fantasma rojo/cian en cada toma",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -653,11 +843,21 @@
   "estado": "implementado",
   "detalle": "PixiJS · BlurFilter horizontal en la entrada de escena",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -668,11 +868,21 @@
   "estado": "implementado",
   "detalle": "PixiJS · discos luminosos en 3 profundidades",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -683,11 +893,21 @@
   "estado": "implementado",
   "detalle": "PixiJS · arcos segmentados que giran detrás del dato",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -698,11 +918,21 @@
   "estado": "implementado",
   "detalle": "PixiJS · triángulos, cruces y círculos que giran",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -713,9 +943,17 @@
   "estado": "implementado",
   "detalle": "PixiJS · retícula que avanza hacia cámara (fondo sin foto)",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -726,10 +964,18 @@
   "estado": "implementado",
   "detalle": "PixiJS · trama de puntos sobre el duotono",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-"
   ]
  },
  {
@@ -739,11 +985,18 @@
   "estado": "implementado",
   "detalle": "PixiJS · emoji 3D MIT con borde blanco, sombra, rebote; aparece al decir la palabra",
   "usado_en": [
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -755,6 +1008,8 @@
   "detalle": "PixiJS · caja con canto: 'SIN HERIDOS', '3 CENTROS' (sólo lo que dice el guion)",
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -776,7 +1031,10 @@
   "estado": "implementado",
   "detalle": "PixiJS · 📝 + ✍️ escribiendo renglones; el remate deja de ser texto",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la"
   ]
@@ -788,11 +1046,21 @@
   "estado": "implementado",
   "detalle": "policiales, sociedad, economía, salud, educación, interior, política, cultura, clima",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
+   "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -803,10 +1071,19 @@
   "estado": "implementado",
   "detalle": "golpes, sacudidas, glitch y cortes según la sección; luto sin efectos",
   "usado_en": [
+   "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-"
   ]
  },
  {

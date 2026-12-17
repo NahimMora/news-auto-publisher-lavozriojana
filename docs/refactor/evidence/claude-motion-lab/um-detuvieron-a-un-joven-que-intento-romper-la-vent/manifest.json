@@ -1,0 +1,235 @@
+{
+ "case": "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/detuvieron-a-un-joven-que-intento-romper-la-ventana-de-un-colectivo-por-el-calor",
+ "holdout": false,
+ "note": {
+  "title": "Detuvieron a un joven que intentó romper la ventana de un colectivo por el calor",
+  "published_at": 1797478178.0,
+  "section": "policiales",
+  "source_name": "Fénix"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
+  "planner": "motion-lab/4",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/detuvieron-a-un-joven-que-intento-romper-la-ventana-de-un-colectivo-por-el-calor --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/detuvieron-a-un-joven-que-intento-romper-la-ventana-de-un-colectivo-por-el-calor --plan-only"
+ },
+ "input_sha256": "be0c153b2f10c3b1ab0de57db3be3017644e610d72ea904b70ae9e5a0f1a47ec",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "6f9ebc0b3490d269e1f87da2ef37517f9ade4a818799a27ea34567542573025f",
+   "size": "720x463"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 17.850792,
+  "sha256": "7586fdae193386daaa360be66a9e1a20a07414ebb5978a573f5819e3e1fd02e1"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "32c04bf82c519ff0c052c040fe5a11d2876084d89409c9a0e97c35f030259db8",
+ "plan_meta": {
+  "tone": "fire",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "zoom",
+   "shutter",
+   "diag",
+   "iris",
+   "diag"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 3,
+    "name": "Baliza gráfica"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 29,
+    "name": "Fuego/humo estilizado"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 53,
+    "name": "Destello de corte"
+   },
+   {
+    "n": 54,
+    "name": "Líneas de velocidad"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 60,
+    "name": "Sacudida de impacto"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 69,
+    "name": "Cartel narrativo"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 19.03,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 6952813,
+  "sha256": "a2b918841b40feb5cd6fa1da4d38a80dad3d02c056beaab6d7b122a8a166cc18"
+ },
+ "after": {
+  "seconds": 19.1,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 21941800,
+  "sha256": "f467a49ee2607cc54dfea4d7bc3a0e3652254cc54542836aa190d302eb4f2ca1"
+ },
+ "after_render": {
+  "seconds": 42.1,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-detuvieron-a-un-joven-que-intento-romper-la-vent\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-detuvieron-a-un-joven-que-intento-romper-la-vent\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

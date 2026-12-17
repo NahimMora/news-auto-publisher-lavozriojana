@@ -1,0 +1,229 @@
+{
+ "case": "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+ "kind": "du",
+ "url": "https://lavozriojana.com/noticias/abrieron-las-colonias-de-verano-con-propuestas-para-todas-las-edades",
+ "holdout": false,
+ "note": {
+  "title": "Colonias de verano: horarios y costos en la ciudad",
+  "published_at": 1797437302.0,
+  "section": "sociedad",
+  "source_name": "Nueva Rioja"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
+  "planner": "motion-lab/4",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind du --url https://lavozriojana.com/noticias/abrieron-las-colonias-de-verano-con-propuestas-para-todas-las-edades --before --after",
+  "plan_only": "python -m lab.motion.run --kind du --url https://lavozriojana.com/noticias/abrieron-las-colonias-de-verano-con-propuestas-para-todas-las-edades --plan-only"
+ },
+ "input_sha256": "f6b519464594928461215f067568eb48a63ef4f0d12af591f6a5219797e77438",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "b37bc5cfc023ba8029fdf1385d6ca432cf0ab25d9df934cf24627f69af89a562",
+   "size": "1400x788"
+  },
+  {
+   "file": "galeria_1.jpg",
+   "origin": "galeria",
+   "sha256": "1954f14eadb49c5f59ab1dc75263819ed0408351233a5f7ce5da9dc13438d07d",
+   "size": "900x600"
+  },
+  {
+   "file": "galeria_2.jpg",
+   "origin": "galeria",
+   "sha256": "faaa673ad5d243cce6e675b70c17ef99954afa97df88472ce9b0006a3eabb51d",
+   "size": "900x507"
+  },
+  {
+   "file": "galeria_3.jpg",
+   "origin": "galeria",
+   "sha256": "b8d31b7264a10fa750f508be546008e3e051e43d0288d55bb5b1c5ad00c5d28f",
+   "size": "900x507"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 19.42625,
+  "sha256": "407526910a49132971c195b0cfd81fd93ee62bffabf90d6dba7b7f8ce59c7b42"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "5a3aa15752b882649755cf9b916278b5eb8c07f695ae96af55adf82ae840139a",
+ "plan_meta": {
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero",
+   "steps"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "push",
+   "iris",
+   "push",
+   "diag",
+   "push"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 37,
+    "name": "Moneda/objeto 3D"
+   },
+   {
+    "n": 41,
+    "name": "Pasos/proceso"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 71,
+    "name": "Libreta 'Tomá nota'"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 20.78,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 9549946,
+  "sha256": "2dcdcd3490d70ab9c91e924c08b2b7fee9679ffdb9612fe8c188fdbd7161724f"
+ },
+ "after": {
+  "seconds": 20.8,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 39669472,
+  "sha256": "f16474f242a85d7043c9330f49595aa52f4afa0334ef8cec26473b6eab25370c"
+ },
+ "after_render": {
+  "seconds": 46.4,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\du-abrieron-las-colonias-de-verano-con-propuestas-p\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\du-abrieron-las-colonias-de-verano-con-propuestas-p\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

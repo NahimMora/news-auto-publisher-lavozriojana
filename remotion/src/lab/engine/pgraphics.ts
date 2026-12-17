@@ -746,6 +746,8 @@ function chips(o: PO, g: GraphicT): PixiUpdate {
     const x = right ? SAFE.right - W : SAFE.left;
     const c = new Container();
     const t = txt(it.text, 58, "display", WHITE, { wrap: W - 130 });
+    // Una palabra larga ("Reconstrucción") no se puede partir: se achica en vez de cortarse.
+    if (t.width > W - 130) t.scale.set((W - 130) / t.width);
     const h = Math.max(88, t.height + 36);
     const bg = new Graphics().rect(0, 0, W, h).fill(i === 0 ? o.accent : { color: INK, alpha: 0.72 });
     if (i !== 0) bg.stroke({ width: 2, color: WHITE, alpha: 0.18 });

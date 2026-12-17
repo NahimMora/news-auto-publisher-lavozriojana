@@ -1,0 +1,244 @@
+{
+ "case": "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/reparan-sistemas-de-agua-potable-en-el-interior-tras-las-tormentas",
+ "holdout": false,
+ "note": {
+  "title": "Reparan sistemas de agua potable en el interior tras las tormentas",
+  "published_at": 1797389935.0,
+  "section": "interior",
+  "source_name": "Nueva Rioja"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
+  "planner": "motion-lab/4",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/reparan-sistemas-de-agua-potable-en-el-interior-tras-las-tormentas --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/reparan-sistemas-de-agua-potable-en-el-interior-tras-las-tormentas --plan-only"
+ },
+ "input_sha256": "01c54e644522b84349020d6f4461b04953150249c0dcfbd94416b3013912ff67",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "89886f1e3d49196a4386588ca595747515727a88f6ec559c58c6f8fc143ccd45",
+   "size": "700x537"
+  },
+  {
+   "file": "galeria_1.jpg",
+   "origin": "galeria",
+   "sha256": "65f4e7cf2f73216ed33dc689391b8ab741f1abc70ab4a542302c3ce06e8a97a3",
+   "size": "900x600"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 21.200667,
+  "sha256": "6f81ca17079e8dace6ce6ffd3cf6ecae6c7ecb485cd58abed389f543ef185f3b"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "f1cd04e30295d19b5256bc44c063cd8a4e36317e67d971ec1d5d278e971ec44e",
+ "plan_meta": {
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "collage",
+   "cta",
+   "datahero",
+   "glass",
+   "hero",
+   "map"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "stack-xl",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "push",
+   "diag",
+   "push"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 15,
+    "name": "Collage animado"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 31,
+    "name": "Mapa local 3D"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 22.25,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 8779081,
+  "sha256": "a95896e343b75931f5aafc7ce6f5acf0f688f22933c1289923130d5fde323fde"
+ },
+ "after": {
+  "seconds": 22.35,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 31244477,
+  "sha256": "0ac6fb7718dac4b119ef812d7ca5c602a029c5df3de694514d6fe57eb97db490"
+ },
+ "after_render": {
+  "seconds": 52.3,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-reparan-sistemas-de-agua-potable-en-el-interior-\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-reparan-sistemas-de-agua-potable-en-el-interior-\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

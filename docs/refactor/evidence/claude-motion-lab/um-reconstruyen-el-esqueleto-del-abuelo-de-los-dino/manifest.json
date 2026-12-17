@@ -1,0 +1,236 @@
+{
+ "case": "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/reconstruyen-el-esqueleto-del-abuelo-de-los-dinosaurios-en-talampaya",
+ "holdout": false,
+ "note": {
+  "title": "Reconstruyen el esqueleto del \"abuelo de los dinosaurios\" en Talampaya",
+  "published_at": 1797445590.0,
+  "section": "cultura",
+  "source_name": "Fénix"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
+  "planner": "motion-lab/4",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/reconstruyen-el-esqueleto-del-abuelo-de-los-dinosaurios-en-talampaya --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/reconstruyen-el-esqueleto-del-abuelo-de-los-dinosaurios-en-talampaya --plan-only"
+ },
+ "input_sha256": "15e8ae8ca38522aa92f5fcccba49d5081ff420dda6f79187069a5a9a356d0f10",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "77b3208918ccb40b14117df6cfb52d7778b3751ad8f0ec42e37527f94be176e1",
+   "size": "995x560"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 18.989417,
+  "sha256": "7e7c6b3167da6b52032450d99998d22079a4c43ddf4938c02453ddf11fea6df5"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "41272b03ca92a22923293861cc6987ec9a86c5c9b8f68ea6a976d87c1387fbe2",
+ "plan_meta": {
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "detail",
+   "glass",
+   "hero",
+   "map"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "iris",
+   "diag",
+   "iris"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 18,
+    "name": "Detalle/zoom"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 31,
+    "name": "Mapa local 3D"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 54,
+    "name": "Líneas de velocidad"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 69,
+    "name": "Cartel narrativo"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 20.05,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 10069578,
+  "sha256": "2a8b8837fce934bc3f797b2332889eccde7b3f36d6f238d40e2331877742518f"
+ },
+ "after": {
+  "seconds": 20.19,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 23646549,
+  "sha256": "8cbaef386fbe8b783fece815c24c5f66497c6dd12e25402a3ac68dda5680809a"
+ },
+ "after_render": {
+  "seconds": 46.2,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

@@ -1,0 +1,238 @@
+{
+ "case": "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/inauguraron-un-nuevo-campamento-vial-en-ulapes",
+ "holdout": false,
+ "note": {
+  "title": "Ulapes cuenta con un nuevo campamento vial",
+  "published_at": 1797380629.0,
+  "section": "interior",
+  "source_name": "Tiempo Popular"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
+  "planner": "motion-lab/4",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/inauguraron-un-nuevo-campamento-vial-en-ulapes --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/inauguraron-un-nuevo-campamento-vial-en-ulapes --plan-only"
+ },
+ "input_sha256": "609d25d63ba6b1e17216387110e632dfb6ab98e9c92515b08f8be8bcaef19b02",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "1b6c8f0e3fbe1c25e874e6f1c8334244e009f6e52e70e70880dc6f79364ee0e3",
+   "size": "700x393"
+  },
+  {
+   "file": "galeria_1.jpg",
+   "origin": "galeria",
+   "sha256": "2ffa0ec76b4dfcab53abae53091ccac6facba15ea91a4553096822778b93c877",
+   "size": "640x360"
+  },
+  {
+   "file": "galeria_2.jpg",
+   "origin": "galeria",
+   "sha256": "0d27134a9cf3c5b48f0c317bee331c3355ae39bedb589bfdac6fa8e9fb8daf85",
+   "size": "1024x683"
+  },
+  {
+   "file": "galeria_3.jpg",
+   "origin": "galeria",
+   "sha256": "b099783877fc8dd271b38bb1d23d1cf15b576c81f68548356207b8b4110d59ba",
+   "size": "1024x683"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 16.659042,
+  "sha256": "b9e61c3cf17b5eb9be957cd2632e7a852d80e57014dfd7990bb6bfaf02013568"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "1679cb0213a43bd4c34e8058514e7cfdca7d2e7fd5f980751be2f85e7307c9ea",
+ "plan_meta": {
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "collage",
+   "cta",
+   "glass",
+   "hero",
+   "map"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "stack-xl",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "push",
+   "iris"
+  ],
+  "scene_count": 5,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 15,
+    "name": "Collage animado"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 31,
+    "name": "Mapa local 3D"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 17.73,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 9033495,
+  "sha256": "b4a3d8d97263f3d382a83c29fb0050597f22f140043fd293de58eb6f550159cd"
+ },
+ "after": {
+  "seconds": 17.87,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 25834021,
+  "sha256": "6ad0ace10c162b2cd1bf8ace5ce4287fc70628f92a6e7f8da8b3aa40e663cd36"
+ },
+ "after_render": {
+  "seconds": 43.0,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-inauguraron-un-nuevo-campamento-vial-en-ulapes\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-inauguraron-un-nuevo-campamento-vial-en-ulapes\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

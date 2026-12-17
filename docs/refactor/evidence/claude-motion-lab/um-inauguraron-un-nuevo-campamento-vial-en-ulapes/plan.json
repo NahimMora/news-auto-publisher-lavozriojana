@@ -1,0 +1,842 @@
+{
+ "version": "motion-lab/4",
+ "fps": 30,
+ "totalFrames": 530,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ÚLTIMO MOMENTO",
+ "accent": "#E07A1F",
+ "theme": {
+  "accent": "#E07A1F",
+  "second": "#FFFFFF",
+  "base": "#2A1606",
+  "pattern": "topo",
+  "energy": 0.5,
+  "glitch": false,
+  "section": "interior"
+ },
+ "title": "Ulapes cuenta con un nuevo campamento vial",
+ "credit": "FOTOS: TIEMPO POPULAR",
+ "place": {
+  "label": "Ulapes",
+  "x": 794.3,
+  "y": 1035.9
+ },
+ "voice": "lab/um-inauguraron-un-nuevo-campamento-vial-en-ulapes/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -16.7
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 50,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/ping.mp3",
+   "at": 72,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 187,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 375,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 451,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 457,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-inauguraron-un-nuevo-campamento-vial-en-ulapes/foto.jpg",
+   "kind": "photo",
+   "w": 700,
+   "h": 393,
+   "focusX": 0.498,
+   "focusY": 0.447
+  },
+  {
+   "id": "p1",
+   "file": "lab/um-inauguraron-un-nuevo-campamento-vial-en-ulapes/galeria_1.jpg",
+   "kind": "photo",
+   "w": 640,
+   "h": 360,
+   "focusX": 0.497,
+   "focusY": 0.447
+  },
+  {
+   "id": "p2",
+   "file": "lab/um-inauguraron-un-nuevo-campamento-vial-en-ulapes/galeria_2.jpg",
+   "kind": "photo",
+   "w": 1024,
+   "h": 683,
+   "focusX": 0.412,
+   "focusY": 0.457
+  },
+  {
+   "id": "p3",
+   "file": "lab/um-inauguraron-un-nuevo-campamento-vial-en-ulapes/galeria_3.jpg",
+   "kind": "photo",
+   "w": 1024,
+   "h": 683,
+   "focusX": 0.507,
+   "focusY": 0.493
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Nuevo",
+   "f": 0,
+   "e": 12,
+   "key": false
+  },
+  {
+   "t": "campamento",
+   "f": 12,
+   "e": 33,
+   "key": false
+  },
+  {
+   "t": "vial",
+   "f": 33,
+   "e": 41,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 41,
+   "e": 48,
+   "key": false
+  },
+  {
+   "t": "Ulapes!",
+   "f": 48,
+   "e": 57,
+   "key": false
+  },
+  {
+   "t": "Habilitaron",
+   "f": 57,
+   "e": 80,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 80,
+   "e": 82,
+   "key": false
+  },
+  {
+   "t": "centro",
+   "f": 82,
+   "e": 94,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 94,
+   "e": 98,
+   "key": false
+  },
+  {
+   "t": "operaciones",
+   "f": 98,
+   "e": 122,
+   "key": true
+  },
+  {
+   "t": "sobre",
+   "f": 122,
+   "e": 128,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 128,
+   "e": 132,
+   "key": false
+  },
+  {
+   "t": "colectora",
+   "f": 132,
+   "e": 146,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 146,
+   "e": 150,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 150,
+   "e": 154,
+   "key": false
+  },
+  {
+   "t": "Ruta",
+   "f": 154,
+   "e": 163,
+   "key": true
+  },
+  {
+   "t": "Nacional",
+   "f": 163,
+   "e": 181,
+   "key": true
+  },
+  {
+   "t": "N°",
+   "f": 181,
+   "e": 181,
+   "key": false
+  },
+  {
+   "t": "79.",
+   "f": 181,
+   "e": 194,
+   "key": true
+  },
+  {
+   "t": "La",
+   "f": 194,
+   "e": 196,
+   "key": false
+  },
+  {
+   "t": "obra",
+   "f": 196,
+   "e": 204,
+   "key": false
+  },
+  {
+   "t": "brinda",
+   "f": 204,
+   "e": 217,
+   "key": false
+  },
+  {
+   "t": "mejores",
+   "f": 217,
+   "e": 232,
+   "key": false
+  },
+  {
+   "t": "condiciones",
+   "f": 232,
+   "e": 255,
+   "key": true
+  },
+  {
+   "t": "laborales,",
+   "f": 255,
+   "e": 282,
+   "key": true
+  },
+  {
+   "t": "espacios",
+   "f": 282,
+   "e": 287,
+   "key": false
+  },
+  {
+   "t": "administrativos",
+   "f": 287,
+   "e": 320,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 320,
+   "e": 322,
+   "key": false
+  },
+  {
+   "t": "talleres",
+   "f": 322,
+   "e": 337,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 337,
+   "e": 345,
+   "key": false
+  },
+  {
+   "t": "maquinaria",
+   "f": 345,
+   "e": 364,
+   "key": true
+  },
+  {
+   "t": "pesada.",
+   "f": 364,
+   "e": 382,
+   "key": true
+  },
+  {
+   "t": "Las",
+   "f": 382,
+   "e": 387,
+   "key": false
+  },
+  {
+   "t": "instalaciones",
+   "f": 387,
+   "e": 408,
+   "key": true
+  },
+  {
+   "t": "ya",
+   "f": 408,
+   "e": 412,
+   "key": false
+  },
+  {
+   "t": "se",
+   "f": 412,
+   "e": 417,
+   "key": false
+  },
+  {
+   "t": "encuentran",
+   "f": 417,
+   "e": 435,
+   "key": false
+  },
+  {
+   "t": "operativas.",
+   "f": 435,
+   "e": 458,
+   "key": true
+  },
+  {
+   "t": "Seguí",
+   "f": 458,
+   "e": 468,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 468,
+   "e": 470,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 470,
+   "e": 473,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 473,
+   "e": 478,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 478,
+   "e": 493,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 54,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 54,
+     "data": {
+      "text": "¡Nuevo campamento vial en Ulapes!",
+      "keys": [
+       "Ulapes"
+      ],
+      "y": 1010,
+      "color": "#E07A1F"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "map",
+   "from": 54,
+   "dur": 137,
+   "media": [],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "map3d",
+     "from": 0,
+     "to": 137,
+     "data": {
+      "pin": {
+       "label": "Ulapes",
+       "x": 794.3,
+       "y": 1035.9
+      },
+      "alert": null,
+      "weather": null
+     }
+    },
+    {
+     "type": "chips",
+     "from": 0,
+     "to": 137,
+     "data": {
+      "items": [
+       {
+        "text": "Nuevo campamento",
+        "at": 34,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "Aniversario",
+        "at": 68,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "Ruta Nacional N° 79",
+        "at": 100,
+        "icon": "pin",
+        "icon_file": "lab/_emoji/1f4cd.webp"
+       }
+      ],
+      "top": 380,
+      "anchor": "pin",
+      "side": "left"
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1300,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "collage",
+   "from": 191,
+   "dur": 188,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "wide",
+     "move": "swing"
+    },
+    {
+     "id": "p2",
+     "framing": "wide",
+     "move": "drift"
+    },
+    {
+     "id": "p3",
+     "framing": "wide",
+     "move": "swing"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 188,
+     "data": {
+      "text": "Condiciones laborales",
+      "at": 41,
+      "y": 470,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 188,
+     "data": {
+      "text": "Maquinaria pesada",
+      "at": 154,
+      "y": 680,
+      "angle": 5
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 188,
+     "data": {
+      "file": "lab/_emoji/1f6a7.webp",
+      "name": "obra",
+      "at": 5,
+      "slot": "top-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1120,
+    "align": "left"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "glass",
+   "from": 379,
+   "dur": 76,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 76,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 76,
+     "data": {
+      "icon": "shield",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f6e1-fe0f.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack-xl",
+    "y": 1020,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "close",
+   "layout": "cta",
+   "from": 455,
+   "dur": 75,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 75,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 75,
+     "data": {
+      "mode": "comment",
+      "line": "¿Cómo te afecta? Contanos",
+      "icon_file": "lab/_emoji/1f4ac.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.7
+  },
+  {
+   "type": "leak",
+   "at": 54,
+   "intensity": 0.7
+  },
+  {
+   "type": "scan",
+   "at": 68,
+   "dur": 30
+  },
+  {
+   "type": "punch",
+   "at": 82,
+   "intensity": 0.75
+  },
+  {
+   "type": "punch",
+   "at": 154,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 191,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 232,
+   "intensity": 0.75
+  },
+  {
+   "type": "punch",
+   "at": 255,
+   "intensity": 0.75
+  },
+  {
+   "type": "leak",
+   "at": 379,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 387,
+   "intensity": 0.75
+  },
+  {
+   "type": "burst",
+   "at": 391,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "shock",
+   "at": 391,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "punch",
+   "at": 435,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 455,
+   "intensity": 0.7
+  }
+ ],
+ "meta": {
+  "plan_hash": "1679cb0213a43bd4c34e8058514e7cfdca7d2e7fd5f980751be2f85e7307c9ea",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 15,
+    "name": "Collage animado"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 31,
+    "name": "Mapa local 3D"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ],
+  "layouts": [
+   "collage",
+   "cta",
+   "glass",
+   "hero",
+   "map"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "stack-xl",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "push",
+   "iris"
+  ],
+  "scene_count": 5
+ }
+}

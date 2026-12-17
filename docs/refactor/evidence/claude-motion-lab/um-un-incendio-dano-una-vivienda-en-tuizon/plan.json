@@ -446,8 +446,8 @@
        {
         "text": "Domingo",
         "at": 40,
-        "icon": "check",
-        "icon_file": "lab/_emoji/2705.webp"
+        "icon": "cal",
+        "icon_file": "lab/_emoji/1f4c5.webp"
        },
        {
         "text": "Tuizón",
@@ -515,7 +515,7 @@
      "data": {
       "text": "Bomberos Voluntarios",
       "at": 3,
-      "y": 520,
+      "y": 470,
       "angle": -7
      }
     },
@@ -526,7 +526,7 @@
      "data": {
       "text": "Controlar el fuego",
       "at": 81,
-      "y": 750,
+      "y": 680,
       "angle": 5
      }
     },
@@ -719,7 +719,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "277418357bbcb9a453539e4803a68076764bdeea5b5cdca541f0ad5fb3e9ccf7",
+  "plan_hash": "7308250bb4d6c18527ff4ee7597619bcaa093dd2af907bfe1c8927df6ad31a84",
   "tone": "fire",
   "alert": null,
   "sensitive": false,

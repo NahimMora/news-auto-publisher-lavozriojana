@@ -446,8 +446,8 @@
        {
         "text": "Sábado",
         "at": 31,
-        "icon": "check",
-        "icon_file": "lab/_emoji/2705.webp"
+        "icon": "cal",
+        "icon_file": "lab/_emoji/1f4c5.webp"
        },
        {
         "text": "Apóstol Simón",
@@ -515,7 +515,7 @@
      "data": {
       "text": "Bomberos",
       "at": 3,
-      "y": 520,
+      "y": 470,
       "angle": -7
      }
     },
@@ -526,7 +526,7 @@
      "data": {
       "text": "Vecinos evacuados",
       "at": 16,
-      "y": 750,
+      "y": 680,
       "angle": 5
      }
     },
@@ -710,7 +710,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "563426ef0af6aa2bba655ab4f6fb9c51f1af13fe2412daef59c444f75fb12d0e",
+  "plan_hash": "42945d18030a14af9cb02856eea305af4d4f1e0b79da1690e8fa3ff5cca47d88",
   "tone": "fire",
   "alert": null,
   "sensitive": false,

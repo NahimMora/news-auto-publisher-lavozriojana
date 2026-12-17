@@ -1,0 +1,1026 @@
+{
+ "version": "motion-lab/4",
+ "fps": 30,
+ "totalFrames": 666,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ÚLTIMO MOMENTO",
+ "accent": "#E07A1F",
+ "theme": {
+  "accent": "#E07A1F",
+  "second": "#FFFFFF",
+  "base": "#2A1606",
+  "pattern": "topo",
+  "energy": 0.5,
+  "glitch": false,
+  "section": "interior"
+ },
+ "title": "Reparan sistemas de agua potable en el interior tras las tormentas",
+ "credit": "FOTOS: NUEVA RIOJA",
+ "place": null,
+ "voice": "lab/um-reparan-sistemas-de-agua-potable-en-el-interior-/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -17.8
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 64,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 205,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 367,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 375,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 512,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 588,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 594,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-reparan-sistemas-de-agua-potable-en-el-interior-/foto.jpg",
+   "kind": "photo",
+   "w": 700,
+   "h": 537,
+   "focusX": 0.523,
+   "focusY": 0.646
+  },
+  {
+   "id": "p1",
+   "file": "lab/um-reparan-sistemas-de-agua-potable-en-el-interior-/galeria_1.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 600,
+   "focusX": 0.534,
+   "focusY": 0.612
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Reparan",
+   "f": 0,
+   "e": 15,
+   "key": false
+  },
+  {
+   "t": "sistemas",
+   "f": 15,
+   "e": 32,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 32,
+   "e": 36,
+   "key": false
+  },
+  {
+   "t": "agua",
+   "f": 36,
+   "e": 44,
+   "key": false
+  },
+  {
+   "t": "potable!",
+   "f": 44,
+   "e": 71,
+   "key": false
+  },
+  {
+   "t": "Equipos",
+   "f": 71,
+   "e": 82,
+   "key": false
+  },
+  {
+   "t": "técnicos",
+   "f": 82,
+   "e": 96,
+   "key": false
+  },
+  {
+   "t": "trabajan",
+   "f": 96,
+   "e": 111,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 111,
+   "e": 113,
+   "key": false
+  },
+  {
+   "t": "Felipe",
+   "f": 113,
+   "e": 128,
+   "key": true
+  },
+  {
+   "t": "Varela",
+   "f": 128,
+   "e": 141,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 141,
+   "e": 143,
+   "key": false
+  },
+  {
+   "t": "normalizar",
+   "f": 143,
+   "e": 158,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 158,
+   "e": 164,
+   "key": false
+  },
+  {
+   "t": "servicio",
+   "f": 164,
+   "e": 181,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 181,
+   "e": 186,
+   "key": false
+  },
+  {
+   "t": "agua",
+   "f": 186,
+   "e": 195,
+   "key": false
+  },
+  {
+   "t": "potable.",
+   "f": 195,
+   "e": 212,
+   "key": false
+  },
+  {
+   "t": "Realizan",
+   "f": 212,
+   "e": 224,
+   "key": false
+  },
+  {
+   "t": "recambio",
+   "f": 224,
+   "e": 237,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 237,
+   "e": 240,
+   "key": false
+  },
+  {
+   "t": "cañerías",
+   "f": 240,
+   "e": 252,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 252,
+   "e": 253,
+   "key": false
+  },
+  {
+   "t": "modernización",
+   "f": 253,
+   "e": 274,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 274,
+   "e": 282,
+   "key": false
+  },
+  {
+   "t": "tableros",
+   "f": 282,
+   "e": 291,
+   "key": false
+  },
+  {
+   "t": "eléctricos",
+   "f": 291,
+   "e": 305,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 305,
+   "e": 310,
+   "key": false
+  },
+  {
+   "t": "distintas",
+   "f": 310,
+   "e": 322,
+   "key": false
+  },
+  {
+   "t": "localidades",
+   "f": 322,
+   "e": 344,
+   "key": false
+  },
+  {
+   "t": "riojanas.",
+   "f": 344,
+   "e": 374,
+   "key": false
+  },
+  {
+   "t": "Recuperaron",
+   "f": 374,
+   "e": 394,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 394,
+   "e": 397,
+   "key": false
+  },
+  {
+   "t": "caudal",
+   "f": 397,
+   "e": 406,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 406,
+   "e": 410,
+   "key": false
+  },
+  {
+   "t": "300.000",
+   "f": 410,
+   "e": 431,
+   "key": true
+  },
+  {
+   "t": "litros",
+   "f": 431,
+   "e": 446,
+   "key": true
+  },
+  {
+   "t": "por",
+   "f": 446,
+   "e": 447,
+   "key": false
+  },
+  {
+   "t": "hora",
+   "f": 447,
+   "e": 454,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 454,
+   "e": 460,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 460,
+   "e": 463,
+   "key": false
+  },
+  {
+   "t": "Planta",
+   "f": 463,
+   "e": 473,
+   "key": false
+  },
+  {
+   "t": "Potabilizadora",
+   "f": 473,
+   "e": 497,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 497,
+   "e": 501,
+   "key": false
+  },
+  {
+   "t": "Loma.",
+   "f": 501,
+   "e": 519,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 519,
+   "e": 523,
+   "key": false
+  },
+  {
+   "t": "obra",
+   "f": 523,
+   "e": 530,
+   "key": true
+  },
+  {
+   "t": "beneficia",
+   "f": 530,
+   "e": 546,
+   "key": true
+  },
+  {
+   "t": "a",
+   "f": 546,
+   "e": 548,
+   "key": false
+  },
+  {
+   "t": "diversos",
+   "f": 548,
+   "e": 562,
+   "key": false
+  },
+  {
+   "t": "sectores",
+   "f": 562,
+   "e": 577,
+   "key": true
+  },
+  {
+   "t": "locales.",
+   "f": 577,
+   "e": 595,
+   "key": false
+  },
+  {
+   "t": "Seguí",
+   "f": 595,
+   "e": 605,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 605,
+   "e": 607,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 607,
+   "e": 610,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 610,
+   "e": 616,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 616,
+   "e": 631,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 68,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 68,
+     "data": {
+      "text": "¡Reparan sistemas de agua potable!",
+      "keys": [
+       "potable"
+      ],
+      "y": 560,
+      "color": "#E07A1F"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 68,
+     "data": {
+      "file": "lab/_emoji/1f4a7.webp",
+      "name": "agua",
+      "at": 36,
+      "slot": "top-right"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "map",
+   "from": 68,
+   "dur": 141,
+   "media": [],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "map3d",
+     "from": 0,
+     "to": 141,
+     "data": {
+      "pin": null,
+      "alert": null,
+      "weather": null
+     }
+    },
+    {
+     "type": "chips",
+     "from": 0,
+     "to": 141,
+     "data": {
+      "items": [
+       {
+        "text": "Reparan sistemas",
+        "at": 35,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "Tras tormentas",
+        "at": 70,
+        "icon": "rain",
+        "icon_file": "lab/_emoji/1f327-fe0f.webp"
+       },
+       {
+        "text": "Felipe Varela",
+        "at": 45,
+        "icon": "pin",
+        "icon_file": "lab/_emoji/1f4cd.webp"
+       }
+      ],
+      "top": 940,
+      "anchor": "none",
+      "side": "left"
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1380,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "collage",
+   "from": 209,
+   "dur": 162,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "wide",
+     "move": "swing"
+    },
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "drift"
+    },
+    {
+     "id": "p1",
+     "framing": "wide",
+     "move": "swing"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 162,
+     "data": {
+      "text": "Recambio de cañerías",
+      "at": 15,
+      "y": 470,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 162,
+     "data": {
+      "text": "Modernización eléctrico",
+      "at": 44,
+      "y": 680,
+      "angle": 5
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1120,
+    "align": "left"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "datahero",
+   "from": 371,
+   "dur": 145,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 145,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 145,
+     "data": {
+      "value": 300000.0,
+      "decimals": 0,
+      "label": "litros por hora recuperados",
+      "at": 4,
+      "prefix": "",
+      "suffix": "",
+      "y": 640
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 145,
+     "data": {
+      "text": "CAUDAL RECUPERADO",
+      "at": 30,
+      "y": 1150,
+      "angle": -4,
+      "color": "#E07A1F"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 145,
+     "data": {
+      "file": "lab/_emoji/23f0.webp",
+      "name": "reloj",
+      "at": 76,
+      "slot": "low-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1370,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 516,
+   "dur": 76,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 76,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 76,
+     "data": {
+      "icon": "shield",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f6e1-fe0f.webp"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 76,
+     "data": {
+      "file": "lab/_emoji/1f6a7.webp",
+      "name": "obra",
+      "at": 7,
+      "slot": "side-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack-xl",
+    "y": 1020,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 592,
+   "dur": 74,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 74,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 74,
+     "data": {
+      "mode": "share",
+      "line": "Compartilo con quien lo necesite",
+      "icon_file": "lab/_emoji/1f4e4.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.7
+  },
+  {
+   "type": "leak",
+   "at": 68,
+   "intensity": 0.7
+  },
+  {
+   "type": "scan",
+   "at": 82,
+   "dur": 30
+  },
+  {
+   "type": "punch",
+   "at": 113,
+   "intensity": 0.75
+  },
+  {
+   "type": "streaks",
+   "at": 209,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 224,
+   "intensity": 0.75
+  },
+  {
+   "type": "punch",
+   "at": 253,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 371,
+   "intensity": 0.7
+  },
+  {
+   "type": "burst",
+   "at": 405,
+   "x": 540,
+   "y": 730
+  },
+  {
+   "type": "shock",
+   "at": 405,
+   "x": 540,
+   "y": 730
+  },
+  {
+   "type": "punch",
+   "at": 410,
+   "intensity": 0.75
+  },
+  {
+   "type": "punch",
+   "at": 431,
+   "intensity": 0.75
+  },
+  {
+   "type": "leak",
+   "at": 516,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 523,
+   "intensity": 0.75
+  },
+  {
+   "type": "burst",
+   "at": 528,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "shock",
+   "at": 528,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "punch",
+   "at": 562,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 592,
+   "intensity": 0.7
+  }
+ ],
+ "meta": {
+  "plan_hash": "f1cd04e30295d19b5256bc44c063cd8a4e36317e67d971ec1d5d278e971ec44e",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 15,
+    "name": "Collage animado"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 31,
+    "name": "Mapa local 3D"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ],
+  "layouts": [
+   "collage",
+   "cta",
+   "datahero",
+   "glass",
+   "hero",
+   "map"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "stack-xl",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "push",
+   "diag",
+   "push"
+  ],
+  "scene_count": 6
+ }
+}

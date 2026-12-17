@@ -29,14 +29,16 @@ ALERT_COLORS = {"amarilla": "#FFC400", "naranja": "#FF7A1A", "roja": "#D7192A"}
 
 LEX = {
     "storm": r"tormenta|lluvia|precipitac|chaparr|aguacero|temporal",
-    "electric": r"electric|rayo|relampag",
+    "electric": r"(?:tormenta|actividad|descarga)s? electric|\brayos?\b|relampag",  # "tableros eléctricos" no es tormenta
     "hail": r"granizo|granizad",
     "wind": r"viento|rafaga|zonda",
     "heat": r"calor|temperatura|grados|termic|sofoc",
     "fire": r"incendi|fuego|llama|humo|bombero",
-    "money": r"\$|peso|millon|precio|costo|cuota|canasta|tarifa|salario|sueldo|presupuesto|aument",
+    "money": r"\$|peso|dolar|precio|costo|cuota|canasta|tarifa|salario|sueldo|presupuesto|aument",  # "millones" solo no es plata (236 millones de años)
     "percent": r"%|por ciento|porcentaje",
-    "health": r"dengue|mosquit|repelente|vacun|salud|hospital",
+    "dengue": r"dengue|mosquit|repelente",
+    "health": r"vacun|salud|hospital|herid|sanitari",
+    "date": r"\b(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b",
     "water": r"\bagua\b|hidrat",
     "sun": r"\bsol\b|solar|\buv\b|protector",
     "school": r"escuela|colegio|alumn|docente|educaci",
@@ -45,8 +47,8 @@ LEX = {
     "waste": r"residuo|escombro|basura|reciclaj",
     "place_scope": r"provinci|riojan|territorio",
 }
-ICONS = [("electric", "bolt"), ("hail", "hail"), ("storm", "rain"), ("heat", "thermo"), ("health", "bug"), ("water", "drop"),
-         ("sun", "sun"), ("money", "money"), ("school", "school"), ("fire", "flame"), ("waste", "truck"), ("police", "alert")]
+ICONS = [("electric", "bolt"), ("hail", "hail"), ("storm", "rain"), ("heat", "thermo"), ("dengue", "bug"), ("health", "hospital"), ("water", "drop"),
+         ("sun", "sun"), ("money", "money"), ("school", "school"), ("fire", "flame"), ("waste", "truck"), ("police", "alert"), ("date", "cal")]
 WEEKDAYS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
 MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
@@ -76,6 +78,45 @@ COMPONENT_OF = {
 
 def fold(text: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", str(text or "")) if unicodedata.category(c) != "Mn").lower()
+
+
+def date_in(text: str):
+    """Día de la semana (y fecha) dicho como fecha. Mayúscula en medio de la frase es nombre
+    propio ("Polideportivo Juan Domingo Perón"), no un día: sólo cuenta en minúscula o al
+    empezar la oración."""
+    plain = "".join(c for c in unicodedata.normalize("NFD", str(text or "")) if unicodedata.category(c) != "Mn")
+    rx = r"\b(" + "|".join(WEEKDAYS) + r")\b(?:\s+(\d{1,2}))?(?:\s+de\s+(" + "|".join(MONTHS) + r"))?"
+    for m in re.finditer(rx, plain, flags=re.IGNORECASE):
+        word = plain[m.start():m.end(1)]
+        start = not plain[:m.start()].strip() or plain[:m.start()].rstrip()[-1] in ".!?:"
+        if word.islower() or (start and m.group(2)):
+            return re.match(rx, fold(m.group(0)))
+    return None
+
+
+def complete_word(text: str, corpus: str) -> str:
+    """El guion de producción corta los rótulos a 18 caracteres aunque caiga en medio de una
+    palabra ("Parque de la Ciuda", "15 de febrero: doc"). Se repara con la nota y la voz:
+    1. si el rótulo aparece seguido de más letras, se completa ("Ciudad");
+    2. si la última palabra es el comienzo de una palabra de la nota a la que le faltan hasta
+       una letra, se completa ("cubierta" → "cubiertas");
+    3. si no, la palabra rota se quita junto con el conector o los dos puntos que quedan
+       colgando ("Muebles y", "1 de febrero:"). Nunca se agregan palabras."""
+    text = str(text or "").strip()
+    if not text or not text[-1:].isalpha():
+        return text
+    m = re.search(re.escape(text) + r"(\w+)", corpus, flags=re.IGNORECASE)
+    if m:
+        return text + m.group(1)
+    head, _, last = text.rpartition(" ")
+    if not head or re.search(r"\b" + re.escape(last) + r"\b", corpus, flags=re.IGNORECASE):
+        return text
+    longer = sorted({w.group(0) for w in re.finditer(r"\b" + re.escape(last) + r"\w+", corpus, flags=re.IGNORECASE)}, key=len)
+    if not longer:
+        return text  # no es un corte: es una palabra que la nota no usa
+    if len(longer[0]) - len(last) <= 1:  # sólo el plural o una letra final; "eléctric" → "eléctricos" cambiaría la concordancia
+        return head + " " + last + longer[0][len(last):]
+    return re.sub(r"(?:\s+(?:y|e|o|de|del|la|el|los|las|en|para|con))+$|[\s:,;-]+$", "", head).strip() or text
 
 
 def tags_of(text: str) -> set[str]:
@@ -160,7 +201,9 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
     beats = data["beats"]
     full_text = " ".join([note["title"], note["body"][:3000]])
     note_tags = tags_of(full_text)
-    plan_tags = tags_of(" ".join(b.get("text", "") for b in data["plan"]["beats"]))
+    # "Reparan el agua tras las tormentas": la tormenta ya pasó; no se dibuja lluvia sobre una obra.
+    past_weather = r"\b(?:tras|despues de|luego de|por)\s+(?:las?\s+|los?\s+)?(?:intensas\s+|fuertes\s+)?(?:tormentas?|lluvias?|temporal(?:es)?|granizadas?)\b"
+    plan_tags = tags_of(re.sub(past_weather, " ", fold(" ".join(b.get("text", "") for b in data["plan"]["beats"]))))
     sensitive = "tragic" in note_tags and "police" in note_tags
     alert = next((c for k, c in ALERT_COLORS.items() if re.search(rf"alerta {k}", fold(full_text))), None)
     tone = "storm" if {"storm", "electric", "hail"} & plan_tags else "heat" if "heat" in plan_tags and "fire" not in note_tags \
@@ -245,6 +288,7 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
         return out
 
     last_money: dict | None = None
+    corpus = str(note.get("body") or "") + " " + " ".join(w["t"] for w in words)
     for bi, b in enumerate(beats):
         f0, f1 = int(b["from"]), int(b["to"])
         if bi == len(beats) - 1:
@@ -254,7 +298,7 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
         bwords = [w for w in words if f0 <= w["f"] < f1]
         local = lambda absf: max(0, absf - f0)  # noqa: E731
         layout = b["layout"]
-        items = b.get("items") or []
+        items = [dict(i, text=complete_word(i["text"], corpus)) for i in b.get("items") or []]
 
         if bi == 0:  # ── gancho
             m = data["media"].get("video") and [{"id": "v0", "framing": "wide", "move": "push"}] or \
@@ -321,7 +365,7 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
         mref: list[dict] = []
         place = data.get("place")
         value = parse_number(str(b.get("value") or "")) if b.get("value") else None
-        date_m = re.search(r"\b(" + "|".join(WEEKDAYS) + r")\b(?:\s+(\d{1,2}))?(?:\s+de\s+(" + "|".join(MONTHS) + r"))?", fold(btxt))
+        date_m = date_in(btxt)
         time_m = re.search(r"\b(\d{1,2})(?:[:.](\d{2}))?\s*(?:h|hs|horas)\b", fold(btxt))
 
         card = b.get("card") or ""
@@ -382,7 +426,7 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             if lay == "detail":
                 mref[0]["move"] = "detail"
             for k, it in enumerate(items):
-                graphics.append({"type": "ribbon", "from": 0, "to": f1 - f0, "data": {"text": it["text"], "at": local(it["at"]), "y": 520 + k * 230,
+                graphics.append({"type": "ribbon", "from": 0, "to": f1 - f0, "data": {"text": it["text"], "at": local(it["at"]), "y": 470 + k * 210,
                                                                                       "angle": -7 if k % 2 == 0 else 5}})
             used += [lay, "ribbon"] if items else [lay]
             cap_style, cap_y = rot.pick("cap", ["anchored", "stack", "mask"]), 1120
@@ -518,9 +562,10 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             graphics.append({"type": "cartel", "from": 0, "to": f1 - f0, "data": dict(neg, at=local(bwords[0]["f"]) + 6 if bwords else 6, y=700)})
             cap_style, cap_y = "karaoke", 1380
             used.append("cartel")
-        elif lay in ("hero", "detail", "storm") and (b.get("value") or items) and not any(g["type"] in ("stamp", "chips") for g in graphics):
+        elif lay in ("hero", "detail", "storm") and (b.get("value") or items) and not any(g["type"] in ("stamp", "chips", "ribbon") for g in graphics):
             c = style.cartel_for(b, btxt) or {"kicker": "", "value": items[0]["text"].upper()}
             graphics.append({"type": "cartel", "from": 0, "to": f1 - f0, "data": dict(c, at=local(items[0]["at"]) if items else 10, y=1010)})
+            cap_style, cap_y = "karaoke", 1380  # el cartel ocupa la franja media: el subtítulo va abajo, nunca encima
             used.append("cartel")
         # Compatibilidad de capas: sobre objetos 3D o con una cinta de detalle, el subtítulo va en panel compacto abajo.
         if any(g["type"] in ("coins3d", "ribbon") for g in graphics) and lay in ("datahero", "glass"):

@@ -136,6 +136,43 @@ def stage_emoji(plan: dict) -> None:
         shutil.copyfile(src / name, dst / name)
 
 
+TRUE_PEAK_MAX = -1.5  # dBFS, medido después del AAC (Instagram recomienda ≤ −1)
+
+
+def true_peak(path: Path) -> float:
+    """Pico real (dBTP, sobremuestreado) del audio ya codificado, con el ebur128 de ffmpeg."""
+    import re
+
+    res = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-map", "0:a:0", "-af", "ebur128=peak=true", "-f", "null", "-"],
+                         capture_output=True, text=True, encoding="utf-8", errors="replace")
+    found = re.findall(r"Peak:\s+(-?[\d.]+|-inf)\s+dBFS", res.stderr)
+    return float(found[-1]) if found and found[-1] != "-inf" else -99.0
+
+
+def finish_audio(src: Path, final: Path) -> float:
+    """Loudnorm a −14 LUFS + limitador, y control del pico real DESPUÉS de codificar.
+    Con el audio crudo de Remotion (sobrepicos en float) la primera pasada puede dejar
+    picos > 0 dBFS; una segunda pasada de la misma cadena sobre el resultado ya nivelado
+    los deja bajo el máximo sin perder volumen. Si aun así no alcanza, se baja la ganancia
+    lo justo. El video siempre se copia. Devuelve el pico final."""
+    chain = "loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.7:level=false"
+    tmp = final.with_name(final.stem + "_pass.mp4")
+    source, gain, tp = src, 0.0, 99.0
+    for attempt in range(4):
+        af = chain + (f",volume={gain:.2f}dB" if gain else "")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-c:v", "copy", "-af", af, "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                        "-movflags", "+faststart", str(final)], check=True)
+        tp = true_peak(final)
+        if tp <= TRUE_PEAK_MAX:
+            break
+        shutil.copyfile(final, tmp)
+        source = tmp
+        if attempt >= 1:
+            gain = -(tp - TRUE_PEAK_MAX + 0.3)
+    tmp.unlink(missing_ok=True)
+    return tp
+
+
 def render_after(manifest: Path, *, seed: int = 7) -> Path:
     from lab.motion import planner
 
@@ -156,9 +193,7 @@ def render_after(manifest: Path, *, seed: int = 7) -> Path:
     if result.returncode != 0:
         raise SystemExit(f"Render DESPUÉS falló:\n{(result.stderr or result.stdout)[-3000:]}")
     final = out / "after.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-c:v", "copy", "-af",
-                    "loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.7:level=false", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(final)],
-                   check=True)
+    finish_audio(raw, final)
     raw.unlink()
     (out / "after_render.json").write_text(json.dumps({"seconds": round(time.monotonic() - started, 1), "command": cmd[1:]},
                                                       ensure_ascii=False, indent=1), encoding="utf-8")

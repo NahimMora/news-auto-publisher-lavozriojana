@@ -1,0 +1,936 @@
+{
+ "version": "motion-lab/4",
+ "fps": 30,
+ "totalFrames": 600,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ÚLTIMO MOMENTO",
+ "accent": "#8B3FD9",
+ "theme": {
+  "accent": "#8B3FD9",
+  "second": "#FF5DA2",
+  "base": "#1B0A30",
+  "pattern": "dots",
+  "energy": 0.7,
+  "glitch": false,
+  "section": "cultura"
+ },
+ "title": "Reconstruyen el esqueleto del \"abuelo de los dinosaurios\" en Talampaya",
+ "credit": "FOTOS: FÉNIX",
+ "place": null,
+ "voice": "lab/um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -18.5
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 69,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 205,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 334,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 441,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 517,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 523,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino/foto.jpg",
+   "kind": "photo",
+   "w": 995,
+   "h": 560,
+   "focusX": 0.467,
+   "focusY": 0.508
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Reconstruyen",
+   "f": 0,
+   "e": 24,
+   "key": false
+  },
+  {
+   "t": "al",
+   "f": 24,
+   "e": 28,
+   "key": false
+  },
+  {
+   "t": "abuelo",
+   "f": 28,
+   "e": 40,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 40,
+   "e": 45,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 45,
+   "e": 51,
+   "key": false
+  },
+  {
+   "t": "dinosaurios!",
+   "f": 51,
+   "e": 76,
+   "key": false
+  },
+  {
+   "t": "Investigadores",
+   "f": 76,
+   "e": 100,
+   "key": false
+  },
+  {
+   "t": "del",
+   "f": 100,
+   "e": 105,
+   "key": false
+  },
+  {
+   "t": "CONICET",
+   "f": 105,
+   "e": 118,
+   "key": true
+  },
+  {
+   "t": "reconstruyeron",
+   "f": 118,
+   "e": 143,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 143,
+   "e": 144,
+   "key": false
+  },
+  {
+   "t": "esqueleto",
+   "f": 144,
+   "e": 156,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 156,
+   "e": 162,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 162,
+   "e": 165,
+   "key": false
+  },
+  {
+   "t": "reptil",
+   "f": 165,
+   "e": 182,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 182,
+   "e": 187,
+   "key": false
+  },
+  {
+   "t": "Talampaya.",
+   "f": 187,
+   "e": 212,
+   "key": true
+  },
+  {
+   "t": "El",
+   "f": 212,
+   "e": 217,
+   "key": false
+  },
+  {
+   "t": "hallazgo",
+   "f": 217,
+   "e": 232,
+   "key": false
+  },
+  {
+   "t": "permite",
+   "f": 232,
+   "e": 246,
+   "key": false
+  },
+  {
+   "t": "conocer",
+   "f": 246,
+   "e": 259,
+   "key": false
+  },
+  {
+   "t": "rasgos",
+   "f": 259,
+   "e": 271,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 271,
+   "e": 281,
+   "key": false
+  },
+  {
+   "t": "este",
+   "f": 281,
+   "e": 284,
+   "key": false
+  },
+  {
+   "t": "depredador",
+   "f": 284,
+   "e": 302,
+   "key": true
+  },
+  {
+   "t": "nocturno",
+   "f": 302,
+   "e": 317,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 317,
+   "e": 319,
+   "key": false
+  },
+  {
+   "t": "muy",
+   "f": 319,
+   "e": 325,
+   "key": false
+  },
+  {
+   "t": "ágil.",
+   "f": 325,
+   "e": 341,
+   "key": true
+  },
+  {
+   "t": "Este",
+   "f": 341,
+   "e": 348,
+   "key": false
+  },
+  {
+   "t": "ejemplar",
+   "f": 348,
+   "e": 362,
+   "key": false
+  },
+  {
+   "t": "medía",
+   "f": 362,
+   "e": 371,
+   "key": false
+  },
+  {
+   "t": "cerca",
+   "f": 371,
+   "e": 381,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 381,
+   "e": 384,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 384,
+   "e": 388,
+   "key": false
+  },
+  {
+   "t": "metro",
+   "f": 388,
+   "e": 396,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 396,
+   "e": 400,
+   "key": false
+  },
+  {
+   "t": "largo",
+   "f": 400,
+   "e": 413,
+   "key": true
+  },
+  {
+   "t": "según",
+   "f": 413,
+   "e": 419,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 419,
+   "e": 427,
+   "key": false
+  },
+  {
+   "t": "estudios.",
+   "f": 427,
+   "e": 448,
+   "key": true
+  },
+  {
+   "t": "El",
+   "f": 448,
+   "e": 451,
+   "key": false
+  },
+  {
+   "t": "descubrimiento",
+   "f": 451,
+   "e": 474,
+   "key": true
+  },
+  {
+   "t": "aporta",
+   "f": 474,
+   "e": 484,
+   "key": false
+  },
+  {
+   "t": "datos",
+   "f": 484,
+   "e": 492,
+   "key": false
+  },
+  {
+   "t": "sobre",
+   "f": 492,
+   "e": 500,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 500,
+   "e": 503,
+   "key": false
+  },
+  {
+   "t": "evolución.",
+   "f": 503,
+   "e": 524,
+   "key": true
+  },
+  {
+   "t": "Seguí",
+   "f": 524,
+   "e": 535,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 535,
+   "e": 537,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 537,
+   "e": 541,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 541,
+   "e": 548,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 548,
+   "e": 563,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 73,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 73,
+     "data": {
+      "text": "¡Reconstruyen al abuelo de los dinosaurios!",
+      "keys": [
+       "dinosaurios"
+      ],
+      "y": 560,
+      "color": "#8B3FD9"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "map",
+   "from": 73,
+   "dur": 136,
+   "media": [],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "map3d",
+     "from": 0,
+     "to": 136,
+     "data": {
+      "pin": null,
+      "alert": null,
+      "weather": null
+     }
+    },
+    {
+     "type": "chips",
+     "from": 0,
+     "to": 136,
+     "data": {
+      "items": [
+       {
+        "text": "Reconstrucción",
+        "at": 45,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "236 millones",
+        "at": 68,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "Talampaya",
+        "at": 114,
+        "icon": "pin",
+        "icon_file": "lab/_emoji/1f4cd.webp"
+       }
+      ],
+      "top": 940,
+      "anchor": "none",
+      "side": "left"
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1380,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "detail",
+   "from": 209,
+   "dur": 129,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "detail"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 129,
+     "data": {
+      "text": "Depredador nocturno",
+      "at": 75,
+      "y": 470,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 129,
+     "data": {
+      "text": "Ágil",
+      "at": 116,
+      "y": 680,
+      "angle": 5
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1120,
+    "align": "left"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "hero",
+   "from": 338,
+   "dur": 107,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "drift",
+     "from": 0
+    },
+    {
+     "id": "p0",
+     "framing": "detail",
+     "move": "detail",
+     "from": 75
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 107,
+     "data": {
+      "file": "lab/_emoji/1f4ca.webp",
+      "name": "grafico",
+      "at": 89,
+      "slot": "top-right",
+      "k": 0
+     }
+    },
+    {
+     "type": "cartel",
+     "from": 0,
+     "to": 107,
+     "data": {
+      "kicker": "LARGO DEL REPTIL",
+      "value": "UN METRO",
+      "at": 62,
+      "y": 1010
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1380,
+    "align": "right"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 445,
+   "dur": 76,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 76,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 76,
+     "data": {
+      "icon": "shield",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f6e1-fe0f.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1020,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 521,
+   "dur": 79,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 79,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 79,
+     "data": {
+      "mode": "comment",
+      "line": "¿Cómo te afecta? Contanos",
+      "icon_file": "lab/_emoji/1f4ac.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "speed",
+   "at": 3,
+   "dur": 22
+  },
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.78
+  },
+  {
+   "type": "leak",
+   "at": 73,
+   "intensity": 0.78
+  },
+  {
+   "type": "scan",
+   "at": 87,
+   "dur": 30
+  },
+  {
+   "type": "punch",
+   "at": 105,
+   "intensity": 0.85
+  },
+  {
+   "type": "punch",
+   "at": 187,
+   "intensity": 0.85
+  },
+  {
+   "type": "slabs",
+   "at": 209,
+   "intensity": 0.78
+  },
+  {
+   "type": "punch",
+   "at": 284,
+   "intensity": 0.85
+  },
+  {
+   "type": "punch",
+   "at": 325,
+   "intensity": 0.85
+  },
+  {
+   "type": "streaks",
+   "at": 338,
+   "intensity": 0.78
+  },
+  {
+   "type": "punch",
+   "at": 388,
+   "intensity": 0.85
+  },
+  {
+   "type": "punch",
+   "at": 427,
+   "intensity": 0.85
+  },
+  {
+   "type": "slabs",
+   "at": 445,
+   "intensity": 0.78
+  },
+  {
+   "type": "punch",
+   "at": 451,
+   "intensity": 0.85
+  },
+  {
+   "type": "burst",
+   "at": 457,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "shock",
+   "at": 457,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "punch",
+   "at": 503,
+   "intensity": 0.85
+  },
+  {
+   "type": "leak",
+   "at": 521,
+   "intensity": 0.78
+  }
+ ],
+ "meta": {
+  "plan_hash": "41272b03ca92a22923293861cc6987ec9a86c5c9b8f68ea6a976d87c1387fbe2",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 18,
+    "name": "Detalle/zoom"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 31,
+    "name": "Mapa local 3D"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 54,
+    "name": "Líneas de velocidad"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 69,
+    "name": "Cartel narrativo"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "detail",
+   "glass",
+   "hero",
+   "map"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "iris",
+   "diag",
+   "iris"
+  ],
+  "scene_count": 6
+ }
+}

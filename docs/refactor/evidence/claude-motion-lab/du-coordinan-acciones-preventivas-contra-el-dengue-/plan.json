@@ -1,0 +1,907 @@
+{
+ "version": "motion-lab/4",
+ "fps": 30,
+ "totalFrames": 665,
+ "seed": 7,
+ "kind": "du",
+ "badge": "DATO ÚTIL",
+ "accent": "#19A7CE",
+ "theme": {
+  "accent": "#19A7CE",
+  "second": "#FFFFFF",
+  "base": "#05253A",
+  "pattern": "plus",
+  "energy": 0.4,
+  "glitch": false,
+  "section": "salud"
+ },
+ "title": "Coordinan acciones preventivas contra el dengue ante la llegada del verano",
+ "credit": "FOTOS: MEDIOS RIOJA",
+ "place": null,
+ "voice": "lab/du-coordinan-acciones-preventivas-contra-el-dengue-/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -17.4
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 77,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 198,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 322,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 464,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 589,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 595,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/du-coordinan-acciones-preventivas-contra-el-dengue-/foto.jpg",
+   "kind": "photo",
+   "w": 1400,
+   "h": 932,
+   "focusX": 0.449,
+   "focusY": 0.37
+  }
+ ],
+ "words": [
+  {
+   "t": "¿Cómo",
+   "f": 0,
+   "e": 9,
+   "key": false
+  },
+  {
+   "t": "prevenir",
+   "f": 9,
+   "e": 22,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 22,
+   "e": 26,
+   "key": false
+  },
+  {
+   "t": "dengue",
+   "f": 26,
+   "e": 35,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 35,
+   "e": 37,
+   "key": false
+  },
+  {
+   "t": "casa?",
+   "f": 37,
+   "e": 53,
+   "key": false
+  },
+  {
+   "t": "Tomá",
+   "f": 53,
+   "e": 84,
+   "key": false
+  },
+  {
+   "t": "nota.",
+   "f": 84,
+   "e": 85,
+   "key": false
+  },
+  {
+   "t": "Lo",
+   "f": 84,
+   "e": 87,
+   "key": false
+  },
+  {
+   "t": "primero",
+   "f": 87,
+   "e": 100,
+   "key": false
+  },
+  {
+   "t": "es",
+   "f": 100,
+   "e": 103,
+   "key": false
+  },
+  {
+   "t": "eliminar",
+   "f": 103,
+   "e": 117,
+   "key": true
+  },
+  {
+   "t": "recipientes",
+   "f": 117,
+   "e": 137,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 137,
+   "e": 140,
+   "key": false
+  },
+  {
+   "t": "desuso",
+   "f": 140,
+   "e": 148,
+   "key": false
+  },
+  {
+   "t": "que",
+   "f": 148,
+   "e": 158,
+   "key": false
+  },
+  {
+   "t": "acumulen",
+   "f": 158,
+   "e": 176,
+   "key": true
+  },
+  {
+   "t": "mucha",
+   "f": 176,
+   "e": 187,
+   "key": false
+  },
+  {
+   "t": "agua.",
+   "f": 187,
+   "e": 205,
+   "key": true
+  },
+  {
+   "t": "Para",
+   "f": 205,
+   "e": 213,
+   "key": false
+  },
+  {
+   "t": "las",
+   "f": 213,
+   "e": 217,
+   "key": false
+  },
+  {
+   "t": "mascotas",
+   "f": 217,
+   "e": 230,
+   "key": false
+  },
+  {
+   "t": "debés",
+   "f": 230,
+   "e": 239,
+   "key": false
+  },
+  {
+   "t": "cambiar",
+   "f": 239,
+   "e": 254,
+   "key": true
+  },
+  {
+   "t": "diariamente",
+   "f": 254,
+   "e": 269,
+   "key": true
+  },
+  {
+   "t": "el",
+   "f": 269,
+   "e": 278,
+   "key": false
+  },
+  {
+   "t": "agua",
+   "f": 278,
+   "e": 282,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 282,
+   "e": 290,
+   "key": false
+  },
+  {
+   "t": "limpiar",
+   "f": 290,
+   "e": 300,
+   "key": true
+  },
+  {
+   "t": "bebederos.",
+   "f": 300,
+   "e": 329,
+   "key": true
+  },
+  {
+   "t": "En",
+   "f": 329,
+   "e": 332,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 332,
+   "e": 338,
+   "key": false
+  },
+  {
+   "t": "exterior",
+   "f": 338,
+   "e": 351,
+   "key": false
+  },
+  {
+   "t": "es",
+   "f": 351,
+   "e": 354,
+   "key": false
+  },
+  {
+   "t": "necesario",
+   "f": 354,
+   "e": 370,
+   "key": false
+  },
+  {
+   "t": "limpiar",
+   "f": 370,
+   "e": 384,
+   "key": true
+  },
+  {
+   "t": "canaletas",
+   "f": 384,
+   "e": 401,
+   "key": true
+  },
+  {
+   "t": "y",
+   "f": 401,
+   "e": 403,
+   "key": false
+  },
+  {
+   "t": "desagües",
+   "f": 402,
+   "e": 419,
+   "key": false
+  },
+  {
+   "t": "con",
+   "f": 419,
+   "e": 426,
+   "key": false
+  },
+  {
+   "t": "mucha",
+   "f": 426,
+   "e": 438,
+   "key": false
+  },
+  {
+   "t": "frecuencia.",
+   "f": 438,
+   "e": 471,
+   "key": true
+  },
+  {
+   "t": "Muy",
+   "f": 471,
+   "e": 477,
+   "key": false
+  },
+  {
+   "t": "importante",
+   "f": 477,
+   "e": 496,
+   "key": false
+  },
+  {
+   "t": "es",
+   "f": 496,
+   "e": 500,
+   "key": false
+  },
+  {
+   "t": "tapar",
+   "f": 500,
+   "e": 509,
+   "key": true
+  },
+  {
+   "t": "correctamente",
+   "f": 509,
+   "e": 536,
+   "key": true
+  },
+  {
+   "t": "todos",
+   "f": 536,
+   "e": 544,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 544,
+   "e": 555,
+   "key": false
+  },
+  {
+   "t": "tanques",
+   "f": 555,
+   "e": 562,
+   "key": true
+  },
+  {
+   "t": "y",
+   "f": 562,
+   "e": 564,
+   "key": false
+  },
+  {
+   "t": "las",
+   "f": 564,
+   "e": 570,
+   "key": false
+  },
+  {
+   "t": "cisternas.",
+   "f": 570,
+   "e": 596,
+   "key": false
+  },
+  {
+   "t": "Compartilo",
+   "f": 596,
+   "e": 608,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 608,
+   "e": 609,
+   "key": false
+  },
+  {
+   "t": "guardalo.",
+   "f": 609,
+   "e": 621,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 81,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 81,
+     "data": {
+      "text": "¿Cómo prevenir el dengue en casa?",
+      "keys": [
+       "Tomá"
+      ],
+      "y": 1010,
+      "color": "#19A7CE"
+     }
+    },
+    {
+     "type": "closer",
+     "from": 0,
+     "to": 81,
+     "data": {
+      "kind": "note",
+      "label": "TOMÁ NOTA",
+      "emoji": [
+       "1f4dd",
+       "270d-fe0f"
+      ],
+      "at": 53,
+      "y": 470,
+      "files": [
+       "lab/_emoji/1f4dd.webp",
+       "lab/_emoji/270d-fe0f.webp"
+      ]
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 81,
+     "data": {
+      "file": "lab/_emoji/1f99f.webp",
+      "name": "mosquito",
+      "at": 26,
+      "slot": "top-right"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "glass",
+   "from": 81,
+   "dur": 121,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 121,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "keyfact",
+     "from": 0,
+     "to": 121,
+     "data": {
+      "kicker": "ACCIÓN PRINCIPAL",
+      "text": "ELIMINAR RECIPIENTES",
+      "detail": "",
+      "icon": "drop",
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4a7.webp"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 121,
+     "data": {
+      "file": "lab/_emoji/1f4a7.webp",
+      "name": "agua",
+      "at": 106,
+      "slot": "side-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "glass",
+   "from": 202,
+   "dur": 124,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 124,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "keyfact",
+     "from": 0,
+     "to": 124,
+     "data": {
+      "kicker": "CUIDADO DE MASCOTAS",
+      "text": "LIMPIAR BEBEDEROS",
+      "detail": "",
+      "icon": "drop",
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4a7.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "glass",
+   "from": 326,
+   "dur": 142,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 142,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "keyfact",
+     "from": 0,
+     "to": 142,
+     "data": {
+      "kicker": "MANTENIMIENTO EXTERIOR",
+      "text": "LIMPIAR CANALETAS",
+      "detail": "",
+      "icon": "info",
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 468,
+   "dur": 125,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 125,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "keyfact",
+     "from": 0,
+     "to": 125,
+     "data": {
+      "kicker": "TANQUES Y CISTERNAS",
+      "text": "TAPAR TANQUES",
+      "detail": "Correctamente",
+      "icon": "info",
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 593,
+   "dur": 72,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 72,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 72,
+     "data": {
+      "mode": "share",
+      "line": "Compartilo con quien lo necesite",
+      "icon_file": "lab/_emoji/1f4e4.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.66
+  },
+  {
+   "type": "leak",
+   "at": 81,
+   "intensity": 0.66
+  },
+  {
+   "type": "shock",
+   "at": 94,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "punch",
+   "at": 103,
+   "intensity": 0.7
+  },
+  {
+   "type": "streaks",
+   "at": 202,
+   "intensity": 0.66
+  },
+  {
+   "type": "shock",
+   "at": 215,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "punch",
+   "at": 239,
+   "intensity": 0.7
+  },
+  {
+   "type": "leak",
+   "at": 326,
+   "intensity": 0.66
+  },
+  {
+   "type": "shock",
+   "at": 339,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "punch",
+   "at": 370,
+   "intensity": 0.7
+  },
+  {
+   "type": "streaks",
+   "at": 468,
+   "intensity": 0.66
+  },
+  {
+   "type": "shock",
+   "at": 481,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "punch",
+   "at": 500,
+   "intensity": 0.7
+  },
+  {
+   "type": "leak",
+   "at": 593,
+   "intensity": 0.66
+  }
+ ],
+ "meta": {
+  "plan_hash": "e7ab8bf289340d1eb1a71edd105ad08a8a257b131f22d9828526eb9885f9640d",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 71,
+    "name": "Libreta 'Tomá nota'"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "push",
+   "diag",
+   "iris",
+   "push"
+  ],
+  "scene_count": 6
+ }
+}

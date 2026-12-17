@@ -1,0 +1,947 @@
+{
+ "version": "motion-lab/4",
+ "fps": 30,
+ "totalFrames": 567,
+ "seed": 7,
+ "kind": "du",
+ "badge": "DATO ÚTIL",
+ "accent": "#2D6CDF",
+ "theme": {
+  "accent": "#2D6CDF",
+  "second": "#FFD23F",
+  "base": "#0A1C45",
+  "pattern": "notebook",
+  "energy": 0.5,
+  "glitch": false,
+  "section": "educacion"
+ },
+ "title": "Calendario escolar 2027: inicio de clases y fechas clave",
+ "credit": "FOTOS: NUEVA RIOJA",
+ "place": null,
+ "voice": "lab/du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -17.9
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 78,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 181,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 285,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 305,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 322,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 334,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 387,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 489,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 495,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo/foto.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 630,
+   "focusX": 0.553,
+   "focusY": 0.51
+  },
+  {
+   "id": "p1",
+   "file": "lab/du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo/galeria_1.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 600,
+   "focusX": 0.549,
+   "focusY": 0.491
+  }
+ ],
+ "words": [
+  {
+   "t": "¿Tenés",
+   "f": 0,
+   "e": 10,
+   "key": false
+  },
+  {
+   "t": "hijos",
+   "f": 10,
+   "e": 20,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 20,
+   "e": 24,
+   "key": false
+  },
+  {
+   "t": "edad",
+   "f": 24,
+   "e": 32,
+   "key": false
+  },
+  {
+   "t": "escolar?",
+   "f": 32,
+   "e": 50,
+   "key": false
+  },
+  {
+   "t": "Guardá",
+   "f": 50,
+   "e": 62,
+   "key": false
+  },
+  {
+   "t": "estas",
+   "f": 62,
+   "e": 71,
+   "key": false
+  },
+  {
+   "t": "fechas.",
+   "f": 71,
+   "e": 85,
+   "key": false
+  },
+  {
+   "t": "Las",
+   "f": 85,
+   "e": 90,
+   "key": false
+  },
+  {
+   "t": "clases",
+   "f": 90,
+   "e": 100,
+   "key": true
+  },
+  {
+   "t": "comienzan",
+   "f": 100,
+   "e": 116,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 116,
+   "e": 119,
+   "key": false
+  },
+  {
+   "t": "martes",
+   "f": 119,
+   "e": 134,
+   "key": false
+  },
+  {
+   "t": "2",
+   "f": 134,
+   "e": 135,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 135,
+   "e": 137,
+   "key": false
+  },
+  {
+   "t": "marzo",
+   "f": 137,
+   "e": 147,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 147,
+   "e": 151,
+   "key": false
+  },
+  {
+   "t": "2027.",
+   "f": 151,
+   "e": 188,
+   "key": true
+  },
+  {
+   "t": "El",
+   "f": 188,
+   "e": 191,
+   "key": false
+  },
+  {
+   "t": "receso",
+   "f": 191,
+   "e": 202,
+   "key": true
+  },
+  {
+   "t": "invernal",
+   "f": 202,
+   "e": 213,
+   "key": false
+  },
+  {
+   "t": "está",
+   "f": 213,
+   "e": 219,
+   "key": false
+  },
+  {
+   "t": "programado",
+   "f": 219,
+   "e": 239,
+   "key": false
+  },
+  {
+   "t": "del",
+   "f": 239,
+   "e": 242,
+   "key": false
+  },
+  {
+   "t": "12",
+   "f": 242,
+   "e": 254,
+   "key": true
+  },
+  {
+   "t": "al",
+   "f": 254,
+   "e": 258,
+   "key": false
+  },
+  {
+   "t": "23",
+   "f": 258,
+   "e": 272,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 272,
+   "e": 274,
+   "key": false
+  },
+  {
+   "t": "julio.",
+   "f": 274,
+   "e": 292,
+   "key": true
+  },
+  {
+   "t": "Los",
+   "f": 292,
+   "e": 296,
+   "key": false
+  },
+  {
+   "t": "equipos",
+   "f": 296,
+   "e": 305,
+   "key": true
+  },
+  {
+   "t": "técnicos,",
+   "f": 305,
+   "e": 322,
+   "key": false
+  },
+  {
+   "t": "directivos",
+   "f": 322,
+   "e": 333,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 333,
+   "e": 334,
+   "key": false
+  },
+  {
+   "t": "docentes",
+   "f": 334,
+   "e": 347,
+   "key": true
+  },
+  {
+   "t": "presentan",
+   "f": 347,
+   "e": 362,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 362,
+   "e": 365,
+   "key": false
+  },
+  {
+   "t": "febrero.",
+   "f": 365,
+   "e": 394,
+   "key": false
+  },
+  {
+   "t": "Las",
+   "f": 394,
+   "e": 399,
+   "key": false
+  },
+  {
+   "t": "clases",
+   "f": 399,
+   "e": 409,
+   "key": false
+  },
+  {
+   "t": "finalizarán",
+   "f": 409,
+   "e": 427,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 427,
+   "e": 430,
+   "key": false
+  },
+  {
+   "t": "viernes",
+   "f": 430,
+   "e": 444,
+   "key": false
+  },
+  {
+   "t": "3",
+   "f": 444,
+   "e": 447,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 447,
+   "e": 450,
+   "key": false
+  },
+  {
+   "t": "diciembre",
+   "f": 450,
+   "e": 465,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 465,
+   "e": 478,
+   "key": false
+  },
+  {
+   "t": "2027.",
+   "f": 478,
+   "e": 496,
+   "key": true
+  },
+  {
+   "t": "Compartilo",
+   "f": 496,
+   "e": 526,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 526,
+   "e": 530,
+   "key": false
+  },
+  {
+   "t": "guardalo.",
+   "f": 530,
+   "e": 537,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 82,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 82,
+     "data": {
+      "text": "¿Tenés hijos en edad escolar? Guardá estas fechas.",
+      "keys": [
+       "fechas"
+      ],
+      "y": 560,
+      "color": "#2D6CDF"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 82,
+     "data": {
+      "file": "lab/_emoji/1f4c5.webp",
+      "name": "calendario",
+      "at": 71,
+      "slot": "top-right"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "glass",
+   "from": 82,
+   "dur": 103,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 103,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "calendar",
+     "from": 0,
+     "to": 103,
+     "data": {
+      "weekday": "MARTES",
+      "day": "2",
+      "month": "MARZO",
+      "at": 4
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 103,
+     "data": {
+      "file": "lab/_emoji/1f3eb.webp",
+      "name": "escuela",
+      "at": 8,
+      "slot": "side-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1300,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "glass",
+   "from": 185,
+   "dur": 104,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 104,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "keyfact",
+     "from": 0,
+     "to": 104,
+     "data": {
+      "kicker": "RECESO INVERNAL",
+      "text": "12 AL 23 DE JULIO",
+      "detail": "",
+      "icon": "cal",
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4c5.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "steps",
+   "from": 289,
+   "dur": 102,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 102,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "steps",
+     "from": 0,
+     "to": 102,
+     "data": {
+      "items": [
+       {
+        "text": "1 de febrero",
+        "at": 16,
+        "icon": "cal",
+        "icon_file": "lab/_emoji/1f4c5.webp"
+       },
+       {
+        "text": "10 de febrero",
+        "at": 33,
+        "icon": "cal",
+        "icon_file": "lab/_emoji/1f4c5.webp"
+       },
+       {
+        "text": "15 de febrero",
+        "at": 45,
+        "icon": "cal",
+        "icon_file": "lab/_emoji/1f4c5.webp"
+       }
+      ],
+      "top": 470
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 391,
+   "dur": 102,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 102,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "calendar",
+     "from": 0,
+     "to": 102,
+     "data": {
+      "weekday": "VIERNES",
+      "day": "3",
+      "month": "DICIEMBRE",
+      "at": 4
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1300,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 493,
+   "dur": 74,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 74,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 74,
+     "data": {
+      "mode": "comment",
+      "line": "¿Cómo te afecta? Contanos",
+      "icon_file": "lab/_emoji/1f4ac.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.7
+  },
+  {
+   "type": "streaks",
+   "at": 82,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 90,
+   "intensity": 0.75
+  },
+  {
+   "type": "burst",
+   "at": 100,
+   "x": 540,
+   "y": 640
+  },
+  {
+   "type": "shock",
+   "at": 100,
+   "x": 540,
+   "y": 640
+  },
+  {
+   "type": "punch",
+   "at": 134,
+   "intensity": 0.75
+  },
+  {
+   "type": "leak",
+   "at": 185,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 191,
+   "intensity": 0.75
+  },
+  {
+   "type": "burst",
+   "at": 198,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "shock",
+   "at": 198,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "punch",
+   "at": 242,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 289,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 296,
+   "intensity": 0.75
+  },
+  {
+   "type": "scan",
+   "at": 303,
+   "dur": 30
+  },
+  {
+   "type": "punch",
+   "at": 334,
+   "intensity": 0.75
+  },
+  {
+   "type": "streaks",
+   "at": 391,
+   "intensity": 0.7
+  },
+  {
+   "type": "burst",
+   "at": 409,
+   "x": 540,
+   "y": 640
+  },
+  {
+   "type": "shock",
+   "at": 409,
+   "x": 540,
+   "y": 640
+  },
+  {
+   "type": "punch",
+   "at": 444,
+   "intensity": 0.75
+  },
+  {
+   "type": "punch",
+   "at": 478,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 493,
+   "intensity": 0.7
+  }
+ ],
+ "meta": {
+  "plan_hash": "3fea545ccce50f12ba970342aeae9373aab3336481e49d4f8418731484b2ce68",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 40,
+    "name": "Calendario"
+   },
+   {
+    "n": 41,
+    "name": "Pasos/proceso"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "glass",
+   "hero",
+   "steps"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "push",
+   "diag",
+   "iris",
+   "push"
+  ],
+  "scene_count": 6
+ }
+}

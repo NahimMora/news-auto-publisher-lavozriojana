@@ -1,0 +1,212 @@
+{
+ "case": "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+ "kind": "du",
+ "url": "https://lavozriojana.com/noticias/el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+ "holdout": false,
+ "note": {
+  "title": "Calendario escolar 2027: inicio de clases y fechas clave",
+  "published_at": 1797375872.0,
+  "section": "educacion",
+  "source_name": "Nueva Rioja"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
+  "planner": "motion-lab/4",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind du --url https://lavozriojana.com/noticias/el-ciclo-lectivo-2027-comenzara-el-2-de-marzo --before --after",
+  "plan_only": "python -m lab.motion.run --kind du --url https://lavozriojana.com/noticias/el-ciclo-lectivo-2027-comenzara-el-2-de-marzo --plan-only"
+ },
+ "input_sha256": "5000a398792c3c6620a1a5e7c03c3c6934c935489423d1f6698498b078b51abf",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "1edf15c43f233c25aa77ed1a430109118fa8446eb222ce79988bcabd9b7a47df",
+   "size": "1200x630"
+  },
+  {
+   "file": "galeria_1.jpg",
+   "origin": "galeria",
+   "sha256": "d44e4d02a248b71f06d8531c144ae91cb8d75232ae79653532f808fddd0cf74a",
+   "size": "900x600"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 17.899458,
+  "sha256": "dc6560feca35dfca294b1fb52894df2b38aec50dd5aadd82b394a393431c75da"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "3fea545ccce50f12ba970342aeae9373aab3336481e49d4f8418731484b2ce68",
+ "plan_meta": {
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "glass",
+   "hero",
+   "steps"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "push",
+   "diag",
+   "iris",
+   "push"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 40,
+    "name": "Calendario"
+   },
+   {
+    "n": 41,
+    "name": "Pasos/proceso"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 18.94,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 7799965,
+  "sha256": "3895be7c335fa74c18c9a3c4e0485867f63478a3faa5ecf87cef3e2346425988"
+ },
+ "after": {
+  "seconds": 19.06,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 24638566,
+  "sha256": "4ba1aa819d54c4c49e5a00c19404c5f17e943f9bb9aedb8e7c334e99e00307bb"
+ },
+ "after_render": {
+  "seconds": 45.6,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

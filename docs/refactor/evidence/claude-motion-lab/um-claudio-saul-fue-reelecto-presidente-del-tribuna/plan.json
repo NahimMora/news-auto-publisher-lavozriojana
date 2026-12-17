@@ -1,0 +1,909 @@
+{
+ "version": "motion-lab/4",
+ "fps": 30,
+ "totalFrames": 748,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ÚLTIMO MOMENTO",
+ "accent": "#3F6FD8",
+ "theme": {
+  "accent": "#3F6FD8",
+  "second": "#9CC3FF",
+  "base": "#0A1430",
+  "pattern": "blueprint",
+  "energy": 0.45,
+  "glitch": false,
+  "section": "politica"
+ },
+ "title": "Claudio Saúl fue reelecto presidente del Tribunal Superior de Justicia",
+ "credit": "FOTOS: MEDIOS RIOJA",
+ "place": null,
+ "voice": "lab/um-claudio-saul-fue-reelecto-presidente-del-tribuna/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -20.2
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 60,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 243,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 399,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 407,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 565,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 672,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 678,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-claudio-saul-fue-reelecto-presidente-del-tribuna/foto.jpg",
+   "kind": "photo",
+   "w": 1280,
+   "h": 854,
+   "focusX": 0.475,
+   "focusY": 0.561
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Claudio",
+   "f": 0,
+   "e": 18,
+   "key": false
+  },
+  {
+   "t": "Saúl",
+   "f": 18,
+   "e": 31,
+   "key": false
+  },
+  {
+   "t": "fue",
+   "f": 31,
+   "e": 39,
+   "key": false
+  },
+  {
+   "t": "reelecto!",
+   "f": 39,
+   "e": 67,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 67,
+   "e": 81,
+   "key": false
+  },
+  {
+   "t": "Tribunal",
+   "f": 81,
+   "e": 90,
+   "key": true
+  },
+  {
+   "t": "Superior",
+   "f": 90,
+   "e": 109,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 109,
+   "e": 113,
+   "key": false
+  },
+  {
+   "t": "Justicia",
+   "f": 113,
+   "e": 135,
+   "key": false
+  },
+  {
+   "t": "confirmó",
+   "f": 135,
+   "e": 149,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 149,
+   "e": 153,
+   "key": false
+  },
+  {
+   "t": "reelección",
+   "f": 153,
+   "e": 169,
+   "key": true
+  },
+  {
+   "t": "del",
+   "f": 169,
+   "e": 175,
+   "key": false
+  },
+  {
+   "t": "magistrado",
+   "f": 175,
+   "e": 191,
+   "key": false
+  },
+  {
+   "t": "Claudio",
+   "f": 191,
+   "e": 222,
+   "key": false
+  },
+  {
+   "t": "Saúl.",
+   "f": 222,
+   "e": 250,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 250,
+   "e": 254,
+   "key": false
+  },
+  {
+   "t": "decisión",
+   "f": 254,
+   "e": 271,
+   "key": false
+  },
+  {
+   "t": "se",
+   "f": 271,
+   "e": 272,
+   "key": false
+  },
+  {
+   "t": "formalizó",
+   "f": 272,
+   "e": 287,
+   "key": false
+  },
+  {
+   "t": "durante",
+   "f": 287,
+   "e": 299,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 299,
+   "e": 304,
+   "key": false
+  },
+  {
+   "t": "Acuerdo",
+   "f": 304,
+   "e": 316,
+   "key": true
+  },
+  {
+   "t": "Administrativo",
+   "f": 316,
+   "e": 340,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 340,
+   "e": 347,
+   "key": false
+  },
+  {
+   "t": "prolongar",
+   "f": 347,
+   "e": 364,
+   "key": true
+  },
+  {
+   "t": "su",
+   "f": 364,
+   "e": 370,
+   "key": false
+  },
+  {
+   "t": "gestión.",
+   "f": 370,
+   "e": 406,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 406,
+   "e": 412,
+   "key": false
+  },
+  {
+   "t": "artículo",
+   "f": 412,
+   "e": 425,
+   "key": true
+  },
+  {
+   "t": "161",
+   "f": 425,
+   "e": 445,
+   "key": true
+  },
+  {
+   "t": "habilita",
+   "f": 445,
+   "e": 460,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 460,
+   "e": 464,
+   "key": false
+  },
+  {
+   "t": "presidencia",
+   "f": 464,
+   "e": 486,
+   "key": false
+  },
+  {
+   "t": "por",
+   "f": 486,
+   "e": 499,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 499,
+   "e": 500,
+   "key": false
+  },
+  {
+   "t": "año",
+   "f": 499,
+   "e": 506,
+   "key": false
+  },
+  {
+   "t": "con",
+   "f": 506,
+   "e": 512,
+   "key": false
+  },
+  {
+   "t": "posibilidad",
+   "f": 512,
+   "e": 535,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 535,
+   "e": 538,
+   "key": false
+  },
+  {
+   "t": "reelección.",
+   "f": 538,
+   "e": 572,
+   "key": true
+  },
+  {
+   "t": "Saúl",
+   "f": 572,
+   "e": 586,
+   "key": false
+  },
+  {
+   "t": "mantiene",
+   "f": 586,
+   "e": 605,
+   "key": false
+  },
+  {
+   "t": "su",
+   "f": 605,
+   "e": 618,
+   "key": false
+  },
+  {
+   "t": "rol",
+   "f": 618,
+   "e": 620,
+   "key": false
+  },
+  {
+   "t": "como",
+   "f": 619,
+   "e": 629,
+   "key": false
+  },
+  {
+   "t": "máxima",
+   "f": 629,
+   "e": 644,
+   "key": true
+  },
+  {
+   "t": "autoridad.",
+   "f": 644,
+   "e": 679,
+   "key": true
+  },
+  {
+   "t": "Seguí",
+   "f": 679,
+   "e": 686,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 686,
+   "e": 688,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 688,
+   "e": 692,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 692,
+   "e": 696,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 696,
+   "e": 709,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 64,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 64,
+     "data": {
+      "text": "¡Claudio Saúl fue reelecto!",
+      "keys": [
+       "reelecto"
+      ],
+      "y": 560,
+      "color": "#3F6FD8"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "map",
+   "from": 64,
+   "dur": 183,
+   "media": [],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "map3d",
+     "from": 0,
+     "to": 183,
+     "data": {
+      "pin": null,
+      "alert": null,
+      "weather": null
+     }
+    },
+    {
+     "type": "chips",
+     "from": 0,
+     "to": 183,
+     "data": {
+      "items": [
+       {
+        "text": "Reelección",
+        "at": 89,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "Acuerdo",
+        "at": 91,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "Tribunal Superior",
+        "at": 17,
+        "icon": "pin",
+        "icon_file": "lab/_emoji/1f4cd.webp"
+       }
+      ],
+      "top": 940,
+      "anchor": "none",
+      "side": "left"
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1380,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "detail",
+   "from": 247,
+   "dur": 156,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "detail"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 156,
+     "data": {
+      "text": "Acuerdo Administrativo",
+      "at": 57,
+      "y": 470,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 156,
+     "data": {
+      "text": "Prolongar gestión",
+      "at": 100,
+      "y": 680,
+      "angle": 5
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1120,
+    "align": "left"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "datahero",
+   "from": 403,
+   "dur": 166,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 166,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 166,
+     "data": {
+      "value": 161.0,
+      "decimals": 0,
+      "label": "artículo constitucional",
+      "at": 4,
+      "prefix": "",
+      "suffix": "",
+      "y": 640
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 166,
+     "data": {
+      "text": "REELECCIÓN HABILITAD",
+      "at": 42,
+      "y": 1150,
+      "angle": -4,
+      "color": "#3F6FD8"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1370,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 569,
+   "dur": 107,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 107,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 107,
+     "data": {
+      "icon": "shield",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f6e1-fe0f.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack-xl",
+    "y": 1020,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 676,
+   "dur": 72,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 72,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 72,
+     "data": {
+      "mode": "comment",
+      "line": "¿Cómo te afecta? Contanos",
+      "icon_file": "lab/_emoji/1f4ac.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.68
+  },
+  {
+   "type": "leak",
+   "at": 64,
+   "intensity": 0.68
+  },
+  {
+   "type": "scan",
+   "at": 78,
+   "dur": 30
+  },
+  {
+   "type": "punch",
+   "at": 81,
+   "intensity": 0.725
+  },
+  {
+   "type": "streaks",
+   "at": 247,
+   "intensity": 0.68
+  },
+  {
+   "type": "punch",
+   "at": 304,
+   "intensity": 0.725
+  },
+  {
+   "type": "leak",
+   "at": 403,
+   "intensity": 0.68
+  },
+  {
+   "type": "punch",
+   "at": 412,
+   "intensity": 0.725
+  },
+  {
+   "type": "shock",
+   "at": 437,
+   "x": 540,
+   "y": 730
+  },
+  {
+   "type": "streaks",
+   "at": 569,
+   "intensity": 0.68
+  },
+  {
+   "type": "shock",
+   "at": 581,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "punch",
+   "at": 629,
+   "intensity": 0.725
+  },
+  {
+   "type": "leak",
+   "at": 676,
+   "intensity": 0.68
+  }
+ ],
+ "meta": {
+  "plan_hash": "8a725a7b0bb693dc87550e5a78691112a0b5f4997335e6dcd3f441829fdcea17",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 18,
+    "name": "Detalle/zoom"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 31,
+    "name": "Mapa local 3D"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "datahero",
+   "detail",
+   "glass",
+   "hero",
+   "map"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "stack-xl",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "push",
+   "diag",
+   "iris",
+   "push"
+  ],
+  "scene_count": 6
+ }
+}

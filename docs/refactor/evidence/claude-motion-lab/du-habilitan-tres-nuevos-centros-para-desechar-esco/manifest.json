@@ -11,7 +11,7 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "b1d130f395d37c5acf37c649db07301352f8af26",
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
   "planner": "motion-lab/4",
   "python": "3.10.11",
   "remotion": "4.0.501",
@@ -45,7 +45,7 @@
   "sha256": "3ddcb21ac27f32d660a0b87cd1f75529fac512454e438b2cf532aa398cf9b070"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "8d1fa27abb8531d9239108cb2e1b10293600f1e9355ab2e7af537d2caeef126c",
+ "plan_hash": "80d39bdb481cc429cbc34fd51935ffd0f86007ba80ff2e1014010341ab29db74",
  "plan_meta": {
   "tone": "neutral",
   "alert": null,
@@ -185,8 +185,8 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 7546639,
-  "sha256": "d0aaeca8fff60cdaba1d0dabf606d032a5d4b25fb696fe9f28e65295a32e3bf2"
+  "bytes": 7547339,
+  "sha256": "58a341a3fe40c8a1463cd330e01e1020c43805b9dbe6597d078f9fae0cee0966"
  },
  "after": {
   "seconds": 22.2,
@@ -195,11 +195,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 35724380,
-  "sha256": "1742967e4f934e8eabef92e0219a5570129684a0b286ba87e3db13456e7fb3f5"
+  "bytes": 35732601,
+  "sha256": "b507e5cc677e3259cab4a3edfa283b927a3fa51b249a6810fe2773c963db5ee7"
  },
  "after_render": {
-  "seconds": 48.8,
+  "seconds": 50.6,
   "command": [
    "remotion",
    "render",

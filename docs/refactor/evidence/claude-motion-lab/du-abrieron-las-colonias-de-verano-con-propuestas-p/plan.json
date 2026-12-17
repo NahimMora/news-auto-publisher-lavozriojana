@@ -1,0 +1,993 @@
+{
+ "version": "motion-lab/4",
+ "fps": 30,
+ "totalFrames": 622,
+ "seed": 7,
+ "kind": "du",
+ "badge": "DATO ÚTIL",
+ "accent": "#00A6A6",
+ "theme": {
+  "accent": "#00A6A6",
+  "second": "#FFC83D",
+  "base": "#062A2E",
+  "pattern": "blueprint",
+  "energy": 0.45,
+  "glitch": false,
+  "section": "sociedad"
+ },
+ "title": "Colonias de verano: horarios y costos en la ciudad",
+ "credit": "FOTOS: NUEVA RIOJA",
+ "place": null,
+ "voice": "lab/du-abrieron-las-colonias-de-verano-con-propuestas-p/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -16.2
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 88,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 178,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 231,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 262,
+   "gainDb": -14.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 328,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 336,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 439,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 546,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 552,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/du-abrieron-las-colonias-de-verano-con-propuestas-p/foto.jpg",
+   "kind": "photo",
+   "w": 1400,
+   "h": 788,
+   "focusX": 0.439,
+   "focusY": 0.598
+  },
+  {
+   "id": "p1",
+   "file": "lab/du-abrieron-las-colonias-de-verano-con-propuestas-p/galeria_1.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 600,
+   "focusX": 0.473,
+   "focusY": 0.591
+  },
+  {
+   "id": "p2",
+   "file": "lab/du-abrieron-las-colonias-de-verano-con-propuestas-p/galeria_2.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 507,
+   "focusX": 0.524,
+   "focusY": 0.42
+  },
+  {
+   "id": "p3",
+   "file": "lab/du-abrieron-las-colonias-de-verano-con-propuestas-p/galeria_3.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 507,
+   "focusX": 0.459,
+   "focusY": 0.544
+  }
+ ],
+ "words": [
+  {
+   "t": "¿Buscás",
+   "f": 0,
+   "e": 13,
+   "key": false
+  },
+  {
+   "t": "colonias",
+   "f": 13,
+   "e": 25,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 25,
+   "e": 28,
+   "key": false
+  },
+  {
+   "t": "verano",
+   "f": 28,
+   "e": 38,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 38,
+   "e": 42,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 42,
+   "e": 45,
+   "key": false
+  },
+  {
+   "t": "Rioja?",
+   "f": 45,
+   "e": 65,
+   "key": false
+  },
+  {
+   "t": "Tomá",
+   "f": 65,
+   "e": 75,
+   "key": false
+  },
+  {
+   "t": "nota.",
+   "f": 75,
+   "e": 95,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 95,
+   "e": 100,
+   "key": false
+  },
+  {
+   "t": "temporada",
+   "f": 100,
+   "e": 112,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 112,
+   "e": 118,
+   "key": false
+  },
+  {
+   "t": "colonias",
+   "f": 118,
+   "e": 129,
+   "key": false
+  },
+  {
+   "t": "se",
+   "f": 129,
+   "e": 131,
+   "key": false
+  },
+  {
+   "t": "extenderá",
+   "f": 131,
+   "e": 145,
+   "key": false
+  },
+  {
+   "t": "hasta",
+   "f": 145,
+   "e": 153,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 153,
+   "e": 158,
+   "key": false
+  },
+  {
+   "t": "15",
+   "f": 158,
+   "e": 166,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 166,
+   "e": 169,
+   "key": false
+  },
+  {
+   "t": "febrero.",
+   "f": 169,
+   "e": 185,
+   "key": true
+  },
+  {
+   "t": "Las",
+   "f": 185,
+   "e": 190,
+   "key": false
+  },
+  {
+   "t": "actividades",
+   "f": 190,
+   "e": 210,
+   "key": false
+  },
+  {
+   "t": "funcionan",
+   "f": 210,
+   "e": 226,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 226,
+   "e": 230,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 230,
+   "e": 231,
+   "key": false
+  },
+  {
+   "t": "Parque",
+   "f": 231,
+   "e": 239,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 239,
+   "e": 245,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 245,
+   "e": 249,
+   "key": false
+  },
+  {
+   "t": "Ciudad",
+   "f": 249,
+   "e": 259,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 259,
+   "e": 262,
+   "key": false
+  },
+  {
+   "t": "Polideportivo",
+   "f": 262,
+   "e": 284,
+   "key": true
+  },
+  {
+   "t": "Juan",
+   "f": 284,
+   "e": 293,
+   "key": false
+  },
+  {
+   "t": "Domingo",
+   "f": 293,
+   "e": 307,
+   "key": false
+  },
+  {
+   "t": "Perón.",
+   "f": 307,
+   "e": 335,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 335,
+   "e": 342,
+   "key": false
+  },
+  {
+   "t": "arancel",
+   "f": 342,
+   "e": 351,
+   "key": true
+  },
+  {
+   "t": "mensual",
+   "f": 351,
+   "e": 372,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 372,
+   "e": 379,
+   "key": false
+  },
+  {
+   "t": "niños",
+   "f": 379,
+   "e": 381,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 381,
+   "e": 384,
+   "key": false
+  },
+  {
+   "t": "adultos",
+   "f": 384,
+   "e": 398,
+   "key": false
+  },
+  {
+   "t": "es",
+   "f": 398,
+   "e": 403,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 403,
+   "e": 407,
+   "key": false
+  },
+  {
+   "t": "20.000",
+   "f": 407,
+   "e": 434,
+   "key": true
+  },
+  {
+   "t": "pesos.",
+   "f": 434,
+   "e": 446,
+   "key": true
+  },
+  {
+   "t": "El",
+   "f": 446,
+   "e": 449,
+   "key": false
+  },
+  {
+   "t": "espacio",
+   "f": 449,
+   "e": 458,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 458,
+   "e": 465,
+   "key": false
+  },
+  {
+   "t": "personas",
+   "f": 465,
+   "e": 479,
+   "key": false
+  },
+  {
+   "t": "con",
+   "f": 479,
+   "e": 484,
+   "key": false
+  },
+  {
+   "t": "discapacidad",
+   "f": 484,
+   "e": 505,
+   "key": true
+  },
+  {
+   "t": "es",
+   "f": 505,
+   "e": 508,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 508,
+   "e": 511,
+   "key": false
+  },
+  {
+   "t": "carácter",
+   "f": 511,
+   "e": 524,
+   "key": false
+  },
+  {
+   "t": "gratuito.",
+   "f": 524,
+   "e": 553,
+   "key": true
+  },
+  {
+   "t": "Compartilo",
+   "f": 553,
+   "e": 562,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 562,
+   "e": 563,
+   "key": false
+  },
+  {
+   "t": "guardalo.",
+   "f": 563,
+   "e": 577,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 92,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    },
+    {
+     "id": "p1",
+     "framing": "wide",
+     "move": "drift",
+     "from": 65
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 92,
+     "data": {
+      "text": "¿Buscás colonias de verano en La Rioja?",
+      "keys": [
+       "nota"
+      ],
+      "y": 560,
+      "color": "#00A6A6"
+     }
+    },
+    {
+     "type": "closer",
+     "from": 0,
+     "to": 92,
+     "data": {
+      "kind": "note",
+      "label": "TOMÁ NOTA",
+      "emoji": [
+       "1f4dd",
+       "270d-fe0f"
+      ],
+      "at": 65,
+      "y": 1180,
+      "files": [
+       "lab/_emoji/1f4dd.webp",
+       "lab/_emoji/270d-fe0f.webp"
+      ]
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "glass",
+   "from": 92,
+   "dur": 90,
+   "media": [
+    {
+     "id": "p2",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 90,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "keyfact",
+     "from": 0,
+     "to": 90,
+     "data": {
+      "kicker": "FINALIZACIÓN DE TEMPORADA",
+      "text": "15 DE FEBRERO",
+      "detail": "La temporada se extenderá hasta esa fecha.",
+      "icon": "cal",
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4c5.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "steps",
+   "from": 182,
+   "dur": 150,
+   "media": [
+    {
+     "id": "p3",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 150,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "steps",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "items": [
+       {
+        "text": "Parque de la Ciudad",
+        "at": 49,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "Polideportivo Juan",
+        "at": 80,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       }
+      ],
+      "top": 470
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "datahero",
+   "from": 332,
+   "dur": 111,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 111,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 111,
+     "data": {
+      "value": 20000.0,
+      "decimals": 0,
+      "label": "Arancel mensual",
+      "at": 4,
+      "prefix": "$",
+      "suffix": "",
+      "y": 520
+     }
+    },
+    {
+     "type": "coins3d",
+     "from": 0,
+     "to": 111,
+     "data": {}
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 111,
+     "data": {
+      "text": "PARA COLONIAS DE NIÑOS Y ADULTOS.",
+      "at": 40,
+      "y": 1150,
+      "angle": -4,
+      "color": "#00A6A6"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1370,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 443,
+   "dur": 107,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 107,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "keyfact",
+     "from": 0,
+     "to": 107,
+     "data": {
+      "kicker": "ACTIVIDAD GRATUITA",
+      "text": "GRATUITO",
+      "detail": "En el Polideportivo Juan Domingo Perón.",
+      "icon": "info",
+      "at": 3,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "type",
+    "y": 1330,
+    "align": "center"
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 550,
+   "dur": 72,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 72,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 72,
+     "data": {
+      "mode": "save",
+      "line": "Guardá este dato",
+      "icon_file": "lab/_emoji/1f516.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center"
+   },
+   "transition": "push",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.68
+  },
+  {
+   "type": "leak",
+   "at": 92,
+   "intensity": 0.68
+  },
+  {
+   "type": "punch",
+   "at": 100,
+   "intensity": 0.725
+  },
+  {
+   "type": "shock",
+   "at": 105,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "streaks",
+   "at": 182,
+   "intensity": 0.68
+  },
+  {
+   "type": "scan",
+   "at": 196,
+   "dur": 30
+  },
+  {
+   "type": "punch",
+   "at": 231,
+   "intensity": 0.725
+  },
+  {
+   "type": "leak",
+   "at": 332,
+   "intensity": 0.68
+  },
+  {
+   "type": "punch",
+   "at": 342,
+   "intensity": 0.725
+  },
+  {
+   "type": "shock",
+   "at": 366,
+   "x": 540,
+   "y": 610
+  },
+  {
+   "type": "streaks",
+   "at": 443,
+   "intensity": 0.68
+  },
+  {
+   "type": "shock",
+   "at": 456,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "punch",
+   "at": 484,
+   "intensity": 0.725
+  },
+  {
+   "type": "leak",
+   "at": 550,
+   "intensity": 0.68
+  }
+ ],
+ "meta": {
+  "plan_hash": "5a3aa15752b882649755cf9b916278b5eb8c07f695ae96af55adf82ae840139a",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 37,
+    "name": "Moneda/objeto 3D"
+   },
+   {
+    "n": 41,
+    "name": "Pasos/proceso"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 57,
+    "name": "Haz de escaneo"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 71,
+    "name": "Libreta 'Tomá nota'"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "datahero",
+   "glass",
+   "hero",
+   "steps"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "push",
+   "iris",
+   "push",
+   "diag",
+   "push"
+  ],
+  "scene_count": 6
+ }
+}

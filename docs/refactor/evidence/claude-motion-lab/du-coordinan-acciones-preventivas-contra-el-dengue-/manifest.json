@@ -1,0 +1,189 @@
+{
+ "case": "du-coordinan-acciones-preventivas-contra-el-dengue-",
+ "kind": "du",
+ "url": "https://lavozriojana.com/noticias/coordinan-acciones-preventivas-contra-el-dengue-ante-la-llegada-del-verano",
+ "holdout": false,
+ "note": {
+  "title": "Coordinan acciones preventivas contra el dengue ante la llegada del verano",
+  "published_at": 1797345133.0,
+  "section": "salud",
+  "source_name": "Medios Rioja"
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
+  "planner": "motion-lab/4",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind du --url https://lavozriojana.com/noticias/coordinan-acciones-preventivas-contra-el-dengue-ante-la-llegada-del-verano --before --after",
+  "plan_only": "python -m lab.motion.run --kind du --url https://lavozriojana.com/noticias/coordinan-acciones-preventivas-contra-el-dengue-ante-la-llegada-del-verano --plan-only"
+ },
+ "input_sha256": "bb8077c5a47890a9129e4021a6e66d7dfcad168656d2e3e2f2d08d9f9aca28e3",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "54aa7728ccd59cad944760d74ba0abdc06463a72331cee1f73aae9d777bb3f13",
+   "size": "1400x932"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 20.867458,
+  "sha256": "a78cacb2ad2e52c6a3a0364b01c4f9eaf7e1b6145ce73a33ec17120227bf49ce"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "e7ab8bf289340d1eb1a71edd105ad08a8a257b131f22d9828526eb9885f9640d",
+ "plan_meta": {
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "push",
+   "diag",
+   "iris",
+   "push"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 71,
+    "name": "Libreta 'Tomá nota'"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 22.23,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 6757648,
+  "sha256": "eb627de558f90faf4a73066d3958f659736a4eb21fe01bda33608514a6413fc0"
+ },
+ "after": {
+  "seconds": 22.44,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 31632229,
+  "sha256": "d45d36d83aa412a317919b898af3f188536d899ef8ed52cb576236a424efb412"
+ },
+ "after_render": {
+  "seconds": 48.7,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\du-coordinan-acciones-preventivas-contra-el-dengue-\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\du-coordinan-acciones-preventivas-contra-el-dengue-\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

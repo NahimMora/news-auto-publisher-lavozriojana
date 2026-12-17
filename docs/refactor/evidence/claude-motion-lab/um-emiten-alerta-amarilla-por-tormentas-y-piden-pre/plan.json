@@ -40,11 +40,6 @@
    "gainDb": -12.0
   },
   {
-   "file": "newscast/impact.mp3",
-   "at": 314,
-   "gainDb": -15.0
-  },
-  {
    "file": "newscast/tick.mp3",
    "at": 328,
    "gainDb": -12.0
@@ -250,7 +245,7 @@
    "t": "eléctrica",
    "f": 314,
    "e": 328,
-   "key": true
+   "key": false
   },
   {
    "t": "y",
@@ -545,8 +540,8 @@
        {
         "text": "Sábado",
         "at": 63,
-        "icon": "check",
-        "icon_file": "lab/_emoji/2705.webp"
+        "icon": "cal",
+        "icon_file": "lab/_emoji/1f4c5.webp"
        },
        {
         "text": "Sur provincial",
@@ -604,13 +599,6 @@
      "intensity": 1.0
     },
     {
-     "type": "lightning",
-     "from": 0,
-     "to": 150,
-     "intensity": 1.0,
-     "at": 107
-    },
-    {
      "type": "hail",
      "from": 117,
      "to": 150,
@@ -659,9 +647,9 @@
      "from": 0,
      "to": 150,
      "data": {
-      "file": "lab/_emoji/26a1.webp",
-      "name": "rayo",
-      "at": 107,
+      "file": "lab/_emoji/1f9ca.webp",
+      "name": "granizo",
+      "at": 121,
       "slot": "low-left",
       "k": 1
      }
@@ -891,11 +879,6 @@
    "intensity": 0.85
   },
   {
-   "type": "shake",
-   "at": 314,
-   "intensity": 1.0
-  },
-  {
    "type": "slabs",
    "at": 357,
    "intensity": 0.78
@@ -956,7 +939,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "256aa645bdd10c0d737ceb5e8a234effdd1fe656cbf132ee4efda756c7627584",
+  "plan_hash": "69bdd6f1a1b1cdc56b5e4b0257590b5fb545c2cd0fe5c31ac1da2fb50cb06f92",
   "tone": "storm",
   "alert": "#FFC400",
   "sensitive": false,
@@ -1068,10 +1051,6 @@
    {
     "n": 59,
     "name": "Golpe de cámara"
-   },
-   {
-    "n": 60,
-    "name": "Sacudida de impacto"
    },
    {
     "n": 61,

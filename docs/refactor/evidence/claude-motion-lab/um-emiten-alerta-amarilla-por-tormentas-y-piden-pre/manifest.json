@@ -11,7 +11,7 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "b1d130f395d37c5acf37c649db07301352f8af26",
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
   "planner": "motion-lab/4",
   "python": "3.10.11",
   "remotion": "4.0.501",
@@ -45,7 +45,7 @@
   "sha256": "0fb9ba6389058a538de8cf57ba1ae70a329536a1a2ba9cda1ca46b7f4d4f23f7"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "256aa645bdd10c0d737ceb5e8a234effdd1fe656cbf132ee4efda756c7627584",
+ "plan_hash": "69bdd6f1a1b1cdc56b5e4b0257590b5fb545c2cd0fe5c31ac1da2fb50cb06f92",
  "plan_meta": {
   "tone": "storm",
   "alert": "#FFC400",
@@ -183,10 +183,6 @@
     "name": "Golpe de cámara"
    },
    {
-    "n": 60,
-    "name": "Sacudida de impacto"
-   },
-   {
     "n": 61,
     "name": "Separación RGB"
    },
@@ -235,21 +231,21 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 10088440,
-  "sha256": "f67df09da1fbc919ec0dbd975f01d7789f64df24b44cabb3f4d068462f86aad8"
+  "bytes": 10002666,
+  "sha256": "b5372d2f4e261262f68aba6120ac560a86d4c84acfcc6b83c7adc3fbff7f5cc5"
  },
  "after": {
-  "seconds": 22.8,
+  "seconds": 22.88,
   "video": "h264",
   "size": "1080x1920",
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 40776517,
-  "sha256": "c8fde1929dbe4c79c5650033af9009157bae108d092e9a7b913c0fc7de708a2e"
+  "bytes": 40511832,
+  "sha256": "60c4f304a31bf718994d085c448e2bc98ae8c6748db0b289386be16f30351e61"
  },
  "after_render": {
-  "seconds": 52.0,
+  "seconds": 55.4,
   "command": [
    "remotion",
    "render",

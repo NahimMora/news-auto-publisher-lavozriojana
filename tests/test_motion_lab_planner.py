@@ -96,6 +96,27 @@ class MotionLabPlannerTests(unittest.TestCase):
         self.assertEqual(planner.parse_number("500 mil"), (500000.0, 0))
         self.assertIsNone(planner.parse_number("8 a 18"))
 
+    def test_weekday_inside_a_proper_name_is_not_a_date(self):
+        self.assertIsNone(planner.date_in("en el Polideportivo Juan Domingo Perón"))
+        self.assertEqual(planner.date_in("abre el domingo 15 de febrero").group(1), "domingo")
+        self.assertEqual(planner.date_in("Lunes 3 de marzo empiezan las clases").group(2), "3")
+
+    def test_truncated_label_is_completed_from_the_note(self):
+        body = "Las colonias funcionan en el Parque de la Ciudad y el Polideportivo Juan Domingo Perón."
+        self.assertEqual(planner.complete_word("Parque de la Ciuda", body), "Parque de la Ciudad")
+        self.assertEqual(planner.complete_word("Polideportivo Juan", body), "Polideportivo Juan")
+        self.assertEqual(planner.complete_word("Modernización eléctric", "la modernización de tableros eléctricos"), "Modernización")
+        self.assertNotIn("electric", planner.tags_of("tableros eléctricos"))
+        self.assertEqual(planner.complete_word("Muebles y cubierta", "muebles, cubiertas y chatarra"), "Muebles y cubiertas")
+        self.assertEqual(planner.complete_word("15 de febrero: doc", "el 15 de febrero, los docentes"), "15 de febrero")
+
+    def test_icons_follow_meaning(self):
+        self.assertNotIn("money", planner.tags_of("236 millones de años"))
+        self.assertIn("money", planner.tags_of("2 millones de pesos"))
+        self.assertEqual(planner._icon("Los heridos fueron al hospital"), "hospital")
+        self.assertEqual(planner._icon("Prevención del dengue"), "bug")
+        self.assertEqual(planner._icon("Miércoles"), "cal")
+
 
 if __name__ == "__main__":
     unittest.main()

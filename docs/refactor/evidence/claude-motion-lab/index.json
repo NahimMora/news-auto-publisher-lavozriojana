@@ -1,6 +1,6 @@
 {
  "versions": {
-  "commit": "b1d130f395d37c5acf37c649db07301352f8af26",
+  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
   "planner": "motion-lab/4",
   "python": "3.10.11",
   "remotion": "4.0.501",
@@ -9,46 +9,116 @@
  },
  "cases": [
   {
+   "case": "du-abrieron-las-colonias-de-verano-con-propuestas-p",
+   "holdout": false,
+   "plan_hash": "5a3aa15752b882649755cf9b916278b5eb8c07f695ae96af55adf82ae840139a",
+   "after_sha256": "f16474f242a85d7043c9330f49595aa52f4afa0334ef8cec26473b6eab25370c",
+   "before_sha256": "2dcdcd3490d70ab9c91e924c08b2b7fee9679ffdb9612fe8c188fdbd7161724f"
+  },
+  {
+   "case": "du-coordinan-acciones-preventivas-contra-el-dengue-",
+   "holdout": false,
+   "plan_hash": "e7ab8bf289340d1eb1a71edd105ad08a8a257b131f22d9828526eb9885f9640d",
+   "after_sha256": "d45d36d83aa412a317919b898af3f188536d899ef8ed52cb576236a424efb412",
+   "before_sha256": "eb627de558f90faf4a73066d3958f659736a4eb21fe01bda33608514a6413fc0"
+  },
+  {
    "case": "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "holdout": true,
    "plan_hash": "48b3cfe9f9dec2630fb6468530a84c778c3920303516f0205afc6770ad35ace1",
-   "after_sha256": "26e02faa170f3dc417166a89d99bd8f721c2bee78ce12d26c843fa7320f1d635",
-   "before_sha256": "a8db010ec435e2e7442e6edda1e7c7be983d286523d24e9a88ae589a4cab25e7"
+   "after_sha256": "9d2f09577f09136beb8a3f554835252ebb47c26b9ebd00b143b668f2591d1f25",
+   "before_sha256": "77758941ab06c7aa930ef9d5fb1302e31935c1e738b14f3fc27724bc47d549cf"
+  },
+  {
+   "case": "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "holdout": false,
+   "plan_hash": "3fea545ccce50f12ba970342aeae9373aab3336481e49d4f8418731484b2ce68",
+   "after_sha256": "4ba1aa819d54c4c49e5a00c19404c5f17e943f9bb9aedb8e7c334e99e00307bb",
+   "before_sha256": "3895be7c335fa74c18c9a3c4e0485867f63478a3faa5ecf87cef3e2346425988"
+  },
+  {
+   "case": "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
+   "holdout": false,
+   "plan_hash": "7b4ae6b805f6421e801d5658d5541cdd83069bcc3fa65ab89f3ba4375568955b",
+   "after_sha256": "b2a97adb1e58bd4b881a29ff1105c7061363847a82d737f5634923e5d7cf6e6e",
+   "before_sha256": "6a835ba4aab30471706153076de419164cfd43a8da3eae4b3677c99d30fbc34e"
   },
   {
    "case": "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "holdout": false,
-   "plan_hash": "8d1fa27abb8531d9239108cb2e1b10293600f1e9355ab2e7af537d2caeef126c",
-   "after_sha256": "1742967e4f934e8eabef92e0219a5570129684a0b286ba87e3db13456e7fb3f5",
-   "before_sha256": "d0aaeca8fff60cdaba1d0dabf606d032a5d4b25fb696fe9f28e65295a32e3bf2"
+   "plan_hash": "80d39bdb481cc429cbc34fd51935ffd0f86007ba80ff2e1014010341ab29db74",
+   "after_sha256": "b507e5cc677e3259cab4a3edfa283b927a3fa51b249a6810fe2773c963db5ee7",
+   "before_sha256": "58a341a3fe40c8a1463cd330e01e1020c43805b9dbe6597d078f9fae0cee0966"
   },
   {
    "case": "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "holdout": false,
    "plan_hash": "f0bc93bff489ee85926fda5d9c83a0c2c5399da4a6782753ae08fc462eda3af8",
-   "after_sha256": "ff1cc44f5a149644a715ab27a92ac58cca95d682e88c9c0bdb17c58b4ff34fd6",
-   "before_sha256": "16b5fd4354744aa089337bec17faaf8c09071b2f97f4ad35b4dc87784662bac2"
+   "after_sha256": "fef72edc036a28c704265e030674d9c143a255a547c5070ae1dc03b1aa2d554e",
+   "before_sha256": "020d03b85a19aebc954e41471187deb2aa84fc40a3eb836b98367bb5c01caf9e"
+  },
+  {
+   "case": "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "holdout": false,
+   "plan_hash": "8a725a7b0bb693dc87550e5a78691112a0b5f4997335e6dcd3f441829fdcea17",
+   "after_sha256": "6d083c41fb27114e0b73b9b77e613919c7bcaab95b0ee9ae243bc06154541cc0",
+   "before_sha256": "5ef78ae2aa4bca7774d759cd21e0ebb636f4d019cab48d4f77e3829880601eed"
   },
   {
    "case": "um-controlan-un-incendio-en-un-complejo-de-departam",
    "holdout": false,
-   "plan_hash": "563426ef0af6aa2bba655ab4f6fb9c51f1af13fe2412daef59c444f75fb12d0e",
-   "after_sha256": "ffe6a47cd6ef6b36bcf140577c783d2214e4f43b63d03e363bdb52025c04cd14",
-   "before_sha256": "0e31b66fbc9c612a3474581f65995bdd5b41654e7daa4282c4c43a65223a40c0"
+   "plan_hash": "42945d18030a14af9cb02856eea305af4d4f1e0b79da1690e8fa3ff5cca47d88",
+   "after_sha256": "a0ea20dbfcadce464695d5e35e5850f947e8b35ee3aa684579c4efbd2b1db6ac",
+   "before_sha256": "9586ba2d0620df1027773f5103351449a7b336d43014a24468f3dae58af96e88"
+  },
+  {
+   "case": "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "holdout": false,
+   "plan_hash": "32c04bf82c519ff0c052c040fe5a11d2876084d89409c9a0e97c35f030259db8",
+   "after_sha256": "f467a49ee2607cc54dfea4d7bc3a0e3652254cc54542836aa190d302eb4f2ca1",
+   "before_sha256": "a2b918841b40feb5cd6fa1da4d38a80dad3d02c056beaab6d7b122a8a166cc18"
   },
   {
    "case": "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
    "holdout": false,
-   "plan_hash": "256aa645bdd10c0d737ceb5e8a234effdd1fe656cbf132ee4efda756c7627584",
-   "after_sha256": "c8fde1929dbe4c79c5650033af9009157bae108d092e9a7b913c0fc7de708a2e",
-   "before_sha256": "f67df09da1fbc919ec0dbd975f01d7789f64df24b44cabb3f4d068462f86aad8"
+   "plan_hash": "69bdd6f1a1b1cdc56b5e4b0257590b5fb545c2cd0fe5c31ac1da2fb50cb06f92",
+   "after_sha256": "60c4f304a31bf718994d085c448e2bc98ae8c6748db0b289386be16f30351e61",
+   "before_sha256": "b5372d2f4e261262f68aba6120ac560a86d4c84acfcc6b83c7adc3fbff7f5cc5"
+  },
+  {
+   "case": "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "holdout": false,
+   "plan_hash": "1679cb0213a43bd4c34e8058514e7cfdca7d2e7fd5f980751be2f85e7307c9ea",
+   "after_sha256": "6ad0ace10c162b2cd1bf8ace5ce4287fc70628f92a6e7f8da8b3aa40e663cd36",
+   "before_sha256": "b4a3d8d97263f3d382a83c29fb0050597f22f140043fd293de58eb6f550159cd"
+  },
+  {
+   "case": "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "holdout": false,
+   "plan_hash": "41272b03ca92a22923293861cc6987ec9a86c5c9b8f68ea6a976d87c1387fbe2",
+   "after_sha256": "8cbaef386fbe8b783fece815c24c5f66497c6dd12e25402a3ac68dda5680809a",
+   "before_sha256": "2a8b8837fce934bc3f797b2332889eccde7b3f36d6f238d40e2331877742518f"
+  },
+  {
+   "case": "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "holdout": false,
+   "plan_hash": "f1cd04e30295d19b5256bc44c063cd8a4e36317e67d971ec1d5d278e971ec44e",
+   "after_sha256": "0ac6fb7718dac4b119ef812d7ca5c602a029c5df3de694514d6fe57eb97db490",
+   "before_sha256": "a95896e343b75931f5aafc7ce6f5acf0f688f22933c1289923130d5fde323fde"
+  },
+  {
+   "case": "um-tres-personas-resultaron-heridas-tras-un-choque-",
+   "holdout": false,
+   "plan_hash": "060d7cb38451fcecc9d29aeab7e9acced15796123d691592965ec41f7cd2fcb1",
+   "after_sha256": "f70e3f9d57647bb4844a46b72580d414836fdf4878aa0747490397e2922ecd6f",
+   "before_sha256": "f476226fcdc7d292a3c43eadadc5bd5d2ffd6220889d9fafb92592e48c2c1c08"
   },
   {
    "case": "um-un-incendio-dano-una-vivienda-en-tuizon",
    "holdout": true,
-   "plan_hash": "277418357bbcb9a453539e4803a68076764bdeea5b5cdca541f0ad5fb3e9ccf7",
-   "after_sha256": "5ac97d0dee24a79564887369adb319f9b9fe94bbd9ff593c2e5faaf65129421b",
-   "before_sha256": "6c5be9914072d7b9e2c7f021c49d439a38bfc1563acd7b36d0c117cccd2baa03"
+   "plan_hash": "7308250bb4d6c18527ff4ee7597619bcaa093dd2af907bfe1c8927df6ad31a84",
+   "after_sha256": "e133178cfdf8d34639e8774f6e60703022babab61e884131acb6eef55eb42106",
+   "before_sha256": "f162c8454b21644bbda42b99292d75fa0c49e6c9242f09a09486cbda59992772"
   }
  ]
 }

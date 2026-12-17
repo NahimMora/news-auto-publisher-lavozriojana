@@ -676,7 +676,7 @@
         "icon_file": "lab/_emoji/1f69a.webp"
        },
        {
-        "text": "Muebles y cubierta",
+        "text": "Muebles y cubiertas",
         "at": 83,
         "icon": "check",
         "icon_file": "lab/_emoji/2705.webp"
@@ -882,7 +882,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "8d1fa27abb8531d9239108cb2e1b10293600f1e9355ab2e7af537d2caeef126c",
+  "plan_hash": "80d39bdb481cc429cbc34fd51935ffd0f86007ba80ff2e1014010341ab29db74",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,
