@@ -65,6 +65,16 @@ def _process(job_id: str, job: dict, *, instagram: bool, facebook: bool) -> str:
     noticia = dict(job.get("noticia") or {})
     # Reel local: los canales los fija el job (Instagram, y Facebook con LOCAL_VIDEO_REEL_FACEBOOK).
     channels = noticia.get("reel_channels")
+    from utils import video_scope
+
+    if video_scope.enabled():
+        scope = video_scope.classify_item(noticia)
+        if not scope.allowed:
+            # Lejos de La Rioja y no policial (criterio del 2026-12-18): no sale como Reel.
+            # Si es local, run_ig la publica como imagen (el job queda vencido).
+            pv.transition(job_id, status="expired", reason="far_from_rioja", scope_detail=scope.reason[:120])
+            logger.info("Reel restringido (%s): %s", scope.reason, str(noticia.get("titulo") or "")[:80])
+            return "dropped"
     if channels and local_video_reel_source_excluded(noticia):
         # Encolado antes de excluir la fuente: se descarta y run_ig la publica como imagen.
         pv.transition(job_id, status="expired", reason="source_excluded")

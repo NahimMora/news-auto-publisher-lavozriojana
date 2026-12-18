@@ -23,7 +23,9 @@ El guion lo escribe Gemini y se controla contra la nota (cifras, nombres y
 días que no figuran → se reintenta con esa devolución; nunca se relaja). La
 voz es Gemini TTS (``FORMAT_REELS_VOICE``, Fenrir) y los subtítulos salen de
 alinear el texto con la locución real (whisper.cpp): si no alinea, no sale.
-Render: Remotion ``FormatReel``. Publicación: Reel en Instagram (+ video en
+Render: Remotion ``FormatReel``, o el motor nuevo ``MotionLabReel`` para UM y DU con
+``FORMAT_REELS_ENGINE=motion`` (``utils/motion_reels.py``; si falla, sale con ``FormatReel``).
+Publicación: Reel en Instagram (+ video en
 Facebook) con portada propia. Estado propio (``data/format_reels.json``):
 cada nota se evalúa una sola vez por formato y un resultado ambiguo de Meta
 no se reintenta.
@@ -312,8 +314,14 @@ def fetch_note(web_url: str) -> dict | None:
 def is_riojan(cand: nn.Candidate) -> bool:
     """Hecho riojano: la nota nombra La Rioja o una localidad del nomenclador
     riojano ("Capital" sola no alcanza: puede ser Capital Federal)."""
+    from utils import video_scope
     from utils.newscast_v5 import _geo
 
+    if video_scope.enabled():
+        # Un medio riojano también publica notas de otras provincias o del exterior: si el
+        # título las ubica en otro lugar (sin nombrar La Rioja), no es un hecho riojano.
+        if video_scope.placed_elsewhere(cand.title):
+            return False
     source = (cand.source or "").lower()
     if source.endswith(("_locales", "_interior")) or source.startswith("judicial_"):
         return True  # secciones locales y del interior de los medios riojanos, y el MPF
@@ -1033,6 +1041,14 @@ def render(plan: Plan, cand: nn.Candidate, media: dict, work: str) -> Rendered:
     opening_gap(alignment.tokens)
     beats, total = timeline(plan, alignment.tokens, int(seconds * 1000))
     place = locate(plan.place) if plan.place else None
+    from utils import motion_reels
+
+    if motion_reels.engine_for(plan.kind) == "motion":
+        try:
+            return motion_reels.render(plan, cand, media, work, tokens=alignment.tokens, beats=beats, total=total, place=place)
+        except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
+            # El diseño nuevo nunca deja la noticia sin Reel: sale con la plantilla de siempre.
+            logger.warning("Motor nuevo falló (%s); el Reel sale con FormatReel: %s", exc, cand.title[:70])
     props = {
         "kind": plan.kind, "badge": BADGE[plan.kind], "accent": ACCENT[plan.kind],
         "media": {"type": media["type"], "file": f"{rel}/{os.path.basename(media['file'])}", "width": media["width"], "height": media["height"]},

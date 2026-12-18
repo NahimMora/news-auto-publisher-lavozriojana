@@ -224,7 +224,14 @@ def is_local_video_reel_item(item: dict) -> bool:
         and "internacional" not in item_source(item)
         and not local_video_reel_source_excluded(item)
         and item_category(item) in _local_video_reel_categories()
+        and _video_scope_allowed(item)
     )
+
+
+def _video_scope_allowed(item: dict) -> bool:
+    from utils.video_scope import video_allowed
+
+    return video_allowed(item)
 
 
 def _is_international_bucket(item: dict) -> bool:

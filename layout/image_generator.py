@@ -539,8 +539,21 @@ def _generate_instagram_remotion(
                 props["layout"] = t02_layout
                 logger.info("Rotación T02: diseño %s", t02_layout)
             asset_paths = {"assetFile": local_path} if local_path else {}
-            # V2 siempre renderiza a 2× (bordes de texto finos en el feed).
-            png_bytes, _metadata = render_still(decision.composition, props, asset_paths=asset_paths, scale=2)
+            png_bytes = None
+            if not publication_visual_style and _ig_card_engine() == "lab":
+                # Placa nueva (ig-lab/1, aprobada el 2026-12-18): mismo titular, bajada, localidad y
+                # foto; sólo cambia el diseño. Si falla, sale la V2 de siempre.
+                try:
+                    lab_props = _ig_lab_props(article, props)
+                    png_bytes, _metadata = render_still("IgCardLab", lab_props, asset_paths=asset_paths, scale=2)
+                    if render_meta is not None:
+                        render_meta["ig_card_engine"] = f"lab:{lab_props.get('kind')}"
+                except Exception as exc:  # noqa: BLE001 — cualquier falla del diseño nuevo cae a la V2
+                    logger.warning("Placa nueva falló (%s: %s); sale la V2", type(exc).__name__, str(exc)[:200])
+                    png_bytes = None
+            if png_bytes is None:
+                # V2 siempre renderiza a 2× (bordes de texto finos en el feed).
+                png_bytes, _metadata = render_still(decision.composition, props, asset_paths=asset_paths, scale=2)
             publication_visual_style = True
             if render_meta is not None:
                 render_meta["growth_rules"] = rules
@@ -563,6 +576,24 @@ def _generate_instagram_remotion(
             jpeg_options.update({"quality": 95, "subsampling": 0})
         opened.convert("RGB").save(buffer, format="JPEG", **jpeg_options)
         return buffer.getvalue()
+
+
+def _ig_card_engine() -> str:
+    """``IG_CARD_ENGINE``: ``lab`` (placa nueva ``IgCardLab``) o ``v2`` (default, la de siempre).
+    Sólo la placa automática; las publicaciones manuales/premium no cambian."""
+    return str(os.getenv("IG_CARD_ENGINE") or "v2").strip().lower()
+
+
+def _ig_lab_props(article: dict, props: dict) -> dict:
+    """Props de ``IgCardLab`` (``lab/ig/planner.py``) desde los props V2 ya armados."""
+    from lab.ig import planner
+
+    web = article.get("web_editorial") if isinstance(article.get("web_editorial"), dict) else {}
+    paragraphs = [str(p) for p in (article.get("parrafos") or []) if p] or [
+        str(x) for x in (web.get("lead"), web.get("excerpt"), article.get("texto_instagram")) if x]
+    lab_article = {"titulo": props.get("titulo") or article.get("titulo"), "seccion": article.get("seccion") or props.get("seccion"),
+                   "parrafos": paragraphs, "canonical_url": article.get("canonical_url") or article.get("url") or article.get("titulo")}
+    return planner.build(lab_article, props)
 
 
 def _image_size(path: str | None) -> tuple[int, int] | None:

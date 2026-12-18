@@ -59,6 +59,16 @@ def _process(job_id: str, job: dict, *, instagram: bool, facebook: bool) -> str:
         xv._transition(job_id, status="skipped", reason="region_salta", region_detail=salta)
         xv.logger.info("Video de X descartado por ser de Salta (%s): %s", salta, job["url"])
         return "skipped"
+    from utils import video_scope
+
+    if video_scope.enabled():
+        text = str(metadata.get("text") or "")
+        scope = video_scope.classify(title=text[:160], text=text, source="x_video")
+        if not scope.allowed:
+            # Lejos de La Rioja y no policial: descarte terminal antes de gastar IA y render.
+            xv._transition(job_id, status="skipped", reason="lejos_de_la_rioja", region_detail=scope.reason[:120])
+            xv.logger.info("Video de X restringido (%s): %s", scope.reason, job["url"])
+            return "skipped"
     noticia = xv.build_news_item(job, metadata)
     if noticia is None:
         _retry_or_dead(job_id, job, "x_metadata_unavailable")

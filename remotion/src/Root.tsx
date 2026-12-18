@@ -153,7 +153,7 @@ export const RemotionRoot: React.FC = () => {
       />
       {/* Visual System V2 — composiciones separadas, no reemplazan a V1 */}
       <V2Compositions />
-      {/* Laboratorio audiovisual (rama claude/visual-motion-lab): no lo usa producción */}
+      {/* Motor nuevo de Reels de formato y placas IG (motion-lab/5.1): producción con FORMAT_REELS_ENGINE / IG_CARD_ENGINE */}
       <LabCompositions />
     </>
   );

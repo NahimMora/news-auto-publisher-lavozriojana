@@ -277,7 +277,8 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
     used: list[str] = ["brand_open"] if kind == "um" else []
 
     # Medios: fotos y video del insumo, con foco calculado.
-    rel = f"lab/{data['case']}"
+    # Carpeta del caso relativa a remotion/public (producción: public/tmp/freel_<formato>_<ts>).
+    rel = data.get("rel") or f"lab/{data['case']}"
     media = []
     for i, p in enumerate(data["media"]["photos"]):
         fx_, fy_ = photo_focus(case_dir / p["file"])
