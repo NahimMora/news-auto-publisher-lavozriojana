@@ -3321,3 +3321,27 @@ Del mandato de la conversación con ChatGPT se aplicó apagar el carrusel de la 
 **Rollback**: `MORNING_BRIEF_ENABLED="true"` en `scripts/start_24x7_production.ps1`;
 `META_TOKEN_WATCH_ENABLED=false`; `NIGHTLY_NEWSCAST_GALLERY=0` para volver a una foto
 por nota.
+
+## 2026-12-18 — Motor nuevo de Reels y placa IG en producción; videos sólo riojanos o policiales
+
+El responsable aprobó el formato y la edición del laboratorio audiovisual (artefacto
+privado "Visual Motion Lab: antes y después", motion-lab/5.1) y pidió restringir los
+videos ambiguos o lejanos de La Rioja: salen sí o sí las informativas riojanas y las
+policiales.
+
+- `FORMAT_REELS_ENGINE=motion`: Último momento y Dato útil con `MotionLabReel`
+  (`utils/motion_reels.py` + `lab/motion/planner.py`, determinista, sin IA). Guion, voz,
+  medios, caption y publicación no cambian. Si el motor nuevo falla, sale `FormatReel`.
+  Efemérides siguen con `FormatReel`.
+- `IG_CARD_ENGINE=lab`: placa automática de Instagram con `IgCardLab`
+  (`lab/ig/planner.py`); si falla, sale la V2. Manual/premium sin cambios. Requiere
+  reiniciar el render server persistente y tener los emojis en `public/lab/_emoji`
+  (`utils.motion_reels.stage_all_emoji()`).
+- `VIDEO_SCOPE_ENABLED=true` (`utils/video_scope.py`): Reel sólo si la nota es riojana o
+  policial (`VIDEO_SCOPE_POLICIALES=todas|riojanas`). Se restringen farándula porteña,
+  notas ubicadas en otra provincia o país y, en medios riojanos, temas nacionales o
+  publicitarios que no nombran La Rioja. Aplica a paparazzi/Infobae/locales, X y Reels
+  de formato. La nota local restringida sale como imagen.
+**Rollback**: `FORMAT_REELS_ENGINE=format`, `IG_CARD_ENGINE=v2`, `VIDEO_SCOPE_ENABLED=false`
+en el `.env` (el próximo ciclo ya lo toma; no hace falta reiniciar si el supervisor no
+los fija).
