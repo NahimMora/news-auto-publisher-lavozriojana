@@ -3343,5 +3343,6 @@ policiales.
   publicitarios que no nombran La Rioja. Aplica a paparazzi/Infobae/locales, X y Reels
   de formato. La nota local restringida sale como imagen.
 **Rollback**: `FORMAT_REELS_ENGINE=format`, `IG_CARD_ENGINE=v2`, `VIDEO_SCOPE_ENABLED=false`
-en el `.env` (el próximo ciclo ya lo toma; no hace falta reiniciar si el supervisor no
-los fija).
+en el `.env` y reiniciar el supervisor (`cli.py stop` + `Start-ScheduledTask
+LaVozRiojana-24x7`): `run_24x7.py` carga el `.env` al arrancar y las etapas heredan esos
+valores (lo mismo vale para el token de Meta).
