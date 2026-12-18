@@ -540,7 +540,9 @@ def _generate_instagram_remotion(
                 logger.info("Rotación T02: diseño %s", t02_layout)
             asset_paths = {"assetFile": local_path} if local_path else {}
             png_bytes = None
-            if not publication_visual_style and _ig_card_engine() == "lab":
+            # Sólo la placa automática: las Publicaciones manuales conservan su diseño.
+            # (``publication_visual_style`` también es True en el automático con el estilo manual habilitado.)
+            if str(article.get("source") or "").strip() != "manual_custom_post" and _ig_card_engine() == "lab":
                 # Placa nueva (ig-lab/1, aprobada el 2026-12-18): mismo titular, bajada, localidad y
                 # foto; sólo cambia el diseño. Si falla, sale la V2 de siempre.
                 try:

@@ -94,5 +94,36 @@ class IgCardTest(unittest.TestCase):
         self.assertEqual(lab["titulo"], article["titulo"])
 
 
+class IgEngineRoutingTest(unittest.TestCase):
+    def _render(self, article, engine):
+        from layout import image_generator as ig
+
+        calls = []
+
+        def fake_still(comp, props, **kw):
+            calls.append(comp)
+            from io import BytesIO
+
+            buf = BytesIO()
+            Image.new("RGB", (10, 10)).save(buf, format="PNG")
+            return buf.getvalue(), {}
+
+        with mock.patch.dict(os.environ, {"IG_CARD_ENGINE": engine, "VISUAL_STYLE_VERSION": "v2", "AUTOMATIC_MANUAL_VISUAL_STYLE": "true"}), \
+                mock.patch("utils.remotion_renderer.render_still", fake_still), \
+                mock.patch.object(ig, "_materialize_image_for_remotion", lambda a, preloaded_img=None: (None, None, lambda: None)):
+            ig._generate_instagram_remotion(article, render_meta={})
+        return calls
+
+    def test_automatica_usa_la_placa_nueva(self):
+        self.assertEqual(self._render({"titulo": "Choque en Chilecito", "seccion": "Policiales"}, "lab"), ["IgCardLab"])
+
+    def test_publicacion_manual_no_cambia(self):
+        calls = self._render({"titulo": "Choque", "seccion": "Policiales", "source": "manual_custom_post"}, "lab")
+        self.assertNotIn("IgCardLab", calls)
+
+    def test_flag_apagado(self):
+        self.assertNotIn("IgCardLab", self._render({"titulo": "Choque en Chilecito", "seccion": "Policiales"}, "v2"))
+
+
 if __name__ == "__main__":
     unittest.main()
