@@ -1,0 +1,206 @@
+{
+ "case": "um-valentin-yankelevich-se-consagro-campeon-en-el-t",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/valentin-yankelevich-se-consagro-campeon-en-el-tc-2000",
+ "holdout": false,
+ "note": {
+  "title": "Valentín Yankelevich gana el TC 2000 y habla sobre su historia personal",
+  "published_at": 1793611516.590754,
+  "section": "deportes",
+  "source_name": ""
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "fefd3761774a308003db5422d1a3dca653b34347",
+  "planner": "motion-lab/5.1",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/valentin-yankelevich-se-consagro-campeon-en-el-tc-2000 --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/valentin-yankelevich-se-consagro-campeon-en-el-tc-2000 --plan-only"
+ },
+ "input_sha256": "83e34f6924450057cbc8ff036d623ba52b2bcc86019623ebdcfff3cfb257e858",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "d4b824c411a9982b4fb8776f024769a7910d94a2d56c26b1df97f0f0fa1aaa99",
+   "size": "1052x630"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 15.957292,
+  "sha256": "ff8cf03aec1ca173ff8bddcbfe0453ece6bf9bd4f14e75e30de5ec623625dc46"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "8f6d12921655ffafa7fb99104f909d438cf44318fb68c560dac169a71f972e98",
+ "plan_meta": {
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "detail",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "none",
+   "stack-xl"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "push",
+   "diag"
+  ],
+  "scene_count": 5,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 18,
+    "name": "Detalle/zoom"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 79,
+    "name": "Podio / puesto"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 17.02,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 6807510,
+  "sha256": "0ef43835a91474a658c4e9066a925b112cb15bc0d73cf70c3145adf7987bbf0b"
+ },
+ "after": {
+  "seconds": 17.25,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 23954084,
+  "sha256": "50c42de4cc64f5b8a799a2fabce1c4c4889b6db897aa74502468fa36fceed22d"
+ },
+ "after_render": {
+  "seconds": 45.4,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-valentin-yankelevich-se-consagro-campeon-en-el-t\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-valentin-yankelevich-se-consagro-campeon-en-el-t\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/4",
+ "version": "motion-lab/5.1",
  "fps": 30,
  "totalFrames": 622,
  "seed": 7,
@@ -9,10 +9,11 @@
  "theme": {
   "accent": "#00A6A6",
   "second": "#FFC83D",
-  "base": "#062A2E",
+  "base": "#004646",
   "pattern": "blueprint",
   "energy": 0.45,
   "glitch": false,
+  "register": "informativo",
   "section": "sociedad"
  },
  "title": "Colonias de verano: horarios y costos en la ciudad",
@@ -511,14 +512,12 @@
       "kind": "note",
       "label": "TOMÁ NOTA",
       "emoji": [
-       "1f4dd",
-       "270d-fe0f"
+       "1f4dd"
       ],
       "at": 65,
       "y": 1180,
       "files": [
-       "lab/_emoji/1f4dd.webp",
-       "lab/_emoji/270d-fe0f.webp"
+       "lab/_emoji/1f4dd.webp"
       ]
      }
     }
@@ -571,7 +570,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1330,
-    "align": "center"
+    "align": "center",
+    "until": 3,
+    "eco": 1330
    },
    "transition": "push",
    "tone": "neutral"
@@ -623,9 +624,11 @@
     }
    ],
    "captions": {
-    "style": "karaoke",
-    "y": 1330,
-    "align": "center"
+    "style": "stack",
+    "y": 1270,
+    "align": "center",
+    "until": 0,
+    "eco": 1300
    },
    "transition": "iris",
    "tone": "neutral"
@@ -689,7 +692,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1370,
-    "align": "center"
+    "align": "center",
+    "until": 4,
+    "eco": 1370
    },
    "transition": "push",
    "tone": "neutral"
@@ -732,9 +737,11 @@
     }
    ],
    "captions": {
-    "style": "type",
+    "style": "stack",
     "y": 1330,
-    "align": "center"
+    "align": "center",
+    "until": 3,
+    "eco": 1330
    },
    "transition": "diag",
    "tone": "neutral"
@@ -776,7 +783,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1410,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1400
    },
    "transition": "push",
    "tone": "soft"
@@ -808,11 +817,6 @@
    "type": "streaks",
    "at": 182,
    "intensity": 0.68
-  },
-  {
-   "type": "scan",
-   "at": 196,
-   "dur": 30
   },
   {
    "type": "punch",
@@ -858,7 +862,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "5a3aa15752b882649755cf9b916278b5eb8c07f695ae96af55adf82ae840139a",
+  "plan_hash": "40c69a9429694157292c7e300601bbdc9120b9588abeae9f1d9e7f499f3a3d17",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,
@@ -914,10 +918,6 @@
    {
     "n": 55,
     "name": "Onda de choque"
-   },
-   {
-    "n": 57,
-    "name": "Haz de escaneo"
    },
    {
     "n": 58,
@@ -978,7 +978,7 @@
   "caption_styles": [
    "karaoke",
    "none",
-   "type"
+   "stack"
   ],
   "transitions": [
    "cut",

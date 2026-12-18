@@ -41,14 +41,14 @@ function setText(t: Text, s: string, last: { v: string }): void {
 
 // ── "3 de cada 10": pictogramas, se encienden los que cuentan ────────────
 function fraction(o: PO, g: GraphicT): PixiUpdate {
-  const d = D<{ num: number; den: number; label?: string; at?: number; icon_file?: string }>(g);
+  const d = D<{ num: number; den: number; head?: string; label?: string; at?: number; icon_file?: string }>(g);
   const at = d.at ?? 4;
   const n = Number(d.num);
   const den = Number(d.den);
   const big = den <= 20;
   const cols = big ? Math.min(5, den) : 10;
   const rows = Math.ceil(den / cols);
-  const cell = big ? Math.min(170, SW / cols) : 64;
+  const cell = big ? Math.min(170, SW / cols) : 54;
   const x0 = CX - (cols * cell) / 2;
   const y0 = 420;
   const tiles = Array.from({ length: den }, (_, i) => {
@@ -62,7 +62,8 @@ function fraction(o: PO, g: GraphicT): PixiUpdate {
   const ring = new Graphics();
   o.layer.addChild(ring);
   const yt = y0 + rows * cell + 36;
-  const head = txt(`${n} de cada ${den}`, 140, "display", WHITE, { shadow: true });
+  // El rótulo grande repite la forma del texto: "19%" si se dijo en porcentaje, "3 de cada 10" si no.
+  const head = txt(d.head || `${n} de cada ${den}`, 140, "display", WHITE, { shadow: true });
   head.anchor.set(0.5, 0);
   head.position.set(CX, yt);
   const label = txt(d.label ?? "", 54, "serif", BONE, { wrap: SW, align: "center" });
@@ -240,11 +241,11 @@ function score(o: PO, g: GraphicT): PixiUpdate {
 
 // ── Puesto: podio (1-3) o insignia con la posición ───────────────────────
 function rank(o: PO, g: GraphicT): PixiUpdate {
-  const d = D<{ pos: number; label?: string; kind?: string; at?: number; file?: string }>(g);
+  const d = D<{ pos: number; label?: string; kind?: string; title?: string; at?: number; file?: string }>(g);
   const at = d.at ?? 4;
   const pos = Number(d.pos);
   const base = 1130;
-  const head = chip(o, d.kind === "campeon" ? "campeón" : `${pos}° ${d.kind === "posicion" ? "posición" : d.kind ?? "puesto"}`, CX, 400, true);
+  const head = chip(o, d.kind === "campeon" ? (d.title ?? "campeón") : `${pos}° ${d.kind === "posicion" ? "posición" : d.kind ?? "puesto"}`, CX, 400, true);
   const label = txt(d.label ?? "", 50, "serif", BONE, { wrap: SW, align: "center" });
   label.anchor.set(0.5, 0);
   label.position.set(CX, base + 30);

@@ -65,6 +65,21 @@ class DetectTest(unittest.TestCase):
         d = first("Los requisitos son: DNI, certificado de domicilio y constancia de CUIL.")[1]
         self.assertEqual(d["items"], ["DNI", "Certificado de domicilio", "Constancia de CUIL"])
 
+    def test_natural_phrasings(self):
+        # porcentaje de una población = proporción (con la forma dicha), no variación
+        d = first("Solo el 19% de los alumnos llega a tiempo.")
+        self.assertEqual((d[0], d[1]["num"], d[1]["den"], d[1]["head"]), ("fraction", 19, 100, "19%"))
+        self.assertEqual(first("La inflación subió el 19% de los precios.")[0], "delta")
+        # número en letras y "jornadas"
+        self.assertEqual(first("Cerradas durante cuatro jornadas en noviembre.")[1], {"value": 4, "unit": "JORNADAS"})
+        # títulos y campeonatos
+        for t in ("¡Yankelevich campeón del TC 2000!", "Lograron el título en la categoría", "Triunfó en la octava edición del Campeonato Nacional"):
+            self.assertEqual(first(t)[0], "rank", t)
+
+    def test_weekday_range_with_dates(self):
+        d = first("Paro desde el martes 13 hasta el viernes 16 de octubre.")[1]
+        self.assertEqual((d["days"], d["range"], d["label"]), ([1, 2, 3, 4], True, "DE MARTES A VIERNES"))
+
     def test_nothing_invented(self):
         self.assertIsNone(first("El intendente recorrió la obra junto a vecinos del barrio."))
 

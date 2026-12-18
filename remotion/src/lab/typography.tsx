@@ -196,6 +196,65 @@ export const Captions: React.FC<{
   return <div style={{ position: "absolute", inset: 0, opacity: out }}>{body}</div>;
 };
 
+// Eco: cuando un gráfico ya escribe el dato, la voz no desaparece de la pantalla.
+// Sigue en una franja compacta: cada palabra sube cuando se dice y un bloque de
+// acento salta de palabra en palabra (subtítulo interactivo, legible sin audio).
+export const EcoCaptions: React.FC<{ words: WordT[]; frame: number; y: number; accent: string; from: number }> = ({ words, frame, y, accent, from }) => {
+  if (!words.length) return null;
+  const list = phrases(words, 5, 28);
+  const [ph] = activePhrase(list, frame);
+  if (!ph) return null;
+  const enter = ease(prog(frame, Math.max(from, ph.f - 4), 6));
+  const out = 1 - prog(frame, ph.e + 12, 5);
+  const cur = ph.words.reduce((k, w, i) => (frame >= w.f - 1 ? i : k), 0);
+  return (
+    <div style={{ position: "absolute", left: SAFE.left, width: SAFE.right - SAFE.left, top: y, display: "flex", justifyContent: "center", opacity: enter * out }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: "6px 4px",
+          padding: "12px 16px",
+          borderRadius: 16,
+          background: alpha(K.ink, 0.62),
+          backdropFilter: "blur(12px)",
+          borderLeft: `8px solid ${accent}`,
+          boxShadow: "0 12px 34px rgba(0,0,0,0.45)",
+          transform: `translateY(${(1 - enter) * 16}px)`,
+        }}
+      >
+        {ph.words.map((w, i) => {
+          const k = ease(prog(frame, w.f - 3, 6));
+          const on = i === cur && frame <= w.e + 4;
+          const said = frame >= w.f - 1;
+          const pop = on ? 1 + 0.08 * (1 - clamp01((frame - w.f) / 6)) : 1;
+          return (
+            <span
+              key={i}
+              style={{
+                fontFamily: SANS,
+                fontWeight: 800,
+                fontSize: 50,
+                lineHeight: 1.1,
+                padding: "2px 10px 4px",
+                borderRadius: 10,
+                background: on ? (w.key ? accent : K.white) : "transparent",
+                color: on ? (w.key ? K.white : K.ink) : said ? (w.key ? accent : K.white) : alpha(K.white, 0.4),
+                transform: `translateY(${-6 * Math.sin(Math.PI * k)}px) scale(${pop})`,
+                display: "inline-block",
+              }}
+            >
+              {clean(w.t)}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 // Titular de impacto: palabras que entran por máscara con escala; la palabra
 // clave en el color de acento con un subrayado que se dibuja.
 export const ImpactHeadline: React.FC<{ text: string; keys: string[]; frame: number; y: number; accent: string; size?: number }> = ({

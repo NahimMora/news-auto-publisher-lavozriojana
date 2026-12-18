@@ -1,0 +1,774 @@
+{
+ "version": "motion-lab/5.1",
+ "fps": 30,
+ "totalFrames": 482,
+ "seed": 7,
+ "kind": "um",
+ "badge": "CULTURA",
+ "accent": "#8B3FD9",
+ "theme": {
+  "accent": "#8B3FD9",
+  "second": "#FF5DA2",
+  "base": "#3A1A5B",
+  "pattern": "dots",
+  "energy": 0.5,
+  "glitch": false,
+  "register": "informativo",
+  "section": "cultura"
+ },
+ "title": "Pareja riojana gana el Campeonato Nacional de Malambo Femenino en Tanti",
+ "credit": "",
+ "place": null,
+ "voice": "lab/um-orgullo-riojano-pareja-de-danza-se-consagro-camp/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -16.2
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 57,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 195,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 301,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 403,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 409,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-orgullo-riojano-pareja-de-danza-se-consagro-camp/foto.jpg",
+   "kind": "photo",
+   "w": 700,
+   "h": 702,
+   "focusX": 0.491,
+   "focusY": 0.509
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Triunfo",
+   "f": 0,
+   "e": 16,
+   "key": false
+  },
+  {
+   "t": "riojano",
+   "f": 16,
+   "e": 32,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 32,
+   "e": 37,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 37,
+   "e": 42,
+   "key": false
+  },
+  {
+   "t": "Malambo!",
+   "f": 42,
+   "e": 64,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 64,
+   "e": 67,
+   "key": false
+  },
+  {
+   "t": "delegación",
+   "f": 67,
+   "e": 85,
+   "key": false
+  },
+  {
+   "t": "riojana",
+   "f": 85,
+   "e": 97,
+   "key": false
+  },
+  {
+   "t": "triunfó",
+   "f": 97,
+   "e": 110,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 110,
+   "e": 113,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 113,
+   "e": 116,
+   "key": false
+  },
+  {
+   "t": "octava",
+   "f": 116,
+   "e": 125,
+   "key": false
+  },
+  {
+   "t": "edición",
+   "f": 125,
+   "e": 137,
+   "key": false
+  },
+  {
+   "t": "del",
+   "f": 137,
+   "e": 138,
+   "key": false
+  },
+  {
+   "t": "Campeonato",
+   "f": 138,
+   "e": 158,
+   "key": true
+  },
+  {
+   "t": "Nacional",
+   "f": 158,
+   "e": 174,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 174,
+   "e": 178,
+   "key": false
+  },
+  {
+   "t": "Malambo.",
+   "f": 178,
+   "e": 202,
+   "key": false
+  },
+  {
+   "t": "Villafañe",
+   "f": 202,
+   "e": 211,
+   "key": true
+  },
+  {
+   "t": "y",
+   "f": 211,
+   "e": 213,
+   "key": false
+  },
+  {
+   "t": "Miguel",
+   "f": 213,
+   "e": 223,
+   "key": true
+  },
+  {
+   "t": "lograron",
+   "f": 223,
+   "e": 236,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 236,
+   "e": 239,
+   "key": false
+  },
+  {
+   "t": "título",
+   "f": 239,
+   "e": 250,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 250,
+   "e": 253,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 253,
+   "e": 255,
+   "key": false
+  },
+  {
+   "t": "categoría",
+   "f": 255,
+   "e": 269,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 269,
+   "e": 273,
+   "key": false
+  },
+  {
+   "t": "Danza",
+   "f": 273,
+   "e": 282,
+   "key": true
+  },
+  {
+   "t": "Tradicional.",
+   "f": 282,
+   "e": 308,
+   "key": false
+  },
+  {
+   "t": "Representaron",
+   "f": 308,
+   "e": 333,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 333,
+   "e": 337,
+   "key": false
+  },
+  {
+   "t": "identidad",
+   "f": 337,
+   "e": 354,
+   "key": true
+  },
+  {
+   "t": "provincial",
+   "f": 354,
+   "e": 377,
+   "key": false
+  },
+  {
+   "t": "con",
+   "f": 377,
+   "e": 379,
+   "key": false
+  },
+  {
+   "t": "orgullo",
+   "f": 379,
+   "e": 392,
+   "key": true
+  },
+  {
+   "t": "riojano.",
+   "f": 392,
+   "e": 410,
+   "key": false
+  },
+  {
+   "t": "Seguí",
+   "f": 410,
+   "e": 420,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 420,
+   "e": 422,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 422,
+   "e": 427,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 427,
+   "e": 432,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 432,
+   "e": 449,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 61,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 61,
+     "data": {
+      "text": "¡Triunfo riojano en el Malambo!",
+      "keys": [
+       "Malambo"
+      ],
+      "y": 560,
+      "color": "#8B3FD9"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "map",
+   "from": 61,
+   "dur": 138,
+   "media": [],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "map3d",
+     "from": 0,
+     "to": 138,
+     "data": {
+      "pin": null,
+      "alert": null,
+      "weather": null
+     }
+    },
+    {
+     "type": "chips",
+     "from": 0,
+     "to": 138,
+     "data": {
+      "items": [
+       {
+        "text": "Triunfo riojano",
+        "at": 24,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "7 al 12 octubre",
+        "at": 69,
+        "icon": "cal",
+        "icon_file": "lab/_emoji/1f4c5.webp"
+       },
+       {
+        "text": "Tanti",
+        "at": 103,
+        "icon": "pin",
+        "icon_file": "lab/_emoji/1f4cd.webp"
+       }
+      ],
+      "top": 940,
+      "anchor": "none",
+      "side": "left"
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack",
+    "y": 1380,
+    "align": "center",
+    "until": 0,
+    "eco": 1380
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "glass",
+   "from": 199,
+   "dur": 106,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 106,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "rank",
+     "from": 0,
+     "to": 106,
+     "data": {
+      "pos": 1,
+      "label": "en la categoría de Danza Tradicional",
+      "kind": "campeon",
+      "title": "campeones",
+      "at": 3,
+      "file": "lab/_emoji/1f947.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack",
+    "y": 1270,
+    "align": "center",
+    "until": 3,
+    "eco": 1300
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "glass",
+   "from": 305,
+   "dur": 102,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 102,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 102,
+     "data": {
+      "icon": "info",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack-xl",
+    "y": 1020,
+    "align": "center",
+    "until": 2,
+    "eco": 1300
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "close",
+   "layout": "cta",
+   "from": 407,
+   "dur": 75,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 75,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 75,
+     "data": {
+      "mode": "comment",
+      "line": "¿Cómo te afecta? Contanos",
+      "icon_file": "lab/_emoji/1f4ac.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center",
+    "until": 0,
+    "eco": 1400
+   },
+   "transition": "push",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.7
+  },
+  {
+   "type": "streaks",
+   "at": 61,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 97,
+   "intensity": 0.75
+  },
+  {
+   "type": "punch",
+   "at": 138,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 199,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 202,
+   "intensity": 0.75
+  },
+  {
+   "type": "burst",
+   "at": 230,
+   "x": 540,
+   "y": 900
+  },
+  {
+   "type": "shock",
+   "at": 230,
+   "x": 540,
+   "y": 900
+  },
+  {
+   "type": "punch",
+   "at": 239,
+   "intensity": 0.75
+  },
+  {
+   "type": "streaks",
+   "at": 305,
+   "intensity": 0.7
+  },
+  {
+   "type": "burst",
+   "at": 317,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "shock",
+   "at": 317,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "punch",
+   "at": 337,
+   "intensity": 0.75
+  },
+  {
+   "type": "punch",
+   "at": 379,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 407,
+   "intensity": 0.7
+  }
+ ],
+ "meta": {
+  "plan_hash": "adbf99e5737398c507204826804143d0d7aef49ec4c958c6ffa26de7b058c43a",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 31,
+    "name": "Mapa local 3D"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 79,
+    "name": "Podio / puesto"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "glass",
+   "hero",
+   "map"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "none",
+   "stack",
+   "stack-xl"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "iris",
+   "push"
+  ],
+  "scene_count": 5
+ }
+}

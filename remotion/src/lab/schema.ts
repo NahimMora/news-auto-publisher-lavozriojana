@@ -36,8 +36,9 @@ const Scene = z.object({
   media: z.array(z.object({ id: z.string(), framing: z.string(), move: z.string(), from: z.number().optional() })),
   fx: z.array(Fx),
   graphics: z.array(Graphic),
-  // until: frame local desde el que el subtítulo calla porque un gráfico ya escribe el dato.
-  captions: z.object({ style: z.string(), y: z.number(), align: z.string(), until: z.number().optional() }),
+  // until: frame local desde el que el subtítulo grande calla porque un gráfico ya escribe el dato.
+  // eco: alto de la franja donde, desde `until`, la voz sigue en un subtítulo compacto palabra a palabra.
+  captions: z.object({ style: z.string(), y: z.number(), align: z.string(), until: z.number().optional(), eco: z.number().optional() }),
   transition: z.string(),
   tone: z.string(),
 });

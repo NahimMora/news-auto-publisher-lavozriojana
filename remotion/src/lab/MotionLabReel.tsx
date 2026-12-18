@@ -16,7 +16,7 @@ import { buildKinetic, cameraKick } from "./engine/motionKit";
 import { OVERLAY_TYPES, buildOverlay, overlayFiles } from "./engine/overlay";
 import { buildCoins, buildMap, projectViewPoint } from "./engine/threeScenes";
 import { BrandOpen, Graphic } from "./graphics";
-import { Captions, ImpactHeadline } from "./typography";
+import { Captions, EcoCaptions, ImpactHeadline } from "./typography";
 import { K, SAFE, alpha, mono } from "./theme";
 import { ease, easeInOut, prog } from "./rand";
 import { usePreloaded } from "./preload";
@@ -126,7 +126,10 @@ const SceneView: React.FC<{ s: SceneT; props: MotionLabProps; last: boolean }> =
           accent={(head.data.color as string) ?? props.accent}
         />
       ) : null}
-      {abs < capEnd + 6 ? <Captions words={capWords} frame={abs} style={s.captions.style} y={s.captions.y} align={s.captions.align} accent={props.accent} photo={first?.kind === "photo" ? first.file : undefined} /> : null}
+      {s.captions.eco !== undefined && s.captions.until !== undefined ? (
+        <EcoCaptions words={words.filter((w) => w.f >= capEnd)} frame={abs} y={s.captions.eco} accent={props.accent} from={capEnd} />
+      ) : null}
+      {abs < capEnd + (s.captions.eco !== undefined ? 0 : 6) ? <Captions words={capWords} frame={abs} style={s.captions.style} y={s.captions.y} align={s.captions.align} accent={props.accent} photo={first?.kind === "photo" ? first.file : undefined} /> : null}
       {hasFront ? <PixiStage label={`frente ${s.id}`} build={buildFrontFx({ scene: s, seed: props.seed })} /> : null}
     </AbsoluteFill>
   );

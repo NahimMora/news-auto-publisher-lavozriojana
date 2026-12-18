@@ -1,0 +1,235 @@
+{
+ "case": "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/emiten-alerta-naranja-por-tormentas-severas-y-rafagas-de-90-km-h",
+ "holdout": false,
+ "note": {
+  "title": "Alerta naranja por tormentas severas y viento Zonda en La Rioja",
+  "published_at": 1794878840.484953,
+  "section": "sociedad",
+  "source_name": ""
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "fefd3761774a308003db5422d1a3dca653b34347",
+  "planner": "motion-lab/5.1",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/emiten-alerta-naranja-por-tormentas-severas-y-rafagas-de-90-km-h --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/emiten-alerta-naranja-por-tormentas-severas-y-rafagas-de-90-km-h --plan-only"
+ },
+ "input_sha256": "bfe70a76fe35e66ad0382b8cda489ead502a0510ea5538cdf38d9c2479c57e08",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "39dae43ddffe5201c2474410e3c0fd52a54414b7ce1a72f5d742fab28f87ac20",
+   "size": "1191x896"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 21.398333,
+  "sha256": "f70ee6b21188ad6fa8f987a6d940f5785713b3233e48bc6db81f617ece5ce502"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "79b008a34ebd56ea93f63c6da0e80ba8deea71470c24f3a04c815a1287ffea45",
+ "plan_meta": {
+  "tone": "storm",
+  "alert": "#FFC400",
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "glass",
+   "hero",
+   "storm"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "stack"
+  ],
+  "transitions": [
+   "cut",
+   "shutter",
+   "diag",
+   "push",
+   "shutter",
+   "diag"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 11,
+    "name": "Sello editorial"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 21,
+    "name": "Lluvia"
+   },
+   {
+    "n": 22,
+    "name": "Nubes/tormenta"
+   },
+   {
+    "n": 24,
+    "name": "Granizo"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 54,
+    "name": "Líneas de velocidad"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 84,
+    "name": "Velocímetro (viento)"
+   },
+   {
+    "n": 91,
+    "name": "Nivel de alerta"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 22.44,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 8018541,
+  "sha256": "179b7ca04f6c8fc34fbf851a4dd0c79e69f940001b4a2e8c9e696c3e13ebc563"
+ },
+ "after": {
+  "seconds": 22.5,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 32161680,
+  "sha256": "7a2cb341e60dfae0cf6b60b3ef4904cf11497ca47571c7a18c8139b88a509b61"
+ },
+ "after_render": {
+  "seconds": 68.0,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-emiten-alerta-naranja-por-tormentas-severas-y-ra\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-emiten-alerta-naranja-por-tormentas-severas-y-ra\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

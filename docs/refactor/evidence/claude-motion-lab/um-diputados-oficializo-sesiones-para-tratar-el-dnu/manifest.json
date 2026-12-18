@@ -1,0 +1,220 @@
+{
+ "case": "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/diputados-oficializo-sesiones-para-tratar-el-dnu-70-23-y-otros-proyectos",
+ "holdout": false,
+ "note": {
+  "title": "Diputados oficializa sesiones para tratar el DNU 70/23 y otros proyectos",
+  "published_at": 1791685534.108198,
+  "section": "politica",
+  "source_name": ""
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "fefd3761774a308003db5422d1a3dca653b34347",
+  "planner": "motion-lab/5.1",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/diputados-oficializo-sesiones-para-tratar-el-dnu-70-23-y-otros-proyectos --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/diputados-oficializo-sesiones-para-tratar-el-dnu-70-23-y-otros-proyectos --plan-only"
+ },
+ "input_sha256": "15c33d55aae341e4bf7d814def1418c84713576bee82971a3a17689defc09309",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "7c992eda6a06909bca69644e946272ad656f0876ca09d8dd6a56b7a46796fc75",
+   "size": "1280x720"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 25.369375,
+  "sha256": "513e8f0cc11d1156e1ee7775a60a2c58b5864b4d144409ef668c4e9f49baba8d"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "5cdf152c8a9f529c021462cdcda3bc96e07807fd81f82500b0a39aa9455f4268",
+ "plan_meta": {
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "detail",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "mask",
+   "none",
+   "stack"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "push",
+   "diag",
+   "push"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 18,
+    "name": "Detalle/zoom"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 40,
+    "name": "Calendario"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 82,
+    "name": "Días de la semana"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 26.56,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 11743910,
+  "sha256": "ca8237ca19ed439a4da7961fc4c8932e790560a1f386498884887c482f0827c8"
+ },
+ "after": {
+  "seconds": 26.64,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 39643453,
+  "sha256": "7a71f733ac3b89f6cbc108550bb796e3a15d139cd0089ef049a309f354ea2c0a"
+ },
+ "after_render": {
+  "seconds": 55.8,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-diputados-oficializo-sesiones-para-tratar-el-dnu\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-diputados-oficializo-sesiones-para-tratar-el-dnu\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

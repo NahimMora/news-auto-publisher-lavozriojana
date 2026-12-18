@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
-  "planner": "motion-lab/4",
+  "commit": "fefd3761774a308003db5422d1a3dca653b34347",
+  "planner": "motion-lab/5.1",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -57,7 +57,7 @@
   "sha256": "45a33f6c204bee15df51a2a56eb51bf5c943b9d66042ec418de8c41bfd16d264"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "7b4ae6b805f6421e801d5658d5541cdd83069bcc3fa65ab89f3ba4375568955b",
+ "plan_hash": "d5b13a24857e684d6839c19c692cc1e2a25c27f50e8f9bb4a9801eb5cabf4a18",
  "plan_meta": {
   "tone": "neutral",
   "alert": null,
@@ -72,8 +72,7 @@
   "caption_styles": [
    "karaoke",
    "none",
-   "stack",
-   "type"
+   "stack"
   ],
   "transitions": [
    "cut",
@@ -132,10 +131,6 @@
    {
     "n": 55,
     "name": "Onda de choque"
-   },
-   {
-    "n": 57,
-    "name": "Haz de escaneo"
    },
    {
     "n": 58,
@@ -208,11 +203,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 38685358,
-  "sha256": "b2a97adb1e58bd4b881a29ff1105c7061363847a82d737f5634923e5d7cf6e6e"
+  "bytes": 40211613,
+  "sha256": "5324ad8cc46dbbfb8090f59894c0062f5e0805ee94c721ef3b1a8fb91d9c6126"
  },
  "after_render": {
-  "seconds": 48.3,
+  "seconds": 58.5,
   "command": [
    "remotion",
    "render",

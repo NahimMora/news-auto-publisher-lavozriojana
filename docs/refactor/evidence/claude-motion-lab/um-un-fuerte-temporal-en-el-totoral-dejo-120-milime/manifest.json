@@ -1,0 +1,236 @@
+{
+ "case": "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/un-fuerte-temporal-en-el-totoral-dejo-120-milimetros-de-lluvia-y-cortes-de-servicios",
+ "holdout": false,
+ "note": {
+  "title": "Temporal en El Totoral: 120 milímetros de lluvia y cortes de servicios",
+  "published_at": 1796684705.244416,
+  "section": "interior",
+  "source_name": ""
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "fefd3761774a308003db5422d1a3dca653b34347",
+  "planner": "motion-lab/5.1",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/un-fuerte-temporal-en-el-totoral-dejo-120-milimetros-de-lluvia-y-cortes-de-servicios --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/un-fuerte-temporal-en-el-totoral-dejo-120-milimetros-de-lluvia-y-cortes-de-servicios --plan-only"
+ },
+ "input_sha256": "4b23494f9ee8e54dd85ebe8cb9d799e1c395dab24919395b7d33c47b5390c1ce",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "bba436b9a291bd8ba52431e8f9e95589642fe6f9880d51eac3d99f2653ede439",
+   "size": "700x1085"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 20.800792,
+  "sha256": "3e5ac6c95817caf5c58994ae48ae5c1cedfa205ac5f721bac082f59c5f334e53"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "dd6f03cdc1a406bddbfe922ea2ec5563505d5acc8a6bdcce69a52bf38ecb4a12",
+ "plan_meta": {
+  "tone": "storm",
+  "alert": null,
+  "sensitive": false,
+  "layouts": [
+   "cta",
+   "glass",
+   "hero",
+   "storm"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "stack",
+   "type"
+  ],
+  "transitions": [
+   "cut",
+   "zoom",
+   "shutter",
+   "diag",
+   "iris",
+   "diag"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 11,
+    "name": "Sello editorial"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 21,
+    "name": "Lluvia"
+   },
+   {
+    "n": 22,
+    "name": "Nubes/tormenta"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 54,
+    "name": "Líneas de velocidad"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 85,
+    "name": "Pluviómetro"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 21.85,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 7240090,
+  "sha256": "f64d1cc7d5bf02dc2d7709b34dcb315fcefe11823c11a49e793ac0c7ee8aaed3"
+ },
+ "after": {
+  "seconds": 21.95,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 32035295,
+  "sha256": "1817344e6a60deb5f3553b61369f8873fc679814a3c70fddffb9d47fa1e39958"
+ },
+ "after_render": {
+  "seconds": 65.3,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-un-fuerte-temporal-en-el-totoral-dejo-120-milime\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-un-fuerte-temporal-en-el-totoral-dejo-120-milime\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

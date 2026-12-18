@@ -1,0 +1,981 @@
+{
+ "version": "motion-lab/5.1",
+ "fps": 30,
+ "totalFrames": 844,
+ "seed": 7,
+ "kind": "um",
+ "badge": "SALUD",
+ "accent": "#19A7CE",
+ "theme": {
+  "accent": "#19A7CE",
+  "second": "#FFFFFF",
+  "base": "#0A4657",
+  "pattern": "plus",
+  "energy": 0.4,
+  "glitch": false,
+  "register": "informativo",
+  "section": "salud"
+ },
+ "title": "Paro de médicos y odontólogos de PAMI: qué servicios se verán afectados",
+ "credit": "",
+ "place": null,
+ "voice": "lab/um-paro-nacional-de-medicos-y-odontologos-de-pami-p/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -18.7
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 60,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 262,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 468,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 671,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 766,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 772,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-paro-nacional-de-medicos-y-odontologos-de-pami-p/foto.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 485,
+   "focusX": 0.54,
+   "focusY": 0.427
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Paro",
+   "f": 0,
+   "e": 9,
+   "key": false
+  },
+  {
+   "t": "nacional",
+   "f": 9,
+   "e": 28,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 28,
+   "e": 33,
+   "key": false
+  },
+  {
+   "t": "médicos",
+   "f": 33,
+   "e": 54,
+   "key": false
+  },
+  {
+   "t": "PAMI!",
+   "f": 54,
+   "e": 67,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 67,
+   "e": 71,
+   "key": false
+  },
+  {
+   "t": "asociación",
+   "f": 71,
+   "e": 94,
+   "key": false
+  },
+  {
+   "t": "APPAMIA",
+   "f": 94,
+   "e": 120,
+   "key": true
+  },
+  {
+   "t": "convocó",
+   "f": 120,
+   "e": 133,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 133,
+   "e": 133,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 133,
+   "e": 138,
+   "key": false
+  },
+  {
+   "t": "paro",
+   "f": 138,
+   "e": 144,
+   "key": true
+  },
+  {
+   "t": "nacional",
+   "f": 144,
+   "e": 157,
+   "key": true
+  },
+  {
+   "t": "desde",
+   "f": 157,
+   "e": 167,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 167,
+   "e": 169,
+   "key": false
+  },
+  {
+   "t": "martes",
+   "f": 167,
+   "e": 181,
+   "key": false
+  },
+  {
+   "t": "13",
+   "f": 181,
+   "e": 195,
+   "key": true
+  },
+  {
+   "t": "hasta",
+   "f": 195,
+   "e": 207,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 207,
+   "e": 211,
+   "key": false
+  },
+  {
+   "t": "viernes",
+   "f": 211,
+   "e": 235,
+   "key": false
+  },
+  {
+   "t": "16",
+   "f": 235,
+   "e": 240,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 240,
+   "e": 245,
+   "key": false
+  },
+  {
+   "t": "octubre.",
+   "f": 245,
+   "e": 269,
+   "key": true
+  },
+  {
+   "t": "Los",
+   "f": 269,
+   "e": 274,
+   "key": false
+  },
+  {
+   "t": "profesionales",
+   "f": 274,
+   "e": 292,
+   "key": false
+  },
+  {
+   "t": "denuncian",
+   "f": 292,
+   "e": 306,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 306,
+   "e": 308,
+   "key": false
+  },
+  {
+   "t": "deterioro",
+   "f": 308,
+   "e": 322,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 322,
+   "e": 326,
+   "key": false
+  },
+  {
+   "t": "ingresos",
+   "f": 326,
+   "e": 344,
+   "key": true
+  },
+  {
+   "t": "y",
+   "f": 344,
+   "e": 346,
+   "key": false
+  },
+  {
+   "t": "solicitan",
+   "f": 346,
+   "e": 367,
+   "key": false
+  },
+  {
+   "t": "una",
+   "f": 367,
+   "e": 381,
+   "key": false
+  },
+  {
+   "t": "recomposición",
+   "f": 381,
+   "e": 403,
+   "key": false
+  },
+  {
+   "t": "urgente",
+   "f": 403,
+   "e": 419,
+   "key": false
+  },
+  {
+   "t": "ante",
+   "f": 419,
+   "e": 428,
+   "key": false
+  },
+  {
+   "t": "costos",
+   "f": 428,
+   "e": 446,
+   "key": true
+  },
+  {
+   "t": "operativos.",
+   "f": 446,
+   "e": 475,
+   "key": false
+  },
+  {
+   "t": "Exigen",
+   "f": 475,
+   "e": 486,
+   "key": false
+  },
+  {
+   "t": "subir",
+   "f": 486,
+   "e": 494,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 494,
+   "e": 499,
+   "key": false
+  },
+  {
+   "t": "pago",
+   "f": 499,
+   "e": 506,
+   "key": true
+  },
+  {
+   "t": "por",
+   "f": 506,
+   "e": 512,
+   "key": false
+  },
+  {
+   "t": "paciente",
+   "f": 512,
+   "e": 529,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 529,
+   "e": 533,
+   "key": false
+  },
+  {
+   "t": "2.700",
+   "f": 533,
+   "e": 563,
+   "key": true
+  },
+  {
+   "t": "a",
+   "f": 563,
+   "e": 572,
+   "key": false
+  },
+  {
+   "t": "4.500",
+   "f": 572,
+   "e": 598,
+   "key": true
+  },
+  {
+   "t": "para",
+   "f": 606,
+   "e": 614,
+   "key": false
+  },
+  {
+   "t": "cubrir",
+   "f": 614,
+   "e": 627,
+   "key": false
+  },
+  {
+   "t": "gastos",
+   "f": 627,
+   "e": 638,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 638,
+   "e": 645,
+   "key": false
+  },
+  {
+   "t": "consultorios.",
+   "f": 645,
+   "e": 678,
+   "key": false
+  },
+  {
+   "t": "Se",
+   "f": 678,
+   "e": 682,
+   "key": false
+  },
+  {
+   "t": "mantienen",
+   "f": 682,
+   "e": 692,
+   "key": false
+  },
+  {
+   "t": "guardias",
+   "f": 692,
+   "e": 711,
+   "key": true
+  },
+  {
+   "t": "mínimas",
+   "f": 711,
+   "e": 727,
+   "key": true
+  },
+  {
+   "t": "y",
+   "f": 727,
+   "e": 732,
+   "key": false
+  },
+  {
+   "t": "recetas",
+   "f": 732,
+   "e": 760,
+   "key": true
+  },
+  {
+   "t": "urgentes.",
+   "f": 760,
+   "e": 773,
+   "key": true
+  },
+  {
+   "t": "Seguí",
+   "f": 773,
+   "e": 784,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 784,
+   "e": 785,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 784,
+   "e": 789,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 789,
+   "e": 793,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 793,
+   "e": 808,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 64,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 64,
+     "data": {
+      "text": "¡Paro nacional de médicos PAMI!",
+      "keys": [
+       "PAMI"
+      ],
+      "y": 1010,
+      "color": "#19A7CE"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "glass",
+   "from": 64,
+   "dur": 202,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 202,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "weekdays",
+     "from": 0,
+     "to": 202,
+     "data": {
+      "days": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "range": true,
+      "label": "DE MARTES A VIERNES",
+      "at": 99,
+      "icon": "weekcal",
+      "icon_file": "lab/_emoji/1f5d3-fe0f.webp"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 202,
+     "data": {
+      "file": "lab/_emoji/1f4c5.webp",
+      "name": "calendario",
+      "at": 103,
+      "slot": "side-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center",
+    "until": 99,
+    "eco": 1330
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "detail",
+   "from": 266,
+   "dur": 206,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "detail"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 206,
+     "data": {
+      "text": "Deterioro ingresos",
+      "at": 42,
+      "y": 470,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 206,
+     "data": {
+      "text": "Costos operativos",
+      "at": 162,
+      "y": 680,
+      "angle": 5
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 206,
+     "data": {
+      "file": "lab/_emoji/1f3f7-fe0f.webp",
+      "name": "etiqueta",
+      "at": 162,
+      "slot": "low-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "anchored",
+    "y": 1120,
+    "align": "left",
+    "until": 42,
+    "eco": 1300
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "hero",
+   "from": 472,
+   "dur": 203,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "tilt",
+     "from": 0
+    },
+    {
+     "id": "p0",
+     "framing": "detail",
+     "move": "detail",
+     "from": 91
+    },
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "drift",
+     "from": 134
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "cartel",
+     "from": 0,
+     "to": 203,
+     "data": {
+      "kicker": "PAGO POR PACIENTE",
+      "value": "2.700 A 4.500",
+      "at": 27,
+      "y": 1010
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1380,
+    "align": "left",
+    "until": 27,
+    "eco": 1380
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 675,
+   "dur": 95,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 95,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 95,
+     "data": {
+      "icon": "info",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1020,
+    "align": "center",
+    "until": 2,
+    "eco": 1300
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 770,
+   "dur": 74,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 74,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 74,
+     "data": {
+      "mode": "share",
+      "line": "Compartilo con quien lo necesite",
+      "icon_file": "lab/_emoji/1f4e4.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center",
+    "until": 0,
+    "eco": 1400
+   },
+   "transition": "diag",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.66
+  },
+  {
+   "type": "streaks",
+   "at": 64,
+   "intensity": 0.66
+  },
+  {
+   "type": "punch",
+   "at": 94,
+   "intensity": 0.7
+  },
+  {
+   "type": "shock",
+   "at": 189,
+   "x": 540,
+   "y": 735
+  },
+  {
+   "type": "leak",
+   "at": 266,
+   "intensity": 0.66
+  },
+  {
+   "type": "punch",
+   "at": 308,
+   "intensity": 0.7
+  },
+  {
+   "type": "streaks",
+   "at": 472,
+   "intensity": 0.66
+  },
+  {
+   "type": "punch",
+   "at": 499,
+   "intensity": 0.7
+  },
+  {
+   "type": "leak",
+   "at": 675,
+   "intensity": 0.66
+  },
+  {
+   "type": "shock",
+   "at": 687,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "punch",
+   "at": 692,
+   "intensity": 0.7
+  },
+  {
+   "type": "streaks",
+   "at": 770,
+   "intensity": 0.66
+  }
+ ],
+ "meta": {
+  "plan_hash": "12ea085ced8f907ccfb43745c7e7c036e7306d8f89f415d6ffff17952315c009",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 18,
+    "name": "Detalle/zoom"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 69,
+    "name": "Cartel narrativo"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 82,
+    "name": "Días de la semana"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "detail",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "mask",
+   "none"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "iris",
+   "push",
+   "diag"
+  ],
+  "scene_count": 6
+ }
+}

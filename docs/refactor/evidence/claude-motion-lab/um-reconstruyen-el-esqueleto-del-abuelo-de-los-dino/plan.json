@@ -1,18 +1,19 @@
 {
- "version": "motion-lab/4",
+ "version": "motion-lab/5.1",
  "fps": 30,
  "totalFrames": 600,
  "seed": 7,
  "kind": "um",
- "badge": "ÚLTIMO MOMENTO",
+ "badge": "CULTURA",
  "accent": "#8B3FD9",
  "theme": {
   "accent": "#8B3FD9",
   "second": "#FF5DA2",
-  "base": "#1B0A30",
+  "base": "#3A1A5B",
   "pattern": "dots",
-  "energy": 0.7,
+  "energy": 0.5,
   "glitch": false,
+  "register": "informativo",
   "section": "cultura"
  },
  "title": "Reconstruyen el esqueleto del \"abuelo de los dinosaurios\" en Talampaya",
@@ -486,9 +487,11 @@
     }
    ],
    "captions": {
-    "style": "type",
+    "style": "stack",
     "y": 1380,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1380
    },
    "transition": "iris",
    "tone": "neutral"
@@ -535,9 +538,11 @@
    "captions": {
     "style": "mask",
     "y": 1120,
-    "align": "left"
+    "align": "left",
+    "until": 75,
+    "eco": 1300
    },
-   "transition": "diag",
+   "transition": "push",
    "tone": "neutral"
   },
   {
@@ -590,9 +595,11 @@
    "captions": {
     "style": "karaoke",
     "y": 1380,
-    "align": "right"
+    "align": "right",
+    "until": 62,
+    "eco": 1380
    },
-   "transition": "iris",
+   "transition": "diag",
    "tone": "neutral"
   },
   {
@@ -623,19 +630,21 @@
      "from": 0,
      "to": 76,
      "data": {
-      "icon": "shield",
+      "icon": "info",
       "title": "",
       "at": 2,
-      "icon_file": "lab/_emoji/1f6e1-fe0f.webp"
+      "icon_file": "lab/_emoji/1f4a1.webp"
      }
     }
    ],
    "captions": {
     "style": "mask",
     "y": 1020,
-    "align": "center"
+    "align": "center",
+    "until": 2,
+    "eco": 1300
    },
-   "transition": "diag",
+   "transition": "push",
    "tone": "neutral"
   },
   {
@@ -675,82 +684,74 @@
    "captions": {
     "style": "karaoke",
     "y": 1410,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1400
    },
-   "transition": "iris",
+   "transition": "diag",
    "tone": "soft"
   }
  ],
  "kinetic": [
   {
-   "type": "speed",
-   "at": 3,
-   "dur": 22
-  },
-  {
    "type": "leak",
    "at": 12,
-   "intensity": 0.78
+   "intensity": 0.7
   },
   {
    "type": "leak",
    "at": 73,
-   "intensity": 0.78
-  },
-  {
-   "type": "scan",
-   "at": 87,
-   "dur": 30
+   "intensity": 0.7
   },
   {
    "type": "punch",
    "at": 105,
-   "intensity": 0.85
+   "intensity": 0.75
   },
   {
    "type": "punch",
    "at": 187,
-   "intensity": 0.85
+   "intensity": 0.75
   },
   {
    "type": "slabs",
    "at": 209,
-   "intensity": 0.78
+   "intensity": 0.7
   },
   {
    "type": "punch",
    "at": 284,
-   "intensity": 0.85
+   "intensity": 0.75
   },
   {
    "type": "punch",
    "at": 325,
-   "intensity": 0.85
+   "intensity": 0.75
   },
   {
    "type": "streaks",
    "at": 338,
-   "intensity": 0.78
+   "intensity": 0.7
   },
   {
    "type": "punch",
    "at": 388,
-   "intensity": 0.85
+   "intensity": 0.75
   },
   {
    "type": "punch",
    "at": 427,
-   "intensity": 0.85
+   "intensity": 0.75
   },
   {
    "type": "slabs",
    "at": 445,
-   "intensity": 0.78
+   "intensity": 0.7
   },
   {
    "type": "punch",
    "at": 451,
-   "intensity": 0.85
+   "intensity": 0.75
   },
   {
    "type": "burst",
@@ -767,16 +768,16 @@
   {
    "type": "punch",
    "at": 503,
-   "intensity": 0.85
+   "intensity": 0.75
   },
   {
    "type": "leak",
    "at": 521,
-   "intensity": 0.78
+   "intensity": 0.7
   }
  ],
  "meta": {
-  "plan_hash": "41272b03ca92a22923293861cc6987ec9a86c5c9b8f68ea6a976d87c1387fbe2",
+  "plan_hash": "10a6d0fb6ec8df779899da2551cd9a2be39d50fbf0cd6c0f65330a1f16c96944",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,
@@ -846,20 +847,12 @@
     "name": "Fuga de luz"
    },
    {
-    "n": 54,
-    "name": "Líneas de velocidad"
-   },
-   {
     "n": 55,
     "name": "Onda de choque"
    },
    {
     "n": 56,
     "name": "Estallido de chispas"
-   },
-   {
-    "n": 57,
-    "name": "Haz de escaneo"
    },
    {
     "n": 58,
@@ -921,15 +914,15 @@
    "karaoke",
    "mask",
    "none",
-   "type"
+   "stack"
   ],
   "transitions": [
    "cut",
    "iris",
+   "push",
    "diag",
-   "iris",
-   "diag",
-   "iris"
+   "push",
+   "diag"
   ],
   "scene_count": 6
  }

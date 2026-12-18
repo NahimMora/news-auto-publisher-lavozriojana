@@ -13,15 +13,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -31,15 +41,25 @@
   "estado": "implementado",
   "detalle": "DOM · graphics.tsx BrandOpen (barrido diagonal + sello vivo)",
   "usado_en": [
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -51,6 +71,8 @@
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
@@ -77,15 +99,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -95,13 +127,21 @@
   "estado": "implementado",
   "detalle": "DOM · Captions mask (foto real dentro de la palabra clave)",
   "usado_en": [
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
-   "um-tres-personas-resultaron-heridas-tras-un-choque-"
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime"
   ]
  },
  {
@@ -124,9 +164,11 @@
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
-   "um-tres-personas-resultaron-heridas-tras-un-choque-",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -149,15 +191,22 @@
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -167,7 +216,9 @@
   "estado": "implementado",
   "detalle": "PixiJS · Stamp (golpe con rebote, doble borde de tinta, sombra)",
   "usado_en": [
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime"
   ]
  },
  {
@@ -184,14 +235,23 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -216,15 +276,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -237,6 +307,7 @@
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -262,15 +333,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -280,8 +361,14 @@
   "estado": "implementado",
   "detalle": "PixiJS · encuadre de detalle hacia el foco calculado",
   "usado_en": [
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
-   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino"
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -307,7 +394,9 @@
   "estado": "implementado",
   "detalle": "PixiJS · 3 planos + salpicaduras; capa frontal sobre el texto",
   "usado_en": [
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime"
   ]
  },
  {
@@ -317,7 +406,9 @@
   "estado": "implementado",
   "detalle": "PixiJS · nubes procedurales + rayo ramificado sincronizado con la palabra",
   "usado_en": [
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime"
   ]
  },
  {
@@ -335,7 +426,8 @@
   "estado": "implementado",
   "detalle": "PixiJS · partículas con rebote parabólico desde la palabra 'granizo'",
   "usado_en": [
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra"
   ]
  },
  {
@@ -373,15 +465,25 @@
   "estado": "implementado",
   "detalle": "PixiJS · Tip (emoji 3D del consejo dentro de anillos que respiran)",
   "usado_en": [
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -393,6 +495,8 @@
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -414,6 +518,7 @@
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-"
   ]
@@ -440,7 +545,9 @@
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
    "um-tres-personas-resultaron-heridas-tras-un-choque-"
   ]
  },
@@ -507,7 +614,8 @@
   "estado": "implementado",
   "detalle": "PixiJS · Calendar (hoja con anillas que cae y se da vuelta; sólo con fecha concreta)",
   "usado_en": [
-   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo"
+   "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu"
   ]
  },
  {
@@ -583,7 +691,10 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
-   "um-reparan-sistemas-de-agua-potable-en-el-interior-"
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime"
   ]
  },
  {
@@ -597,9 +708,14 @@
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
-   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino"
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -616,15 +732,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -637,12 +763,17 @@
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -660,15 +791,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -693,6 +834,8 @@
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -710,13 +853,23 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
-   "um-tres-personas-resultaron-heridas-tras-un-choque-"
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -729,11 +882,16 @@
    "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
-   "um-reparan-sistemas-de-agua-potable-en-el-interior-"
+   "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime"
   ]
  },
  {
@@ -743,11 +901,7 @@
   "estado": "implementado",
   "detalle": "PixiJS · motionKit.ts scan (mapa y pasos)",
   "usado_en": [
-   "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
-   "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
-   "du-habilitan-tres-nuevos-centros-para-desechar-esco",
-   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
-   "um-reparan-sistemas-de-agua-potable-en-el-interior-"
+   "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre"
   ]
  },
  {
@@ -764,11 +918,21 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
-   "um-tres-personas-resultaron-heridas-tras-un-choque-"
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -785,14 +949,22 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -819,15 +991,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -844,15 +1026,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -869,15 +1061,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -894,15 +1096,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -919,15 +1131,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -940,15 +1162,24 @@
    "du-abrieron-las-colonias-de-verano-con-propuestas-p",
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -965,11 +1196,20 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
-   "um-tres-personas-resultaron-heridas-tras-un-choque-"
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -987,10 +1227,15 @@
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
  },
@@ -1003,6 +1248,7 @@
   "usado_en": [
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-un-incendio-dano-una-vivienda-en-tuizon"
   ]
@@ -1047,15 +1293,25 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "um-controlan-un-incendio-en-un-complejo-de-departam",
    "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
    "um-tres-personas-resultaron-heridas-tras-un-choque-",
-   "um-un-incendio-dano-una-vivienda-en-tuizon"
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-un-incendio-dano-una-vivienda-en-tuizon",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -1072,12 +1328,22 @@
    "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di",
    "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
    "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
    "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
    "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "um-reparan-sistemas-de-agua-potable-en-el-interior-",
-   "um-tres-personas-resultaron-heridas-tras-un-choque-"
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-",
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
   ]
  },
  {
@@ -1094,7 +1360,9 @@
   "recurso": "Proporción (X de cada Y)",
   "estado": "implementado",
   "detalle": "PixiJS · pictogramas 3D (≤ 20) o grilla de 100; se encienden los que cuentan",
-  "usado_en": []
+  "usado_en": [
+   "um-solo-19-de-cada-100-estudiantes-terminan-sus-est"
+  ]
  },
  {
   "n": 76,
@@ -1126,7 +1394,10 @@
   "recurso": "Podio / puesto",
   "estado": "implementado",
   "detalle": "PixiJS · podio 2-1-3 con medalla 3D; insignia con el número desde el 4.º",
-  "usado_en": []
+  "usado_en": [
+   "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "um-valentin-yankelevich-se-consagro-campeon-en-el-t"
+  ]
  },
  {
   "n": 80,
@@ -1150,7 +1421,10 @@
   "recurso": "Días de la semana",
   "estado": "implementado",
   "detalle": "PixiJS · L M M J V S D; rango con barra; nombres propios con mayúscula no cuentan",
-  "usado_en": []
+  "usado_en": [
+   "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "um-paro-nacional-de-medicos-y-odontologos-de-pami-p"
+  ]
  },
  {
   "n": 83,
@@ -1166,7 +1440,9 @@
   "recurso": "Velocímetro (viento)",
   "estado": "implementado",
   "detalle": "PixiJS · aguja con rebote, zonas ámbar/roja, km/h",
-  "usado_en": []
+  "usado_en": [
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra"
+  ]
  },
  {
   "n": 85,
@@ -1174,7 +1450,9 @@
   "recurso": "Pluviómetro",
   "estado": "implementado",
   "detalle": "PixiJS · probeta que se llena hasta los mm dichos, gotas cayendo",
-  "usado_en": []
+  "usado_en": [
+   "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime"
+  ]
  },
  {
   "n": 86,
@@ -1190,7 +1468,11 @@
   "recurso": "Escudo de ruta y mojón",
   "estado": "implementado",
   "detalle": "PixiJS · escudo nacional / provincial y mojón con el km",
-  "usado_en": []
+  "usado_en": [
+   "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
+   "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "um-tres-personas-resultaron-heridas-tras-un-choque-"
+  ]
  },
  {
   "n": 88,
@@ -1206,7 +1488,9 @@
   "recurso": "Duración en celdas",
   "estado": "implementado",
   "detalle": "PixiJS · ⏳ y una celda por día/hora (hasta 60)",
-  "usado_en": []
+  "usado_en": [
+   "um-bancos-sin-atencion-presencial-durante-cuatro-di"
+  ]
  },
  {
   "n": 90,
@@ -1222,7 +1506,9 @@
   "recurso": "Nivel de alerta",
   "estado": "implementado",
   "detalle": "PixiJS · escala verde/amarilla/naranja/roja con el nivel encendido",
-  "usado_en": []
+  "usado_en": [
+   "um-emiten-alerta-naranja-por-tormentas-severas-y-ra"
+  ]
  },
  {
   "n": 92,

@@ -44,18 +44,25 @@ def production_record(url: str, prod_data: Path) -> dict:
     """Registro web publicado + categoría/localidades del archivo + video de la nota."""
     records = json.loads((prod_data / "noticias_web_publicadas.json").read_text(encoding="utf-8"))
     rec = next((r for r in records if isinstance(r, dict) and r.get("web_url") == url), None)
-    if not rec:
-        raise SystemExit(f"La URL no figura en noticias_web_publicadas.json: {url}")
     info = {"category": "", "localities": []}
+    row = None
     db = prod_data / "derived" / "editorial_context.sqlite3"
     if db.is_file():
         conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=10)
         try:
-            row = conn.execute("select category, localities_json from archive_articles where canonical_url = ?", (url,)).fetchone()
+            row = conn.execute("select category, localities_json, title, published_at from archive_articles where canonical_url = ?", (url,)).fetchone()
         finally:
             conn.close()
         if row:
             info = {"category": (row[0] or "").lower(), "localities": [str(x) for x in json.loads(row[1] or "[]")][:3]}
+    if not rec and row:
+        # La cola web sólo guarda lo reciente: una nota publicada antes sale del archivo editorial.
+        from datetime import datetime
+
+        ts = datetime.fromisoformat(str(row[3]).replace("Z", "+00:00")).timestamp() if row[3] else 0
+        rec = {"web_url": url, "titulo": row[2], "source": "archivo", "canonical_url": "", "url": url, "published_at_ts": ts}
+    if not rec:
+        raise SystemExit(f"La URL no figura en noticias_web_publicadas.json ni en el archivo editorial: {url}")
     video = ""
     meta_path = prod_data / "noticias_meta.json"
     if meta_path.is_file():

@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
-  "planner": "motion-lab/4",
+  "commit": "fefd3761774a308003db5422d1a3dca653b34347",
+  "planner": "motion-lab/5.1",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -45,7 +45,7 @@
   "sha256": "dc6560feca35dfca294b1fb52894df2b38aec50dd5aadd82b394a393431c75da"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "3fea545ccce50f12ba970342aeae9373aab3336481e49d4f8418731484b2ce68",
+ "plan_hash": "48b21e223b82f8bf505f008183e96378e993582753be53ec161f89a351f68d06",
  "plan_meta": {
   "tone": "neutral",
   "alert": null,
@@ -59,7 +59,7 @@
   "caption_styles": [
    "karaoke",
    "none",
-   "type"
+   "stack"
   ],
   "transitions": [
    "cut",
@@ -124,10 +124,6 @@
     "name": "Estallido de chispas"
    },
    {
-    "n": 57,
-    "name": "Haz de escaneo"
-   },
-   {
     "n": 58,
     "name": "Estelas de velocidad"
    },
@@ -190,11 +186,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 24638566,
-  "sha256": "4ba1aa819d54c4c49e5a00c19404c5f17e943f9bb9aedb8e7c334e99e00307bb"
+  "bytes": 26949655,
+  "sha256": "378c95637659b5009dc9c78e0895281c11e0b3c2115d14b47e7b175b0e0785ad"
  },
  "after_render": {
-  "seconds": 45.6,
+  "seconds": 57.6,
   "command": [
    "remotion",
    "render",

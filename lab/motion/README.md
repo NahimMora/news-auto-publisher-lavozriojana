@@ -19,6 +19,7 @@ Estado: **pendiente de aprobación visual del responsable**.
   control de fotos). Con el insumo ya preparado no hay ninguna llamada de IA.
 - Lectura (sólo lectura) del estado de producción para ubicar la nota
   (`--prod-data`, por defecto `C:\LVR\data`; el SQLite se abre con `mode=ro`).
+  Si la nota ya salió de la cola web reciente, se toma del archivo editorial.
 
 ## Comandos
 
@@ -123,6 +124,27 @@ muestra sitios de apuestas.
 Los dibuja `engine/pgraphics2.ts`. Cuántas notas reales activan cada uno queda
 en `docs/refactor/evidence/claude-motion-lab/gallery_coverage.json` (sólo
 conteos).
+
+### El dato manda, una vez, y la voz nunca desaparece (motion-lab/5.1)
+
+- **Formas naturales.** "El 19 % de los alumnos" es una proporción (el rótulo
+  conserva "19 %"); "durante cuatro jornadas" es una duración (número en
+  letras); "campeón del…", "lograron el título" y "triunfó en el campeonato"
+  son un podio.
+- **El dato gana a los rótulos.** En los tramos de lugar o de relato, un dato
+  con forma propia reemplaza las fichas sobre la foto, salvo que haya una
+  localidad del nomenclador o la provincia que mostrar: entonces va el mapa.
+- **Del gancho al primer tramo.** Si el dato sólo está en el gancho ("¡Alerta
+  naranja…!", "¡… campeón del TC 2000!"), lo muestra el primer tramo que no
+  tiene uno propio.
+- **Una vez por video.** Cada componente de dato aparece una sola vez.
+- **Provincia.** "Provincia" no es La Rioja cuando el título o el tramo nombran
+  otra provincia y no a La Rioja ("Ruta 118, provincia de Corrientes" nunca
+  dibuja el mapa riojano).
+- **Subtítulo eco.** Cuando un gráfico escribe el dato, el subtítulo grande se
+  apaga (no se repite), pero la voz sigue en pantalla: una franja compacta
+  (y 1300–1400) palabra por palabra, con un bloque de acento que salta a la
+  palabra que se está diciendo (`EcoCaptions`, `captions.eco` en el plan).
 
 ## Costos de IA
 

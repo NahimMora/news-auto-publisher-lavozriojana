@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/4",
+ "version": "motion-lab/5.1",
  "fps": 30,
  "totalFrames": 569,
  "seed": 7,
@@ -13,6 +13,7 @@
   "pattern": "hazard",
   "energy": 0.9,
   "glitch": true,
+  "register": "urgente",
   "section": "policiales"
  },
  "title": "Detuvieron a un joven que intentó romper la ventana de un colectivo por el calor",
@@ -538,7 +539,9 @@
    "captions": {
     "style": "type",
     "y": 1300,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1300
    },
    "transition": "zoom",
    "tone": "neutral"
@@ -597,7 +600,9 @@
    "captions": {
     "style": "mask",
     "y": 1120,
-    "align": "left"
+    "align": "left",
+    "until": 44,
+    "eco": 1300
    },
    "transition": "shutter",
    "tone": "neutral"
@@ -655,7 +660,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1370,
-    "align": "center"
+    "align": "center",
+    "until": 4,
+    "eco": 1370
    },
    "transition": "diag",
    "tone": "neutral"
@@ -702,7 +709,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1380,
-    "align": "center"
+    "align": "center",
+    "until": 9,
+    "eco": 1380
    },
    "transition": "iris",
    "tone": "neutral"
@@ -744,7 +753,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1410,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1400
    },
    "transition": "diag",
    "tone": "soft"
@@ -845,7 +856,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "32c04bf82c519ff0c052c040fe5a11d2876084d89409c9a0e97c35f030259db8",
+  "plan_hash": "fab24b9e91dc8f673ca5ac40aef60f655e16f5e3dde338dae9244b56022bf3f4",
   "tone": "fire",
   "alert": null,
   "sensitive": false,

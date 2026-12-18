@@ -1,0 +1,752 @@
+{
+ "version": "motion-lab/5.1",
+ "fps": 30,
+ "totalFrames": 509,
+ "seed": 7,
+ "kind": "um",
+ "badge": "DEPORTES",
+ "accent": "#00A6A6",
+ "theme": {
+  "accent": "#00A6A6",
+  "second": "#FFC83D",
+  "base": "#004646",
+  "pattern": "blueprint",
+  "energy": 0.45,
+  "glitch": false,
+  "register": "informativo",
+  "section": "deportes"
+ },
+ "title": "Valentín Yankelevich gana el TC 2000 y habla sobre su historia personal",
+ "credit": "",
+ "place": null,
+ "voice": "lab/um-valentin-yankelevich-se-consagro-campeon-en-el-t/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -17.9
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 94,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 197,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 348,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 427,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 433,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-valentin-yankelevich-se-consagro-campeon-en-el-t/foto.jpg",
+   "kind": "photo",
+   "w": 1052,
+   "h": 630,
+   "focusX": 0.52,
+   "focusY": 0.584
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Valentín",
+   "f": 0,
+   "e": 17,
+   "key": false
+  },
+  {
+   "t": "Yankelevich",
+   "f": 17,
+   "e": 45,
+   "key": false
+  },
+  {
+   "t": "campeón",
+   "f": 45,
+   "e": 60,
+   "key": false
+  },
+  {
+   "t": "del",
+   "f": 60,
+   "e": 66,
+   "key": false
+  },
+  {
+   "t": "TC",
+   "f": 66,
+   "e": 70,
+   "key": false
+  },
+  {
+   "t": "2000!",
+   "f": 70,
+   "e": 101,
+   "key": true
+  },
+  {
+   "t": "El",
+   "f": 101,
+   "e": 104,
+   "key": false
+  },
+  {
+   "t": "piloto",
+   "f": 104,
+   "e": 112,
+   "key": false
+  },
+  {
+   "t": "logró",
+   "f": 112,
+   "e": 119,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 119,
+   "e": 124,
+   "key": false
+  },
+  {
+   "t": "hito",
+   "f": 124,
+   "e": 128,
+   "key": false
+  },
+  {
+   "t": "deportivo",
+   "f": 128,
+   "e": 143,
+   "key": false
+  },
+  {
+   "t": "este",
+   "f": 143,
+   "e": 148,
+   "key": false
+  },
+  {
+   "t": "fin",
+   "f": 148,
+   "e": 152,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 152,
+   "e": 157,
+   "key": false
+  },
+  {
+   "t": "semana",
+   "f": 157,
+   "e": 169,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 169,
+   "e": 174,
+   "key": false
+  },
+  {
+   "t": "General",
+   "f": 174,
+   "e": 190,
+   "key": true
+  },
+  {
+   "t": "Roca.",
+   "f": 190,
+   "e": 204,
+   "key": false
+  },
+  {
+   "t": "Yankelevich",
+   "f": 204,
+   "e": 223,
+   "key": false
+  },
+  {
+   "t": "rompió",
+   "f": 223,
+   "e": 233,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 233,
+   "e": 236,
+   "key": false
+  },
+  {
+   "t": "silencio",
+   "f": 236,
+   "e": 250,
+   "key": false
+  },
+  {
+   "t": "sobre",
+   "f": 250,
+   "e": 261,
+   "key": false
+  },
+  {
+   "t": "su",
+   "f": 261,
+   "e": 265,
+   "key": false
+  },
+  {
+   "t": "historia",
+   "f": 265,
+   "e": 272,
+   "key": true
+  },
+  {
+   "t": "personal",
+   "f": 272,
+   "e": 300,
+   "key": false
+  },
+  {
+   "t": "recibiendo",
+   "f": 300,
+   "e": 308,
+   "key": false
+  },
+  {
+   "t": "apoyo",
+   "f": 308,
+   "e": 322,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 322,
+   "e": 327,
+   "key": false
+  },
+  {
+   "t": "colegas.",
+   "f": 327,
+   "e": 355,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 355,
+   "e": 359,
+   "key": false
+  },
+  {
+   "t": "deportista",
+   "f": 359,
+   "e": 379,
+   "key": true
+  },
+  {
+   "t": "proyecta",
+   "f": 379,
+   "e": 395,
+   "key": false
+  },
+  {
+   "t": "su",
+   "f": 395,
+   "e": 404,
+   "key": false
+  },
+  {
+   "t": "futuro",
+   "f": 404,
+   "e": 411,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 411,
+   "e": 417,
+   "key": false
+  },
+  {
+   "t": "Italia.",
+   "f": 417,
+   "e": 434,
+   "key": true
+  },
+  {
+   "t": "Seguí",
+   "f": 434,
+   "e": 445,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 445,
+   "e": 446,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 446,
+   "e": 451,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 451,
+   "e": 458,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 458,
+   "e": 474,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 98,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    },
+    {
+     "id": "p0",
+     "framing": "detail",
+     "move": "detail",
+     "from": 60
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 98,
+     "data": {
+      "text": "¡Valentín Yankelevich campeón del TC 2000!",
+      "keys": [
+       "2000"
+      ],
+      "y": 560,
+      "color": "#00A6A6"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "glass",
+   "from": 98,
+   "dur": 103,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 103,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "rank",
+     "from": 0,
+     "to": 103,
+     "data": {
+      "pos": 1,
+      "label": "TC 2000",
+      "kind": "campeon",
+      "title": "campeón",
+      "at": 3,
+      "file": "lab/_emoji/1f947.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center",
+    "until": 3,
+    "eco": 1330
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "detail",
+   "from": 201,
+   "dur": 151,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "detail"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 151,
+     "data": {
+      "text": "Historia personal",
+      "at": 64,
+      "y": 470,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 151,
+     "data": {
+      "text": "Apoyo recibido",
+      "at": 99,
+      "y": 680,
+      "angle": 5
+     }
+    }
+   ],
+   "captions": {
+    "style": "anchored",
+    "y": 1120,
+    "align": "left",
+    "until": 64,
+    "eco": 1300
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "glass",
+   "from": 352,
+   "dur": 79,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 79,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 79,
+     "data": {
+      "icon": "info",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack-xl",
+    "y": 1020,
+    "align": "center",
+    "until": 2,
+    "eco": 1300
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "close",
+   "layout": "cta",
+   "from": 431,
+   "dur": 78,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 78,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 78,
+     "data": {
+      "mode": "comment",
+      "line": "¿Cómo te afecta? Contanos",
+      "icon_file": "lab/_emoji/1f4ac.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center",
+    "until": 0,
+    "eco": 1400
+   },
+   "transition": "diag",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.68
+  },
+  {
+   "type": "punch",
+   "at": 70,
+   "intensity": 0.725
+  },
+  {
+   "type": "streaks",
+   "at": 98,
+   "intensity": 0.68
+  },
+  {
+   "type": "shock",
+   "at": 129,
+   "x": 540,
+   "y": 900
+  },
+  {
+   "type": "punch",
+   "at": 157,
+   "intensity": 0.725
+  },
+  {
+   "type": "leak",
+   "at": 201,
+   "intensity": 0.68
+  },
+  {
+   "type": "punch",
+   "at": 265,
+   "intensity": 0.725
+  },
+  {
+   "type": "streaks",
+   "at": 352,
+   "intensity": 0.68
+  },
+  {
+   "type": "punch",
+   "at": 359,
+   "intensity": 0.725
+  },
+  {
+   "type": "shock",
+   "at": 364,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "leak",
+   "at": 431,
+   "intensity": 0.68
+  }
+ ],
+ "meta": {
+  "plan_hash": "8f6d12921655ffafa7fb99104f909d438cf44318fb68c560dac169a71f972e98",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 18,
+    "name": "Detalle/zoom"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 79,
+    "name": "Podio / puesto"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "detail",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "none",
+   "stack-xl"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "push",
+   "diag"
+  ],
+  "scene_count": 5
+ }
+}

@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/4",
+ "version": "motion-lab/5.1",
  "fps": 30,
  "totalFrames": 480,
  "seed": 7,
@@ -13,6 +13,7 @@
   "pattern": "hazard",
   "energy": 0.9,
   "glitch": true,
+  "register": "urgente",
   "section": "policiales"
  },
  "title": "Incendio en una vivienda de Tuizón: no hubo heridos",
@@ -477,7 +478,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1330,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1330
    },
    "transition": "zoom",
    "tone": "neutral"
@@ -535,9 +538,9 @@
      "from": 0,
      "to": 123,
      "data": {
-      "file": "lab/_emoji/1f692.webp",
-      "name": "bomberos",
-      "at": 3,
+      "file": "lab/_emoji/1f46e.webp",
+      "name": "policia",
+      "at": 47,
       "slot": "top-right",
       "k": 0
      }
@@ -546,7 +549,9 @@
    "captions": {
     "style": "anchored",
     "y": 1120,
-    "align": "left"
+    "align": "left",
+    "until": 3,
+    "eco": 1300
    },
    "transition": "diag",
    "tone": "neutral"
@@ -593,7 +598,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1380,
-    "align": "center"
+    "align": "center",
+    "until": 9,
+    "eco": 1380
    },
    "transition": "iris",
    "tone": "neutral"
@@ -635,7 +642,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1410,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1400
    },
    "transition": "diag",
    "tone": "soft"
@@ -719,7 +728,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "7308250bb4d6c18527ff4ee7597619bcaa093dd2af907bfe1c8927df6ad31a84",
+  "plan_hash": "a4a94364405d0bfe1c9a898857d9dce462d6d4f3c117b8f84c3c7746668110d8",
   "tone": "fire",
   "alert": null,
   "sensitive": false,

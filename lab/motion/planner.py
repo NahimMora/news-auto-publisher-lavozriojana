@@ -22,7 +22,7 @@ from pathlib import Path
 from lab.motion import detect, style
 
 FPS = 30
-VERSION = "motion-lab/5"
+VERSION = "motion-lab/5.1"
 ACCENT = {"um": "#D7192A", "du": "#D7192A"}
 BADGE = {"um": "ÚLTIMO MOMENTO", "du": "DATO ÚTIL"}  # "Último momento" sólo en registro urgente
 SECTION_BADGE = {"sociedad": "SOCIEDAD", "economia": "ECONOMÍA", "salud": "SALUD", "educacion": "EDUCACIÓN", "interior": "INTERIOR",
@@ -91,6 +91,9 @@ LEX = {
 }
 ICONS = [("electric", "bolt"), ("hail", "hail"), ("storm", "rain"), ("heat", "thermo"), ("dengue", "bug"), ("health", "hospital"), ("water", "drop"),
          ("sun", "sun"), ("money", "money"), ("school", "school"), ("fire", "flame"), ("waste", "truck"), ("police", "alert"), ("date", "cal")]
+# Lo que se cuenta son personas: el ícono es una persona, nunca el del tema (alerta, pin).
+PEOPLE = r"\b(?:personas?|jovenes|joven|menores|vecin\w+|alumn\w+|estudiantes|herid\w+|fallecid\w+|muert\w+|victimas|detenid\w+|" \
+         r"trabajador\w*|chic\w+|ninos|ninas|mujeres|hombres|adultos|ocupantes|pacientes|medicos|docentes|familias)\b"
 WEEKDAYS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
 MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
@@ -160,6 +163,10 @@ def complete_word(text: str, corpus: str) -> str:
     if len(longer[0]) - len(last) <= 1:  # sólo el plural o una letra final; "eléctric" → "eléctricos" cambiaría la concordancia
         return head + " " + last + longer[0][len(last):]
     return re.sub(r"(?:\s+(?:y|e|o|de|del|la|el|los|las|en|para|con))+$|[\s:,;-]+$", "", head).strip() or text
+
+
+OTHER_PROVINCES = (r"\b(?:buenos aires|catamarca|chaco|chubut|cordoba|corrientes|entre rios|formosa|jujuy|la pampa|mendoza|misiones|"
+                   r"neuquen|rio negro|salta|san juan|san luis|santa cruz|santa fe|santiago del estero|tierra del fuego|tucuman)\b")
 
 
 def tags_of(text: str) -> set[str]:
@@ -244,6 +251,10 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
     beats = data["beats"]
     full_text = " ".join([note["title"], note["body"][:3000]])
     note_tags = tags_of(full_text)
+    # "Provincia" no es La Rioja cuando el título o el tramo nombran otra provincia y no a La Rioja
+    # ("Ruta 118, provincia de Corrientes" nunca dibuja el mapa de La Rioja).
+    if re.search(OTHER_PROVINCES, fold(note["title"])) and "rioj" not in fold(note["title"]):
+        note_tags.discard("place_scope")
     # "Reparan el agua tras las tormentas": la tormenta ya pasó; no se dibuja lluvia sobre una obra.
     past_weather = r"\b(?:tras|despues de|luego de|por)\s+(?:las?\s+|los?\s+)?(?:intensas\s+|fuertes\s+)?(?:tormentas?|lluvias?|temporal(?:es)?|granizadas?)\b"
     plan_tags = tags_of(re.sub(past_weather, " ", fold(" ".join(b.get("text", "") for b in data["plan"]["beats"]))))
@@ -309,9 +320,12 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
         # texto en pantalla (tarjeta, contador, rótulo, cartel…). La voz sigue; el gráfico lo resume.
         text_at = [int(g["data"].get("at", 0)) for g in graphics if g["type"] in TEXT_GRAPHICS]
         until = max(0, min(text_at)) if text_at and cap[0] != "none" else None
+        # …pero la voz no desaparece: desde ese cuadro sigue en el subtítulo eco (compacto,
+        # palabra a palabra) en la franja baja que el plan ya reservaba para el texto.
+        eco = min(1400, max(1300, cap[1])) if until is not None else None
         scenes.append({
             "id": f"s{len(scenes)}", "beat": beat_i, "role": role, "layout": layout, "from": f0, "dur": max(12, f1 - f0),
-            "media": mref, "fx": fx, "graphics": graphics, "captions": {"style": cap[0], "y": cap[1], "align": cap[2], **({"until": until} if until is not None else {})},
+            "media": mref, "fx": fx, "graphics": graphics, "captions": {"style": cap[0], "y": cap[1], "align": cap[2], **({"until": until, "eco": eco} if until is not None else {})},
             "transition": transition, "tone": sc_tone,
         })
 
@@ -343,18 +357,24 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
 
     last_money: dict | None = None
     corpus = str(note.get("body") or "") + " " + " ".join(w["t"] for w in words)
+    shown_new: set[str] = set()
+    shown_vals: set[float] = set()
+    carry: dict = {}
     for bi, b in enumerate(beats):
         f0, f1 = int(b["from"]), int(b["to"])
         if bi == len(beats) - 1:
             f1 = total
         btxt = " ".join(w["t"] for w in b["words"])
         bt = tags_of(btxt + " " + " ".join(i["text"] for i in b.get("items") or []))
+        if re.search(OTHER_PROVINCES, fold(btxt)) and "rioj" not in fold(btxt):
+            bt.discard("place_scope")
         bwords = [w for w in words if f0 <= w["f"] < f1]
         local = lambda absf: max(0, absf - f0)  # noqa: E731
         layout = b["layout"]
         items = [dict(i, text=complete_word(i["text"], corpus)) for i in b.get("items") or []]
 
         if bi == 0:  # ── gancho
+            carry = dict(detect.detect_all(btxt))
             m = data["media"].get("video") and [{"id": "v0", "framing": "wide", "move": "push"}] or \
                 [{"id": p["id"], "framing": "wide", "move": "crash"} for p in next_photo()]
             fx = []
@@ -418,7 +438,22 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
         cap_style, cap_y, align = "stack", 980, "center"
         mref: list[dict] = []
         place = data.get("place")
+        if re.search(r"\d[.,]$", str(b.get("value") or "").strip()):
+            # Valor cortado en el guion ("2.700 a 4."): se completa con lo que dice la voz, nunca se inventa.
+            v = str(b["value"]).strip().rstrip(".,")
+            m = re.search(re.escape(v) + r"[\d.,]*\d", btxt)
+            b = dict(b, value=m.group(0) if m else v)
+        for k in ("label", "detail"):  # rótulo cortado en el guion ("sesión oficialist"): palabra completa del corpus de la nota
+            if b.get(k):
+                b = dict(b, **{k: complete_word(str(b[k]), corpus)})
         value = parse_number(str(b.get("value") or "")) if b.get("value") else None
+        dropped = False
+        if value and re.match(r"de (?:" + "|".join(MONTHS) + r")\b", fold(str(b.get("label") or ""))):
+            value = None  # "21 | de octubre": es una fecha, no una cantidad que se cuenta
+        if value and value[0] in shown_vals:
+            dropped = True
+            value = None  # ese número ya lo mostró un componente de dato: no se repite en un contador ni en un cartel
+            b = dict(b, value="")
         date_m = date_in(btxt)
         time_m = re.search(r"\b(\d{1,2})(?:[:.](\d{2}))?\s*(?:h|hs|horas)\b", fold(btxt))
 
@@ -429,7 +464,15 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
 
         # Texto del tramo tal como lo dice la voz (con mayúsculas y acentos) para los detectores.
         raw_all = " ".join([btxt, *[i["text"] for i in items], str(b.get("label") or ""), str(b.get("detail") or "")])
-        found = dict(detect.detect_all(raw_all)) if layout not in ("mapchips", "stamps", "who", "outro") else {}
+        found = dict(detect.detect_all(raw_all)) if layout != "outro" else {}
+        found = {k: v for k, v in found.items() if k not in shown_new}  # un componente de dato, una vez por video
+        if not found and carry and layout in ("mapchips", "number", "check") and not data.get("place"):
+            found = carry  # el dato sólo estaba en el gancho: lo muestra el primer tramo que no tiene uno propio
+        carry = {}
+        if layout == "mapchips" and found and (data.get("place") or "place_scope" in bt):
+            found = {}  # una localidad o la provincia que mostrar: primero el mapa
+        if layout in ("stamps", "who"):  # relato: sólo un dato nuevo que el video todavía no mostró y que no es un año suelto
+            found = {k: v for k, v in found.items() if k not in ("timeline", "quote")}
         first_data = next((k for k, _ in detect.DETECTORS if k in found and k in detect.DATA_FIRST), None)
         first_other = next((k for k, _ in detect.DETECTORS if k in found and k not in detect.DATA_FIRST and k != "checklist"), None)
         requirements = re.search(r"requisit|documentaci|hay que llevar|deben (?:llevar|presentar)|tienen que (?:llevar|presentar)", alltxt)
@@ -439,7 +482,19 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             bg = rot.pick("bg", ["blur", "duo", "ink"]) if len(scenes) > 1 else rot.pick("bg", ["blur", "duo"])
             return [{"id": p["id"], "framing": bg, "move": move} for p in next_photo()]
 
-        if layout == "mapchips" and (place or "place_scope" in bt or "place_scope" in note_tags):
+        pick = first_data or first_other
+        if layout in ("mapchips", "stamps", "who") and pick:
+            # El tramo de lugar o de relato trae un dato con forma propia y no hay localidad que mostrar:
+            # el dato gana a los rótulos (días de paro, ruta, duración, puesto, proporción…).
+            lay = "glass"
+            mref = photo_ref()
+            graphics.append(new_graphic(pick, found[pick], bwords, f0, f1))
+            shown_new.add(pick)
+            shown_vals.update(float(v) for v in found[pick].values() if isinstance(v, (int, float)) and not isinstance(v, bool))
+            used.append(pick)
+            cap_style = rot.pick("cap_data", CAP_DATA3)
+            cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
+        elif layout == "mapchips" and (place or "place_scope" in bt or "place_scope" in note_tags):
             lay = "map"
             weather = "rain" if tone == "storm" else None
             graphics.append({"type": "map3d", "from": 0, "to": f1 - f0, "data": {"pin": place, "alert": alert, "weather": weather}})
@@ -497,6 +552,8 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             lay = "glass"
             mref = photo_ref()
             graphics.append(new_graphic(first_data, found[first_data], bwords, f0, f1))
+            shown_new.add(first_data)
+            shown_vals.update(float(v) for v in found[first_data].values() if isinstance(v, (int, float)) and not isinstance(v, bool))
             sfx.append({"file": "newscast/tick.mp3", "at": f0 + graphics[-1]["data"]["at"], "gainDb": -12.0})
             used.append(first_data)
             cap_style = rot.pick("cap_data", CAP_DATA3)
@@ -529,7 +586,7 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
                 used.append("bars")
             elif not money and value[0] == int(value[0]) and 1 <= value[0] <= 12:
                 graphics.append({"type": "tally", "from": 0, "to": f1 - f0, "data": {"value": int(value[0]), "label": label, "at": 6,
-                                                                                     "icon": _icon(btxt) if _icon(btxt) != "check" else "pin"}})
+                                                                                     "icon": "person" if re.search(PEOPLE, fold(label)) else _icon(btxt) if _icon(btxt) != "check" else "pin"}})
                 used.append("counter")
             else:
                 graphics.append({"type": "counter", "from": 0, "to": f1 - f0, "data": {"value": value[0], "decimals": value[1], "label": label, "at": 4,
@@ -605,6 +662,8 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             lay = "glass"
             mref = photo_ref()
             graphics.append(new_graphic(first_other, found[first_other], bwords, f0, f1))
+            shown_new.add(first_other)
+            shown_vals.update(float(v) for v in found[first_other].values() if isinstance(v, (int, float)) and not isinstance(v, bool))
             used.append(first_other)
             cap_style = rot.pick("cap_data", CAP_DATA3)
             cap_y = {"karaoke": 1330, "type": 1300, "stack": 1270}[cap_style]
@@ -650,7 +709,7 @@ def build(data: dict, *, case_dir: Path, seed: int = 7) -> dict:
             graphics.append({"type": "cartel", "from": 0, "to": f1 - f0, "data": dict(neg, at=local(bwords[0]["f"]) + 6 if bwords else 6, y=700)})
             cap_style, cap_y = "karaoke", 1380
             used.append("cartel")
-        elif lay in ("hero", "detail", "storm") and (b.get("value") or items) and not any(g["type"] in ("stamp", "chips", "ribbon") for g in graphics):
+        elif not dropped and lay in ("hero", "detail", "storm") and (b.get("value") or items) and not any(g["type"] in ("stamp", "chips", "ribbon") for g in graphics):
             c = style.cartel_for(b, btxt) or {"kicker": "", "value": items[0]["text"].upper()}
             graphics.append({"type": "cartel", "from": 0, "to": f1 - f0, "data": dict(c, at=local(items[0]["at"]) if items else 10, y=1010)})
             cap_style, cap_y = "karaoke", 1380  # el cartel ocupa la franja media: el subtítulo va abajo, nunca encima

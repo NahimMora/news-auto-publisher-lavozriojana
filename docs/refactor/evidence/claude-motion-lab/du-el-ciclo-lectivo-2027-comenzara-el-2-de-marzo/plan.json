@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/4",
+ "version": "motion-lab/5.1",
  "fps": 30,
  "totalFrames": 567,
  "seed": 7,
@@ -9,10 +9,11 @@
  "theme": {
   "accent": "#2D6CDF",
   "second": "#FFD23F",
-  "base": "#0A1C45",
+  "base": "#132D5E",
   "pattern": "notebook",
   "energy": 0.5,
   "glitch": false,
+  "register": "informativo",
   "section": "educacion"
  },
  "title": "Calendario escolar 2027: inicio de clases y fechas clave",
@@ -507,7 +508,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1300,
-    "align": "center"
+    "align": "center",
+    "until": 4,
+    "eco": 1300
    },
    "transition": "iris",
    "tone": "neutral"
@@ -550,9 +553,11 @@
     }
    ],
    "captions": {
-    "style": "type",
+    "style": "stack",
     "y": 1330,
-    "align": "center"
+    "align": "center",
+    "until": 3,
+    "eco": 1330
    },
    "transition": "push",
    "tone": "neutral"
@@ -612,7 +617,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1330,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1330
    },
    "transition": "diag",
    "tone": "neutral"
@@ -655,7 +662,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1300,
-    "align": "center"
+    "align": "center",
+    "until": 4,
+    "eco": 1300
    },
    "transition": "iris",
    "tone": "neutral"
@@ -697,7 +706,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1410,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1400
    },
    "transition": "push",
    "tone": "soft"
@@ -774,11 +785,6 @@
    "intensity": 0.75
   },
   {
-   "type": "scan",
-   "at": 303,
-   "dur": 30
-  },
-  {
    "type": "punch",
    "at": 334,
    "intensity": 0.75
@@ -817,7 +823,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "3fea545ccce50f12ba970342aeae9373aab3336481e49d4f8418731484b2ce68",
+  "plan_hash": "48b21e223b82f8bf505f008183e96378e993582753be53ec161f89a351f68d06",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,
@@ -875,10 +881,6 @@
     "name": "Estallido de chispas"
    },
    {
-    "n": 57,
-    "name": "Haz de escaneo"
-   },
-   {
     "n": 58,
     "name": "Estelas de velocidad"
    },
@@ -932,7 +934,7 @@
   "caption_styles": [
    "karaoke",
    "none",
-   "type"
+   "stack"
   ],
   "transitions": [
    "cut",

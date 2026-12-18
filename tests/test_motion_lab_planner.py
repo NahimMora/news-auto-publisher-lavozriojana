@@ -146,6 +146,28 @@ class NewComponentRulesTest(MotionLabPlannerTests):
         sc = plan["scenes"][1]
         self.assertIn("phone", self._types(plan))
         self.assertIn("until", sc["captions"])  # el número en pantalla no se repite en el subtítulo
+        # …pero la voz sigue en pantalla: subtítulo eco en la franja baja segura.
+        self.assertIn("eco", sc["captions"])
+        self.assertTrue(1300 <= sc["captions"]["eco"] <= 1400)
+
+    def test_other_province_never_draws_la_rioja(self):
+        plan = self._with_beat("El accidente fue en la provincia de Corrientes.", card="texto", items=[{"text": "Corrientes", "at": 80, "icon": "pin"}])
+        self.assertNotIn("map3d", self._types(plan))
+
+    def test_one_data_component_per_video(self):
+        data_types = [g["type"] for s in self._with_beat("Cerrado durante cuatro días.", card="texto")["scenes"] for g in s["graphics"]]
+        self.assertLessEqual(data_types.count("duration"), 1)
+
+    def test_proper_name_is_not_a_sticker(self):
+        from lab.motion import style
+        words = [{"t": t, "f": i * 10} for i, t in enumerate("Sol Alzú advirtió sobre las brechas".split())]
+        self.assertFalse([s for s in style.stickers_in(words) if s["name"].lower().startswith("sol")])
+
+    def test_truncated_value_completed_from_voice(self):
+        plan = self._with_beat("Exigen subir el pago de 2.700 a 4.500 por paciente.", card="", value="2.700 a 4.", label="pago por paciente",
+                               items=[{"text": "pago por paciente", "at": 80, "icon": ""}])
+        vals = [str(g["data"].get("value", "")) for s in plan["scenes"] for g in s["graphics"]]
+        self.assertFalse(any(v.endswith("4.") for v in vals))
 
     def test_requirements_are_checklist_not_steps(self):
         items = [{"text": "DNI", "at": 80, "icon": ""}, {"text": "Certificado", "at": 100, "icon": ""}, {"text": "Foto carnet", "at": 120, "icon": ""}]

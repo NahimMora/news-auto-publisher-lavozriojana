@@ -1,0 +1,905 @@
+{
+ "version": "motion-lab/5.1",
+ "fps": 30,
+ "totalFrames": 682,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ÚLTIMO MOMENTO",
+ "accent": "#C9CCD2",
+ "theme": {
+  "accent": "#C9CCD2",
+  "second": "#FFFFFF",
+  "base": "#0B0D12",
+  "pattern": "plain",
+  "energy": 0.15,
+  "glitch": false,
+  "register": "urgente",
+  "section": "policiales"
+ },
+ "title": "Dos muertos tras un vuelco en la Ruta 38 cerca de Chumbicha",
+ "credit": "",
+ "place": null,
+ "voice": "lab/um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -18.0
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 53,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 203,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 353,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 361,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 503,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 593,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 599,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-/foto.jpg",
+   "kind": "photo",
+   "w": 700,
+   "h": 449,
+   "focusX": 0.496,
+   "focusY": 0.552
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Dos",
+   "f": 0,
+   "e": 8,
+   "key": false
+  },
+  {
+   "t": "muertos",
+   "f": 8,
+   "e": 27,
+   "key": false
+  },
+  {
+   "t": "tras",
+   "f": 27,
+   "e": 38,
+   "key": false
+  },
+  {
+   "t": "un",
+   "f": 38,
+   "e": 43,
+   "key": false
+  },
+  {
+   "t": "vuelco!",
+   "f": 43,
+   "e": 60,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 60,
+   "e": 64,
+   "key": false
+  },
+  {
+   "t": "accidente",
+   "f": 64,
+   "e": 83,
+   "key": true
+  },
+  {
+   "t": "ocurrió",
+   "f": 83,
+   "e": 96,
+   "key": false
+  },
+  {
+   "t": "este",
+   "f": 96,
+   "e": 104,
+   "key": false
+  },
+  {
+   "t": "domingo",
+   "f": 104,
+   "e": 121,
+   "key": true
+  },
+  {
+   "t": "sobre",
+   "f": 121,
+   "e": 122,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 122,
+   "e": 127,
+   "key": false
+  },
+  {
+   "t": "Ruta",
+   "f": 127,
+   "e": 136,
+   "key": true
+  },
+  {
+   "t": "Nacional",
+   "f": 136,
+   "e": 155,
+   "key": false
+  },
+  {
+   "t": "38",
+   "f": 155,
+   "e": 168,
+   "key": true
+  },
+  {
+   "t": "cerca",
+   "f": 168,
+   "e": 181,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 181,
+   "e": 186,
+   "key": false
+  },
+  {
+   "t": "Chumbicha.",
+   "f": 186,
+   "e": 210,
+   "key": false
+  },
+  {
+   "t": "Un",
+   "f": 210,
+   "e": 214,
+   "key": false
+  },
+  {
+   "t": "Volkswagen",
+   "f": 214,
+   "e": 237,
+   "key": true
+  },
+  {
+   "t": "CrossFox",
+   "f": 237,
+   "e": 252,
+   "key": false
+  },
+  {
+   "t": "dio",
+   "f": 252,
+   "e": 271,
+   "key": false
+  },
+  {
+   "t": "varios",
+   "f": 271,
+   "e": 272,
+   "key": true
+  },
+  {
+   "t": "tumbos",
+   "f": 272,
+   "e": 285,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 285,
+   "e": 286,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 286,
+   "e": 291,
+   "key": false
+  },
+  {
+   "t": "ocupantes",
+   "f": 291,
+   "e": 306,
+   "key": false
+  },
+  {
+   "t": "salieron",
+   "f": 306,
+   "e": 319,
+   "key": false
+  },
+  {
+   "t": "despedidos",
+   "f": 319,
+   "e": 335,
+   "key": false
+  },
+  {
+   "t": "del",
+   "f": 335,
+   "e": 340,
+   "key": false
+  },
+  {
+   "t": "vehículo.",
+   "f": 340,
+   "e": 360,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 360,
+   "e": 367,
+   "key": false
+  },
+  {
+   "t": "hecho",
+   "f": 367,
+   "e": 379,
+   "key": false
+  },
+  {
+   "t": "dejó",
+   "f": 379,
+   "e": 390,
+   "key": false
+  },
+  {
+   "t": "2",
+   "f": 390,
+   "e": 399,
+   "key": true
+  },
+  {
+   "t": "personas",
+   "f": 399,
+   "e": 422,
+   "key": true
+  },
+  {
+   "t": "fallecidas",
+   "f": 422,
+   "e": 449,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 449,
+   "e": 451,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 451,
+   "e": 455,
+   "key": false
+  },
+  {
+   "t": "investigación",
+   "f": 455,
+   "e": 473,
+   "key": false
+  },
+  {
+   "t": "del",
+   "f": 473,
+   "e": 479,
+   "key": false
+  },
+  {
+   "t": "caso",
+   "f": 479,
+   "e": 483,
+   "key": false
+  },
+  {
+   "t": "continúa",
+   "f": 483,
+   "e": 494,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 494,
+   "e": 497,
+   "key": false
+  },
+  {
+   "t": "curso.",
+   "f": 497,
+   "e": 510,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 510,
+   "e": 514,
+   "key": false
+  },
+  {
+   "t": "conductora",
+   "f": 514,
+   "e": 534,
+   "key": true
+  },
+  {
+   "t": "del",
+   "f": 534,
+   "e": 540,
+   "key": false
+  },
+  {
+   "t": "otro",
+   "f": 540,
+   "e": 548,
+   "key": false
+  },
+  {
+   "t": "vehículo",
+   "f": 548,
+   "e": 572,
+   "key": false
+  },
+  {
+   "t": "recibió",
+   "f": 572,
+   "e": 580,
+   "key": false
+  },
+  {
+   "t": "asistencia.",
+   "f": 580,
+   "e": 600,
+   "key": true
+  },
+  {
+   "t": "Seguí",
+   "f": 600,
+   "e": 616,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 616,
+   "e": 620,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 620,
+   "e": 627,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 627,
+   "e": 636,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 636,
+   "e": 652,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 57,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "beacon",
+     "from": 0,
+     "to": 57,
+     "intensity": 0.8,
+     "at": 0
+    },
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 57,
+     "data": {
+      "text": "¡Dos muertos tras un vuelco!",
+      "keys": [
+       "vuelco"
+      ],
+      "y": 560,
+      "color": "#C9CCD2"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "glass",
+   "from": 57,
+   "dur": 150,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "embers",
+     "from": 0,
+     "to": 150,
+     "intensity": 0.7
+    }
+   ],
+   "graphics": [
+    {
+     "type": "route",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "kind": "nacional",
+      "number": "38",
+      "km": "",
+      "at": 66
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack",
+    "y": 1270,
+    "align": "center",
+    "until": 66,
+    "eco": 1300
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "detail",
+   "from": 207,
+   "dur": 150,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "detail"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "text": "Volkswagen CrossFox",
+      "at": 7,
+      "y": 470,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "text": "Varios tumbos",
+      "at": 64,
+      "y": 680,
+      "angle": 5
+     }
+    }
+   ],
+   "captions": {
+    "style": "anchored",
+    "y": 1120,
+    "align": "left",
+    "until": 7,
+    "eco": 1300
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "datahero",
+   "from": 357,
+   "dur": 150,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "embers",
+     "from": 0,
+     "to": 150,
+     "intensity": 0.7
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tally",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "value": 2,
+      "label": "personas fallecidas",
+      "at": 6,
+      "icon": "person",
+      "icon_file": "lab/_emoji/1f9d1.webp"
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "text": "INVESTIGACIÓN",
+      "at": 98,
+      "y": 1150,
+      "angle": -4,
+      "color": "#C9CCD2"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1370,
+    "align": "center",
+    "until": 6,
+    "eco": 1370
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 507,
+   "dur": 90,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "embers",
+     "from": 0,
+     "to": 90,
+     "intensity": 0.7
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 90,
+     "data": {
+      "icon": "info",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1020,
+    "align": "center",
+    "until": 2,
+    "eco": 1300
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 597,
+   "dur": 85,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 85,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 85,
+     "data": {
+      "mode": "follow",
+      "line": "Seguí las noticias de La Rioja",
+      "icon_file": "lab/_emoji/1f4cd.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center",
+    "until": 0,
+    "eco": 1400
+   },
+   "transition": "push",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.56
+  },
+  {
+   "type": "streaks",
+   "at": 57,
+   "intensity": 0.56
+  },
+  {
+   "type": "shock",
+   "at": 137,
+   "x": 540,
+   "y": 690
+  },
+  {
+   "type": "streaks",
+   "at": 207,
+   "intensity": 0.56
+  },
+  {
+   "type": "streaks",
+   "at": 357,
+   "intensity": 0.56
+  },
+  {
+   "type": "shock",
+   "at": 381,
+   "x": 540,
+   "y": 560
+  },
+  {
+   "type": "streaks",
+   "at": 507,
+   "intensity": 0.56
+  },
+  {
+   "type": "shock",
+   "at": 519,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "streaks",
+   "at": 597,
+   "intensity": 0.56
+  }
+ ],
+ "meta": {
+  "plan_hash": "973cb316e53c8d79c73bd8d9238faf293c7832c8fbc95f12a08907e9b5ecec08",
+  "tone": "fire",
+  "alert": null,
+  "sensitive": true,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 3,
+    "name": "Baliza gráfica"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 18,
+    "name": "Detalle/zoom"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 29,
+    "name": "Fuego/humo estilizado"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 87,
+    "name": "Escudo de ruta y mojón"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "datahero",
+   "detail",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "mask",
+   "none",
+   "stack"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "push",
+   "diag",
+   "push"
+  ],
+  "scene_count": 6
+ }
+}

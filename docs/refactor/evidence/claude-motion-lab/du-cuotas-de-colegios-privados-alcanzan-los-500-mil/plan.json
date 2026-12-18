@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/4",
+ "version": "motion-lab/5.1",
  "fps": 30,
  "totalFrames": 677,
  "seed": 7,
@@ -9,10 +9,11 @@
  "theme": {
   "accent": "#2D6CDF",
   "second": "#FFD23F",
-  "base": "#0A1C45",
+  "base": "#132D5E",
   "pattern": "notebook",
   "energy": 0.5,
   "glitch": false,
+  "register": "informativo",
   "section": "educacion"
  },
  "title": "Cuotas de colegios privados llegan a 500 mil pesos en La Rioja",
@@ -603,7 +604,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1370,
-    "align": "center"
+    "align": "center",
+    "until": 4,
+    "eco": 1370
    },
    "transition": "iris",
    "tone": "neutral"
@@ -654,9 +657,11 @@
     }
    ],
    "captions": {
-    "style": "karaoke",
-    "y": 1330,
-    "align": "center"
+    "style": "stack",
+    "y": 1270,
+    "align": "center",
+    "until": 4,
+    "eco": 1300
    },
    "transition": "push",
    "tone": "neutral"
@@ -711,9 +716,11 @@
     }
    ],
    "captions": {
-    "style": "type",
+    "style": "stack",
     "y": 1330,
-    "align": "center"
+    "align": "center",
+    "until": 3,
+    "eco": 1330
    },
    "transition": "diag",
    "tone": "neutral"
@@ -771,9 +778,11 @@
     }
    ],
    "captions": {
-    "style": "type",
-    "y": 1300,
-    "align": "center"
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center",
+    "until": 0,
+    "eco": 1330
    },
    "transition": "iris",
    "tone": "neutral"
@@ -815,7 +824,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1410,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1400
    },
    "transition": "push",
    "tone": "soft"
@@ -919,11 +930,6 @@
    "intensity": 0.75
   },
   {
-   "type": "scan",
-   "at": 497,
-   "dur": 30
-  },
-  {
    "type": "punch",
    "at": 555,
    "intensity": 0.75
@@ -935,7 +941,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "48b3cfe9f9dec2630fb6468530a84c778c3920303516f0205afc6770ad35ace1",
+  "plan_hash": "2dc0fee4a16b900d8d788ce0d8d2f4108e0365316fe45fe512b6258e8076a859",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,
@@ -1001,10 +1007,6 @@
     "name": "Estallido de chispas"
    },
    {
-    "n": 57,
-    "name": "Haz de escaneo"
-   },
-   {
     "n": 58,
     "name": "Estelas de velocidad"
    },
@@ -1067,7 +1069,7 @@
   "caption_styles": [
    "karaoke",
    "none",
-   "type"
+   "stack"
   ],
   "transitions": [
    "cut",

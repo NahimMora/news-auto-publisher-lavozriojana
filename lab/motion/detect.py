@@ -43,7 +43,7 @@ def decimals(raw: str) -> int:
 
 def clause_after(text: str, end: int, limit: int = 48) -> str:
     """Resto de la frase después de un dato, cortado en palabra entera (nunca a la mitad)."""
-    rest = re.split(r"[.,;:\n(]", text[end:], maxsplit=1)[0].strip(" ,")
+    rest = re.split(r"[.,;:\n(!?¡¿]", text[end:], maxsplit=1)[0].strip(" ,")
     if re.match(r"(?:y|e|o|pero|mientras|aunque)\b", rest, re.IGNORECASE):  # otra frase, no el rótulo del dato
         return ""
     if len(rest) <= limit:
@@ -55,12 +55,19 @@ def clause_after(text: str, end: int, limit: int = 48) -> str:
 # ── detectores: (texto original) → datos o None ──────────────────────────
 def fraction(t: str, f: str):
     m = re.search(rf"\b{N}\s+de\s+cada\s+{N}\b", f)
-    if not m:
-        return None
-    a, b = num(m.group(1)), num(m.group(2))
-    if not a or not b or not (a < b <= 100 and a == int(a) and b == int(b)):
-        return None
-    return {"num": int(a), "den": int(b), "label": clause_after(t, m.end())}
+    if m:
+        a, b = num(m.group(1)), num(m.group(2))
+        if not a or not b or not (a < b <= 100 and a == int(a) and b == int(b)):
+            return None
+        return {"num": int(a), "den": int(b), "label": clause_after(t, m.end())}
+    # "el 19% de los alumnos": parte de una población (entero, sin verbo de variación delante, eso es delta).
+    m = re.search(r"\b(?:el|un|apenas|solo|solamente)\s+(?:el\s+)?(\d{1,2})\s*(?:%|por\s*ciento)\s+de\s+(?:los|las)\s+(?=[a-z])", f)
+    if m and not re.search(rf"\b(?:{VERB_UP}|{VERB_DOWN})\b\s*(?:un|en|el)?\s*$", f[max(0, m.start() - 30):m.start() + 3]):
+        a = int(m.group(1))
+        if 1 <= a <= 99:
+            de = f.index(" de ", m.end(1))
+            return {"num": a, "den": 100, "head": f"{a}%", "label": clause_after(t, de + 1)}
+    return None
 
 
 VERB_UP = r"aument\w*|sub(?:io|ieron|e|en|ira|iran)|increment\w*|crec(?:io|ieron|e|en)|se encarec\w*|trep[oó]"
@@ -109,9 +116,16 @@ def rank(t: str, f: str):
         raw = m.group(1).replace(" ", "")
         pos = ORD.get(raw) or int(re.sub(r"\D", "", raw))
         return {"pos": pos, "label": clause_after(t, m.end(), 40), "kind": m.group(2)}
-    m = re.search(r"\b(?:se consagr\w+|salio|fue|quedo)\s+campe[oó]n", f)
+    m = re.search(r"\b(?:se consagr\w+|salio|fue|quedo|salieron|fueron|quedaron)\s+campe[oó]n\w*", f) \
+        or re.search(r"\bcampeon(?:a|es|as)?\s+(?:del|de la|de los|en el|en la|nacional|provincial|argentin\w*|mundial|sudamerican\w*)\b", f) \
+        or re.search(r"\b(?:logr\w+|obtuv\w+|gan\w+|conquist\w+|se quedaron con|se quedo con)\s+el\s+titulo\b", f) \
+        or re.search(r"\btriunf\w+\s+en\s+(?:el|la)\s+(?:[a-z]+\s+){0,3}(?:campeonato|torneo|certamen|mundial|nacional|copa)\b", f)
     if m:
-        return {"pos": 1, "label": clause_after(t, m.end(), 40), "kind": "campeon"}
+        # El rótulo concuerda con lo que dice el texto: campeona, campeones, campeonas; "lograron el título" es plural.
+        w = re.search(r"campeon(a|es|as)?\b", m.group(0))
+        plural = bool(re.search(r"\b\w+(?:aron|ieron)\b", m.group(0)))
+        title = {"a": "campeona", "es": "campeones", "as": "campeonas"}.get(w.group(1) if w else "", "campeones" if plural else "campeón")
+        return {"pos": 1, "label": clause_after(t, m.end(), 40), "kind": "campeon", "title": title}
     return None
 
 
@@ -137,11 +151,14 @@ def checklist(t: str, f: str):
 
 
 def weekdays(t: str, f: str):
-    rng = re.search(r"\bde (lunes|martes|miercoles|jueves|viernes|sabado|domingo) a (lunes|martes|miercoles|jueves|viernes|sabado|domingo)\b", f)
+    day = r"(lunes|martes|miercoles|jueves|viernes|sabado|domingo)"
+    # "de lunes a viernes", "desde el martes 13 hasta el viernes 16", "del jueves 3 al domingo 6": rango, no días sueltos
+    rng = re.search(rf"\b(?:de|desde|del)(?:\s+el)?\s+{day}(?:\s+\d{{1,2}})?\s+(?:a|al|hasta)(?:\s+el)?\s+{day}\b", f)
     if rng and t[rng.start(1)].islower():
         a, b = WEEKDAYS.index(rng.group(1)), WEEKDAYS.index(rng.group(2))
         if a < b:
-            return {"days": list(range(a, b + 1)), "range": True, "label": t[rng.start():rng.end()].upper()}
+            name = lambda i: t[[m.start() for m in re.finditer(WEEKDAYS[i], f)][0]:][:len(WEEKDAYS[i])].upper()  # noqa: E731
+            return {"days": list(range(a, b + 1)), "range": True, "label": f"DE {name(a)} A {name(b)}"}
     days = []
     for m in re.finditer(r"\b(" + "|".join(WEEKDAYS) + r")s?\b", f):
         if t[m.start()].islower() and WEEKDAYS.index(m.group(1)) not in days:  # mayúscula en medio = nombre propio
@@ -208,11 +225,11 @@ def timeline(t: str, f: str):
     return {"years": sorted(years)[:5]}
 
 
-UNITS = {"dias": "DÍAS", "horas": "HORAS", "semanas": "SEMANAS", "meses": "MESES", "minutos": "MINUTOS"}
+UNITS = {"dias": "DÍAS", "jornadas": "JORNADAS", "horas": "HORAS", "semanas": "SEMANAS", "meses": "MESES", "minutos": "MINUTOS"}
 
 
 def duration(t: str, f: str):
-    m = re.search(rf"\b(?:durante|por|plazo de|dentro de|en los proximos|en las proximas|a lo largo de)\s+(?:los\s+|las\s+)?(?:proximos\s+|proximas\s+)?{N}\s+(dias|horas|semanas|meses|minutos)\b", f)
+    m = re.search(rf"\b(?:durante|por|plazo de|dentro de|en los proximos|en las proximas|a lo largo de)\s+(?:los\s+|las\s+)?(?:proximos\s+|proximas\s+)?{N}\s+(dias|jornadas|horas|semanas|meses|minutos)\b", f)
     if not m or (v := num(m.group(1))) is None or v != int(v) or not 2 <= v <= 120:
         return None
     return {"value": int(v), "unit": UNITS[m.group(2)]}

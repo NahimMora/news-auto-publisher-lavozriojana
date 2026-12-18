@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/4",
+ "version": "motion-lab/5.1",
  "fps": 30,
  "totalFrames": 580,
  "seed": 7,
@@ -13,6 +13,7 @@
   "pattern": "plain",
   "energy": 0.15,
   "glitch": false,
+  "register": "urgente",
   "section": "policiales"
  },
  "title": "Choque en Ruta 5: tres heridos tras impacto entre camioneta y moto",
@@ -450,76 +451,59 @@
    "id": "s1",
    "beat": 1,
    "role": "body",
-   "layout": "hero",
+   "layout": "glass",
    "from": 57,
    "dur": 120,
    "media": [
     {
      "id": "p0",
      "framing": "duo",
-     "move": "swing",
-     "from": 0
-    },
-    {
-     "id": "p0",
-     "framing": "detail",
-     "move": "detail",
-     "from": 69
+     "move": "push"
     }
    ],
-   "fx": [],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 120,
+     "intensity": 1.0
+    }
+   ],
    "graphics": [
     {
-     "type": "chips",
+     "type": "route",
      "from": 0,
      "to": 120,
      "data": {
-      "items": [
-       {
-        "text": "Siniestro vial",
-        "at": 7,
-        "icon": "alert",
-        "icon_file": "lab/_emoji/26a0-fe0f.webp"
-       },
-       {
-        "text": "Miércoles",
-        "at": 49,
-        "icon": "cal",
-        "icon_file": "lab/_emoji/1f4c5.webp"
-       },
-       {
-        "text": "Ruta 5",
-        "at": 70,
-        "icon": "pin",
-        "icon_file": "lab/_emoji/1f4cd.webp"
-       }
-      ],
-      "top": 400,
-      "anchor": "none",
-      "side": "left"
+      "kind": "",
+      "number": "5",
+      "km": "",
+      "at": 66
      }
     }
    ],
    "captions": {
-    "style": "type",
-    "y": 1300,
-    "align": "center"
+    "style": "stack",
+    "y": 1270,
+    "align": "center",
+    "until": 66,
+    "eco": 1300
    },
-   "transition": "push",
+   "transition": "iris",
    "tone": "neutral"
   },
   {
    "id": "s2",
    "beat": 2,
    "role": "body",
-   "layout": "hero",
+   "layout": "detail",
    "from": 177,
    "dur": 120,
    "media": [
     {
      "id": "p0",
      "framing": "wide",
-     "move": "drift"
+     "move": "detail"
     }
    ],
    "fx": [],
@@ -559,11 +543,13 @@
     }
    ],
    "captions": {
-    "style": "mask",
+    "style": "anchored",
     "y": 1120,
-    "align": "left"
+    "align": "left",
+    "until": 10,
+    "eco": 1300
    },
-   "transition": "iris",
+   "transition": "diag",
    "tone": "neutral"
   },
   {
@@ -597,8 +583,8 @@
       "value": 3,
       "label": "personas heridas",
       "at": 6,
-      "icon": "hospital",
-      "icon_file": "lab/_emoji/1f3e5.webp"
+      "icon": "person",
+      "icon_file": "lab/_emoji/1f9d1.webp"
      }
     },
     {
@@ -617,7 +603,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1370,
-    "align": "center"
+    "align": "center",
+    "until": 6,
+    "eco": 1370
    },
    "transition": "push",
    "tone": "neutral"
@@ -658,9 +646,11 @@
     }
    ],
    "captions": {
-    "style": "stack-xl",
+    "style": "mask",
     "y": 1020,
-    "align": "center"
+    "align": "center",
+    "until": 2,
+    "eco": 1300
    },
    "transition": "diag",
    "tone": "neutral"
@@ -702,7 +692,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1410,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1400
    },
    "transition": "push",
    "tone": "soft"
@@ -718,6 +710,12 @@
    "type": "streaks",
    "at": 57,
    "intensity": 0.56
+  },
+  {
+   "type": "shock",
+   "at": 137,
+   "x": 540,
+   "y": 690
   },
   {
    "type": "streaks",
@@ -753,7 +751,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "060d7cb38451fcecc9d29aeab7e9acced15796123d691592965ec41f7cd2fcb1",
+  "plan_hash": "8674ffbb22099da67f3802d43865519ec2fc3d5e1c3d7c41fc8659f6eb313941",
   "tone": "neutral",
   "alert": null,
   "sensitive": true,
@@ -779,10 +777,6 @@
     "name": "Texto en máscara"
    },
    {
-    "n": 8,
-    "name": "Texto anclado"
-   },
-   {
     "n": 10,
     "name": "Cinta diagonal"
    },
@@ -797,6 +791,10 @@
    {
     "n": 17,
     "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 18,
+    "name": "Detalle/zoom"
    },
    {
     "n": 28,
@@ -857,25 +855,30 @@
    {
     "n": 73,
     "name": "Energía por sección"
+   },
+   {
+    "n": 87,
+    "name": "Escudo de ruta y mojón"
    }
   ],
   "layouts": [
    "cta",
    "datahero",
+   "detail",
    "glass",
    "hero"
   ],
   "caption_styles": [
+   "anchored",
    "karaoke",
    "mask",
    "none",
-   "stack-xl",
-   "type"
+   "stack"
   ],
   "transitions": [
    "cut",
-   "push",
    "iris",
+   "diag",
    "push",
    "diag",
    "push"

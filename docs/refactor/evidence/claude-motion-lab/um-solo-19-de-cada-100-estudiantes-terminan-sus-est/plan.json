@@ -1,0 +1,948 @@
+{
+ "version": "motion-lab/5.1",
+ "fps": 30,
+ "totalFrames": 581,
+ "seed": 7,
+ "kind": "um",
+ "badge": "EDUCACIÓN",
+ "accent": "#2D6CDF",
+ "theme": {
+  "accent": "#2D6CDF",
+  "second": "#FFD23F",
+  "base": "#132D5E",
+  "pattern": "notebook",
+  "energy": 0.5,
+  "glitch": false,
+  "register": "informativo",
+  "section": "educacion"
+ },
+ "title": "Solo 19 de cada 100 estudiantes terminan sus estudios a tiempo",
+ "credit": "",
+ "place": null,
+ "voice": "lab/um-solo-19-de-cada-100-estudiantes-terminan-sus-est/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -19.0
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 56,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 179,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 315,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 322,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 432,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 505,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 511,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-solo-19-de-cada-100-estudiantes-terminan-sus-est/foto.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 675,
+   "focusX": 0.44,
+   "focusY": 0.462
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Crisis",
+   "f": 0,
+   "e": 11,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 11,
+   "e": 15,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 15,
+   "e": 20,
+   "key": false
+  },
+  {
+   "t": "terminalidad",
+   "f": 20,
+   "e": 41,
+   "key": false
+  },
+  {
+   "t": "educativa!",
+   "f": 41,
+   "e": 63,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 63,
+   "e": 66,
+   "key": false
+  },
+  {
+   "t": "sistema",
+   "f": 66,
+   "e": 79,
+   "key": false
+  },
+  {
+   "t": "educativo",
+   "f": 79,
+   "e": 91,
+   "key": false
+  },
+  {
+   "t": "argentino",
+   "f": 91,
+   "e": 106,
+   "key": false
+  },
+  {
+   "t": "atraviesa",
+   "f": 106,
+   "e": 122,
+   "key": false
+  },
+  {
+   "t": "una",
+   "f": 122,
+   "e": 128,
+   "key": false
+  },
+  {
+   "t": "crisis",
+   "f": 128,
+   "e": 138,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 138,
+   "e": 142,
+   "key": false
+  },
+  {
+   "t": "terminalidad",
+   "f": 142,
+   "e": 163,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 163,
+   "e": 167,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 167,
+   "e": 169,
+   "key": false
+  },
+  {
+   "t": "país.",
+   "f": 169,
+   "e": 186,
+   "key": false
+  },
+  {
+   "t": "Sol",
+   "f": 186,
+   "e": 189,
+   "key": false
+  },
+  {
+   "t": "Alzú",
+   "f": 189,
+   "e": 190,
+   "key": false
+  },
+  {
+   "t": "advirtió",
+   "f": 193,
+   "e": 206,
+   "key": false
+  },
+  {
+   "t": "sobre",
+   "f": 206,
+   "e": 216,
+   "key": false
+  },
+  {
+   "t": "brechas",
+   "f": 216,
+   "e": 232,
+   "key": true
+  },
+  {
+   "t": "significativas",
+   "f": 232,
+   "e": 256,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 256,
+   "e": 257,
+   "key": false
+  },
+  {
+   "t": "obstáculos",
+   "f": 257,
+   "e": 271,
+   "key": true
+  },
+  {
+   "t": "estructurales",
+   "f": 271,
+   "e": 289,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 289,
+   "e": 294,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 294,
+   "e": 301,
+   "key": false
+  },
+  {
+   "t": "estudiantes.",
+   "f": 301,
+   "e": 322,
+   "key": false
+  },
+  {
+   "t": "Solo",
+   "f": 322,
+   "e": 328,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 328,
+   "e": 334,
+   "key": false
+  },
+  {
+   "t": "19%",
+   "f": 334,
+   "e": 346,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 346,
+   "e": 350,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 350,
+   "e": 358,
+   "key": false
+  },
+  {
+   "t": "alumnos",
+   "f": 358,
+   "e": 370,
+   "key": false
+  },
+  {
+   "t": "llega",
+   "f": 370,
+   "e": 380,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 380,
+   "e": 381,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 381,
+   "e": 387,
+   "key": false
+  },
+  {
+   "t": "15",
+   "f": 387,
+   "e": 401,
+   "key": true
+  },
+  {
+   "t": "años",
+   "f": 401,
+   "e": 411,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 411,
+   "e": 416,
+   "key": false
+  },
+  {
+   "t": "tiempo.",
+   "f": 416,
+   "e": 439,
+   "key": true
+  },
+  {
+   "t": "Buscan",
+   "f": 439,
+   "e": 447,
+   "key": false
+  },
+  {
+   "t": "regular",
+   "f": 447,
+   "e": 459,
+   "key": true
+  },
+  {
+   "t": "celulares",
+   "f": 459,
+   "e": 468,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 468,
+   "e": 473,
+   "key": false
+  },
+  {
+   "t": "mejorar",
+   "f": 473,
+   "e": 484,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 484,
+   "e": 486,
+   "key": false
+  },
+  {
+   "t": "aprendizajes.",
+   "f": 486,
+   "e": 512,
+   "key": true
+  },
+  {
+   "t": "Seguí",
+   "f": 512,
+   "e": 525,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 525,
+   "e": 529,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 529,
+   "e": 530,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 529,
+   "e": 534,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 534,
+   "e": 546,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 60,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 60,
+     "data": {
+      "text": "¡Crisis en la terminalidad educativa!",
+      "keys": [
+       "educativa"
+      ],
+      "y": 1010,
+      "color": "#2D6CDF"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "hero",
+   "from": 60,
+   "dur": 123,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "swing",
+     "from": 0
+    },
+    {
+     "id": "p0",
+     "framing": "detail",
+     "move": "detail",
+     "from": 68
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "chips",
+     "from": 0,
+     "to": 123,
+     "data": {
+      "items": [
+       {
+        "text": "Crisis educativa",
+        "at": 19,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "Actualidad",
+        "at": 61,
+        "icon": "check",
+        "icon_file": "lab/_emoji/2705.webp"
+       },
+       {
+        "text": "Argentina",
+        "at": 31,
+        "icon": "pin",
+        "icon_file": "lab/_emoji/1f4cd.webp"
+       }
+      ],
+      "top": 400,
+      "anchor": "none",
+      "side": "left"
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack",
+    "y": 1270,
+    "align": "center",
+    "until": 0,
+    "eco": 1300
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "hero",
+   "from": 183,
+   "dur": 136,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "drift"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 136,
+     "data": {
+      "text": "Brechas significativas",
+      "at": 33,
+      "y": 470,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 136,
+     "data": {
+      "text": "Obstáculos estructurales",
+      "at": 74,
+      "y": 680,
+      "angle": 5
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 136,
+     "data": {
+      "file": "lab/_emoji/1f392.webp",
+      "name": "mochila",
+      "at": 118,
+      "slot": "low-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1120,
+    "align": "left",
+    "until": 33,
+    "eco": 1300
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "glass",
+   "from": 319,
+   "dur": 117,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 117,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "fraction",
+     "from": 0,
+     "to": 117,
+     "data": {
+      "num": 19,
+      "den": 100,
+      "head": "19%",
+      "label": "de los alumnos llega a los 15 años en tiempo",
+      "at": 3,
+      "icon": "person",
+      "icon_file": "lab/_emoji/1f9d1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center",
+    "until": 3,
+    "eco": 1330
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 436,
+   "dur": 73,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 73,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 73,
+     "data": {
+      "icon": "info",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack-xl",
+    "y": 1020,
+    "align": "center",
+    "until": 2,
+    "eco": 1300
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 509,
+   "dur": 72,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 72,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 72,
+     "data": {
+      "mode": "comment",
+      "line": "¿Cómo te afecta? Contanos",
+      "icon_file": "lab/_emoji/1f4ac.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center",
+    "until": 0,
+    "eco": 1400
+   },
+   "transition": "push",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.7
+  },
+  {
+   "type": "leak",
+   "at": 60,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 128,
+   "intensity": 0.75
+  },
+  {
+   "type": "streaks",
+   "at": 183,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 216,
+   "intensity": 0.75
+  },
+  {
+   "type": "punch",
+   "at": 257,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 319,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 334,
+   "intensity": 0.75
+  },
+  {
+   "type": "burst",
+   "at": 352,
+   "x": 540,
+   "y": 560
+  },
+  {
+   "type": "shock",
+   "at": 352,
+   "x": 540,
+   "y": 560
+  },
+  {
+   "type": "punch",
+   "at": 387,
+   "intensity": 0.75
+  },
+  {
+   "type": "leak",
+   "at": 436,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 447,
+   "intensity": 0.75
+  },
+  {
+   "type": "burst",
+   "at": 448,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "shock",
+   "at": 448,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "punch",
+   "at": 486,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 509,
+   "intensity": 0.7
+  }
+ ],
+ "meta": {
+  "plan_hash": "2e8c000e2230bdb70ec9b06d119cdb6abef6e01862ace6f6fd74063aa75d514a",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 8,
+    "name": "Texto anclado"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 75,
+    "name": "Proporción (X de cada Y)"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "stack",
+   "stack-xl"
+  ],
+  "transitions": [
+   "cut",
+   "push",
+   "iris",
+   "push",
+   "diag",
+   "push"
+  ],
+  "scene_count": 6
+ }
+}

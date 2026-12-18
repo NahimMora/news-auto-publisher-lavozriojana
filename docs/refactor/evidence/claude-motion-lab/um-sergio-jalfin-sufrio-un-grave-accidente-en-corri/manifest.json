@@ -1,0 +1,229 @@
+{
+ "case": "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+ "kind": "um",
+ "url": "https://lavozriojana.com/noticias/sergio-jalfin-sufrio-un-grave-accidente-en-corrientes-y-sobrevivio-de-milagro",
+ "holdout": false,
+ "note": {
+  "title": "Sergio Jalfin: el meteorólogo de América TV sufrió un grave accidente en Corrientes",
+  "published_at": 1797297153.0,
+  "section": "espectaculos",
+  "source_name": ""
+ },
+ "seed": 7,
+ "versions": {
+  "commit": "fefd3761774a308003db5422d1a3dca653b34347",
+  "planner": "motion-lab/5.1",
+  "python": "3.10.11",
+  "remotion": "4.0.501",
+  "pixi.js": "^8.23.0",
+  "three": "^0.187.0"
+ },
+ "commands": {
+  "prepare+before+after": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/sergio-jalfin-sufrio-un-grave-accidente-en-corrientes-y-sobrevivio-de-milagro --before --after",
+  "plan_only": "python -m lab.motion.run --kind um --url https://lavozriojana.com/noticias/sergio-jalfin-sufrio-un-grave-accidente-en-corrientes-y-sobrevivio-de-milagro --plan-only"
+ },
+ "input_sha256": "ef1833a73b7b675e4fa43cab5e1f359c99f205f3db5708f5bcd614d6b97141dc",
+ "media": [
+  {
+   "file": "foto.jpg",
+   "origin": "nota",
+   "sha256": "67070589fcc3060e514fa3154a2cf07114763204ddcd20634411b3e83edc217a",
+   "size": "1052x630"
+  },
+  {
+   "file": "galeria_3.jpg",
+   "origin": "galeria",
+   "sha256": "b892ef1e3d9c6cd2fc899b138c8a4b62c2b0c0ef994003b0118c45921eaa24a4",
+   "size": "1024x534"
+  },
+  {
+   "file": "galeria_4.jpg",
+   "origin": "galeria",
+   "sha256": "d25661de0612f2af3f214b806688490e92d700a5b18b10448c0ecd34bc851eed",
+   "size": "378x665"
+  }
+ ],
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Fenrir",
+  "tempo": "1.0",
+  "seconds": 22.291292,
+  "sha256": "3754939b71ced9eb8e13703289ec75adaf9b98339e11ed42e5800b1d59e1546f"
+ },
+ "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
+ "plan_hash": "16857ce332e19fdc2195e4eac1195f25d7e382b4128873fd0490f33e6ffc3077",
+ "plan_meta": {
+  "tone": "fire",
+  "alert": null,
+  "sensitive": true,
+  "layouts": [
+   "collage",
+   "cta",
+   "datahero",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "mask",
+   "none",
+   "stack"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "push",
+   "iris",
+   "push",
+   "diag"
+  ],
+  "scene_count": 6,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 3,
+    "name": "Baliza gráfica"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 15,
+    "name": "Collage animado"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 29,
+    "name": "Fuego/humo estilizado"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 87,
+    "name": "Escudo de ruta y mojón"
+   }
+  ]
+ },
+ "before": {
+  "seconds": 23.42,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 11555246,
+  "sha256": "c7e1f881740c559be52a771ff0049c4cd4e277193478ed4f250371a83b144977"
+ },
+ "after": {
+  "seconds": 23.65,
+  "video": "h264",
+  "size": "1080x1920",
+  "fps": "30/1",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "bytes": 29090583,
+  "sha256": "783afaef16660da77726c1f8f04021a78b67b0c35365270c77e74d9412695e4b"
+ },
+ "after_render": {
+  "seconds": 68.5,
+  "command": [
+   "remotion",
+   "render",
+   "src/index.ts",
+   "MotionLabReel",
+   "C:\\LVR-motion\\lab\\motion\\out\\um-sergio-jalfin-sufrio-un-grave-accidente-en-corri\\after_raw.mp4",
+   "--codec=h264",
+   "--crf=19",
+   "--props=C:\\LVR-motion\\remotion\\public\\lab\\um-sergio-jalfin-sufrio-un-grave-accidente-en-corri\\after_props.json",
+   "--gl=angle",
+   "--concurrency=4",
+   "--timeout=120000"
+  ]
+ }
+}

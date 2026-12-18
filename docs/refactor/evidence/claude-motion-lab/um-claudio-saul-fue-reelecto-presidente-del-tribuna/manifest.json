@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
-  "planner": "motion-lab/4",
+  "commit": "fefd3761774a308003db5422d1a3dca653b34347",
+  "planner": "motion-lab/5.1",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -39,7 +39,7 @@
   "sha256": "bc73925c908c26f2971f439067ffd723a32aa7a85484a65540eed937e5d4c091"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "8a725a7b0bb693dc87550e5a78691112a0b5f4997335e6dcd3f441829fdcea17",
+ "plan_hash": "24bddca46f30186db1a7030874aa05fea5ade44a3a31957bd74ccd4330917392",
  "plan_meta": {
   "tone": "neutral",
   "alert": null,
@@ -56,8 +56,8 @@
    "karaoke",
    "mask",
    "none",
-   "stack-xl",
-   "type"
+   "stack",
+   "stack-xl"
   ],
   "transitions": [
    "cut",
@@ -138,10 +138,6 @@
     "name": "Onda de choque"
    },
    {
-    "n": 57,
-    "name": "Haz de escaneo"
-   },
-   {
     "n": 58,
     "name": "Estelas de velocidad"
    },
@@ -204,11 +200,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 34893614,
-  "sha256": "6d083c41fb27114e0b73b9b77e613919c7bcaab95b0ee9ae243bc06154541cc0"
+  "bytes": 37893514,
+  "sha256": "2a16ef1580fc0ad666024d34a512c94a26a31410add6329a6a24b05c3b2b375a"
  },
  "after_render": {
-  "seconds": 56.2,
+  "seconds": 55.8,
   "command": [
    "remotion",
    "render",

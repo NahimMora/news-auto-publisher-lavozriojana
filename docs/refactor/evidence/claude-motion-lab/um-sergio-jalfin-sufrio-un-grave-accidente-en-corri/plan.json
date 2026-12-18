@@ -1,0 +1,915 @@
+{
+ "version": "motion-lab/5.1",
+ "fps": 30,
+ "totalFrames": 701,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ÚLTIMO MOMENTO",
+ "accent": "#C9CCD2",
+ "theme": {
+  "accent": "#C9CCD2",
+  "second": "#FFD23F",
+  "base": "#2A0820",
+  "pattern": "plain",
+  "energy": 0.15,
+  "glitch": false,
+  "register": "urgente",
+  "section": "espectaculos"
+ },
+ "title": "Sergio Jalfin: el meteorólogo de América TV sufrió un grave accidente en Corrientes",
+ "credit": "",
+ "place": null,
+ "voice": "lab/um-sergio-jalfin-sufrio-un-grave-accidente-en-corri/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -18.7
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 74,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 240,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 372,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 380,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 545,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 625,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 631,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-sergio-jalfin-sufrio-un-grave-accidente-en-corri/foto.jpg",
+   "kind": "photo",
+   "w": 1052,
+   "h": 630,
+   "focusX": 0.533,
+   "focusY": 0.477
+  },
+  {
+   "id": "p1",
+   "file": "lab/um-sergio-jalfin-sufrio-un-grave-accidente-en-corri/galeria_3.jpg",
+   "kind": "photo",
+   "w": 1024,
+   "h": 534,
+   "focusX": 0.517,
+   "focusY": 0.44
+  },
+  {
+   "id": "p2",
+   "file": "lab/um-sergio-jalfin-sufrio-un-grave-accidente-en-corri/galeria_4.jpg",
+   "kind": "photo",
+   "w": 378,
+   "h": 665,
+   "focusX": 0.517,
+   "focusY": 0.498
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Grave",
+   "f": 0,
+   "e": 14,
+   "key": false
+  },
+  {
+   "t": "accidente",
+   "f": 14,
+   "e": 32,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 32,
+   "e": 37,
+   "key": false
+  },
+  {
+   "t": "Sergio",
+   "f": 37,
+   "e": 47,
+   "key": false
+  },
+  {
+   "t": "Jalfin!",
+   "f": 47,
+   "e": 81,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 81,
+   "e": 85,
+   "key": false
+  },
+  {
+   "t": "meteorólogo",
+   "f": 85,
+   "e": 105,
+   "key": false
+  },
+  {
+   "t": "despistó",
+   "f": 105,
+   "e": 121,
+   "key": true
+  },
+  {
+   "t": "su",
+   "f": 121,
+   "e": 126,
+   "key": false
+  },
+  {
+   "t": "vehículo",
+   "f": 126,
+   "e": 139,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 139,
+   "e": 143,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 143,
+   "e": 145,
+   "key": false
+  },
+  {
+   "t": "Ruta",
+   "f": 145,
+   "e": 152,
+   "key": true
+  },
+  {
+   "t": "Nacional",
+   "f": 152,
+   "e": 162,
+   "key": false
+  },
+  {
+   "t": "118,",
+   "f": 162,
+   "e": 199,
+   "key": true
+  },
+  {
+   "t": "provincia",
+   "f": 199,
+   "e": 217,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 217,
+   "e": 221,
+   "key": false
+  },
+  {
+   "t": "Corrientes.",
+   "f": 221,
+   "e": 247,
+   "key": true
+  },
+  {
+   "t": "Jalfin",
+   "f": 247,
+   "e": 260,
+   "key": false
+  },
+  {
+   "t": "vivió",
+   "f": 260,
+   "e": 278,
+   "key": false
+  },
+  {
+   "t": "momentos",
+   "f": 278,
+   "e": 289,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 289,
+   "e": 293,
+   "key": false
+  },
+  {
+   "t": "extrema",
+   "f": 293,
+   "e": 311,
+   "key": true
+  },
+  {
+   "t": "tensión",
+   "f": 311,
+   "e": 325,
+   "key": false
+  },
+  {
+   "t": "tras",
+   "f": 325,
+   "e": 335,
+   "key": false
+  },
+  {
+   "t": "quedar",
+   "f": 335,
+   "e": 342,
+   "key": false
+  },
+  {
+   "t": "atrapado",
+   "f": 342,
+   "e": 355,
+   "key": true
+  },
+  {
+   "t": "en",
+   "f": 355,
+   "e": 356,
+   "key": false
+  },
+  {
+   "t": "una",
+   "f": 355,
+   "e": 362,
+   "key": false
+  },
+  {
+   "t": "zanja.",
+   "f": 362,
+   "e": 379,
+   "key": false
+  },
+  {
+   "t": "Cuatro",
+   "f": 379,
+   "e": 392,
+   "key": false
+  },
+  {
+   "t": "jóvenes",
+   "f": 392,
+   "e": 411,
+   "key": true
+  },
+  {
+   "t": "asistieron",
+   "f": 411,
+   "e": 432,
+   "key": true
+  },
+  {
+   "t": "al",
+   "f": 432,
+   "e": 434,
+   "key": false
+  },
+  {
+   "t": "profesional",
+   "f": 434,
+   "e": 460,
+   "key": false
+  },
+  {
+   "t": "tras",
+   "f": 460,
+   "e": 467,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 467,
+   "e": 469,
+   "key": false
+  },
+  {
+   "t": "siniestro",
+   "f": 469,
+   "e": 491,
+   "key": false
+  },
+  {
+   "t": "que",
+   "f": 491,
+   "e": 497,
+   "key": false
+  },
+  {
+   "t": "destruyó",
+   "f": 497,
+   "e": 517,
+   "key": true
+  },
+  {
+   "t": "su",
+   "f": 517,
+   "e": 522,
+   "key": false
+  },
+  {
+   "t": "automóvil.",
+   "f": 522,
+   "e": 552,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 552,
+   "e": 556,
+   "key": false
+  },
+  {
+   "t": "meteorólogo",
+   "f": 556,
+   "e": 580,
+   "key": false
+  },
+  {
+   "t": "se",
+   "f": 580,
+   "e": 584,
+   "key": false
+  },
+  {
+   "t": "encuentra",
+   "f": 584,
+   "e": 608,
+   "key": false
+  },
+  {
+   "t": "ileso",
+   "f": 608,
+   "e": 613,
+   "key": true
+  },
+  {
+   "t": "y",
+   "f": 613,
+   "e": 616,
+   "key": false
+  },
+  {
+   "t": "bien.",
+   "f": 616,
+   "e": 632,
+   "key": true
+  },
+  {
+   "t": "Seguí",
+   "f": 632,
+   "e": 641,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 641,
+   "e": 642,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 642,
+   "e": 645,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 645,
+   "e": 650,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 650,
+   "e": 665,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 78,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "beacon",
+     "from": 0,
+     "to": 78,
+     "intensity": 0.8,
+     "at": 0
+    },
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 78,
+     "data": {
+      "text": "¡Grave accidente de Sergio Jalfin!",
+      "keys": [
+       "Jalfin"
+      ],
+      "y": 1010,
+      "color": "#C9CCD2"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "glass",
+   "from": 78,
+   "dur": 166,
+   "media": [
+    {
+     "id": "p1",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "embers",
+     "from": 0,
+     "to": 166,
+     "intensity": 0.7
+    }
+   ],
+   "graphics": [
+    {
+     "type": "route",
+     "from": 0,
+     "to": 166,
+     "data": {
+      "kind": "nacional",
+      "number": "118",
+      "km": "",
+      "at": 63
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack",
+    "y": 1270,
+    "align": "center",
+    "until": 63,
+    "eco": 1300
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "collage",
+   "from": 244,
+   "dur": 132,
+   "media": [
+    {
+     "id": "p2",
+     "framing": "wide",
+     "move": "drift"
+    },
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "swing"
+    },
+    {
+     "id": "p1",
+     "framing": "wide",
+     "move": "push"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 132,
+     "data": {
+      "text": "Extrema tensión",
+      "at": 49,
+      "y": 470,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 132,
+     "data": {
+      "text": "Atrapado",
+      "at": 98,
+      "y": 680,
+      "angle": 5
+     }
+    }
+   ],
+   "captions": {
+    "style": "anchored",
+    "y": 1120,
+    "align": "left",
+    "until": 49,
+    "eco": 1300
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "datahero",
+   "from": 376,
+   "dur": 173,
+   "media": [
+    {
+     "id": "p2",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "embers",
+     "from": 0,
+     "to": 173,
+     "intensity": 0.7
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tally",
+     "from": 0,
+     "to": 173,
+     "data": {
+      "value": 4,
+      "label": "jóvenes que lo asistieron",
+      "at": 6,
+      "icon": "person",
+      "icon_file": "lab/_emoji/1f9d1.webp"
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 173,
+     "data": {
+      "text": "DESTRUCCIÓN TOTAL",
+      "at": 121,
+      "y": 1150,
+      "angle": -4,
+      "color": "#C9CCD2"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1370,
+    "align": "center",
+    "until": 6,
+    "eco": 1370
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 549,
+   "dur": 80,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "embers",
+     "from": 0,
+     "to": 80,
+     "intensity": 0.7
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 80,
+     "data": {
+      "icon": "info",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1020,
+    "align": "center",
+    "until": 2,
+    "eco": 1300
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 629,
+   "dur": 72,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 72,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 72,
+     "data": {
+      "mode": "follow",
+      "line": "Seguí las noticias de La Rioja",
+      "icon_file": "lab/_emoji/1f4cd.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center",
+    "until": 0,
+    "eco": 1400
+   },
+   "transition": "diag",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.56
+  },
+  {
+   "type": "streaks",
+   "at": 78,
+   "intensity": 0.56
+  },
+  {
+   "type": "shock",
+   "at": 155,
+   "x": 540,
+   "y": 690
+  },
+  {
+   "type": "streaks",
+   "at": 244,
+   "intensity": 0.56
+  },
+  {
+   "type": "streaks",
+   "at": 376,
+   "intensity": 0.56
+  },
+  {
+   "type": "shock",
+   "at": 400,
+   "x": 540,
+   "y": 560
+  },
+  {
+   "type": "streaks",
+   "at": 549,
+   "intensity": 0.56
+  },
+  {
+   "type": "shock",
+   "at": 561,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "streaks",
+   "at": 629,
+   "intensity": 0.56
+  }
+ ],
+ "meta": {
+  "plan_hash": "16857ce332e19fdc2195e4eac1195f25d7e382b4128873fd0490f33e6ffc3077",
+  "tone": "fire",
+  "alert": null,
+  "sensitive": true,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 3,
+    "name": "Baliza gráfica"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 15,
+    "name": "Collage animado"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 29,
+    "name": "Fuego/humo estilizado"
+   },
+   {
+    "n": 33,
+    "name": "Contador"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 87,
+    "name": "Escudo de ruta y mojón"
+   }
+  ],
+  "layouts": [
+   "collage",
+   "cta",
+   "datahero",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "mask",
+   "none",
+   "stack"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "push",
+   "iris",
+   "push",
+   "diag"
+  ],
+  "scene_count": 6
+ }
+}

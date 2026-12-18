@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/4",
+ "version": "motion-lab/5.1",
  "fps": 30,
  "totalFrames": 779,
  "seed": 7,
@@ -9,10 +9,11 @@
  "theme": {
   "accent": "#1FA35B",
   "second": "#F2C14E",
-  "base": "#07261A",
+  "base": "#0D4426",
   "pattern": "receipt",
-  "energy": 0.55,
+  "energy": 0.5,
   "glitch": false,
+  "register": "informativo",
   "section": "economia"
  },
  "title": "Canasta básica: una familia necesitó $1.658.000 para no ser pobre",
@@ -536,14 +537,12 @@
       "kind": "note",
       "label": "TOMÁ NOTA",
       "emoji": [
-       "1f4dd",
-       "270d-fe0f"
+       "1f4dd"
       ],
       "at": 73,
       "y": 470,
       "files": [
-       "lab/_emoji/1f4dd.webp",
-       "lab/_emoji/270d-fe0f.webp"
+       "lab/_emoji/1f4dd.webp"
       ]
      }
     }
@@ -603,7 +602,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1370,
-    "align": "center"
+    "align": "center",
+    "until": 4,
+    "eco": 1370
    },
    "transition": "push",
    "tone": "neutral"
@@ -654,9 +655,11 @@
     }
    ],
    "captions": {
-    "style": "stack",
-    "y": 1270,
-    "align": "center"
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center",
+    "until": 4,
+    "eco": 1330
    },
    "transition": "iris",
    "tone": "neutral"
@@ -711,9 +714,11 @@
     }
    ],
    "captions": {
-    "style": "type",
+    "style": "stack",
     "y": 1330,
-    "align": "center"
+    "align": "center",
+    "until": 3,
+    "eco": 1330
    },
    "transition": "push",
    "tone": "neutral"
@@ -769,7 +774,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1350,
-    "align": "center"
+    "align": "center",
+    "until": 4,
+    "eco": 1350
    },
    "transition": "iris",
    "tone": "neutral"
@@ -811,7 +818,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1410,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1400
    },
    "transition": "push",
    "tone": "soft"
@@ -821,17 +830,17 @@
   {
    "type": "leak",
    "at": 12,
-   "intensity": 0.72
+   "intensity": 0.7
   },
   {
    "type": "streaks",
    "at": 106,
-   "intensity": 0.72
+   "intensity": 0.7
   },
   {
    "type": "punch",
    "at": 115,
-   "intensity": 0.775
+   "intensity": 0.75
   },
   {
    "type": "burst",
@@ -848,17 +857,17 @@
   {
    "type": "punch",
    "at": 156,
-   "intensity": 0.775
+   "intensity": 0.75
   },
   {
    "type": "leak",
    "at": 297,
-   "intensity": 0.72
+   "intensity": 0.7
   },
   {
    "type": "punch",
    "at": 313,
-   "intensity": 0.775
+   "intensity": 0.75
   },
   {
    "type": "burst",
@@ -875,12 +884,12 @@
   {
    "type": "punch",
    "at": 373,
-   "intensity": 0.775
+   "intensity": 0.75
   },
   {
    "type": "slabs",
    "at": 469,
-   "intensity": 0.72
+   "intensity": 0.7
   },
   {
    "type": "burst",
@@ -897,17 +906,17 @@
   {
    "type": "punch",
    "at": 535,
-   "intensity": 0.775
+   "intensity": 0.75
   },
   {
    "type": "punch",
    "at": 557,
-   "intensity": 0.775
+   "intensity": 0.75
   },
   {
    "type": "streaks",
    "at": 592,
-   "intensity": 0.72
+   "intensity": 0.7
   },
   {
    "type": "burst",
@@ -924,21 +933,21 @@
   {
    "type": "punch",
    "at": 616,
-   "intensity": 0.775
+   "intensity": 0.75
   },
   {
    "type": "punch",
    "at": 651,
-   "intensity": 0.775
+   "intensity": 0.75
   },
   {
    "type": "slabs",
    "at": 707,
-   "intensity": 0.72
+   "intensity": 0.7
   }
  ],
  "meta": {
-  "plan_hash": "f0bc93bff489ee85926fda5d9c83a0c2c5399da4a6782753ae08fc462eda3af8",
+  "plan_hash": "3396288bafc2bd89bf84b8697e18168dc0af9792997aaba48c7e03896f3918a4",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,
@@ -1065,8 +1074,7 @@
   "caption_styles": [
    "karaoke",
    "none",
-   "stack",
-   "type"
+   "stack"
   ],
   "transitions": [
    "cut",

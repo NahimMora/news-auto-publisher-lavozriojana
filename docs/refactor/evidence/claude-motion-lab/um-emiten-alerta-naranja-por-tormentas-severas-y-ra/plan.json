@@ -1,0 +1,1053 @@
+{
+ "version": "motion-lab/5.1",
+ "fps": 30,
+ "totalFrames": 672,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ÚLTIMO MOMENTO",
+ "accent": "#FFC400",
+ "theme": {
+  "accent": "#FFC400",
+  "second": "#8FB4FF",
+  "base": "#0B1626",
+  "pattern": "sky",
+  "energy": 0.7,
+  "glitch": false,
+  "register": "urgente",
+  "section": "sociedad"
+ },
+ "title": "Alerta naranja por tormentas severas y viento Zonda en La Rioja",
+ "credit": "",
+ "place": null,
+ "voice": "lab/um-emiten-alerta-naranja-por-tormentas-severas-y-ra/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -17.5
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 74,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 231,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 255,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 285,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 381,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/tick.mp3",
+   "at": 450,
+   "gainDb": -12.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 515,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 587,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 593,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-emiten-alerta-naranja-por-tormentas-severas-y-ra/foto.jpg",
+   "kind": "photo",
+   "w": 1191,
+   "h": 896,
+   "focusX": 0.492,
+   "focusY": 0.541
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Alerta",
+   "f": 0,
+   "e": 14,
+   "key": false
+  },
+  {
+   "t": "naranja",
+   "f": 14,
+   "e": 24,
+   "key": false
+  },
+  {
+   "t": "por",
+   "f": 24,
+   "e": 29,
+   "key": false
+  },
+  {
+   "t": "tormentas",
+   "f": 29,
+   "e": 47,
+   "key": true
+  },
+  {
+   "t": "severas!",
+   "f": 47,
+   "e": 81,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 81,
+   "e": 85,
+   "key": false
+  },
+  {
+   "t": "Sistema",
+   "f": 85,
+   "e": 99,
+   "key": false
+  },
+  {
+   "t": "Integrado",
+   "f": 99,
+   "e": 114,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 114,
+   "e": 117,
+   "key": false
+  },
+  {
+   "t": "Alerta",
+   "f": 117,
+   "e": 125,
+   "key": false
+  },
+  {
+   "t": "Temprana",
+   "f": 125,
+   "e": 144,
+   "key": false
+  },
+  {
+   "t": "activó",
+   "f": 144,
+   "e": 155,
+   "key": false
+  },
+  {
+   "t": "una",
+   "f": 155,
+   "e": 160,
+   "key": false
+  },
+  {
+   "t": "advertencia",
+   "f": 160,
+   "e": 175,
+   "key": false
+  },
+  {
+   "t": "preventiva",
+   "f": 175,
+   "e": 195,
+   "key": false
+  },
+  {
+   "t": "por",
+   "f": 195,
+   "e": 202,
+   "key": false
+  },
+  {
+   "t": "tormentas",
+   "f": 202,
+   "e": 219,
+   "key": true
+  },
+  {
+   "t": "fuertes.",
+   "f": 219,
+   "e": 238,
+   "key": false
+  },
+  {
+   "t": "Se",
+   "f": 238,
+   "e": 255,
+   "key": false
+  },
+  {
+   "t": "espera",
+   "f": 255,
+   "e": 256,
+   "key": false
+  },
+  {
+   "t": "caída",
+   "f": 255,
+   "e": 265,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 265,
+   "e": 269,
+   "key": false
+  },
+  {
+   "t": "granizo",
+   "f": 269,
+   "e": 283,
+   "key": true
+  },
+  {
+   "t": "y",
+   "f": 283,
+   "e": 285,
+   "key": false
+  },
+  {
+   "t": "viento",
+   "f": 285,
+   "e": 296,
+   "key": true
+  },
+  {
+   "t": "Zonda",
+   "f": 296,
+   "e": 313,
+   "key": false
+  },
+  {
+   "t": "con",
+   "f": 313,
+   "e": 320,
+   "key": false
+  },
+  {
+   "t": "ráfagas",
+   "f": 320,
+   "e": 330,
+   "key": false
+  },
+  {
+   "t": "que",
+   "f": 330,
+   "e": 338,
+   "key": false
+  },
+  {
+   "t": "superan",
+   "f": 338,
+   "e": 355,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 355,
+   "e": 362,
+   "key": false
+  },
+  {
+   "t": "límites.",
+   "f": 362,
+   "e": 388,
+   "key": false
+  },
+  {
+   "t": "Las",
+   "f": 388,
+   "e": 392,
+   "key": false
+  },
+  {
+   "t": "ráfagas",
+   "f": 392,
+   "e": 404,
+   "key": true
+  },
+  {
+   "t": "de",
+   "f": 404,
+   "e": 408,
+   "key": false
+  },
+  {
+   "t": "viento",
+   "f": 408,
+   "e": 417,
+   "key": true
+  },
+  {
+   "t": "podrían",
+   "f": 417,
+   "e": 428,
+   "key": false
+  },
+  {
+   "t": "superar",
+   "f": 428,
+   "e": 440,
+   "key": false
+  },
+  {
+   "t": "los",
+   "f": 440,
+   "e": 445,
+   "key": false
+  },
+  {
+   "t": "90",
+   "f": 445,
+   "e": 454,
+   "key": true
+  },
+  {
+   "t": "kilómetros",
+   "f": 454,
+   "e": 474,
+   "key": true
+  },
+  {
+   "t": "por",
+   "f": 474,
+   "e": 481,
+   "key": false
+  },
+  {
+   "t": "hora",
+   "f": 481,
+   "e": 484,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 484,
+   "e": 488,
+   "key": false
+  },
+  {
+   "t": "la",
+   "f": 488,
+   "e": 493,
+   "key": false
+  },
+  {
+   "t": "provincia.",
+   "f": 493,
+   "e": 522,
+   "key": false
+  },
+  {
+   "t": "El",
+   "f": 522,
+   "e": 526,
+   "key": false
+  },
+  {
+   "t": "SIAT",
+   "f": 526,
+   "e": 533,
+   "key": true
+  },
+  {
+   "t": "mantiene",
+   "f": 533,
+   "e": 547,
+   "key": false
+  },
+  {
+   "t": "el",
+   "f": 547,
+   "e": 562,
+   "key": false
+  },
+  {
+   "t": "monitoreo",
+   "f": 562,
+   "e": 569,
+   "key": true
+  },
+  {
+   "t": "constante.",
+   "f": 569,
+   "e": 594,
+   "key": false
+  },
+  {
+   "t": "Seguí",
+   "f": 594,
+   "e": 605,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 605,
+   "e": 608,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 608,
+   "e": 612,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 612,
+   "e": 618,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 618,
+   "e": 637,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 78,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "clouds",
+     "from": 0,
+     "to": 78,
+     "intensity": 0.9
+    },
+    {
+     "type": "rain",
+     "from": 0,
+     "to": 78,
+     "intensity": 0.9
+    },
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 78,
+     "data": {
+      "text": "¡Alerta naranja por tormentas severas!",
+      "keys": [
+       "tormentas"
+      ],
+      "y": 560,
+      "color": "#FFC400"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 78,
+     "data": {
+      "file": "lab/_emoji/26c8-fe0f.webp",
+      "name": "tormenta",
+      "at": 29,
+      "slot": "top-right"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "storm"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "glass",
+   "from": 78,
+   "dur": 157,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 157,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "alertlevel",
+     "from": 0,
+     "to": 157,
+     "data": {
+      "level": "naranja",
+      "at": 35,
+      "icon": "warning",
+      "icon_file": "lab/_emoji/26a0-fe0f.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "stack",
+    "y": 1270,
+    "align": "center",
+    "until": 35,
+    "eco": 1300
+   },
+   "transition": "shutter",
+   "tone": "storm"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "storm",
+   "from": 235,
+   "dur": 150,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "tilt",
+     "from": 0
+    },
+    {
+     "id": "p0",
+     "framing": "detail",
+     "move": "detail",
+     "from": 78
+    }
+   ],
+   "fx": [
+    {
+     "type": "clouds",
+     "from": 0,
+     "to": 150,
+     "intensity": 1.0
+    },
+    {
+     "type": "rain",
+     "from": 0,
+     "to": 150,
+     "intensity": 1.0
+    },
+    {
+     "type": "hail",
+     "from": 30,
+     "to": 150,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "stamp",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "text": "Caída de granizo",
+      "at": 20,
+      "y": 470,
+      "angle": -8,
+      "color": "#FFC400"
+     }
+    },
+    {
+     "type": "stamp",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "text": "Viento Zonda",
+      "at": 50,
+      "y": 710,
+      "angle": 4,
+      "color": "#FFFFFF"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 150,
+     "data": {
+      "file": "lab/_emoji/1f9ca.webp",
+      "name": "granizo",
+      "at": 34,
+      "slot": "low-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1340,
+    "align": "center",
+    "until": 20,
+    "eco": 1340
+   },
+   "transition": "diag",
+   "tone": "storm"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "glass",
+   "from": 385,
+   "dur": 134,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "blur",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 134,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "gauge",
+     "from": 0,
+     "to": 134,
+     "data": {
+      "value": 90.0,
+      "label": "RÁFAGAS",
+      "max": 120,
+      "at": 65,
+      "icon": "wind",
+      "icon_file": "lab/_emoji/1f32c-fe0f.webp"
+     }
+    },
+    {
+     "type": "sticker",
+     "from": 0,
+     "to": 134,
+     "data": {
+      "file": "lab/_emoji/23f0.webp",
+      "name": "reloj",
+      "at": 96,
+      "slot": "side-right",
+      "k": 0
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center",
+    "until": 65,
+    "eco": 1330
+   },
+   "transition": "push",
+   "tone": "storm"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 519,
+   "dur": 72,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 72,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 72,
+     "data": {
+      "icon": "info",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1020,
+    "align": "center",
+    "until": 2,
+    "eco": 1300
+   },
+   "transition": "shutter",
+   "tone": "storm"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 591,
+   "dur": 81,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 81,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 81,
+     "data": {
+      "mode": "share",
+      "line": "Compartilo con quien lo necesite",
+      "icon_file": "lab/_emoji/1f4e4.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center",
+    "until": 0,
+    "eco": 1400
+   },
+   "transition": "diag",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "speed",
+   "at": 3,
+   "dur": 22
+  },
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.78
+  },
+  {
+   "type": "punch",
+   "at": 29,
+   "intensity": 0.85
+  },
+  {
+   "type": "streaks",
+   "at": 78,
+   "intensity": 0.78
+  },
+  {
+   "type": "burst",
+   "at": 135,
+   "x": 540,
+   "y": 860
+  },
+  {
+   "type": "shock",
+   "at": 135,
+   "x": 540,
+   "y": 860
+  },
+  {
+   "type": "punch",
+   "at": 202,
+   "intensity": 0.85
+  },
+  {
+   "type": "leak",
+   "at": 235,
+   "intensity": 0.78
+  },
+  {
+   "type": "punch",
+   "at": 255,
+   "intensity": 0.85
+  },
+  {
+   "type": "punch",
+   "at": 285,
+   "intensity": 0.85
+  },
+  {
+   "type": "slabs",
+   "at": 385,
+   "intensity": 0.78
+  },
+  {
+   "type": "punch",
+   "at": 392,
+   "intensity": 0.85
+  },
+  {
+   "type": "punch",
+   "at": 445,
+   "intensity": 0.85
+  },
+  {
+   "type": "burst",
+   "at": 480,
+   "x": 540,
+   "y": 900
+  },
+  {
+   "type": "shock",
+   "at": 480,
+   "x": 540,
+   "y": 900
+  },
+  {
+   "type": "streaks",
+   "at": 519,
+   "intensity": 0.78
+  },
+  {
+   "type": "punch",
+   "at": 526,
+   "intensity": 0.85
+  },
+  {
+   "type": "burst",
+   "at": 531,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "shock",
+   "at": 531,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "punch",
+   "at": 562,
+   "intensity": 0.85
+  },
+  {
+   "type": "slabs",
+   "at": 591,
+   "intensity": 0.78
+  }
+ ],
+ "meta": {
+  "plan_hash": "79b008a34ebd56ea93f63c6da0e80ba8deea71470c24f3a04c815a1287ffea45",
+  "tone": "storm",
+  "alert": "#FFC400",
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 11,
+    "name": "Sello editorial"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 21,
+    "name": "Lluvia"
+   },
+   {
+    "n": 22,
+    "name": "Nubes/tormenta"
+   },
+   {
+    "n": 24,
+    "name": "Granizo"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 48,
+    "name": "CTA compartir"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 54,
+    "name": "Líneas de velocidad"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 68,
+    "name": "Sticker 3D (Fluent Emoji)"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 84,
+    "name": "Velocímetro (viento)"
+   },
+   {
+    "n": 91,
+    "name": "Nivel de alerta"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "glass",
+   "hero",
+   "storm"
+  ],
+  "caption_styles": [
+   "karaoke",
+   "mask",
+   "none",
+   "stack"
+  ],
+  "transitions": [
+   "cut",
+   "shutter",
+   "diag",
+   "push",
+   "shutter",
+   "diag"
+  ],
+  "scene_count": 6
+ }
+}

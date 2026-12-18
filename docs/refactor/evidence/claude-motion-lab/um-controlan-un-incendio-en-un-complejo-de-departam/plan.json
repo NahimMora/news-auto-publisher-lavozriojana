@@ -1,5 +1,5 @@
 {
- "version": "motion-lab/4",
+ "version": "motion-lab/5.1",
  "fps": 30,
  "totalFrames": 468,
  "seed": 7,
@@ -13,6 +13,7 @@
   "pattern": "hazard",
   "energy": 0.9,
   "glitch": true,
+  "register": "urgente",
   "section": "policiales"
  },
  "title": "Controlan incendio en complejo de departamentos",
@@ -477,7 +478,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1330,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1330
    },
    "transition": "zoom",
    "tone": "neutral"
@@ -546,7 +549,9 @@
    "captions": {
     "style": "anchored",
     "y": 1120,
-    "align": "left"
+    "align": "left",
+    "until": 3,
+    "eco": 1300
    },
    "transition": "diag",
    "tone": "neutral"
@@ -594,7 +599,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1380,
-    "align": "center"
+    "align": "center",
+    "until": 9,
+    "eco": 1380
    },
    "transition": "iris",
    "tone": "neutral"
@@ -636,7 +643,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1410,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1400
    },
    "transition": "diag",
    "tone": "soft"
@@ -710,7 +719,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "42945d18030a14af9cb02856eea305af4d4f1e0b79da1690e8fa3ff5cca47d88",
+  "plan_hash": "a5ac8ab50c38ca26d2c58f35ab0416540d0fbaacf895a9c14e1a71dcb21095bf",
   "tone": "fire",
   "alert": null,
   "sensitive": false,

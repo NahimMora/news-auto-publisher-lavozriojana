@@ -1,18 +1,19 @@
 {
- "version": "motion-lab/4",
+ "version": "motion-lab/5.1",
  "fps": 30,
  "totalFrames": 748,
  "seed": 7,
  "kind": "um",
- "badge": "ÚLTIMO MOMENTO",
+ "badge": "POLÍTICA",
  "accent": "#3F6FD8",
  "theme": {
   "accent": "#3F6FD8",
   "second": "#9CC3FF",
-  "base": "#0A1430",
+  "base": "#1A2F5B",
   "pattern": "blueprint",
   "energy": 0.45,
   "glitch": false,
+  "register": "informativo",
   "section": "politica"
  },
  "title": "Claudio Saúl fue reelecto presidente del Tribunal Superior de Justicia",
@@ -491,9 +492,11 @@
     }
    ],
    "captions": {
-    "style": "type",
+    "style": "stack",
     "y": 1380,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1380
    },
    "transition": "iris",
    "tone": "neutral"
@@ -540,7 +543,9 @@
    "captions": {
     "style": "mask",
     "y": 1120,
-    "align": "left"
+    "align": "left",
+    "until": 57,
+    "eco": 1300
    },
    "transition": "push",
    "tone": "neutral"
@@ -598,7 +603,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1370,
-    "align": "center"
+    "align": "center",
+    "until": 4,
+    "eco": 1370
    },
    "transition": "diag",
    "tone": "neutral"
@@ -631,17 +638,19 @@
      "from": 0,
      "to": 107,
      "data": {
-      "icon": "shield",
+      "icon": "info",
       "title": "",
       "at": 2,
-      "icon_file": "lab/_emoji/1f6e1-fe0f.webp"
+      "icon_file": "lab/_emoji/1f4a1.webp"
      }
     }
    ],
    "captions": {
     "style": "stack-xl",
     "y": 1020,
-    "align": "center"
+    "align": "center",
+    "until": 2,
+    "eco": 1300
    },
    "transition": "iris",
    "tone": "neutral"
@@ -683,7 +692,9 @@
    "captions": {
     "style": "karaoke",
     "y": 1410,
-    "align": "center"
+    "align": "center",
+    "until": 0,
+    "eco": 1400
    },
    "transition": "push",
    "tone": "soft"
@@ -699,11 +710,6 @@
    "type": "leak",
    "at": 64,
    "intensity": 0.68
-  },
-  {
-   "type": "scan",
-   "at": 78,
-   "dur": 30
   },
   {
    "type": "punch",
@@ -759,7 +765,7 @@
   }
  ],
  "meta": {
-  "plan_hash": "8a725a7b0bb693dc87550e5a78691112a0b5f4997335e6dcd3f441829fdcea17",
+  "plan_hash": "24bddca46f30186db1a7030874aa05fea5ade44a3a31957bd74ccd4330917392",
   "tone": "neutral",
   "alert": null,
   "sensitive": false,
@@ -833,10 +839,6 @@
     "name": "Onda de choque"
    },
    {
-    "n": 57,
-    "name": "Haz de escaneo"
-   },
-   {
     "n": 58,
     "name": "Estelas de velocidad"
    },
@@ -893,8 +895,8 @@
    "karaoke",
    "mask",
    "none",
-   "stack-xl",
-   "type"
+   "stack",
+   "stack-xl"
   ],
   "transitions": [
    "cut",

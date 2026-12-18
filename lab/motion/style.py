@@ -131,11 +131,12 @@ def stickers_in(words: list[dict], limit: int = 2, seen: set[str] | None = None)
     out: list[dict] = []
     seen = seen if seen is not None else set()
     prev = ""
-    for w in words:
+    for i, w in enumerate(words):
         t = fold(w["t"])
         raw, prev_raw, prev = str(w["t"]).strip(), prev, str(w["t"]).strip()
-        if raw[:1].isupper() and prev_raw and prev_raw[-1:] not in ".!?:":
-            continue  # nombre propio ("Juan Domingo Perón", "Barrio Hospital"): no es la cosa
+        nxt = str(words[i + 1]["t"]).strip() if i + 1 < len(words) else ""
+        if raw[:1].isupper() and ((prev_raw and prev_raw[-1:] not in ".!?:") or (nxt[:1].isupper() and raw[-1:] not in ".!?:,")):
+            continue  # nombre propio ("Juan Domingo Perón", "Sol Alzú advirtió"): no es la cosa
         for rx, code, name in STICKERS:
             if code not in seen and re.search(rx, t + " "):
                 out.append({"code": code, "name": name, "at": w["f"]})
@@ -171,7 +172,8 @@ def cartel_for(beat: dict, btxt: str) -> dict | None:
         m = re.search(r"\b(?:" + value + r"|" + "|".join(["uno", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"]) + r")\b(.*)", fold(btxt))
         noun = NOUN_AFTER.match(m.group(1)).group(1) if m and NOUN_AFTER.match(m.group(1)) else ""
         return {"kicker": label.upper(), "value": f"{value} {noun.upper()}".strip()}
-    return {"kicker": label.upper(), "value": (value or label).upper()}
+    kicker = label.upper() if value else ""  # sin valor, el rótulo es el cartel: nunca dos veces lo mismo
+    return {"kicker": kicker, "value": (value or label).upper()}
 
 
 TEMPORAL = re.compile(r"\b(antes|ahora|paso de|subio de|bajo de|el mes pasado|el ano pasado|anterior|respecto)\b")

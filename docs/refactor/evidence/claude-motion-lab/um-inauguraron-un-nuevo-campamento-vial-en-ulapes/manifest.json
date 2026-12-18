@@ -11,8 +11,8 @@
  },
  "seed": 7,
  "versions": {
-  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
-  "planner": "motion-lab/4",
+  "commit": "fefd3761774a308003db5422d1a3dca653b34347",
+  "planner": "motion-lab/5.1",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -57,7 +57,7 @@
   "sha256": "b9e61c3cf17b5eb9be957cd2632e7a852d80e57014dfd7990bb6bfaf02013568"
  },
  "alignment": "whispercpp-b5454/ggml-small-q5_1.bin/lvr-align-5",
- "plan_hash": "1679cb0213a43bd4c34e8058514e7cfdca7d2e7fd5f980751be2f85e7307c9ea",
+ "plan_hash": "635e431cb7ee60f22f926d01b1ee0da75ac31815009681cb53fb4b70b99190f5",
  "plan_meta": {
   "tone": "neutral",
   "alert": null,
@@ -73,8 +73,8 @@
    "karaoke",
    "mask",
    "none",
-   "stack-xl",
-   "type"
+   "stack",
+   "stack-xl"
   ],
   "transitions": [
    "cut",
@@ -154,10 +154,6 @@
     "name": "Estallido de chispas"
    },
    {
-    "n": 57,
-    "name": "Haz de escaneo"
-   },
-   {
     "n": 59,
     "name": "Golpe de cámara"
    },
@@ -216,11 +212,11 @@
   "fps": "30/1",
   "audio": "aac",
   "sample_rate": "48000",
-  "bytes": 25834021,
-  "sha256": "6ad0ace10c162b2cd1bf8ace5ce4287fc70628f92a6e7f8da8b3aa40e663cd36"
+  "bytes": 28257827,
+  "sha256": "f86cb735d7cfc21851b6acc71cf32e245bbeb81f98ac6c7fd6f55b381e589cdd"
  },
  "after_render": {
-  "seconds": 43.0,
+  "seconds": 43.6,
   "command": [
    "remotion",
    "render",

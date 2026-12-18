@@ -1,0 +1,898 @@
+{
+ "version": "motion-lab/5.1",
+ "fps": 30,
+ "totalFrames": 724,
+ "seed": 7,
+ "kind": "um",
+ "badge": "ECONOMÍA",
+ "accent": "#1FA35B",
+ "theme": {
+  "accent": "#1FA35B",
+  "second": "#F2C14E",
+  "base": "#0D4426",
+  "pattern": "receipt",
+  "energy": 0.5,
+  "glitch": false,
+  "register": "informativo",
+  "section": "economia"
+ },
+ "title": "Bancos sin atención presencial en noviembre: qué servicios siguen activos",
+ "credit": "",
+ "place": null,
+ "voice": "lab/um-bancos-sin-atencion-presencial-durante-cuatro-di/voz.wav",
+ "music": {
+  "file": "newscast/bed.mp3",
+  "gainDb": -17.2
+ },
+ "sfx": [
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 77,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 231,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 412,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 545,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/whoosh.mp3",
+   "at": 641,
+   "gainDb": -16.0
+  },
+  {
+   "file": "newscast/sting.mp3",
+   "at": 647,
+   "gainDb": -14.0
+  }
+ ],
+ "media": [
+  {
+   "id": "p0",
+   "file": "lab/um-bancos-sin-atencion-presencial-durante-cuatro-di/foto.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 545,
+   "focusX": 0.525,
+   "focusY": 0.474
+  }
+ ],
+ "words": [
+  {
+   "t": "¡Bancos",
+   "f": 0,
+   "e": 10,
+   "key": false
+  },
+  {
+   "t": "sin",
+   "f": 10,
+   "e": 17,
+   "key": false
+  },
+  {
+   "t": "atención",
+   "f": 17,
+   "e": 34,
+   "key": false
+  },
+  {
+   "t": "presencial",
+   "f": 34,
+   "e": 56,
+   "key": false
+  },
+  {
+   "t": "en",
+   "f": 56,
+   "e": 60,
+   "key": false
+  },
+  {
+   "t": "noviembre!",
+   "f": 60,
+   "e": 84,
+   "key": false
+  },
+  {
+   "t": "Las",
+   "f": 84,
+   "e": 87,
+   "key": false
+  },
+  {
+   "t": "sucursales",
+   "f": 87,
+   "e": 101,
+   "key": true
+  },
+  {
+   "t": "bancarias",
+   "f": 101,
+   "e": 117,
+   "key": false
+  },
+  {
+   "t": "permanecerán",
+   "f": 117,
+   "e": 134,
+   "key": false
+  },
+  {
+   "t": "cerradas",
+   "f": 134,
+   "e": 148,
+   "key": false
+  },
+  {
+   "t": "durante",
+   "f": 148,
+   "e": 162,
+   "key": false
+  },
+  {
+   "t": "cuatro",
+   "f": 162,
+   "e": 174,
+   "key": false
+  },
+  {
+   "t": "jornadas",
+   "f": 174,
+   "e": 190,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 190,
+   "e": 193,
+   "key": false
+  },
+  {
+   "t": "lo",
+   "f": 193,
+   "e": 197,
+   "key": false
+  },
+  {
+   "t": "largo",
+   "f": 197,
+   "e": 207,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 207,
+   "e": 211,
+   "key": false
+  },
+  {
+   "t": "noviembre.",
+   "f": 211,
+   "e": 238,
+   "key": true
+  },
+  {
+   "t": "Los",
+   "f": 238,
+   "e": 241,
+   "key": false
+  },
+  {
+   "t": "clientes",
+   "f": 241,
+   "e": 251,
+   "key": false
+  },
+  {
+   "t": "deberán",
+   "f": 251,
+   "e": 260,
+   "key": false
+  },
+  {
+   "t": "utilizar",
+   "f": 260,
+   "e": 270,
+   "key": false
+  },
+  {
+   "t": "herramientas",
+   "f": 270,
+   "e": 286,
+   "key": true
+  },
+  {
+   "t": "digitales,",
+   "f": 286,
+   "e": 308,
+   "key": true
+  },
+  {
+   "t": "Homebanking,",
+   "f": 308,
+   "e": 334,
+   "key": true
+  },
+  {
+   "t": "aplicaciones",
+   "f": 334,
+   "e": 361,
+   "key": false
+  },
+  {
+   "t": "móviles",
+   "f": 361,
+   "e": 370,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 370,
+   "e": 372,
+   "key": false
+  },
+  {
+   "t": "billeteras",
+   "f": 372,
+   "e": 392,
+   "key": false
+  },
+  {
+   "t": "virtuales.",
+   "f": 392,
+   "e": 419,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 419,
+   "e": 422,
+   "key": false
+  },
+  {
+   "t": "red",
+   "f": 422,
+   "e": 427,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 427,
+   "e": 430,
+   "key": false
+  },
+  {
+   "t": "cajeros",
+   "f": 430,
+   "e": 443,
+   "key": true
+  },
+  {
+   "t": "automáticos",
+   "f": 443,
+   "e": 464,
+   "key": true
+  },
+  {
+   "t": "funcionará",
+   "f": 464,
+   "e": 483,
+   "key": false
+  },
+  {
+   "t": "para",
+   "f": 483,
+   "e": 491,
+   "key": false
+  },
+  {
+   "t": "extracción",
+   "f": 491,
+   "e": 509,
+   "key": false
+  },
+  {
+   "t": "y",
+   "f": 509,
+   "e": 511,
+   "key": false
+  },
+  {
+   "t": "depósito",
+   "f": 511,
+   "e": 527,
+   "key": false
+  },
+  {
+   "t": "de",
+   "f": 527,
+   "e": 527,
+   "key": false
+  },
+  {
+   "t": "efectivo.",
+   "f": 527,
+   "e": 552,
+   "key": true
+  },
+  {
+   "t": "Anticipá",
+   "f": 552,
+   "e": 566,
+   "key": true
+  },
+  {
+   "t": "gestiones",
+   "f": 566,
+   "e": 582,
+   "key": true
+  },
+  {
+   "t": "para",
+   "f": 582,
+   "e": 589,
+   "key": false
+  },
+  {
+   "t": "evitar",
+   "f": 589,
+   "e": 600,
+   "key": false
+  },
+  {
+   "t": "inconvenientes",
+   "f": 600,
+   "e": 625,
+   "key": true
+  },
+  {
+   "t": "bancarios.",
+   "f": 625,
+   "e": 648,
+   "key": false
+  },
+  {
+   "t": "Seguí",
+   "f": 648,
+   "e": 658,
+   "key": false
+  },
+  {
+   "t": "a",
+   "f": 658,
+   "e": 665,
+   "key": false
+  },
+  {
+   "t": "La",
+   "f": 665,
+   "e": 666,
+   "key": false
+  },
+  {
+   "t": "Voz",
+   "f": 666,
+   "e": 671,
+   "key": false
+  },
+  {
+   "t": "Riojana.",
+   "f": 671,
+   "e": 688,
+   "key": false
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "beat": 0,
+   "role": "hook",
+   "layout": "hero",
+   "from": 0,
+   "dur": 81,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "crash",
+     "from": 0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sweep",
+     "from": 0,
+     "to": 30,
+     "intensity": 0.8,
+     "at": 4
+    }
+   ],
+   "graphics": [
+    {
+     "type": "headline",
+     "from": 0,
+     "to": 81,
+     "data": {
+      "text": "¡Bancos sin atención presencial en noviembre!",
+      "keys": [
+       "noviembre"
+      ],
+      "y": 1010,
+      "color": "#1FA35B"
+     }
+    }
+   ],
+   "captions": {
+    "style": "none",
+    "y": 1200,
+    "align": "left"
+   },
+   "transition": "cut",
+   "tone": "neutral"
+  },
+  {
+   "id": "s1",
+   "beat": 1,
+   "role": "body",
+   "layout": "glass",
+   "from": 81,
+   "dur": 154,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "duo",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 154,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "duration",
+     "from": 0,
+     "to": 154,
+     "data": {
+      "value": 4,
+      "unit": "JORNADAS",
+      "at": 3,
+      "icon": "hourglass",
+      "icon_file": "lab/_emoji/23f3.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1330,
+    "align": "center",
+    "until": 3,
+    "eco": 1330
+   },
+   "transition": "iris",
+   "tone": "neutral"
+  },
+  {
+   "id": "s2",
+   "beat": 2,
+   "role": "body",
+   "layout": "detail",
+   "from": 235,
+   "dur": 181,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "detail"
+    }
+   ],
+   "fx": [],
+   "graphics": [
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 181,
+     "data": {
+      "text": "Herramientas digitales",
+      "at": 35,
+      "y": 470,
+      "angle": -7
+     }
+    },
+    {
+     "type": "ribbon",
+     "from": 0,
+     "to": 181,
+     "data": {
+      "text": "Homebanking",
+      "at": 73,
+      "y": 680,
+      "angle": 5
+     }
+    }
+   ],
+   "captions": {
+    "style": "anchored",
+    "y": 1120,
+    "align": "left",
+    "until": 35,
+    "eco": 1300
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s3",
+   "beat": 3,
+   "role": "body",
+   "layout": "hero",
+   "from": 416,
+   "dur": 133,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "tilt",
+     "from": 0
+    },
+    {
+     "id": "p0",
+     "framing": "detail",
+     "move": "detail",
+     "from": 67
+    }
+   ],
+   "fx": [],
+   "graphics": [],
+   "captions": {
+    "style": "stack",
+    "y": 1060,
+    "align": "left"
+   },
+   "transition": "push",
+   "tone": "neutral"
+  },
+  {
+   "id": "s4",
+   "beat": 4,
+   "role": "body",
+   "layout": "glass",
+   "from": 549,
+   "dur": 96,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "ink",
+     "move": "push"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 96,
+     "intensity": 1.0
+    }
+   ],
+   "graphics": [
+    {
+     "type": "tip",
+     "from": 0,
+     "to": 96,
+     "data": {
+      "icon": "info",
+      "title": "",
+      "at": 2,
+      "icon_file": "lab/_emoji/1f4a1.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "mask",
+    "y": 1020,
+    "align": "center",
+    "until": 2,
+    "eco": 1300
+   },
+   "transition": "diag",
+   "tone": "neutral"
+  },
+  {
+   "id": "s5",
+   "beat": 5,
+   "role": "close",
+   "layout": "cta",
+   "from": 645,
+   "dur": 79,
+   "media": [
+    {
+     "id": "p0",
+     "framing": "wide",
+     "move": "pull"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "from": 0,
+     "to": 79,
+     "intensity": 0.8
+    }
+   ],
+   "graphics": [
+    {
+     "type": "cta",
+     "from": 0,
+     "to": 79,
+     "data": {
+      "mode": "comment",
+      "line": "¿Cómo te afecta? Contanos",
+      "icon_file": "lab/_emoji/1f4ac.webp"
+     }
+    }
+   ],
+   "captions": {
+    "style": "karaoke",
+    "y": 1410,
+    "align": "center",
+    "until": 0,
+    "eco": 1400
+   },
+   "transition": "push",
+   "tone": "soft"
+  }
+ ],
+ "kinetic": [
+  {
+   "type": "leak",
+   "at": 12,
+   "intensity": 0.7
+  },
+  {
+   "type": "leak",
+   "at": 81,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 87,
+   "intensity": 0.75
+  },
+  {
+   "type": "burst",
+   "at": 120,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "shock",
+   "at": 120,
+   "x": 540,
+   "y": 700
+  },
+  {
+   "type": "punch",
+   "at": 211,
+   "intensity": 0.75
+  },
+  {
+   "type": "streaks",
+   "at": 235,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 270,
+   "intensity": 0.75
+  },
+  {
+   "type": "punch",
+   "at": 308,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 416,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 430,
+   "intensity": 0.75
+  },
+  {
+   "type": "punch",
+   "at": 527,
+   "intensity": 0.75
+  },
+  {
+   "type": "leak",
+   "at": 549,
+   "intensity": 0.7
+  },
+  {
+   "type": "punch",
+   "at": 552,
+   "intensity": 0.75
+  },
+  {
+   "type": "burst",
+   "at": 561,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "shock",
+   "at": 561,
+   "x": 540,
+   "y": 600
+  },
+  {
+   "type": "punch",
+   "at": 600,
+   "intensity": 0.75
+  },
+  {
+   "type": "slabs",
+   "at": 645,
+   "intensity": 0.7
+  }
+ ],
+ "meta": {
+  "plan_hash": "6f50195da15d5b003159d7e53b4beb62c8925a634f23247606009efda072cc25",
+  "tone": "neutral",
+  "alert": null,
+  "sensitive": false,
+  "components": [
+   {
+    "n": 1,
+    "name": "Titular de impacto"
+   },
+   {
+    "n": 2,
+    "name": "Último momento: barrido de marca"
+   },
+   {
+    "n": 5,
+    "name": "Kinetic word"
+   },
+   {
+    "n": 6,
+    "name": "Texto en máscara"
+   },
+   {
+    "n": 10,
+    "name": "Cinta diagonal"
+   },
+   {
+    "n": 12,
+    "name": "Panel transparente"
+   },
+   {
+    "n": 14,
+    "name": "Foto hero"
+   },
+   {
+    "n": 17,
+    "name": "Paralaje 2.5D"
+   },
+   {
+    "n": 18,
+    "name": "Detalle/zoom"
+   },
+   {
+    "n": 28,
+    "name": "Protección/consejo"
+   },
+   {
+    "n": 49,
+    "name": "CTA guardar/comentar"
+   },
+   {
+    "n": 50,
+    "name": "Firma dinámica"
+   },
+   {
+    "n": 51,
+    "name": "Placas diagonales"
+   },
+   {
+    "n": 52,
+    "name": "Fuga de luz"
+   },
+   {
+    "n": 55,
+    "name": "Onda de choque"
+   },
+   {
+    "n": 56,
+    "name": "Estallido de chispas"
+   },
+   {
+    "n": 58,
+    "name": "Estelas de velocidad"
+   },
+   {
+    "n": 59,
+    "name": "Golpe de cámara"
+   },
+   {
+    "n": 61,
+    "name": "Separación RGB"
+   },
+   {
+    "n": 62,
+    "name": "Latigazo con desenfoque"
+   },
+   {
+    "n": 63,
+    "name": "Bokeh"
+   },
+   {
+    "n": 64,
+    "name": "Anillos de energía"
+   },
+   {
+    "n": 65,
+    "name": "Formas flotantes"
+   },
+   {
+    "n": 66,
+    "name": "Piso en perspectiva"
+   },
+   {
+    "n": 67,
+    "name": "Semitono"
+   },
+   {
+    "n": 72,
+    "name": "Paleta y fondo por sección"
+   },
+   {
+    "n": 73,
+    "name": "Energía por sección"
+   },
+   {
+    "n": 89,
+    "name": "Duración en celdas"
+   }
+  ],
+  "layouts": [
+   "cta",
+   "detail",
+   "glass",
+   "hero"
+  ],
+  "caption_styles": [
+   "anchored",
+   "karaoke",
+   "mask",
+   "none",
+   "stack"
+  ],
+  "transitions": [
+   "cut",
+   "iris",
+   "diag",
+   "push",
+   "diag",
+   "push"
+  ],
+  "scene_count": 6
+ }
+}

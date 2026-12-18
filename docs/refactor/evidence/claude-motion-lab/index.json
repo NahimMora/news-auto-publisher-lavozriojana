@@ -1,7 +1,7 @@
 {
  "versions": {
-  "commit": "0c1d6932f96f0df709085c7553d5580d77227800",
-  "planner": "motion-lab/4",
+  "commit": "fefd3761774a308003db5422d1a3dca653b34347",
+  "planner": "motion-lab/5.1",
   "python": "3.10.11",
   "remotion": "4.0.501",
   "pixi.js": "^8.23.0",
@@ -11,114 +11,184 @@
   {
    "case": "du-abrieron-las-colonias-de-verano-con-propuestas-p",
    "holdout": false,
-   "plan_hash": "5a3aa15752b882649755cf9b916278b5eb8c07f695ae96af55adf82ae840139a",
-   "after_sha256": "f16474f242a85d7043c9330f49595aa52f4afa0334ef8cec26473b6eab25370c",
+   "plan_hash": "40c69a9429694157292c7e300601bbdc9120b9588abeae9f1d9e7f499f3a3d17",
+   "after_sha256": "b5d8e9e56c481d1f043e6da309b56352736ee8180f74a3828fd654ae28968cf4",
    "before_sha256": "2dcdcd3490d70ab9c91e924c08b2b7fee9679ffdb9612fe8c188fdbd7161724f"
   },
   {
    "case": "du-coordinan-acciones-preventivas-contra-el-dengue-",
    "holdout": false,
-   "plan_hash": "e7ab8bf289340d1eb1a71edd105ad08a8a257b131f22d9828526eb9885f9640d",
-   "after_sha256": "d45d36d83aa412a317919b898af3f188536d899ef8ed52cb576236a424efb412",
+   "plan_hash": "5b037eb73bac7aabd5a67aa97ab93ac38c57444287fa8274eeb53bf4be31a0eb",
+   "after_sha256": "f1a5c6e2eff69e9566b6e822abb21b4806a821457fc381cde60a28e3e36dcbeb",
    "before_sha256": "eb627de558f90faf4a73066d3958f659736a4eb21fe01bda33608514a6413fc0"
   },
   {
    "case": "du-cuotas-de-colegios-privados-alcanzan-los-500-mil",
    "holdout": true,
-   "plan_hash": "48b3cfe9f9dec2630fb6468530a84c778c3920303516f0205afc6770ad35ace1",
-   "after_sha256": "9d2f09577f09136beb8a3f554835252ebb47c26b9ebd00b143b668f2591d1f25",
+   "plan_hash": "2dc0fee4a16b900d8d788ce0d8d2f4108e0365316fe45fe512b6258e8076a859",
+   "after_sha256": "d29d80ab791826f5ae6634ba41d5913f7013e6b7b5322cc6e22bf674640beb95",
    "before_sha256": "77758941ab06c7aa930ef9d5fb1302e31935c1e738b14f3fc27724bc47d549cf"
   },
   {
    "case": "du-el-ciclo-lectivo-2027-comenzara-el-2-de-marzo",
    "holdout": false,
-   "plan_hash": "3fea545ccce50f12ba970342aeae9373aab3336481e49d4f8418731484b2ce68",
-   "after_sha256": "4ba1aa819d54c4c49e5a00c19404c5f17e943f9bb9aedb8e7c334e99e00307bb",
+   "plan_hash": "48b21e223b82f8bf505f008183e96378e993582753be53ec161f89a351f68d06",
+   "after_sha256": "378c95637659b5009dc9c78e0895281c11e0b3c2115d14b47e7b175b0e0785ad",
    "before_sha256": "3895be7c335fa74c18c9a3c4e0485867f63478a3faa5ecf87cef3e2346425988"
   },
   {
    "case": "du-el-parque-acuatico-suma-un-kamikaze-y-amplia-su-",
    "holdout": false,
-   "plan_hash": "7b4ae6b805f6421e801d5658d5541cdd83069bcc3fa65ab89f3ba4375568955b",
-   "after_sha256": "b2a97adb1e58bd4b881a29ff1105c7061363847a82d737f5634923e5d7cf6e6e",
+   "plan_hash": "d5b13a24857e684d6839c19c692cc1e2a25c27f50e8f9bb4a9801eb5cabf4a18",
+   "after_sha256": "5324ad8cc46dbbfb8090f59894c0062f5e0805ee94c721ef3b1a8fb91d9c6126",
    "before_sha256": "6a835ba4aab30471706153076de419164cfd43a8da3eae4b3677c99d30fbc34e"
   },
   {
    "case": "du-habilitan-tres-nuevos-centros-para-desechar-esco",
    "holdout": false,
-   "plan_hash": "80d39bdb481cc429cbc34fd51935ffd0f86007ba80ff2e1014010341ab29db74",
-   "after_sha256": "b507e5cc677e3259cab4a3edfa283b927a3fa51b249a6810fe2773c963db5ee7",
+   "plan_hash": "c9e17830a9d3775238dd556e4d5df88befcc053b7508ea191e5af8cfd1a45250",
+   "after_sha256": "49ce3a67ea620040a404184016614afa82db29453e8b388628509294683e85f5",
    "before_sha256": "58a341a3fe40c8a1463cd330e01e1020c43805b9dbe6597d078f9fae0cee0966"
   },
   {
    "case": "du-una-familia-tipo-necesito-737-000-para-cubrir-la",
    "holdout": false,
-   "plan_hash": "f0bc93bff489ee85926fda5d9c83a0c2c5399da4a6782753ae08fc462eda3af8",
-   "after_sha256": "fef72edc036a28c704265e030674d9c143a255a547c5070ae1dc03b1aa2d554e",
+   "plan_hash": "3396288bafc2bd89bf84b8697e18168dc0af9792997aaba48c7e03896f3918a4",
+   "after_sha256": "2cbdc1dea14684c16443bc28b7930e9373479af3a4d053661c2ca6e57b45e3fc",
    "before_sha256": "020d03b85a19aebc954e41471187deb2aa84fc40a3eb836b98367bb5c01caf9e"
+  },
+  {
+   "case": "um-bancos-sin-atencion-presencial-durante-cuatro-di",
+   "holdout": false,
+   "plan_hash": "6f50195da15d5b003159d7e53b4beb62c8925a634f23247606009efda072cc25",
+   "after_sha256": "039c218701d579949dbcce92f1adf67e552a2f0269dbad2a33a5320d39d1fd69",
+   "before_sha256": "72c4c894f8cf6f7910fd28fd24ad3982f5a36b47a44b65bd3d0d49b397777d21"
   },
   {
    "case": "um-claudio-saul-fue-reelecto-presidente-del-tribuna",
    "holdout": false,
-   "plan_hash": "8a725a7b0bb693dc87550e5a78691112a0b5f4997335e6dcd3f441829fdcea17",
-   "after_sha256": "6d083c41fb27114e0b73b9b77e613919c7bcaab95b0ee9ae243bc06154541cc0",
+   "plan_hash": "24bddca46f30186db1a7030874aa05fea5ade44a3a31957bd74ccd4330917392",
+   "after_sha256": "2a16ef1580fc0ad666024d34a512c94a26a31410add6329a6a24b05c3b2b375a",
    "before_sha256": "5ef78ae2aa4bca7774d759cd21e0ebb636f4d019cab48d4f77e3829880601eed"
   },
   {
    "case": "um-controlan-un-incendio-en-un-complejo-de-departam",
    "holdout": false,
-   "plan_hash": "42945d18030a14af9cb02856eea305af4d4f1e0b79da1690e8fa3ff5cca47d88",
-   "after_sha256": "a0ea20dbfcadce464695d5e35e5850f947e8b35ee3aa684579c4efbd2b1db6ac",
+   "plan_hash": "a5ac8ab50c38ca26d2c58f35ab0416540d0fbaacf895a9c14e1a71dcb21095bf",
+   "after_sha256": "30fcca6ecae92d976dc351e65293145bcdfeb7fbb5b11aa7b2d6cd0a006545d9",
    "before_sha256": "9586ba2d0620df1027773f5103351449a7b336d43014a24468f3dae58af96e88"
   },
   {
    "case": "um-detuvieron-a-un-joven-que-intento-romper-la-vent",
    "holdout": false,
-   "plan_hash": "32c04bf82c519ff0c052c040fe5a11d2876084d89409c9a0e97c35f030259db8",
-   "after_sha256": "f467a49ee2607cc54dfea4d7bc3a0e3652254cc54542836aa190d302eb4f2ca1",
+   "plan_hash": "fab24b9e91dc8f673ca5ac40aef60f655e16f5e3dde338dae9244b56022bf3f4",
+   "after_sha256": "3842771eb535c7f6b6f22cfa2fe37a93d64791c2f759f2292c3775ccad653697",
    "before_sha256": "a2b918841b40feb5cd6fa1da4d38a80dad3d02c056beaab6d7b122a8a166cc18"
+  },
+  {
+   "case": "um-diputados-oficializo-sesiones-para-tratar-el-dnu",
+   "holdout": false,
+   "plan_hash": "5cdf152c8a9f529c021462cdcda3bc96e07807fd81f82500b0a39aa9455f4268",
+   "after_sha256": "7a71f733ac3b89f6cbc108550bb796e3a15d139cd0089ef049a309f354ea2c0a",
+   "before_sha256": "ca8237ca19ed439a4da7961fc4c8932e790560a1f386498884887c482f0827c8"
+  },
+  {
+   "case": "um-dos-personas-murieron-tras-un-vuelco-en-la-ruta-",
+   "holdout": false,
+   "plan_hash": "973cb316e53c8d79c73bd8d9238faf293c7832c8fbc95f12a08907e9b5ecec08",
+   "after_sha256": "d6a3716b57d97a017417fc1ddecaf268aecaa924bb4bd7afd5541498d3b3694e",
+   "before_sha256": "5dfd166b09b91b87519bc3ae8e959e7467df7a974733315696b7bbaa05693440"
   },
   {
    "case": "um-emiten-alerta-amarilla-por-tormentas-y-piden-pre",
    "holdout": false,
-   "plan_hash": "69bdd6f1a1b1cdc56b5e4b0257590b5fb545c2cd0fe5c31ac1da2fb50cb06f92",
-   "after_sha256": "60c4f304a31bf718994d085c448e2bc98ae8c6748db0b289386be16f30351e61",
+   "plan_hash": "2f46597ec028eab52838f8e5967f912baaa670b4253d4375a4a47cbe877ebaac",
+   "after_sha256": "1bf596ca431e482a33e03e57a63c65c412f31323508213d364a5b528f935d851",
    "before_sha256": "b5372d2f4e261262f68aba6120ac560a86d4c84acfcc6b83c7adc3fbff7f5cc5"
+  },
+  {
+   "case": "um-emiten-alerta-naranja-por-tormentas-severas-y-ra",
+   "holdout": false,
+   "plan_hash": "79b008a34ebd56ea93f63c6da0e80ba8deea71470c24f3a04c815a1287ffea45",
+   "after_sha256": "7a2cb341e60dfae0cf6b60b3ef4904cf11497ca47571c7a18c8139b88a509b61",
+   "before_sha256": "179b7ca04f6c8fc34fbf851a4dd0c79e69f940001b4a2e8c9e696c3e13ebc563"
   },
   {
    "case": "um-inauguraron-un-nuevo-campamento-vial-en-ulapes",
    "holdout": false,
-   "plan_hash": "1679cb0213a43bd4c34e8058514e7cfdca7d2e7fd5f980751be2f85e7307c9ea",
-   "after_sha256": "6ad0ace10c162b2cd1bf8ace5ce4287fc70628f92a6e7f8da8b3aa40e663cd36",
+   "plan_hash": "635e431cb7ee60f22f926d01b1ee0da75ac31815009681cb53fb4b70b99190f5",
+   "after_sha256": "f86cb735d7cfc21851b6acc71cf32e245bbeb81f98ac6c7fd6f55b381e589cdd",
    "before_sha256": "b4a3d8d97263f3d382a83c29fb0050597f22f140043fd293de58eb6f550159cd"
+  },
+  {
+   "case": "um-orgullo-riojano-pareja-de-danza-se-consagro-camp",
+   "holdout": false,
+   "plan_hash": "adbf99e5737398c507204826804143d0d7aef49ec4c958c6ffa26de7b058c43a",
+   "after_sha256": "4428367e277ce36772023f443553858dbed49c1962b9e82d20a0e5f6f718a48d",
+   "before_sha256": "ee0b3e8132161e74902a186f7d57a291a7fb020405e646681d15f74cee358357"
+  },
+  {
+   "case": "um-paro-nacional-de-medicos-y-odontologos-de-pami-p",
+   "holdout": false,
+   "plan_hash": "12ea085ced8f907ccfb43745c7e7c036e7306d8f89f415d6ffff17952315c009",
+   "after_sha256": "3a1a4442d4bad7ed3cf918cd5f3ed5e05a7d72fa054cb2373ac543a4fddefb8d",
+   "before_sha256": "744658e91c4b1a4b16abadc7f66eaab22c477d7a66ac0f453e65974118e7b117"
   },
   {
    "case": "um-reconstruyen-el-esqueleto-del-abuelo-de-los-dino",
    "holdout": false,
-   "plan_hash": "41272b03ca92a22923293861cc6987ec9a86c5c9b8f68ea6a976d87c1387fbe2",
-   "after_sha256": "8cbaef386fbe8b783fece815c24c5f66497c6dd12e25402a3ac68dda5680809a",
+   "plan_hash": "10a6d0fb6ec8df779899da2551cd9a2be39d50fbf0cd6c0f65330a1f16c96944",
+   "after_sha256": "3f1c0c0d6f39cef9db222e40dd392efc707c758889d4a19e1c586f3b9cd7f5e8",
    "before_sha256": "2a8b8837fce934bc3f797b2332889eccde7b3f36d6f238d40e2331877742518f"
   },
   {
    "case": "um-reparan-sistemas-de-agua-potable-en-el-interior-",
    "holdout": false,
-   "plan_hash": "f1cd04e30295d19b5256bc44c063cd8a4e36317e67d971ec1d5d278e971ec44e",
-   "after_sha256": "0ac6fb7718dac4b119ef812d7ca5c602a029c5df3de694514d6fe57eb97db490",
+   "plan_hash": "f2c73bcb29796a43e9cdaa4bd7208cb6ed5246b8ec5c86abc5c021c55cec2a32",
+   "after_sha256": "c22d740a842b32945d702e6538d6126477f299fa11df6bdeec852df3c645f2fe",
    "before_sha256": "a95896e343b75931f5aafc7ce6f5acf0f688f22933c1289923130d5fde323fde"
+  },
+  {
+   "case": "um-sergio-jalfin-sufrio-un-grave-accidente-en-corri",
+   "holdout": false,
+   "plan_hash": "16857ce332e19fdc2195e4eac1195f25d7e382b4128873fd0490f33e6ffc3077",
+   "after_sha256": "783afaef16660da77726c1f8f04021a78b67b0c35365270c77e74d9412695e4b",
+   "before_sha256": "c7e1f881740c559be52a771ff0049c4cd4e277193478ed4f250371a83b144977"
+  },
+  {
+   "case": "um-solo-19-de-cada-100-estudiantes-terminan-sus-est",
+   "holdout": false,
+   "plan_hash": "2e8c000e2230bdb70ec9b06d119cdb6abef6e01862ace6f6fd74063aa75d514a",
+   "after_sha256": "a88903821dc0260a65edc5f75b93bb129363c9eeb3a1b1959e09836fc93c7ed6",
+   "before_sha256": "c4cc822f365d9b8f2f4bf5f520bbb1ccdcb3baa9a1babc3870b99134095a758f"
   },
   {
    "case": "um-tres-personas-resultaron-heridas-tras-un-choque-",
    "holdout": false,
-   "plan_hash": "060d7cb38451fcecc9d29aeab7e9acced15796123d691592965ec41f7cd2fcb1",
-   "after_sha256": "f70e3f9d57647bb4844a46b72580d414836fdf4878aa0747490397e2922ecd6f",
+   "plan_hash": "8674ffbb22099da67f3802d43865519ec2fc3d5e1c3d7c41fc8659f6eb313941",
+   "after_sha256": "b2f44f7433bb333b9865d00a10a8e470912333ea76a8c3c1316adccbe8a689db",
    "before_sha256": "f476226fcdc7d292a3c43eadadc5bd5d2ffd6220889d9fafb92592e48c2c1c08"
+  },
+  {
+   "case": "um-un-fuerte-temporal-en-el-totoral-dejo-120-milime",
+   "holdout": false,
+   "plan_hash": "dd6f03cdc1a406bddbfe922ea2ec5563505d5acc8a6bdcce69a52bf38ecb4a12",
+   "after_sha256": "1817344e6a60deb5f3553b61369f8873fc679814a3c70fddffb9d47fa1e39958",
+   "before_sha256": "f64d1cc7d5bf02dc2d7709b34dcb315fcefe11823c11a49e793ac0c7ee8aaed3"
   },
   {
    "case": "um-un-incendio-dano-una-vivienda-en-tuizon",
    "holdout": true,
-   "plan_hash": "7308250bb4d6c18527ff4ee7597619bcaa093dd2af907bfe1c8927df6ad31a84",
-   "after_sha256": "e133178cfdf8d34639e8774f6e60703022babab61e884131acb6eef55eb42106",
+   "plan_hash": "a4a94364405d0bfe1c9a898857d9dce462d6d4f3c117b8f84c3c7746668110d8",
+   "after_sha256": "51f9d4f5ca4fdc57bb06d51c1b2fb026c53a8a8f7b6ce48e7205fda7bdc59932",
    "before_sha256": "f162c8454b21644bbda42b99292d75fa0c49e6c9242f09a09486cbda59992772"
+  },
+  {
+   "case": "um-valentin-yankelevich-se-consagro-campeon-en-el-t",
+   "holdout": false,
+   "plan_hash": "8f6d12921655ffafa7fb99104f909d438cf44318fb68c560dac169a71f972e98",
+   "after_sha256": "50c42de4cc64f5b8a799a2fabce1c4c4889b6db897aa74502468fa36fceed22d",
+   "before_sha256": "0ef43835a91474a658c4e9066a925b112cb15bc0d73cf70c3145adf7987bbf0b"
   }
  ]
 }
